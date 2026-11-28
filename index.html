@@ -4047,8 +4047,8 @@ function timelineItems(d){
     it.push({t:st,mins:+p.mins,k:"pomo",txt:`${TOM_ICON}${L(`专注 ${Math.round(p.mins)} 分钟`,`Focused ${Math.round(p.mins)} min`)}${p.space?` <span class="tag ${p.space}">${BOARD_NAME(p.space)}</span>`:""}`,sub:t?esc(t.title):""})});
   deeps.filter(x=>x.day===d&&x.at).forEach(x=>{const b=x.bigs||[];it.push({t:x.at,k:"study",txt:L(`专注半天 · ${fmtHM(+x.mins||0)}`,`Deep half-day · ${fmtHM(+x.mins||0)}`),sub:b.length?L(`大事 ${b.filter(y=>y.done).length}/${b.length}`,`big things ${b.filter(y=>y.done).length}/${b.length}`):""})});
   joylog.filter(x=>x.day===d).forEach(x=>it.push({t:x.at,k:"life",txt:L(`开心罐 · ${esc(x.text)}`,`Joy jar · ${esc(x.text)}`)}));
-  trips.filter(x=>x.date===d&&x.createdAt).forEach(x=>{const nm=(x.names||[]).filter(Boolean);
-    it.push({t:x.createdAt,k:"life",txt:L(`去超市 · 买了 ${x.items||nm.length} 样`,`Shopping · ${x.items||nm.length} ${n_(x.items||nm.length,"item","items")}`),sub:esc(nm.slice(0,6).join("、")+(nm.length>6?L(` 等 ${nm.length} 样`,` +${nm.length-6} more`):""))})});
+  trips.filter(x=>x.date===d&&(x.at||x.createdAt)).forEach(x=>{const nm=(x.names||[]).filter(Boolean);
+    it.push({t:x.at||x.createdAt,k:"life",ed:`trip|${x.id}`,txt:L(`去超市 · 买了 ${x.items||nm.length} 样`,`Shopping · ${x.items||nm.length} ${n_(x.items||nm.length,"item","items")}`),sub:esc(nm.slice(0,6).join("、")+(nm.length>6?L(` 等 ${nm.length} 样`,` +${nm.length-6} more`):""))})});
   eats.filter(x=>x.day===d).forEach(x=>{const s=SLOTS().find(y=>y[0]===x.slot);it.push({t:x.at,k:"life",txt:`${s?s[2]:L("吃饭","Meal")} · ${esc(x.name)}`,eat:x.id,ed:`eat|${x.id}`})});
   const base=new Date(d+"T00:00:00");
   (on("classes")?coursesOn(d):[]).forEach(c=>{const st=new Date(base.getTime()+tmin(c.start)*6e4).getTime();it.push({t:st,mins:tmin(c.end)-tmin(c.start),k:"grey",txt:L(`上课 · ${esc(c.name)}`,`Class · ${esc(c.name)}`),sub:`${esc(c.start)}–${esc(c.end)}${c.loc?" · "+esc(c.loc):""}`})});
@@ -4091,7 +4091,7 @@ function openTlTime(ed,ts,label){
   if(kind==="slot"){openSlotTime(a,b);return}
   const old=new Date(+ts);const pad=v=>String(v).padStart(2,"0"),hl=h=>L(`${h<5?"凌晨":h<12?"上午":h<13?"中午":h<18?"下午":"晚上"} ${h<=12?h:h-12} 点`,`${h%12||12} ${h<12?"AM":"PM"}`);
   const mins=[...new Set([...Array(12)].map((_,i)=>i*5).concat(old.getMinutes()))].sort((x,y)=>x-y);
-  const q=kind==="sleep"?(b==="bed"?L("几点去睡的？","When did you go to bed?"):L("几点起床的？","When did you get up?")):kind==="eat"?L("几点吃的？","When did you eat?"):L("这件事是几点完成的？","When did you finish it?");
+  const q=kind==="sleep"?(b==="bed"?L("几点去睡的？","When did you go to bed?"):L("几点起床的？","When did you get up?")):kind==="eat"?L("几点吃的？","When did you eat?"):kind==="trip"?L("几点去的超市？","When did you go shopping?"):L("这件事是几点完成的？","When did you finish it?");
   const bg=document.createElement("div");bg.className="sheet-bg";
   bg.innerHTML=`<div class="sheet st-sheet" role="dialog" aria-label="${L("改时间","Change the time")}"><h3>${q}</h3><p class="hint" style="margin:0">${label}${L(` · 现在记的是 ${hhmm(+ts)}`,` · logged at ${hhmm(+ts)}`)}</p>
     <div class="dtrow"><select id="st-h" aria-label="${L("几点","Hour")}">${[...Array(24)].map((_,h)=>`<option value="${h}" ${h===old.getHours()?"selected":""}>${hl(h)}</option>`).join("")}</select><select id="st-m" aria-label="${L("几分","Minute")}">${mins.map(m=>`<option value="${m}" ${m===old.getMinutes()?"selected":""}>${pad(m)} ${L("分","min")}</option>`).join("")}</select></div>
@@ -4101,10 +4101,12 @@ function openTlTime(ed,ts,label){
     const dt=new Date(old);dt.setHours(+bg.querySelector("#st-h").value,+bg.querySelector("#st-m").value,0,0);
     if(kind==="sleep"&&b==="bed"&&dt.getHours()<12)dt.setDate(dt.getDate()+(old.getHours()<12?0:1));
     if(kind==="sleep"&&b==="bed"&&dt.getHours()>=12&&old.getHours()<12)dt.setDate(dt.getDate()-1);
+    if(kind==="trip"){const x=trips.find(y=>y.id===a);if(x&&x.date){const [Y,M,D]=x.date.split("-").map(Number);dt.setFullYear(Y,M-1,D)}}
     const nts=dt.getTime();
     if(nts>Date.now()+60000){const er=bg.querySelector("#st-err");er.textContent=L("还没到这个时间哦","That time hasn't happened yet");er.hidden=false;return}
     if(kind==="habit"){const cur={...(checkins[a]||{}),[b]:nts};checkins[a]=cur;const ref=db.doc("checkins/"+a);queued(ref.path,()=>db.mergeSet?ref.set({date:a,done:{[b]:nts}},{merge:true}):ref.set({date:a,done:cur}))}
     if(kind==="task"){const t=tasks.find(x=>x.id===a);if(t){t.doneAt=nts;const ref=db.doc("tasks/"+a);queued(ref.path,()=>ref.update({doneAt:nts}))}}
+    if(kind==="trip"){const x=trips.find(y=>y.id===a);if(x){x.at=nts;const ref=db.doc("trips/"+a);queued(ref.path,()=>ref.update({at:nts}))}}
     if(kind==="eat"){const x=eats.find(y=>y.id===a);if(x){x.at=nts;const ref=db.doc("eats/"+a);queued(ref.path,()=>ref.update({at:nts}))}}
     if(kind==="sleep"){const sl=sleeps[a]||{};if(b==="wake"&&sl.bed&&nts<=sl.bed||b==="bed"&&sl.wake&&nts>=sl.wake){const er=bg.querySelector("#st-err");er.textContent=L("起床要比睡觉晚哦","Wake-up has to be after bedtime");er.hidden=false;return}saveSleep(a,{[b]:nts})}
     bg.remove();render();cheer(L(`改好啦，记成 ${hhmm(nts)}`,`Done. Now ${hhmm(nts)}`),"happy")});
