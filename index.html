@@ -4090,7 +4090,7 @@ function openTl(d,id){
 function tlDelete(kind,a,b){
   if(kind==="task"){let t=tasks.find(x=>x.id===a);if(!t)return;
     // ticked the same repeat twice in one day (e.g. moved the next round to today and ticked it): keep the first, roll the later one back to its own date
-    for(let i=0;i<20;i++){const nx=t.repeat&&t.nextId&&tasks.find(x=>x.id===t.nextId);if(nx&&nx.done&&nx.doneAt&&dayOf(nx.doneAt)===dayOf(t.doneAt))t=nx;else break}
+    if((t.plan||t.due)===dayOf(t.doneAt))for(let i=0;i<20;i++){const nx=t.repeat&&t.nextId&&tasks.find(x=>x.id===t.nextId);if(nx&&nx.done&&nx.doneAt&&dayOf(nx.doneAt)===dayOf(t.doneAt))t=nx;else break}
     const ref=db.doc("tasks/"+t.id),nx=t.nextId&&tasks.find(x=>x.id===t.nextId);
     uncompleteTask(t);const p={done:false,doneAt:null,nextId:null};
     if(t.repeat&&t.plan){p.plan=null;queued(ref.path,()=>ref.update({plan:null}))}
@@ -4227,7 +4227,7 @@ function buzz(){try{navigator.vibrate&&navigator.vibrate([180,90,180])}catch(_){
 let wake=null;
 async function wakeOn(){try{if("wakeLock" in navigator&&!wake&&document.visibilityState==="visible"){wake=await navigator.wakeLock.request("screen");wake.addEventListener("release",()=>{wake=null})}}catch(_){wake=null}}
 function wakeOff(){try{wake&&wake.release()}catch(_){}wake=null}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(deepRoll())render();if(P&&P.phase==="focus"&&!P.pausedAt)wakeOn();pomoTick()}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){repRoll();if(deepRoll())render();if(P&&P.phase==="focus"&&!P.pausedAt)wakeOn();pomoTick()}});
 /* session */
 function curTask(){return P&&P.taskId?tasks.find(t=>t.id===P.taskId):null}
 function defaultTask(space){const list=tasks.filter(t=>t.space===space&&!t.done&&!t.deleted&&!t.letGo&&!isPaused(t)&&t.horizon!=="long").sort((a,b)=>{const qo=["q1","q2","q3","u","q4"],hz=["week","inbox","month","long"];return qo.indexOf(qOf(a))-qo.indexOf(qOf(b))||hz.indexOf(a.horizon)-hz.indexOf(b.horizon)||sortTasks(a,b)});return list[0]||null}
@@ -4598,9 +4598,9 @@ function openSlotTime(id,k){
     if(b.dataset.st==="close"){bg.remove();return}
     if(b.dataset.st==="tldel"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}
       // the same slot ticked twice in one day (next round moved to today): keep the first, roll the later round back
-      for(let i=0;i<20;i++){const nx=t.nextId&&tasks.find(x=>x.id===t.nextId);if(nx&&nx.slotDone&&nx.slotDone[k]&&dayOf(nx.slotDone[k])===dayOf(t.slotDone[k]))t=nx;else break}
+      if((t.plan||t.due)===dayOf(t.slotDone[k]))for(let i=0;i<20;i++){const nx=t.nextId&&tasks.find(x=>x.id===t.nextId);if(nx&&nx.slotDone&&nx.slotDone[k]&&dayOf(nx.slotDone[k])===dayOf(t.slotDone[k]))t=nx;else break}
       const sd={...t.slotDone};delete sd[k];const p={slotDone:sd};if(t.plan&&!Object.keys(sd).length)p.plan=null;
-      if(t.done){p.done=false;p.doneAt=null;p.nextId=null;const nx=t.nextId&&tasks.find(x=>x.id===t.nextId);if(nx&&!nx.done){tasks=tasks.filter(x=>x.id!==nx.id);const r2=db.doc("tasks/"+nx.id);queued(r2.path,()=>r2.delete())}}
+      if(t.done){p.done=false;p.doneAt=null;p.nextId=null;const nx=t.nextId&&tasks.find(x=>x.id===t.nextId);if(nx&&!nx.done&&!Object.keys(nx.slotDone||{}).length){tasks=tasks.filter(x=>x.id!==nx.id);const r2=db.doc("tasks/"+nx.id);queued(r2.path,()=>r2.delete())}}
       Object.assign(t,p);const ref=db.doc("tasks/"+t.id);queued(ref.path,()=>ref.update(p));
       bg.remove();render();cheer(L(`撤销了「${t.title}」${n}这次`,`Undid the ${n.toLowerCase()} “${t.title}”`),"happy");return}
     const d=new Date(old);d.setHours(+bg.querySelector("#st-h").value,+bg.querySelector("#st-m").value,0,0);const ts=d.getTime();
@@ -4811,7 +4811,17 @@ let midMoved="";
 function midPromote(){if(!loaded.t||!db)return;const td=todayStr();if(midMoved===td)return;midMoved=td;const lim=addDays(td,7),moved=[];
   tasks.filter(t=>!t.done&&!t.deleted&&!t.letGo&&!t.repeat&&(t.horizon==="month"||t.horizon==="inbox")&&t.due&&t.due<=lim).forEach(t=>{t.horizon="week";moved.push(t.title);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update({horizon:"week"}))});
   if(moved.length){render();setTimeout(()=>cheer(L(`「${moved[0]}」${moved.length>1?` 等 ${moved.length} 件`:""}一周内就到期啦，我帮你挪到近期了～`,`“${moved[0]}”${moved.length>1?` and ${moved.length-1} more`:""} ${moved.length>1?"are":"is"} due within a week, so I moved ${moved.length>1?"them":"it"} to This week～`),"think"),600)}}
-function planFix(){if(!loaded.t||!db)return;tasks.filter(t=>!t.done&&!t.deleted&&!t.repeat&&t.plan&&t.due&&t.plan>t.due).forEach(t=>{const p={due:t.plan,plan:null};Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p))})}
+// a repeat round that was missed just moves on to its next day (today, for a daily one) instead of sitting there overdue
+function repRoll(){if(!loaded.t||!db)return;const td=todayStr(),y=addDays(td,-1);
+  tasks.filter(t=>!t.done&&!t.deleted&&t.repeat&&t.repeat.freq&&t.due&&(t.plan||t.due)<td).forEach(t=>{
+    const r=t.repeat;let after=y;if(r.pause&&r.pause>after)after=r.pause;const nx=repNext(r,after);
+    const ser=t.series||t.id,later=tasks.some(x=>x!==t&&!x.done&&!x.deleted&&(x.series||x.id)===ser&&x.due>t.due);
+    const ref=db.doc("tasks/"+t.id),sd=t.slotDone||{},ticks=Object.values(sd).filter(Boolean);
+    if(ticks.length){const p={done:true,doneAt:Math.max(...ticks),missed:true};if(!later&&nx&&!(r.until&&nx>r.until))p.nextId=spawnNext(t,nx);Object.assign(t,p);queued(ref.path,()=>ref.update(p));return}
+    if(later){tasks=tasks.filter(x=>x!==t);queued(ref.path,()=>ref.delete());return}
+    if(!nx||(r.until&&nx>r.until))return;
+    const p={due:nx,plan:null};Object.assign(t,p);queued(ref.path,()=>ref.update(p))})}
+function planFix(){repRoll();if(!loaded.t||!db)return;tasks.filter(t=>!t.done&&!t.deleted&&!t.repeat&&t.plan&&t.due&&t.plan>t.due).forEach(t=>{const p={due:t.plan,plan:null};Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p))})}
 function odAutoRoll(){if(!odAuto||!loaded.t||!db)return;const td=todayStr();if(odRolled===td)return;odRolled=td;
   // one-time clean-up: before this fix every automatic roll counted as a move, so counts got inflated
   let fixed=false;try{fixed=localStorage.getItem("lifeos-od-fix1125")==="1"}catch(_){}
