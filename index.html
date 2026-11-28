@@ -3874,7 +3874,7 @@ function deepCard(k){if(k!=="study"&&k!=="work")return "";const on_=deepLive();
   const st=DS.step, n=DS.cur+1, run=deepRunning();
   const sub=st==="dump"||st==="ready"?L("还没开始 · 接着准备","Not started yet · carry on"):run?(P.pausedAt?L(`第 ${n} / ${DS.segs.length} 段 · 暂停中`,`Block ${n} of ${DS.segs.length} · paused`):L(`第 ${n} / ${DS.segs.length} 段 · 还剩 ${Math.ceil(remain()/6e4)} 分`,`Block ${n} of ${DS.segs.length} · ${Math.ceil(remain()/6e4)} mins left`)):st==="break"?L("休息中","On a break"):L(`停在第 ${n} 段，回来接着做`,`Stopped at block ${n}`);
   return `<button class="dpent on" data-act="deepopen" data-space="${k}">${bars}<span><b>${L("专注半天","Deep half-day")}</b><small>${sub}</small></span><em>${run?L("回到专注 ›","Back ›"):L("继续 ›","Continue ›")}</em></button>`}
-function openDeep(space){if(!db)return;if(!DS)deepNew(space);else if(DS.step==="done"){deepNew(space)}deepOpen=true;document.body.classList.add("dp-on");renderDeep()}
+function openDeep(space){if(!db)return;deepRoll();if(!DS)deepNew(space);else if(DS.step==="done"){deepNew(space)}deepOpen=true;document.body.classList.add("dp-on");renderDeep()}
 function closeDeep(){deepOpen=false;deepPickOpen=false;deepEvtOpen=false;document.body.classList.remove("dp-on");const r=document.getElementById("deepRoot");if(r)r.remove();render()}
 function deepQuit(){if(deepRunning()){recordSession();P=null;saveP();wakeOff()}DS=null;saveDS();closeDeep();document.title=BASE_TITLE()}
 function deepStartSeg(){const i=DS.segs.findIndex(s=>!s.done);if(i<0){deepFinish();return}DS.cur=i;
@@ -3898,6 +3898,14 @@ function deepLater(){const tmr=addDays(todayStr(),1);let n=0;
   DS.bigs.forEach(b=>{if(!b.t||b.done)return;n++;const t=b.taskId&&tasks.find(x=>x.id===b.taskId);if(t){const p={plan:tmr};Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p))}else{const r=db.collection("tasks").doc();const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:tmr,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))}});
   DS.smalls.forEach(x=>{if(x.done||!x.t||x.taskId)return;n++;const r=db.collection("tasks").doc();const row={title:x.t,space:DS.space,horizon:"inbox",due:null,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});return n}
 let deeps=[];
+// a half-day left over from an earlier day: keep what was done as a record, carry unfinished typed items into today's tasks, start fresh
+function deepRoll(){if(!DS||!db||DS.day===todayStr()||deepRunning())return false;
+  const any=(DS.focusMs||0)>0||DS.bigs.some(b=>b.done)||DS.smalls.some(x=>x.done);
+  if(any&&DS.step!=="done"){if(!DS.ended)DS.ended=Date.now();deepSave()}
+  const td=todayStr();
+  DS.bigs.forEach(b=>{if(!b.t||b.done||b.taskId)return;const r=db.collection("tasks").doc();const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:td,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});
+  DS.smalls.forEach(x=>{if(x.done||!x.t||x.taskId)return;const r=db.collection("tasks").doc();const row={title:x.t,space:DS.space,horizon:"inbox",due:null,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});
+  DS=null;saveDS();if(deepOpen)closeDeep();document.title=BASE_TITLE();return true}
 function deepTick(){if(!DS)return;
   if(!P&&DS.step==="break"&&DS.breakEnd){document.title=flashMsgs&&Math.floor(Date.now()/1500)%2?flashMsgs[0]:Date.now()<DS.breakEnd?`Break · ${Math.ceil((DS.breakEnd-Date.now())/6e4)} mins`:BASE_TITLE()}
   else if(!P&&flashMsgs&&Date.now()<flashUntil)document.title=Math.floor(Date.now()/1500)%2?flashMsgs[0]:BASE_TITLE();
@@ -4199,7 +4207,7 @@ function buzz(){try{navigator.vibrate&&navigator.vibrate([180,90,180])}catch(_){
 let wake=null;
 async function wakeOn(){try{if("wakeLock" in navigator&&!wake&&document.visibilityState==="visible"){wake=await navigator.wakeLock.request("screen");wake.addEventListener("release",()=>{wake=null})}}catch(_){wake=null}}
 function wakeOff(){try{wake&&wake.release()}catch(_){}wake=null}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(P&&P.phase==="focus"&&!P.pausedAt)wakeOn();pomoTick()}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(deepRoll())render();if(P&&P.phase==="focus"&&!P.pausedAt)wakeOn();pomoTick()}});
 /* session */
 function curTask(){return P&&P.taskId?tasks.find(t=>t.id===P.taskId):null}
 function defaultTask(space){const list=tasks.filter(t=>t.space===space&&!t.done&&!t.deleted&&!t.letGo&&!isPaused(t)&&t.horizon!=="long").sort((a,b)=>{const qo=["q1","q2","q3","u","q4"],hz=["week","inbox","month","long"];return qo.indexOf(qOf(a))-qo.indexOf(qOf(b))||hz.indexOf(a.horizon)-hz.indexOf(b.horizon)||sortTasks(a,b)});return list[0]||null}
@@ -8133,7 +8141,7 @@ function startData(store){
   const sub=(c,fn,q)=>unsubs.push((q||db.collection(c)).onSnapshot(fn,fail));
   const ok=s=>!s.metadata.fromCache||!s.empty;
   sub("tasks",s=>{tasks=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.t=true;planFix();render();odAutoRoll();midPromote()});
-  sub("deeps",s=>{deeps=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+  sub("deeps",s=>{deeps=s.docs.map(d=>({id:d.id,...d.data()}));deepRoll();render()});
   sub("joys",s=>{joys=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.text);renderJoy()});
   sub("joylog",s=>{joylog=s.docs.map(d=>({id:d.id,...d.data()}));render();renderJoy()});
   sub("hgroups",s=>{hgroups=s.docs.map(d=>({id:d.id,...d.data()})).filter(g=>g.name);render()});
