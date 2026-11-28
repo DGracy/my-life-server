@@ -1795,7 +1795,7 @@ body.jz-on{overflow:hidden}
 .field > span{font-size:12.5px;color:var(--muted)}
 .field input,.field textarea{border:2px solid var(--line);border-radius:14px;background:var(--bg-2);padding:8px 12px;width:100%}
 .field textarea{min-height:76px;resize:vertical}
-.sheet-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.sheet-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.tl-acts{align-items:center}.tl-sp{flex:1}.tl-del{color:var(--danger-ink)}.tl-del.sure{background:var(--danger-ink);color:#fff;border-color:var(--danger-ink)}
 .btn.danger{color:var(--danger-ink)}
 
 /* confetti */
@@ -4086,6 +4086,22 @@ function openTl(d,id){
       const doc={day:d,title:st.title.trim().slice(0,60),start:st.start,end:st.end&&tmin(st.end)>tmin(st.start)?st.end:null,space:st.space||null};
       const r=x?db.doc("tlog/"+id):db.collection("tlog").doc();queued(r.path,()=>x?r.update(doc):r.set({...doc,createdAt:Date.now()}))}});
 }
+// take a line back out of the day's notes
+function tlDelete(kind,a,b){
+  if(kind==="task"){let t=tasks.find(x=>x.id===a);if(!t)return;
+    // ticked the same repeat twice in one day (e.g. moved the next round to today and ticked it): keep the first, roll the later one back to its own date
+    for(let i=0;i<20;i++){const nx=t.repeat&&t.nextId&&tasks.find(x=>x.id===t.nextId);if(nx&&nx.done&&nx.doneAt&&dayOf(nx.doneAt)===dayOf(t.doneAt))t=nx;else break}
+    const ref=db.doc("tasks/"+t.id),nx=t.nextId&&tasks.find(x=>x.id===t.nextId);
+    uncompleteTask(t);const p={done:false,doneAt:null,nextId:null};
+    if(t.repeat&&t.plan){p.plan=null;queued(ref.path,()=>ref.update({plan:null}))}
+    if(nx&&!nx.done)tasks=tasks.filter(x=>x.id!==nx.id);Object.assign(t,p);
+    cheer(L(`撤销了「${t.title}」这次完成`,`Undid “${t.title}”`),"happy");return}
+  if(kind==="habit"){const cur={...(checkins[a]||{})};delete cur[b];checkins[a]=cur;const hp=hparts[a]&&hparts[a][b]!=null;if(hp)hparts[a]={...hparts[a],[b]:""};
+    const ref=db.doc("checkins/"+a);const extra=hp?{part:{[b]:""}}:{};
+    queued(ref.path,()=>db.mergeSet?ref.set({date:a,done:{[b]:false},...extra},{merge:true}):ref.set({date:a,done:{...cur,[b]:false},part:{...(hparts[a]||{})}}));cheer(L("撤销了这次打卡","Check-in undone"),"happy");return}
+  if(kind==="eat"){eats=eats.filter(x=>x.id!==a);const ref=db.doc("eats/"+a);queued(ref.path,()=>ref.delete());cheer(L("删掉啦","Deleted"),"happy");return}
+  if(kind==="trip"){trips=trips.filter(x=>x.id!==a);const ref=db.doc("trips/"+a);queued(ref.path,()=>ref.delete());cheer(L("删掉啦","Deleted"),"happy");return}
+}
 function openTlTime(ed,ts,label){
   const [kind,a,b]=ed.split("|");
   if(kind==="slot"){openSlotTime(a,b);return}
@@ -4095,9 +4111,11 @@ function openTlTime(ed,ts,label){
   const bg=document.createElement("div");bg.className="sheet-bg";
   bg.innerHTML=`<div class="sheet st-sheet" role="dialog" aria-label="${L("改时间","Change the time")}"><h3>${q}</h3><p class="hint" style="margin:0">${label}${L(` · 现在记的是 ${hhmm(+ts)}`,` · logged at ${hhmm(+ts)}`)}</p>
     <div class="dtrow"><select id="st-h" aria-label="${L("几点","Hour")}">${[...Array(24)].map((_,h)=>`<option value="${h}" ${h===old.getHours()?"selected":""}>${hl(h)}</option>`).join("")}</select><select id="st-m" aria-label="${L("几分","Minute")}">${mins.map(m=>`<option value="${m}" ${m===old.getMinutes()?"selected":""}>${pad(m)} ${L("分","min")}</option>`).join("")}</select></div>
-    <p class="hint bd-err" id="st-err" hidden></p><div class="sheet-actions"><button class="btn" data-st="close">${L("取消","Cancel")}</button><button class="btn primary" data-st="save">${L("改好了","Save")}</button></div></div>`;
+    <p class="hint bd-err" id="st-err" hidden></p><div class="sheet-actions tl-acts">${["task","habit","eat","trip"].includes(kind)?`<button class="btn tl-del" data-st="tldel">${kind==="task"||kind==="habit"?L("撤销这次","Undo this"):L("删掉这条","Delete")}</button>`:""}<span class="tl-sp"></span><button class="btn" data-st="close">${L("取消","Cancel")}</button><button class="btn primary" data-st="save">${L("改好了","Save")}</button></div></div>`;
   document.body.appendChild(bg);
   bg.addEventListener("click",e=>{if(e.target===bg){bg.remove();return}const bt=e.target.closest("[data-st]");if(!bt)return;if(bt.dataset.st==="close"){bg.remove();return}
+    if(bt.dataset.st==="tldel"){if(!bt.classList.contains("sure")){bt.classList.add("sure");bt.textContent=L("再点一次确认","Tap again to confirm");return}
+      tlDelete(kind,a,b);bg.remove();render();return}
     const dt=new Date(old);dt.setHours(+bg.querySelector("#st-h").value,+bg.querySelector("#st-m").value,0,0);
     if(kind==="sleep"&&b==="bed"&&dt.getHours()<12)dt.setDate(dt.getDate()+(old.getHours()<12?0:1));
     if(kind==="sleep"&&b==="bed"&&dt.getHours()>=12&&old.getHours()<12)dt.setDate(dt.getDate()-1);
