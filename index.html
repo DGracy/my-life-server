@@ -4581,7 +4581,7 @@ function snack(title,sub,btn,fn,btn2,fn2){
 const dayLabel=d=>{const [,m,dd]=d.split("-").map(Number);return L(`${m}月${dd}日`,`${dd} ${MON[m-1]}`)};
 const noonOf=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd,12).getTime()};
 function openSlotTime(id,k){
-  const t=tasks.find(x=>x.id===id); if(!t||!(t.slotDone||{})[k])return;
+  let t=tasks.find(x=>x.id===id); if(!t||!(t.slotDone||{})[k])return;
   document.querySelector(".snack")?.remove();
   const n=(TOD().find(x=>x[0]===k)||[k,k])[1], old=new Date(t.slotDone[k]);
   const pad=v=>String(v).padStart(2,"0"), hl=h=>L(`${h<5?"凌晨":h<12?"上午":h<13?"中午":h<18?"下午":"晚上"} ${h<=12?h:h-12} 点`,`${h%12||12} ${h<12?"AM":"PM"}`);
@@ -4597,7 +4597,9 @@ function openSlotTime(id,k){
   bg.addEventListener("click",e=>{if(e.target===bg){bg.remove();return}const b=e.target.closest("[data-st]");if(!b)return;
     if(b.dataset.st==="close"){bg.remove();return}
     if(b.dataset.st==="tldel"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}
-      const sd={...t.slotDone};delete sd[k];const p={slotDone:sd};
+      // the same slot ticked twice in one day (next round moved to today): keep the first, roll the later round back
+      for(let i=0;i<20;i++){const nx=t.nextId&&tasks.find(x=>x.id===t.nextId);if(nx&&nx.slotDone&&nx.slotDone[k]&&dayOf(nx.slotDone[k])===dayOf(t.slotDone[k]))t=nx;else break}
+      const sd={...t.slotDone};delete sd[k];const p={slotDone:sd};if(t.plan&&!Object.keys(sd).length)p.plan=null;
       if(t.done){p.done=false;p.doneAt=null;p.nextId=null;const nx=t.nextId&&tasks.find(x=>x.id===t.nextId);if(nx&&!nx.done){tasks=tasks.filter(x=>x.id!==nx.id);const r2=db.doc("tasks/"+nx.id);queued(r2.path,()=>r2.delete())}}
       Object.assign(t,p);const ref=db.doc("tasks/"+t.id);queued(ref.path,()=>ref.update(p));
       bg.remove();render();cheer(L(`撤销了「${t.title}」${n}这次`,`Undid the ${n.toLowerCase()} “${t.title}”`),"happy");return}
