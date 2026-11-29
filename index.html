@@ -1795,7 +1795,7 @@ body.jz-on{overflow:hidden}
 .field > span{font-size:12.5px;color:var(--muted)}
 .field input,.field textarea{border:2px solid var(--line);border-radius:14px;background:var(--bg-2);padding:8px 12px;width:100%}
 .field textarea{min-height:76px;resize:vertical}
-.sheet-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.tl-acts{align-items:center}.tl-sp{flex:1}.tl-del{color:var(--danger-ink)}.tl-del.sure{background:var(--danger-ink);color:#fff;border-color:var(--danger-ink)}
+.sheet-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.tl-acts{align-items:center}.tl-hbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.tl-rest{color:var(--muted)}.tl-sp{flex:1}.tl-del{color:var(--danger-ink)}.tl-del.sure{background:var(--danger-ink);color:#fff;border-color:var(--danger-ink)}
 .btn.danger{color:var(--danger-ink)}
 
 /* confetti */
@@ -4072,7 +4072,7 @@ function timelineItems(d){
 function timelineCard(d){
   const it=timelineItems(d);
   const col=k=>({sleep:"#b9a4ff",habit:"var(--habit)",life:"var(--life)",study:"var(--study)",work:"var(--work)",pomo:"#ef5d6e",grey:"#aab6cf"})[k]||"#aab6cf";
-  return `<div class="tline card"><div class="fhd"><h3>${d===todayStr()?L("今天的时间轴","Today's timeline"):L("这天的时间轴","Timeline")}</h3><button class="cbtn2" data-tl="new" data-d="${d}">＋ ${L("补一条","Add")}</button></div>
+  return `<div class="tline card"><div class="fhd"><h3>${d===todayStr()?L("今天的时间轴","Today's timeline"):L("这天的时间轴","Timeline")}</h3><span class="tl-hbtns">${tlTrash&&Date.now()-tlTrash.at<7*864e5?`<button class="cbtn2 tl-rest" data-tlrest="1" title="${esc(tlTrash.title||"")}">↶ ${L("恢复刚删的","Undo delete")}</button>`:""}<button class="cbtn2" data-tl="new" data-d="${d}">＋ ${L("补一条","Add")}</button></span></div>
     ${it.length?`<div class="tlist">${it.map(x=>{const blk=x.mins>=10;const h=blk?Math.min(120,Math.max(34,Math.round(x.mins*.9))):0;
       return `<div class="tli${blk?" blk":""}${x.ed||x.tl?" tled":""}"${x.tl?` data-tl="edit" data-id="${x.tl}" role="button" tabindex="0"`:x.ed?` data-tle="${x.ed}" data-t="${x.t}" role="button" tabindex="0" title="${L("点一下改时间","Tap to change the time")}"`:""}><span class="tt">${hhmm(x.t)}</span><span class="tm2"><i style="background:${col(x.k)};${blk?`height:${h}px`:""}"></i></span><span class="tx"><span>${x.txt}</span>${x.sub?`<small>${x.sub}</small>`:""}</span></div>`}).join("")}</div>`
       :`<p class="hint" style="margin:0">${L("这天还没有带时间的记录。打卡、完成任务、番茄专注、吃饭都会自动出现在这里。","Nothing timed yet. Check-ins, finished tasks, focus sessions and meals show up here by themselves.")}</p>`}</div>`;
@@ -4097,6 +4097,14 @@ function openTl(d,id){
       const doc={day:d,title:st.title.trim().slice(0,60),start:st.start,end:st.end&&tmin(st.end)>tmin(st.start)?st.end:null,space:st.space||null};
       const r=x?db.doc("tlog/"+id):db.collection("tlog").doc();queued(r.path,()=>x?r.update(doc):r.set({...doc,createdAt:Date.now()}))}});
 }
+// the last thing deleted from the timeline, so it can be put back
+let tlTrash=null;try{tlTrash=JSON.parse(localStorage.getItem("lifeos-tltrash")||"null")}catch(_){}
+function tlTrashPut(o){tlTrash={...o,at:Date.now()};try{localStorage.setItem("lifeos-tltrash",JSON.stringify(tlTrash))}catch(_){}
+  snack(L(`删掉了「${esc(o.title||"")}」`,`Deleted “${esc(o.title||"")}”`),L("删错了可以恢复","Undo if that was a mistake"),L("恢复","Undo"),tlRestore)}
+function tlRestore(){const o=tlTrash;if(!o||!db)return;
+  if(o.kind==="task"){const t=tasks.find(x=>x.id===o.id);if(t)t.deleted=false;const ref=db.doc("tasks/"+o.id);queued(ref.path,()=>ref.update({deleted:false}))}
+  else if(o.col&&o.data){const ref=db.doc(o.col+"/"+o.id);(o.kind==="eat"?eats:trips).push({id:o.id,...o.data});queued(ref.path,()=>ref.set(o.data))}
+  tlTrash=null;try{localStorage.removeItem("lifeos-tltrash")}catch(_){}render();cheer(L("恢复好啦","Restored"),"happy")}
 // take a line back out of the day's notes
 function tlDelete(kind,a,b){
   if(kind==="task"){let t=tasks.find(x=>x.id===a);if(!t)return;
@@ -4110,8 +4118,9 @@ function tlDelete(kind,a,b){
   if(kind==="habit"){const cur={...(checkins[a]||{})};delete cur[b];checkins[a]=cur;const hp=hparts[a]&&hparts[a][b]!=null;if(hp)hparts[a]={...hparts[a],[b]:""};
     const ref=db.doc("checkins/"+a);const extra=hp?{part:{[b]:""}}:{};
     queued(ref.path,()=>db.mergeSet?ref.set({date:a,done:{[b]:false},...extra},{merge:true}):ref.set({date:a,done:{...cur,[b]:false},part:{...(hparts[a]||{})}}));cheer(L("撤销了这次打卡","Check-in undone"),"happy");return}
-  if(kind==="eat"){eats=eats.filter(x=>x.id!==a);const ref=db.doc("eats/"+a);queued(ref.path,()=>ref.delete());cheer(L("删掉啦","Deleted"),"happy");return}
-  if(kind==="trip"){trips=trips.filter(x=>x.id!==a);const ref=db.doc("trips/"+a);queued(ref.path,()=>ref.delete());cheer(L("删掉啦","Deleted"),"happy");return}
+  if(kind==="eat"||kind==="trip"){const col=kind==="eat"?"eats":"trips",arr=kind==="eat"?eats:trips,x=arr.find(y=>y.id===a);if(!x)return;
+    const {id,...data}=x;if(kind==="eat")eats=eats.filter(y=>y.id!==a);else trips=trips.filter(y=>y.id!==a);const ref=db.doc(col+"/"+a);queued(ref.path,()=>ref.delete());
+    tlTrashPut({kind,id:a,col,data,title:kind==="eat"?(x.name||L("一顿饭","a meal")):L("去超市","shopping")});return}
 }
 function openTlTime(ed,ts,label){
   const [kind,a,b]=ed.split("|");
@@ -4122,9 +4131,11 @@ function openTlTime(ed,ts,label){
   const bg=document.createElement("div");bg.className="sheet-bg";
   bg.innerHTML=`<div class="sheet st-sheet" role="dialog" aria-label="${L("改时间","Change the time")}"><h3>${q}</h3><p class="hint" style="margin:0">${label}${L(` · 现在记的是 ${hhmm(+ts)}`,` · logged at ${hhmm(+ts)}`)}</p>
     <div class="dtrow"><select id="st-h" aria-label="${L("几点","Hour")}">${[...Array(24)].map((_,h)=>`<option value="${h}" ${h===old.getHours()?"selected":""}>${hl(h)}</option>`).join("")}</select><select id="st-m" aria-label="${L("几分","Minute")}">${mins.map(m=>`<option value="${m}" ${m===old.getMinutes()?"selected":""}>${pad(m)} ${L("分","min")}</option>`).join("")}</select></div>
-    <p class="hint bd-err" id="st-err" hidden></p><div class="sheet-actions tl-acts">${["task","habit","eat","trip"].includes(kind)?`<button class="btn tl-del" data-st="tldel">${kind==="task"||kind==="habit"?L("撤销这次","Undo this"):L("删掉这条","Delete")}</button>`:""}<span class="tl-sp"></span><button class="btn" data-st="close">${L("取消","Cancel")}</button><button class="btn primary" data-st="save">${L("改好了","Save")}</button></div></div>`;
+    <p class="hint bd-err" id="st-err" hidden></p><div class="sheet-actions tl-acts">${["task","habit","eat","trip"].includes(kind)?`<button class="btn tl-del" data-st="tldel">${kind==="task"||kind==="habit"?L("撤销这次","Undo this"):L("删掉这条","Delete")}</button>`:""}${kind==="task"?`<button class="btn tl-del" data-st="tlrm">${L("删掉记录","Delete record")}</button>`:""}<span class="tl-sp"></span><button class="btn" data-st="close">${L("取消","Cancel")}</button><button class="btn primary" data-st="save">${L("改好了","Save")}</button></div></div>`;
   document.body.appendChild(bg);
   bg.addEventListener("click",e=>{if(e.target===bg){bg.remove();return}const bt=e.target.closest("[data-st]");if(!bt)return;if(bt.dataset.st==="close"){bg.remove();return}
+    if(bt.dataset.st==="tlrm"){if(!bt.classList.contains("sure")){bt.classList.add("sure");bt.textContent=L("再点一次确认","Tap again to confirm");return}
+      const t=tasks.find(x=>x.id===a);if(t){t.deleted=true;const ref=db.doc("tasks/"+a);queued(ref.path,()=>ref.update({deleted:true}));tlTrashPut({kind:"task",id:a,title:t.title})}bg.remove();render();return}
     if(bt.dataset.st==="tldel"){if(!bt.classList.contains("sure")){bt.classList.add("sure");bt.textContent=L("再点一次确认","Tap again to confirm");return}
       tlDelete(kind,a,b);bg.remove();render();return}
     const dt=new Date(old);dt.setHours(+bg.querySelector("#st-h").value,+bg.querySelector("#st-m").value,0,0);
@@ -4141,6 +4152,7 @@ function openTlTime(ed,ts,label){
     bg.remove();render();cheer(L(`改好啦，记成 ${hhmm(nts)}`,`Done. Now ${hhmm(nts)}`),"happy")});
 }
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tle]");if(!t||!db)return;const lab=t.querySelector(".tx>span");openTlTime(t.dataset.tle,t.dataset.t,lab?lab.innerHTML:"")});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tlrest]");if(!b||!db)return;tlRestore()});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tl]");if(!b||!db)return;openTl(b.dataset.d||jDate||todayStr(),b.dataset.tl==="edit"?b.dataset.id:null)});
 /* ---------- weather (web only) ---------- */
 const IS_WEB=true;
