@@ -3844,7 +3844,17 @@ function joyClick(e){const b=e.target.closest("[data-j],[data-je]");if(!b)return
 const DEEP_KEY="lifeos-deep";
 let DS=null;try{DS=JSON.parse(localStorage.getItem(DEEP_KEY)||"null")}catch(_){DS=null}
 let deepOpen=false, deepPickOpen=false, deepEvtOpen=false, deepWarned=0, deepEd=null;
-const saveDS=()=>{try{DS?localStorage.setItem(DEEP_KEY,JSON.stringify(DS)):localStorage.removeItem(DEEP_KEY)}catch(_){}};
+let DEV_ID="";try{DEV_ID=localStorage.getItem("lifeos-dev")||"";if(!DEV_ID){DEV_ID=Math.random().toString(36).slice(2,10);localStorage.setItem("lifeos-dev",DEV_ID)}}catch(_){DEV_ID=Math.random().toString(36).slice(2,10)}
+let dsRev=0;try{dsRev=+localStorage.getItem(DEEP_KEY+"-rev")||0}catch(_){}
+let dsPush=null;
+const saveDS=(remote=true)=>{try{DS?localStorage.setItem(DEEP_KEY,JSON.stringify(DS)):localStorage.removeItem(DEEP_KEY)}catch(_){}
+  if(!remote)return;dsRev=Date.now();try{localStorage.setItem(DEEP_KEY+"-rev",String(dsRev))}catch(_){}
+  clearTimeout(dsPush);dsPush=setTimeout(()=>{if(!db)return;const ref=db.doc("deeps/_cur"),body={cur:true,ds:DS?JSON.stringify(DS):"",rev:dsRev,dev:DEV_ID};queued(ref.path,()=>ref.set(body)).catch(()=>{})},800)};
+// another device changed the half-day: take it, unless a timer is running here
+function deepPull(c){if(!c||c.dev===DEV_ID||!(+c.rev>dsRev)||deepRunning())return false;
+  let nd=null;try{nd=c.ds?JSON.parse(c.ds):null}catch(_){return false}
+  DS=nd;dsRev=+c.rev;try{localStorage.setItem(DEEP_KEY+"-rev",String(dsRev))}catch(_){}saveDS(false);
+  if(deepOpen){if(DS)renderDeep();else closeDeep()}return true}
 const DEEP_PRESETS=[[90,90,60],[60,60,45]];
 const deepLive=()=>!!(DS&&DS.step!=="done");
 const deepRunning=()=>!!(P&&P.deep);
@@ -3893,18 +3903,19 @@ function deepStopSeg(why){if(!deepRunning())return;const e=elapsed();const r=rec
 function deepBigDone(i,v){const b=DS.bigs[i];if(!b)return;b.done=v;if(v&&b.taskId){const t=tasks.find(x=>x.id===b.taskId);if(t&&!t.done)completeTask(t,null)}saveDS()}
 function deepFinish(){if(deepRunning())deepStopSeg("hold");DS.step="done";DS.ended=Date.now();saveDS();renderDeep();render()}
 function deepSave(){const bigs=DS.bigs.filter(b=>b.t);const doc={day:DS.day,mins:Math.round((DS.focusMs||0)/6e4),bigs:bigs.map(b=>({t:b.t,done:!!b.done})),smalls:DS.smalls.length,smallsDone:DS.smalls.filter(x=>x.done).length,at:DS.ended||Date.now(),began:DS.began||null};
-  const r=db.collection("deeps").doc();deeps.push({id:r.id,...doc});queued(r.path,()=>r.set(doc))}
+  const r=DS.id?db.doc("deeps/dp-"+DS.id):db.collection("deeps").doc();if(deeps.some(x=>x.id===r.id))return;deeps.push({id:r.id,...doc});queued(r.path,()=>r.set(doc))}
+const deepTid=(k,i)=>"dp-"+(DS.id||"x")+"-"+k+i;
 function deepLater(){const tmr=addDays(todayStr(),1);let n=0;
-  DS.bigs.forEach(b=>{if(!b.t||b.done)return;n++;const t=b.taskId&&tasks.find(x=>x.id===b.taskId);if(t){const p={plan:tmr};Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p))}else{const r=db.collection("tasks").doc();const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:tmr,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))}});
-  DS.smalls.forEach(x=>{if(x.done||!x.t||x.taskId)return;n++;const r=db.collection("tasks").doc();const row={title:x.t,space:DS.space,horizon:"inbox",due:null,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});return n}
+  DS.bigs.forEach((b,i)=>{if(!b.t||b.done)return;n++;const t=b.taskId&&tasks.find(x=>x.id===b.taskId);if(t){const p={plan:tmr};Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p))}else{const r=db.doc("tasks/"+deepTid("b",i));if(tasks.some(x=>x.id===r.id))return;const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:tmr,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))}});
+  DS.smalls.forEach((x,i)=>{if(x.done||!x.t||x.taskId)return;n++;const r=db.doc("tasks/"+deepTid("s",i));if(tasks.some(y=>y.id===r.id))return;const row={title:x.t,space:DS.space,horizon:"inbox",due:null,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});return n}
 let deeps=[];
 // a half-day left over from an earlier day: keep what was done as a record, carry unfinished typed items into today's tasks, start fresh
-function deepRoll(){if(!DS||!db||DS.day===todayStr()||deepRunning())return false;
+function deepRoll(){if(!DS||!db||!loaded.t||DS.day===todayStr()||deepRunning())return false;
   const any=(DS.focusMs||0)>0||DS.bigs.some(b=>b.done)||DS.smalls.some(x=>x.done);
   if(any&&DS.step!=="done"){if(!DS.ended)DS.ended=Date.now();deepSave()}
   const td=todayStr();
-  DS.bigs.forEach(b=>{if(!b.t||b.done||b.taskId)return;const r=db.collection("tasks").doc();const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:td,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});
-  DS.smalls.forEach(x=>{if(x.done||!x.t||x.taskId)return;const r=db.collection("tasks").doc();const row={title:x.t,space:DS.space,horizon:"inbox",due:null,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});
+  DS.bigs.forEach((b,i)=>{if(!b.t||b.done||b.taskId)return;const r=db.doc("tasks/"+deepTid("b",i));if(tasks.some(x=>x.id===r.id))return;const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:td,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});
+  DS.smalls.forEach((x,i)=>{if(x.done||!x.t||x.taskId)return;const r=db.doc("tasks/"+deepTid("s",i));if(tasks.some(y=>y.id===r.id))return;const row={title:x.t,space:DS.space,horizon:"inbox",due:null,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});
   DS=null;saveDS();if(deepOpen)closeDeep();document.title=BASE_TITLE();return true}
 function deepTick(){if(!DS)return;
   if(!P&&DS.step==="break"&&DS.breakEnd){document.title=flashMsgs&&Math.floor(Date.now()/1500)%2?flashMsgs[0]:Date.now()<DS.breakEnd?`Break · ${Math.ceil((DS.breakEnd-Date.now())/6e4)} mins`:BASE_TITLE()}
@@ -4821,7 +4832,12 @@ function repRoll(){if(!loaded.t||!db)return;const td=todayStr(),y=addDays(td,-1)
     if(later){tasks=tasks.filter(x=>x!==t);queued(ref.path,()=>ref.delete());return}
     if(!nx||(r.until&&nx>r.until))return;
     const p={due:nx,plan:null};Object.assign(t,p);queued(ref.path,()=>ref.update(p))})}
-function planFix(){repRoll();if(!loaded.t||!db)return;tasks.filter(t=>!t.done&&!t.deleted&&!t.repeat&&t.plan&&t.due&&t.plan>t.due).forEach(t=>{const p={due:t.plan,plan:null};Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p))})}
+function deepTwinFix(){let did=false;try{did=localStorage.getItem("lifeos-twinfix1129")==="1"}catch(_){}if(did)return;
+  const since=Date.parse("2026-11-26");
+  tasks.filter(t=>!t.done&&!t.deleted&&!t.repeat&&(+t.createdAt||0)>since).forEach(t=>{
+    if(tasks.some(d=>d!==t&&d.done&&!d.deleted&&d.title===t.title&&d.space===t.space&&Math.abs((+d.createdAt||0)-(+t.createdAt||0))<10*60e3)){tasks=tasks.filter(x=>x!==t);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.delete())}});
+  try{localStorage.setItem("lifeos-twinfix1129","1")}catch(_){}}
+function planFix(){if(loaded.t&&db&&tasks.length)deepTwinFix();repRoll();if(deepRoll())setTimeout(render,0);if(!loaded.t||!db)return;tasks.filter(t=>!t.done&&!t.deleted&&!t.repeat&&t.plan&&t.due&&t.plan>t.due).forEach(t=>{const p={due:t.plan,plan:null};Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p))})}
 function odAutoRoll(){if(!odAuto||!loaded.t||!db)return;const td=todayStr();if(odRolled===td)return;odRolled=td;
   // one-time clean-up: before this fix every automatic roll counted as a move, so counts got inflated
   let fixed=false;try{fixed=localStorage.getItem("lifeos-od-fix1125")==="1"}catch(_){}
@@ -8178,7 +8194,7 @@ function startData(store){
   const sub=(c,fn,q)=>unsubs.push((q||db.collection(c)).onSnapshot(fn,fail));
   const ok=s=>!s.metadata.fromCache||!s.empty;
   sub("tasks",s=>{tasks=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.t=true;planFix();render();odAutoRoll();midPromote()});
-  sub("deeps",s=>{deeps=s.docs.map(d=>({id:d.id,...d.data()}));deepRoll();render()});
+  sub("deeps",s=>{const all=s.docs.map(d=>({id:d.id,...d.data()}));const cur=all.find(x=>x.id==="_cur");deeps=all.filter(x=>x.id!=="_cur");deepPull(cur);deepRoll();render()});
   sub("joys",s=>{joys=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.text);renderJoy()});
   sub("joylog",s=>{joylog=s.docs.map(d=>({id:d.id,...d.data()}));render();renderJoy()});
   sub("hgroups",s=>{hgroups=s.docs.map(d=>({id:d.id,...d.data()})).filter(g=>g.name);render()});
