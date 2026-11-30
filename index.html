@@ -1808,7 +1808,7 @@ body.jz-on{overflow:hidden}
 .field > span{font-size:12.5px;color:var(--muted)}
 .field input,.field textarea{border:2px solid var(--line);border-radius:14px;background:var(--bg-2);padding:8px 12px;width:100%}
 .field textarea{min-height:76px;resize:vertical}
-.sheet-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.tl-acts{align-items:center}.tl-hbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.tl-rest{color:var(--muted)}.tl-sp{flex:1}.tl-del{color:var(--danger-ink)}.tl-del.sure{background:var(--danger-ink);color:#fff;border-color:var(--danger-ink)}
+.sheet-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.tl-acts{align-items:center}.pv-subs{margin:6px 0 2px;padding:0 0 0 4px;list-style:none;display:flex;flex-direction:column;gap:3px}.pv-subs li{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:baseline}.pv-subs li::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid var(--line);border-radius:3px;transform:translateY(1px)}.pv-subs li.d{text-decoration:line-through}.pv-subs li.d::before{background:var(--line)}.tl-hbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.tl-rest{color:var(--muted)}.tl-sp{flex:1}.tl-del{color:var(--danger-ink)}.tl-del.sure{background:var(--danger-ink);color:#fff;border-color:var(--danger-ink)}
 .btn.danger{color:var(--danger-ink)}
 
 /* confetti */
@@ -2604,10 +2604,10 @@ function pickDate(text,today,dayFirst){
   const monNames=Object.keys(ENMON).sort((a,b)=>b.length-a.length).join("|");
   const tries=[
     // Chinese
-    [new RegExp("(今天|今晚|今早|今日)"+tail),()=>plus(0)],
-    [new RegExp("大后天"+tail),()=>plus(3)],
-    [new RegExp("后天"+tail),()=>plus(2)],
-    [new RegExp("(明天|明早|明晚|明日)"+tail),()=>plus(1)],
+    [new RegExp("(今天|今晚|今早|今日)"+tail+"(?!的)"),()=>plus(0)],
+    [new RegExp("大后天"+tail+"(?!的)"),()=>plus(3)],
+    [new RegExp("后天"+tail+"(?!的)"),()=>plus(2)],
+    [new RegExp("(明天|明早|明晚|明日)"+tail+"(?!的)"),()=>plus(1)],
     [new RegExp("(\\d{1,2}|[一二三四五六七八九十]{1,3})\\s*(?:天|日)(?:后|之后|内|以内)"),m=>plus(toNum(m[1]))],
     [new RegExp("(下下|下个?|这个?|本)?(?:周|星期|礼拜)([一二三四五六日天末])"+tail),m=>toWeekday(WDMAP[m[2]],m[1]?(m[1].startsWith("下下")?"nn":m[1].startsWith("下")?"next":"this"):"")],
     [new RegExp("(\\d{1,2}|[一二三四五六七八九十]{1,3})\\s*月\\s*(\\d{1,2}|[一二三四五六七八九十]{1,3})\\s*[日号]?"+tail),m=>md(toNum(m[1]),toNum(m[2]))],
@@ -6817,7 +6817,7 @@ function renderPreview(){
         ${p.space==="shop"?"":`<span class="gap"></span>`+HZ.map(h=>`<button class="chip hz${p.horizon===h.k?" on":""}" data-pv="hz" data-v="${h.k}" data-i="${i}">${h.name}</button>`).join("")}
         ${p.repeat&&p.space!=="shop"?`<span class="chip rep-chip">${REP_SVG}${repLabel(p.repeat)}${p.repeat.until?L(` · 到 ${md2(p.repeat.until)}`,` · until ${md2(p.repeat.until)}`):""}</span>`:""}
         ${p.repeat&&p.due?`<span class="chip">${L("第一次 ","First ")}${md2(p.due)}</span>`:""}
-      </div>${p.space==="shop"?"":pvRows(p,i)}${p.space!=="shop"?`<div class="chips"><button class="chip split-chip${p.split?" on":""}" data-pv="split" data-i="${i}" aria-pressed="${!!p.split}">${p.split?"✓ ":IDEA_FACE}${L("拆子任务","Split into subtasks")}</button></div>`:""}
+      </div>${p.space==="shop"?"":pvRows(p,i)}${p.subs&&p.subs.length?`<ul class="pv-subs" aria-label="${L("子任务","Subtasks")}">${p.subs.map(x=>`<li class="${x.done?"d":""}">${esc(x.t)}</li>`).join("")}</ul>`:""}${p.space!=="shop"&&!(p.subs&&p.subs.length)?`<div class="chips"><button class="chip split-chip${p.split?" on":""}" data-pv="split" data-i="${i}" aria-pressed="${!!p.split}">${p.split?"✓ ":IDEA_FACE}${L("拆子任务","Split into subtasks")}</button></div>`:""}
     </div></div>`).join("")+
   `<div class="cap-row"><button class="btn primary" id="saveParsed">${L(`保存选中的 ${pending.filter(p=>p.keep).length} 条`,`Save ${pending.filter(p=>p.keep).length} selected`)}</button><button class="btn" id="cancelParsed">${L("取消","Cancel")}</button></div>`;
 }
@@ -6836,13 +6836,28 @@ function pickTime(raw){const P="(上午|下午|晚上|早上|中午|傍晚)?\\s*
   m=raw.match(new RegExp(P+"(\\d{1,2})(?:[:：](\\d{2})|点半|点(?:(\\d{1,2})分?)?)","i"))||raw.match(/()\b(\d{1,2})(?::(\d{2}))?()\s*(am|pm)\b/i);
   if(m){const tail=raw.slice(m.index+m[0].length).match(/^\s*(am|pm)\b/i),en=((m[0].match(/am|pm/i)||[])[0])||(tail&&tail[1])||"",t=m.length>6&&!m[1]?hm("",m[2],m[3],"",false,en):hm(m[1],m[2],m[3],m[4],half(m[0]),en);if(t)return {kind:"at",e:t,rest:raw.replace(tail?m[0]+tail[0]:m[0]," ")}}
   return null}
+// a pasted checklist: top-level lines are tasks, the indented lines under each one are its subtasks
+function capOutline(text){
+  const MK=/^(?:[-*+•·]|\d+[.)、])\s*(?:\[([ xX])\]\s*)?/;
+  const rows=text.split(/\r?\n/).map(l=>{const ind=(l.match(/^[ \t\u3000]*/)[0]).replace(/\t/g,"    ").replace(/\u3000/g,"  ").length,b=l.trim();const m=b.match(MK);return {ind,mk:!!m,done:!!(m&&m[1]&&/x/i.test(m[1])),t:(m?b.slice(m[0].length):b).trim()}}).filter(r=>r.t);
+  if(rows.length<2)return null;const top=Math.min(...rows.map(r=>r.ind));const groups=[];
+  for(const r of rows){if(r.ind<=top||!groups.length)groups.push({title:r.t,subs:[]});else if(!/^[.。…·\s]+$/.test(r.t))groups[groups.length-1].subs.push({t:r.t.slice(0,120),done:r.done})}
+  return groups.some(g=>g.subs.length)?groups:null}
+function capAttach(groups){if(!groups)return;const nz=x=>String(x||"").toLowerCase().replace(/[\s：:·,，。.()（）\[\]-]/g,"");
+  const used=new Set();
+  groups.forEach((g,gi)=>{if(!g.subs.length)return;const gt=nz(g.title);
+    let k=pending.findIndex((p,i)=>!used.has(i)&&p.space!=="shop"&&(nz(p.title)===gt||nz(p.title).includes(gt)||gt.includes(nz(p.title))));
+    if(k<0&&pending.length===groups.length&&!used.has(gi))k=gi;
+    if(k>=0){used.add(k);pending[k].subs=g.subs.map(x=>({...x}));pending[k].split=false;if(pending[k].space==="shop")pending[k].space=pickSpace()}})}
 async function parseCapture(){
-  const text=$("#cap").value.trim(); if(!text)return;
+  const raw=$("#cap").value.trim(); if(!raw)return;
+  const outline=capOutline(raw), text=outline?outline.map(g=>g.title).join("\n"):raw;
   if(!sample){
     pending=ruleParse(text,todayStr(),pickSpace(),lang==="en").map(p=>{
       if(p.space==="shop"&&!on("shop"))p={...p,space:"life",title:L("买","Buy ")+p.title};
       if(!on(p.space))p={...p,space:pickSpace()};
       return p});
+    capAttach(outline);
     if(pending.length)cheer(L(`分好啦，一共 ${pending.length} 条，看看对不对？`,`Sorted into ${pending.length} ${n_(pending.length,"item","items")}. Look right?`));
     else $("#capHint").textContent=L("没分出任务，换个说法试试，或者先丢进收件箱。","Couldn't find anything to sort. Try rewording, or put it in the inbox.");
     renderPreview();return}
@@ -6861,7 +6876,7 @@ async function parseCapture(){
 - note：用户提到的额外细节，没有则为空字符串
 - pri：优先级，3=高（提到紧急、重要、马上、急、!!、urgent、important），2=中，1=低（提到不急、有空再说、随便），没提到就是 0
 - repeat：如果是重复的事（每天、每周日、每个工作日、每两周三、每月1号、每月第一个周一…），返回 {"freq":"day"|"week"|"2week"|"month","days":[星期几，0=周日…6=周六],"mday":几号,"nth":第几个,"wd":星期几,"until":"YYYY-MM-DD 或 null"}；不重复就是 null。重复的事 due 填第一次的日期，title 里不要写"每周"这种词
-只返回 JSON 数组，不要其他文字。
+只返回 JSON 数组，不要其他文字。${outline?"\n用户输入的每一行就是一条事项，按顺序各返回一条，不要合并也不要再拆。":""}
 
 用户输入：
 ${text}`;
@@ -6876,7 +6891,7 @@ ${text}`;
       ...capTime(x),
       note:String(x.note||"").slice(0,500),pri:[0,1,2,3].includes(+x.pri)?+x.pri:0,keep:true,
       repeat:x.repeat&&["day","week","2week","month"].includes(x.repeat.freq)?normRepeat({freq:x.repeat.freq,days:Array.isArray(x.repeat.days)?x.repeat.days.map(Number).filter(n=>n>=0&&n<=6):null,mday:+x.repeat.mday||null,nth:+x.repeat.nth||null,wd:+x.repeat.wd||0,until:/^\d{4}-\d{2}-\d{2}$/.test(x.repeat.until||"")?x.repeat.until:null},/^\d{4}-\d{2}-\d{2}$/.test(x.due||"")?x.due:null):null}));
-    thinking=false;
+    thinking=false;capAttach(outline);
     if(pending.length)cheer(`分好啦，一共 ${pending.length} 条，看看对不对？`);
     else $("#capHint").textContent="没分出任务，换个说法试试，或者先丢进收件箱。";
     renderPreview();
