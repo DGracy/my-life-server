@@ -1808,7 +1808,7 @@ body.jz-on{overflow:hidden}
 .field > span{font-size:12.5px;color:var(--muted)}
 .field input,.field textarea{border:2px solid var(--line);border-radius:14px;background:var(--bg-2);padding:8px 12px;width:100%}
 .field textarea{min-height:76px;resize:vertical}
-.sheet-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.tl-acts{align-items:center}.pv-subs{margin:6px 0 2px;padding:0 0 0 4px;list-style:none;display:flex;flex-direction:column;gap:3px}.pv-subs li{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:baseline}.pv-subs li::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid var(--line);border-radius:3px;transform:translateY(1px)}.pv-subs li.d{text-decoration:line-through}.pv-subs li.d::before{background:var(--line)}.tl-hbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.tl-rest{color:var(--muted)}.tl-sp{flex:1}.tl-del{color:var(--danger-ink)}.tl-del.sure{background:var(--danger-ink);color:#fff;border-color:var(--danger-ink)}
+.sheet-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.tl-acts{align-items:center}.pe-row{display:flex;align-items:center;gap:8px;margin:12px 0 8px}.pe-row input{width:110px;font-size:22px;font-weight:600;text-align:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg)}.pe-q{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pv-subs{margin:6px 0 2px;padding:0 0 0 4px;list-style:none;display:flex;flex-direction:column;gap:3px}.pv-subs li{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:baseline}.pv-subs li::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid var(--line);border-radius:3px;transform:translateY(1px)}.pv-subs li.d{text-decoration:line-through}.pv-subs li.d::before{background:var(--line)}.tl-hbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.tl-rest{color:var(--muted)}.tl-sp{flex:1}.tl-del{color:var(--danger-ink)}.tl-del.sure{background:var(--danger-ink);color:#fff;border-color:var(--danger-ink)}
 .btn.danger{color:var(--danger-ink)}
 
 /* confetti */
@@ -4084,7 +4084,7 @@ function timelineItems(d){
   tasks.filter(t=>t.done&&!t.deleted&&t.doneAt&&dayOf(t.doneAt)===d&&!(t.slotDone&&t.repeat&&todOf(t.repeat).length)).forEach(t=>it.push({t:t.doneAt,k:t.space,txt:L(`完成「${esc(t.title)}」`,`Done: “${esc(t.title)}”`),ed:`task|${t.id}`}));
   tasks.filter(t=>!t.deleted&&t.subs&&t.subs.length).forEach(t=>t.subs.forEach(x=>{if(x.done&&x.at&&dayOf(x.at)===d)it.push({t:x.at,k:t.space,txt:L(`做完一步「${esc(x.t)}」`,`Step done: “${esc(x.t)}”`),sub:esc(t.title)})}));
   pomos.filter(p=>p.day===d&&(+p.mins||0)>=1).forEach(p=>{const t=p.taskId&&tasks.find(x=>x.id===p.taskId);const st=p.end?p.end-(+p.mins)*6e4:p.start;
-    it.push({t:st,mins:+p.mins,k:"pomo",txt:`${TOM_ICON}${L(`专注 ${Math.round(p.mins)} 分钟`,`Focused ${Math.round(p.mins)} min`)}${p.space?` <span class="tag ${p.space}">${BOARD_NAME(p.space)}</span>`:""}`,sub:t?esc(t.title):""})});
+    it.push({t:st,mins:+p.mins,k:"pomo",ed:`pomo|${p.id}`,txt:`${TOM_ICON}${L(`专注 ${Math.round(p.mins)} 分钟`,`Focused ${Math.round(p.mins)} min`)}${p.space?` <span class="tag ${p.space}">${BOARD_NAME(p.space)}</span>`:""}`,sub:t?esc(t.title):""})});
   deeps.filter(x=>x.day===d&&x.at).forEach(x=>{const b=x.bigs||[];it.push({t:x.at,k:"study",txt:L(`专注半天 · ${fmtHM(+x.mins||0)}`,`Deep half-day · ${fmtHM(+x.mins||0)}`),sub:b.length?L(`大事 ${b.filter(y=>y.done).length}/${b.length}`,`big things ${b.filter(y=>y.done).length}/${b.length}`):""})});
   joylog.filter(x=>x.day===d).forEach(x=>it.push({t:x.at,k:"life",txt:L(`开心罐 · ${esc(x.text)}`,`Joy jar · ${esc(x.text)}`)}));
   trips.filter(x=>x.date===d&&(x.at||x.createdAt)).forEach(x=>{const nm=(x.names||[]).filter(Boolean);
@@ -4151,6 +4151,28 @@ function tlDelete(kind,a,b){
     const {id,...data}=x;if(kind==="eat")eats=eats.filter(y=>y.id!==a);else trips=trips.filter(y=>y.id!==a);const ref=db.doc(col+"/"+a);queued(ref.path,()=>ref.delete());
     tlTrashPut({kind,id:a,col,data,title:kind==="eat"?(x.name||L("一顿饭","a meal")):L("去超市","shopping")});return}
 }
+// fix a focus session that ran on after you'd left (forgot to stop the timer)
+function openPomoEdit(id){const p=pomos.find(x=>x.id===id);if(!p)return;
+  const m0=Math.max(1,Math.round(+p.mins||0)),st=p.end?p.end-(+p.mins)*6e4:p.start;
+  const bg=document.createElement("div");bg.className="sheet-bg";
+  bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pe-h"><h3 id="pe-h">${L("这次其实专注了多久？","How long did you really focus?")}</h3>
+    <p class="hint">${L(`${hhmm(st)} 开始 · 现在记的是 ${fmtHM(m0)}`,`Started ${hhmm(st)} · recorded ${fmtHM(m0)}`)}</p>
+    <div class="pe-row"><input type="number" id="pe-m" min="1" max="${m0}" step="1" value="${m0}" inputmode="numeric" aria-label="${L("分钟","Minutes")}"><span>${L("分钟","min")}</span></div>
+    <div class="pe-q">${[25,45,60,90].filter(k=>k<m0).map(k=>`<button type="button" class="chip" data-pe="q" data-v="${k}">${k}′</button>`).join("")}</div>
+    <p class="hint bd-err" id="pe-err" hidden></p>
+    <div class="sheet-actions tl-acts"><button class="btn tl-del" data-pe="del">${L("删掉这条","Delete")}</button><span class="tl-sp"></span><button class="btn" data-pe="close">${L("取消","Cancel")}</button><button class="btn primary" data-pe="save">${L("改好了","Save")}</button></div></div>`;
+  document.body.appendChild(bg);const inp=bg.querySelector("#pe-m");inp.focus();inp.select();
+  bg.addEventListener("click",e=>{if(e.target===bg){bg.remove();return}const b=e.target.closest("[data-pe]");if(!b)return;const a=b.dataset.pe,ref=db.doc("pomos/"+id);
+    if(a==="close"){bg.remove();return}
+    if(a==="q"){inp.value=b.dataset.v;return}
+    if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}
+      pomos=pomos.filter(x=>x.id!==id);queued(ref.path,()=>ref.delete());bg.remove();render();cheer(L("删掉啦","Deleted"),"happy");return}
+    if(a==="save"){const m=Math.round(+inp.value);const er=bg.querySelector("#pe-err");
+      if(!(m>=1)){er.hidden=false;er.textContent=L("至少 1 分钟","At least 1 minute");return}
+      if(m>m0){er.hidden=false;er.textContent=L("只能改短，不能比记下的更长","You can only make it shorter");return}
+      const patch={mins:m,end:st+m*6e4};if(p.tomato&&m<10)patch.tomato=false;Object.assign(p,patch);queued(ref.path,()=>ref.update(patch));
+      bg.remove();render();cheer(L(`改成 ${fmtHM(m)} 啦`,`Changed to ${fmtHM(m)}`),"happy")}});
+}
 function openTlTime(ed,ts,label){
   const [kind,a,b]=ed.split("|");
   if(kind==="slot"){openSlotTime(a,b);return}
@@ -4180,7 +4202,7 @@ function openTlTime(ed,ts,label){
     if(kind==="sleep"){const sl=sleeps[a]||{};if(b==="wake"&&sl.bed&&nts<=sl.bed||b==="bed"&&sl.wake&&nts>=sl.wake){const er=bg.querySelector("#st-err");er.textContent=L("起床要比睡觉晚哦","Wake-up has to be after bedtime");er.hidden=false;return}saveSleep(a,{[b]:nts})}
     bg.remove();render();cheer(L(`改好啦，记成 ${hhmm(nts)}`,`Done. Now ${hhmm(nts)}`),"happy")});
 }
-document.addEventListener("click",e=>{const t=e.target.closest("[data-tle]");if(!t||!db)return;const lab=t.querySelector(".tx>span");openTlTime(t.dataset.tle,t.dataset.t,lab?lab.innerHTML:"")});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tle]");if(!t||!db)return;if(t.dataset.tle.startsWith("pomo|")){openPomoEdit(t.dataset.tle.slice(5));return}const lab=t.querySelector(".tx>span");openTlTime(t.dataset.tle,t.dataset.t,lab?lab.innerHTML:"")});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tlrest]");if(!b||!db)return;tlRestore()});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tl]");if(!b||!db)return;openTl(b.dataset.d||jDate||todayStr(),b.dataset.tl==="edit"?b.dataset.id:null)});
 /* ---------- weather (web only) ---------- */
