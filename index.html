@@ -1772,6 +1772,19 @@ body.jz-on{overflow:hidden}
 .hwk b{font-weight:400;font-size:10px;color:var(--faint);text-align:center;line-height:1}
 .hwk b.td{color:var(--habit-ink);font-weight:700}
 .he-n{display:flex;gap:8px}
+.he-seg{display:flex;background:var(--line);border-radius:999px;padding:3px;gap:3px}
+.he-seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:8px 0;font:inherit;color:var(--muted);cursor:pointer}
+.he-seg button.on{background:var(--surface);color:var(--habit-ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.he-wn{display:flex;gap:6px}
+.he-wn button{flex:1;aspect-ratio:1;max-width:44px;border:2px solid var(--line);background:var(--surface);border-radius:50%;font:inherit;font-weight:600;color:var(--fg);cursor:pointer;padding:0}
+.he-wn button.on{border-color:var(--habit);background:var(--habit-soft);color:var(--habit-ink)}
+.wk-goal{display:flex;flex-direction:column;align-items:center;min-width:52px;gap:2px}
+.wk-ring{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--habit) calc(var(--p)*1%),var(--line) 0);position:relative}
+.wk-ring::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--surface)}
+.wk-ring b{position:relative;font-size:13px;font-weight:700;color:var(--habit-ink)}
+.wk-goal small{font-size:11px;color:var(--muted);white-space:nowrap}
+.wk-goal.met .wk-ring,.wk-goal.met .wk-ring::before{background:var(--habit)}.wk-goal.met .wk-ring b{color:#fff}
+.ov-wk{margin-left:5px;font-size:11px;font-weight:700;opacity:.75}
 .he-n button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:16px;font:inherit;cursor:pointer}
 .he-n button.on{border-color:var(--habit);background:var(--habit-soft);color:var(--habit-ink);font-weight:600}
 .he-n small{font-size:12px}.he-ic{display:flex;gap:1px;height:24px;align-items:center}.he-ic svg{width:22px;height:22px}
@@ -2027,7 +2040,7 @@ function dueLabel(due,tm){
 }
 
 /* ---------- buddy mood & growth ---------- */
-function habitStats(){const td=checkins[todayStr()]||{};const live=on("habit")?habits.filter(h=>!h.archived):[];return {live,done:live.filter(h=>td[h.id]).length}}
+function habitStats(){const t=todayStr(),td=checkins[t]||{};const all=on("habit")?habits.filter(h=>!h.archived):[];const live=all.filter(h=>!hWeek(h)||td[h.id]||!wkMet(h,t));return {live,all,done:live.filter(h=>td[h.id]).length}}
 // water is derived from the record itself: each finished task = 1 drop, each check-in = 2 drops
 function waterTotal(){
   const t=tasks.filter(x=>x.done).length;
@@ -2420,7 +2433,8 @@ function taskBoard(k){
   return `<div class="board" data-k="${k}">${k==="life"?lifeSeg():""}${odTray(k)}${k==="study"&&on("classes")?courseCard():""}${k==="study"||k==="work"?focusBar(k):""}${nudgeCard(k)}${groups}${doneBox}${letGoBox(k)}</div>`;
 }
 function streakOf(id){
-  const t=todayStr(); let d=(checkins[t]||{})[id]?t:addDays(t,-1); let n=0;
+  const t=todayStr();const wh=habits.find(x=>x.id===id);
+  if(hWeek(wh)){let w=wkMet(wh,t)?wkStart(t):addDays(wkStart(t),-7),n=0;while(wkCount(wh,addDays(w,6))>=hGoal(wh)){n++;w=addDays(w,-7)}return n} let d=(checkins[t]||{})[id]?t:addDays(t,-1); let n=0;
   while((checkins[d]||{})[id]){n++;d=addDays(d,-1)}
   return n;
 }
@@ -2458,7 +2472,14 @@ const HI_SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#f2a33a" st
 const HI_RISE='<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#f2a33a" stroke-width="1.8" stroke-linecap="round"><path d="M12 5.5v2M5.6 8.4l1.4 1.4M18.4 8.4L17 9.8M3.5 14.5h2M18.5 14.5h2"/></g><path d="M7 16.5a5 5 0 0 1 10 0z" fill="#ffc47a" stroke="#f2a33a" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 16.8h18" stroke="#e8a86a" stroke-width="1.8" stroke-linecap="round"/><path d="M7 19.6h10" stroke="#f1c79a" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const HI_MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4a8 8 0 1 0 5.5 12.6A6.5 6.5 0 0 1 14.5 4z" fill="#ffe28a" stroke="#d9a63a" stroke-width="1.5" stroke-linejoin="round"/><path d="M19.5 3.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" fill="#ffd25e"/></svg>';
 const HICON={1:HI_SUN,2:HI_RISE+HI_MOON,3:HI_RISE+HI_SUN+HI_MOON};
-const HT=h=>Math.min(3,Math.max(1,Math.round(+(h&&h.times)||1)));
+const hWeek=h=>!!h&&h.per==="week";
+const hGoal=h=>Math.min(7,Math.max(1,Math.round(+(h&&h.goal)||3)));
+const HT=h=>hWeek(h)?1:Math.min(3,Math.max(1,Math.round(+(h&&h.times)||1)));
+// weeks run Monday to Sunday
+const wkStart=d=>addDays(d,-((new Date(d+"T12:00:00").getDay()+6)%7));
+const wkDays=d=>{const s=wkStart(d);return [...Array(7)].map((_,i)=>addDays(s,i))};
+const wkCount=(h,d)=>wkDays(d).filter(x=>x<=d&&(checkins[x]||{})[h.id]).length;
+const wkMet=(h,d)=>wkCount(h,d)>=hGoal(h);
 const hKeys=n=>n===3?["m","n","e"]:n===2?["m","e"]:["d"];
 const hLab=k=>({m:L("早","AM"),n:L("中","Noon"),e:L("晚","PM"),d:""})[k];
 function hSlots(h,d){const n=HT(h);if((checkins[d]||{})[h.id])return Array(n).fill(1);const p=(hparts[d]||{})[h.id]||"";return [...Array(n)].map((_,i)=>p[i]==="1"?1:0)}
@@ -2467,12 +2488,14 @@ function hState(h,d){const a=hSlots(h,d),k=a.filter(Boolean).length;return k===a
 function hNudges(){const t=todayStr(),hr=new Date().getHours(),due={m:11,n:15,e:20},out=[];
   for(const h of habitStats().live){const n=HT(h);if(n<2)continue;const sl=hSlots(h,t),ks=hKeys(n);let pick=-1;ks.forEach((k,i)=>{if(!sl[i]&&hr>=due[k])pick=i});if(pick>=0)out.push({h,i:pick,k:ks[pick]})}
   return out.sort((a,b)=>(a.h.order||0)-(b.h.order||0))}
-function openHabitEdit(id){const h=habits.find(x=>x.id===id);if(!h)return;let n=HT(h),conf=false,gsel=hgroups.some(g=>g.id===h.g)?h.g:"",newOn=false,newIc=hgGuess(h.name),icTouched=false;
+function openHabitEdit(id){const h=habits.find(x=>x.id===id);if(!h)return;let n=Math.min(3,Math.max(1,Math.round(+h.times||1))),per=hWeek(h)?"week":"day",goal=hGoal(h),conf=false,gsel=hgroups.some(g=>g.id===h.g)?h.g:"",newOn=false,newIc=hgGuess(h.name),icTouched=false;
   const NM=[L("一次","Once"),L("早晚","AM · PM"),L("早中晚","AM · noon · PM")];
   const bg=document.createElement("div");bg.className="sheet-bg";
   bg.innerHTML=`<div class="sheet he-sheet" role="dialog" aria-label="${L("编辑打卡","Edit check-in")}"><h3>${L("编辑打卡","Edit check-in")}</h3>
     <label class="field"><span>${L("名字","Name")}</span><input id="he-name" maxlength="40" value="${esc(h.name)}"></label>
-    <div class="field"><span>${L("一天几次","Times a day")}</span><div class="he-n">${[1,2,3].map(k=>`<button type="button" class="${n===k?"on":""}" data-he="n" data-v="${k}" aria-pressed="${n===k}"><span class="he-ic">${HICON[k]}</span><small>${NM[k-1]}</small></button>`).join("")}</div></div>
+    <div class="field"><span>${L("多久一轮","How often")}</span><div class="he-seg" role="group">${[["day",L("每天","Daily")],["week",L("每周","Weekly")]].map(([k,t])=>`<button type="button" class="${per===k?"on":""}" data-he="per" data-v="${k}" aria-pressed="${per===k}">${t}</button>`).join("")}</div></div>
+    <div class="field he-wkf"${per==="week"?"":" hidden"}><span>${L("一周几次","Times a week")}</span><div class="he-wn">${[1,2,3,4,5,6,7].map(k=>`<button type="button" class="${goal===k?"on":""}" data-he="goal" data-v="${k}" aria-pressed="${goal===k}">${k}</button>`).join("")}</div></div>
+    <div class="field he-dayf"${per==="day"?"":" hidden"}><span>${L("一天几次","Times a day")}</span><div class="he-n">${[1,2,3].map(k=>`<button type="button" class="${n===k?"on":""}" data-he="n" data-v="${k}" aria-pressed="${n===k}"><span class="he-ic">${HICON[k]}</span><small>${NM[k-1]}</small></button>`).join("")}</div></div>
     <div class="field"><span>${L("分组 · optional","Group · optional")}</span><div class="hg-ch">${hgSorted().map(g=>`<button type="button" class="${g.id===gsel?"on":""}" data-hg="${g.id}" aria-pressed="${g.id===gsel}" style="--gc:${HG_BG[g.ic]||HG_BG.heart}">${hgIcon(g)}<span>${esc(g.name)}</span></button>`).join("")}<button type="button" class="add" data-hg="new">${L("＋ 新分组","＋ New group")}</button></div>
       <div class="hg-new" hidden><input id="hg-nn" maxlength="16" placeholder="${L("新分组的名字","New group name")}" aria-label="${L("新分组的名字","New group name")}">${hgPickerHTML(newIc)}</div></div>
     <div class="sheet-actions"><button class="btn he-del" data-he="del">${L("移除","Remove")}</button><span class="he-sp"></span><button class="btn" data-he="x">${L("取消","Cancel")}</button><button class="btn primary" data-he="ok">${L("保存","Save")}</button></div></div>`;
@@ -2487,10 +2510,13 @@ function openHabitEdit(id){const h=habits.find(x=>x.id===id);if(!h)return;let n=
       gsel=gsel===v?"":v;newOn=false;nw.hidden=true;bg.querySelectorAll("[data-hg]").forEach(x=>{const o=x.dataset.hg===gsel;x.classList.toggle("on",o);if(x.dataset.hg!=="new")x.setAttribute("aria-pressed",o)});return}
     const b=e.target.closest("[data-he]");if(!b)return;const a=b.dataset.he;
     if(a==="x"){bg.remove();return}
+    if(a==="per"){per=b.dataset.v;bg.querySelectorAll('[data-he="per"]').forEach(x=>{const o=x.dataset.v===per;x.classList.toggle("on",o);x.setAttribute("aria-pressed",o)});bg.querySelector(".he-wkf").hidden=per!=="week";bg.querySelector(".he-dayf").hidden=per!=="day";return}
+    if(a==="goal"){goal=+b.dataset.v;bg.querySelectorAll('[data-he="goal"]').forEach(x=>{const o=+x.dataset.v===goal;x.classList.toggle("on",o);x.setAttribute("aria-pressed",o)});return}
     if(a==="n"){n=+b.dataset.v;bg.querySelectorAll('[data-he="n"]').forEach(x=>{const o=+x.dataset.v===n;x.classList.toggle("on",o);x.setAttribute("aria-pressed",o)});return}
     if(a==="del"){if(!conf){conf=true;b.textContent=L("再点一次确认移除","Tap again to remove");b.classList.add("sure");return}
       h.archived=true;const ref=db.doc("habits/"+id);queued(ref.path,()=>ref.update({archived:true}));bg.remove();render();return}
-    if(a==="ok"){const nm=(bg.querySelector("#he-name").value||"").trim().slice(0,40)||h.name;const ch={};if(nm!==h.name)ch.name=nm;if(n!==HT(h))ch.times=n;
+    if(a==="ok"){const nm=(bg.querySelector("#he-name").value||"").trim().slice(0,40)||h.name;const ch={};if(nm!==h.name)ch.name=nm;if(n!==Math.min(3,Math.max(1,Math.round(+h.times||1))))ch.times=n;
+      if(per==="week"&&!hWeek(h))ch.per="week";if(per==="day"&&hWeek(h))ch.per=null;if(per==="week"&&goal!==hGoal(h))ch.goal=goal;if(per==="week"&&!hWeek(h))ch.goal=goal;
       let g2=gsel;const nnm=(nn.value||"").trim();if(newOn&&nnm){const same=hgroups.find(x=>x.name===nnm);g2=same?same.id:hgCreate(nnm,newIc)}
       if((g2||null)!==(h.g||null))ch.g=g2||null;
       if(Object.keys(ch).length){Object.assign(h,ch);const ref=db.doc("habits/"+id);queued(ref.path,()=>ref.update(ch));render()}bg.remove()}
@@ -2500,23 +2526,24 @@ function openHabitEdit(id){const h=habits.find(x=>x.id===id);if(!h)return;let n=
 function habitBoard(){
   const t=todayStr(); if(hDay&&(hDay>t||hDay<addDays(t,-BACKFILL_DAYS)))hDay=null;
   const day=hDay||t, past=day!==t, td=checkins[day]||{};
-  const {live}=habitStats(); live.sort((a,b)=>(a.order||0)-(b.order||0));
+  const {all:live}=habitStats(); live.sort((a,b)=>(a.order||0)-(b.order||0));
   const done=live.filter(h=>td[h.id]).length;
   const pct=live.length?Math.round(done/live.length*100):0;
   const [,dm,dd]=day.split("-").map(Number), wdi=new Date(day+"T12:00:00").getDay();
   const dayName=day===t?L("今天","Today"):day===addDays(t,-1)?L("昨天","Yesterday"):day===addDays(t,-2)?L("前天","2 days ago"):L(`周${WD[wdi]}`,WDEN[wdi]);
   const wEnd=day>=addDays(t,-6)?t:day, week=[...Array(7)].map((_,i)=>addDays(wEnd,i-6));
   const WDS=L("日一二三四五六","SMTWTFS");
+  const WDM=L("一二三四五六日","MTWTFSS");
   const rowOf=h=>{
-    const s=streakOf(h.id), n=HT(h), ks=hKeys(n), sl=hSlots(h,day);
+    const s=streakOf(h.id), n=HT(h), ks=hKeys(n), sl=hSlots(h,day), wk=hWeek(h), wd=wk?wkDays(day):week;
     return `<div class="habit hb m${n}" data-row data-id="${h.id}">
       ${gripBtn()}
       <div class="h-st">${sl.map((o,i)=>`<span><button class="stamp${o?" on":""}" data-act="hcheck" data-id="${h.id}"${n>1?` data-s="${i}"`:""} aria-pressed="${!!o}" aria-label="${esc(h.name)}${n>1?" "+hLab(ks[i]):""} ${past?L(`补 ${dm}月${dd}日的打卡`,`check in for ${dd} ${MON[dm-1]}`):L("今日打卡","check in today")}">${STAR}</button>${n>1?`<small>${hLab(ks[i])}</small>`:""}</span>`).join("")}</div>
       <div class="h-main">
         <button class="h-name" data-act="hedit" data-id="${h.id}" title="${L("点一下编辑","Tap to edit")}">${esc(h.name)}</button>
-        <div class="dots hwk" aria-label="${L("最近 7 天","Last 7 days")}">${week.map(d=>{const st=d>t?"":hState(h,d);return `<button class="dot${st?" "+st:""}${d===t?" today":""}${past&&d===day?" sel":""}${d>t?" fut":""}" data-act="hdot" data-id="${h.id}" data-v="${d}" title="${d}" ${d>t?"disabled":""} aria-label="${esc(h.name)} ${d}${st==="on"?L(" 已打卡"," checked in"):st==="half"?L(" 打了一部分"," partly done"):""}"></button>`}).join("")}${week.map(d=>`<b class="${d===t?"td":""}" aria-hidden="true">${WDS[new Date(d+"T12:00:00").getDay()]}</b>`).join("")}</div>
+        <div class="dots hwk" aria-label="${wk?L("这一周","This week"):L("最近 7 天","Last 7 days")}">${wd.map(d=>{const st=d>t?"":hState(h,d);return `<button class="dot${st?" "+st:""}${d===t?" today":""}${past&&d===day?" sel":""}${d>t?" fut":""}" data-act="hdot" data-id="${h.id}" data-v="${d}" title="${d}" ${d>t?"disabled":""} aria-label="${esc(h.name)} ${d}${st==="on"?L(" 已打卡"," checked in"):st==="half"?L(" 打了一部分"," partly done"):""}"></button>`}).join("")}${wd.map((d,i)=>`<b class="${d===t?"td":""}" aria-hidden="true">${wk?WDM[i]:WDS[new Date(d+"T12:00:00").getDay()]}</b>`).join("")}</div>
       </div>
-      <div class="streak">${s?FLAME:""}<b>${s}</b><small>${L("连续天","day streak")}</small></div>
+      ${wk?(()=>{const c=wkCount(h,wd[6]<=t?wd[6]:t),g=hGoal(h),met=c>=g;return `<div class="wk-goal${met?" met":""}" title="${s>1?L(`连续 ${s} 周达成`,`${s} weeks in a row`):""}"><div class="wk-ring" style="--p:${Math.min(100,Math.round(c/g*100))}"><b>${met?"✓":c+"/"+g}</b></div><small>${met?(s>1?L(`连续 ${s} 周`,`${s} wks in a row`):L("这周达成","Done this week")):L("本周","This week")}</small></div>`})():`<div class="streak">${s?FLAME:""}<b>${s}</b><small>${L("连续天","day streak")}</small></div>`}
     </div>`};
   const gs=hgSorted(), inG=h=>gs.some(g=>g.id===h.g);
   const loose=live.filter(h=>!inG(h)).map(rowOf).join("");
@@ -2533,7 +2560,7 @@ function habitBoard(){
       ${past?`<button class="hd-today" data-act="hday" data-v="0">${L("回到今天","Back to today")}</button>`:""}
     </div>
     ${past?`<p class="hd-note">${L(`正在给 ${dm}月${dd}日补打卡。补的打卡一样算进连续天数，也会给{pet}浇水。`,`Checking in for ${dd} ${MON[dm-1]}. Late check-ins still count toward your streak and water {pet}.`)}</p>`:""}
-    <form class="habit-add" id="habitForm"><input id="habitName" placeholder="${L("新的每日小习惯","New daily habit")}" maxlength="40" aria-label="${L("新的每日小习惯","New daily habit")}"><button class="btn" type="submit">${L("添加","Add")}</button></form>
+    <form class="habit-add" id="habitForm"><input id="habitName" placeholder="${L("新的小习惯","New habit")}" maxlength="40" aria-label="${L("新的小习惯","New habit")}"><button class="btn" type="submit">${L("添加","Add")}</button></form>
     <div class="hgs">${!loaded.h?emptyBox(L("正在读取打卡项…","Loading check-ins…")):rows?`${loose?`<div class="list" data-sort="habit:">${loose}</div>`:""}${gHTML?`<div class="hg-wrap" data-sort="hgroup">${gHTML}</div>`:""}`:emptyBox(L('还没有打卡项。加一个每天想坚持的小习惯，比如"背 30 个单词"。','No check-ins yet. Add a small daily habit, like "30 minutes of reading".'))}</div>
     <p class="hint">${L("完成一件任务浇 1 滴水，打一次卡浇 2 滴水，水攒够了{pet}就会长大。当天打卡全部完成，它会开花。","Each finished task is 1 drop of water and each check-in is 2. Sprout grows as the water adds up, and blooms on days you finish every check-in.")}</p>
   </div>`;
@@ -4935,10 +4962,11 @@ function overview(){
     ${joyCard()}
     ${(()=>{const {live,done}=habitStats();if(!live.length)return "";const ck=checkins[td]||{};const hs=[...live].sort((a,b)=>(a.order||0)-(b.order||0));
       const PER={m:L("早上","Morning"),n:L("中午","Midday"),e:L("晚上","Evening")};
-      const chip=h=>{const n=HT(h);if(n<2)return `<button class="ov-hc${ck[h.id]?" on":""}" data-act="hdot" data-id="${h.id}" data-v="${td}" aria-pressed="${!!ck[h.id]}">${ck[h.id]?"✓ ":""}${esc(h.name)}</button>`;
+      const chip=h=>{const n=HT(h);if(n<2)return `<button class="ov-hc${ck[h.id]?" on":""}" data-act="hdot" data-id="${h.id}" data-v="${td}" aria-pressed="${!!ck[h.id]}">${ck[h.id]?"✓ ":""}${esc(h.name)}${hWeek(h)?`<span class="ov-wk">${wkCount(h,td)}/${hGoal(h)}</span>`:""}</button>`;
         const sl=hSlots(h,td),ks=hKeys(n),nx=sl.indexOf(0),st=hState(h,td);
         return `<button class="ov-hc${st==="on"?" on":st==="half"?" half":""}" data-act="${nx<0?"hdot":"hcheck"}" data-id="${h.id}" data-v="${td}"${nx<0?"":` data-s="${nx}"`} aria-pressed="${st==="on"}">${esc(h.name)}<span class="ov-sl">${ks.map((k,i)=>`<i class="${sl[i]?"y":""}">${hLab(k)}${sl[i]?"✓":""}</i>`).join("")}</span></button>`};
-      return `${hNudges().map(({h,i,k})=>`<button class="ov-nudge" data-act="hcheck" data-id="${h.id}" data-s="${i}" data-v="${td}"><span class="stamp">${STAR}</span><span class="ovn-t"><b>${esc(h.name)}</b><small>${L(`${PER[k]}这次还没打`,`${PER[k]} check-in not done yet`)}</small></span><em>${hLab(k)}</em></button>`).join("")}<div class="ov-hab"><span class="ov-hl">${STAR}${L(`打卡 ${done}/${live.length}`,`Habits ${done}/${live.length}`)}</span>${hs.map(chip).join("")}</div>`})()}
+      const wkN=hs.filter(h=>hWeek(h)&&!ck[h.id]).map(h=>{const need=hGoal(h)-wkCount(h,td),left=7-wkDays(td).indexOf(td);return need>0&&need>=left?{h,need}:null}).filter(Boolean);
+      return `${wkN.map(({h,need})=>`<button class="ov-nudge" data-act="hdot" data-id="${h.id}" data-v="${td}"><span class="stamp">${STAR}</span><span class="ovn-t"><b>${esc(h.name)}</b><small>${L(`这周还差 ${need} 次`,`${need} more to go this week`)}</small></span><em>${L("本周","Week")}</em></button>`).join("")}${hNudges().map(({h,i,k})=>`<button class="ov-nudge" data-act="hcheck" data-id="${h.id}" data-s="${i}" data-v="${td}"><span class="stamp">${STAR}</span><span class="ovn-t"><b>${esc(h.name)}</b><small>${L(`${PER[k]}这次还没打`,`${PER[k]} check-in not done yet`)}</small></span><em>${hLab(k)}</em></button>`).join("")}<div class="ov-hab"><span class="ov-hl">${STAR}${L(`打卡 ${done}/${live.length}`,`Habits ${done}/${live.length}`)}</span>${hs.map(chip).join("")}</div>`})()}
     ${over.length?`<p class="ov-sub">${L("过期了","Overdue")}</p>${over.map(t=>ovRow(t,t===first)).join("")}`:""}
     ${today.length?`${over.length?`<p class="ov-sub">${L("今天","Today")}</p>`:""}${today.map(t=>ovRow(t,t===first)).join("")}`:""}${tarotDueRow()}
     ${n?"":`<p class="ov-none">${L("今天还没排事情～","Nothing set for today yet～")}</p>`}<button class="ov-ask" data-act="ovask">${SF.happy||""}<span>${n?L("还想加点今天要做的？告诉小芽","Add more for today? Tell {pet}"):L("今天想做什么？告诉小芽，它帮你分好放进来","What's on today? Tell {pet} and it sorts them in")}</span></button></section>`;
