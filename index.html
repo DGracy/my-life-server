@@ -3904,18 +3904,20 @@ function deepBigDone(i,v){const b=DS.bigs[i];if(!b)return;b.done=v;if(v&&b.taskI
 function deepFinish(){if(deepRunning())deepStopSeg("hold");DS.step="done";DS.ended=Date.now();saveDS();renderDeep();render()}
 function deepSave(){const bigs=DS.bigs.filter(b=>b.t);const doc={day:DS.day,mins:Math.round((DS.focusMs||0)/6e4),bigs:bigs.map(b=>({t:b.t,done:!!b.done})),smalls:DS.smalls.length,smallsDone:DS.smalls.filter(x=>x.done).length,at:DS.ended||Date.now(),began:DS.began||null};
   const r=DS.id?db.doc("deeps/dp-"+DS.id):db.collection("deeps").doc();if(deeps.some(x=>x.id===r.id))return;deeps.push({id:r.id,...doc});queued(r.path,()=>r.set(doc))}
+// don't carry over something that's already a task (open, or finished in the last two weeks)
+const deepHas=title=>{const k=String(title||"").trim();return !!k&&tasks.some(t=>!t.deleted&&String(t.title||"").trim()===k&&(!t.done||(Date.now()-(+t.doneAt||0))<14*864e5))};
 const deepTid=(k,i)=>"dp-"+(DS.id||"x")+"-"+k+i;
 function deepLater(){const tmr=addDays(todayStr(),1);let n=0;
-  DS.bigs.forEach((b,i)=>{if(!b.t||b.done)return;n++;const t=b.taskId&&tasks.find(x=>x.id===b.taskId);if(t){const p={plan:tmr};Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p))}else{const r=db.doc("tasks/"+deepTid("b",i));if(tasks.some(x=>x.id===r.id))return;const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:tmr,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))}});
-  DS.smalls.forEach((x,i)=>{if(x.done||!x.t||x.taskId)return;n++;const r=db.doc("tasks/"+deepTid("s",i));if(tasks.some(y=>y.id===r.id))return;const row={title:x.t,space:DS.space,horizon:"inbox",due:null,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});return n}
+  DS.bigs.forEach((b,i)=>{if(!b.t||b.done)return;n++;const t=b.taskId&&tasks.find(x=>x.id===b.taskId);if(t){const p={plan:tmr};Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p))}else{const r=db.doc("tasks/"+deepTid("b",i));if(tasks.some(x=>x.id===r.id)||deepHas(b.t))return;const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:tmr,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))}});
+  DS.smalls.forEach((x,i)=>{if(x.done||!x.t||x.taskId)return;n++;const r=db.doc("tasks/"+deepTid("s",i));if(tasks.some(y=>y.id===r.id)||deepHas(x.t))return;const row={title:x.t,space:DS.space,horizon:"inbox",due:null,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});return n}
 let deeps=[];
 // a half-day left over from an earlier day: keep what was done as a record, carry unfinished typed items into today's tasks, start fresh
 function deepRoll(){if(!DS||!db||!loaded.t||DS.day===todayStr()||deepRunning())return false;
   const any=(DS.focusMs||0)>0||DS.bigs.some(b=>b.done)||DS.smalls.some(x=>x.done);
   if(any&&DS.step!=="done"){if(!DS.ended)DS.ended=Date.now();deepSave()}
   const td=todayStr();
-  DS.bigs.forEach((b,i)=>{if(!b.t||b.done||b.taskId)return;const r=db.doc("tasks/"+deepTid("b",i));if(tasks.some(x=>x.id===r.id))return;const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:td,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});
-  DS.smalls.forEach((x,i)=>{if(x.done||!x.t||x.taskId)return;const r=db.doc("tasks/"+deepTid("s",i));if(tasks.some(y=>y.id===r.id))return;const row={title:x.t,space:DS.space,horizon:"inbox",due:null,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});
+  DS.bigs.forEach((b,i)=>{if(!b.t||b.done||b.taskId)return;const r=db.doc("tasks/"+deepTid("b",i));if(tasks.some(x=>x.id===r.id)||deepHas(b.t))return;const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:td,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});
+  DS.smalls.forEach((x,i)=>{if(x.done||!x.t||x.taskId)return;const r=db.doc("tasks/"+deepTid("s",i));if(tasks.some(y=>y.id===r.id)||deepHas(x.t))return;const row={title:x.t,space:DS.space,horizon:"inbox",due:null,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});
   DS=null;saveDS();if(deepOpen)closeDeep();document.title=BASE_TITLE();return true}
 function deepTick(){if(!DS)return;
   if(!P&&DS.step==="break"&&DS.breakEnd){document.title=flashMsgs&&Math.floor(Date.now()/1500)%2?flashMsgs[0]:Date.now()<DS.breakEnd?`Break · ${Math.ceil((DS.breakEnd-Date.now())/6e4)} mins`:BASE_TITLE()}
