@@ -2206,7 +2206,7 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 
 /* ---------- writes ---------- */
 const chains={};
-function queued(path,fn){const p=(chains[path]||Promise.resolve()).then(fn,fn);chains[path]=p.catch(()=>{});return p.catch(e=>{setStatus(errText(e));throw e})}
+function queued(path,fn){offlineMark(path);const p=(chains[path]||Promise.resolve()).then(fn,fn);chains[path]=p.catch(()=>{});return p.catch(e=>{setStatus(errText(e));throw e})}
 function errText(e){
   if(e&&e.code==="quota_exceeded")return L("存储满了，删掉一些已完成的任务再试。","Storage is full. Delete some finished tasks and try again.");
   if(e&&e.code==="invalid_argument")return L("只有页面的主人可以修改数据。","Only the owner can change this data.");
@@ -8167,7 +8167,7 @@ async function loadFirebase(){
   const base=`https://www.gstatic.com/firebasejs/${FB_VER}/`;
   const t=new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),9000));
   await Promise.race([(async()=>{await loadScript(base+"firebase-app-compat.js");await Promise.all([loadScript(base+"firebase-auth-compat.js"),loadScript(base+"firebase-firestore-compat.js")])})(),t]);
-  const app=firebase.initializeApp(FIREBASE_CONFIG);
+  const app=firebase.apps&&firebase.apps.length?firebase.app():firebase.initializeApp(FIREBASE_CONFIG);
   const fs=firebase.firestore();
   try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}
   return {app,auth:firebase.auth(),fs};
@@ -8244,6 +8244,20 @@ function startData(store){
   render(); renderSync();
 }
 const realLocalCount=d=>{let n=0;for(const c of ["tasks","checkins","journal","milestones","wishes","shop","forest","trips","memos"])for(const id in (d[c]||{}))if(!/^ex\d/.test(id))n++;return n};
+function offlineMark(path){try{if(cloudState==="signedin"||!localStorage.getItem(CLOUD_KEY)||!/^[a-zA-Z]+\/[^/]+$/.test(path))return;
+  const a=JSON.parse(localStorage.getItem("lifeos-offline-paths")||"[]");if(!a.includes(path)){a.push(path);localStorage.setItem("lifeos-offline-paths",JSON.stringify(a.slice(-2000)))}}catch(_){}}
+// back online: send up what this device wrote while it couldn't reach the account, plus anything made here that the account never got
+async function cloudRescue(store,localData,since,uid){let n=0;
+  let paths=[],done=[];try{paths=JSON.parse(localStorage.getItem("lifeos-offline-paths")||"[]")}catch(_){}try{done=JSON.parse(localStorage.getItem("lifeos-rescued-"+uid)||"[]")}catch(_){}
+  const local=(c,i)=>localData&&localData[c]&&localData[c][i];
+  try{
+    for(const p of paths){const [c,i]=p.split("/");if(!COLS.includes(c))continue;const v=local(c,i);const r=store.doc(p);if(v){await r.set(v,{merge:true});n++}else{await r.delete().catch(()=>{})}}
+    try{localStorage.removeItem("lifeos-offline-paths")}catch(_){}
+    if(since)for(const c of COLS)for(const i in (localData&&localData[c])||{}){const p=c+"/"+i;if(paths.includes(p)||done.includes(p))continue;const v=localData[c][i];
+      if(!((+v.createdAt||+v.updatedAt||0)>since))continue;const s=await store.doc(p).get();if(!s.exists){await store.doc(p).set(v);n++}done.push(p)}
+    try{localStorage.setItem("lifeos-rescued-"+uid,JSON.stringify(done.slice(-5000)))}catch(_){}
+  }catch(_){}
+  if(n)cheer(L(`这台设备上之前没同步上去的 ${n} 条记录，已经存进你的账号了 ☁️`,`${n} records that never reached your account from this device are synced now ☁️`),"cheer");}
 async function onSignedIn(user){
   cloudUser=user; cloudState="signedin"; setTimeout(()=>{idCheckDot();if(idOpen)openIdeas()},2500);
   try{localStorage.setItem(CLOUD_KEY,user.uid)}catch(_){}
@@ -8269,6 +8283,7 @@ async function onSignedIn(user){
     if(m.stores)setStores(m.stores,false);
     startData(store);
     if(n&&!asked)openMergeAsk(store,localData,n,user.uid);
+    else if(asked)cloudRescue(store,localData,+m.createdAt||0,user.uid);
   }
 }
 function openMergeAsk(store,localData,n,uid){
@@ -8443,11 +8458,18 @@ function renderSync(){
   b.innerHTML=on?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.2 4.4 4.4 0 0 0 7 18z" fill="var(--water)"/><path d="M9 13.5l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
                 :`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.2 4.4 4.4 0 0 0 7 18z" fill="none" stroke="var(--muted)" stroke-width="1.8"/><path d="M12 10.5v5M9.5 13h5" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 }
+let cloudRetrying=false,cloudRetryT=null;
+function cloudRetryLater(){clearTimeout(cloudRetryT);cloudRetryT=setTimeout(()=>{if(cloudState==="unavailable")startCloud()},20000)}
+window.addEventListener("online",()=>{if(cloudState==="unavailable")startCloud()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&cloudState==="unavailable")startCloud()});
 async function startCloud(){
-  if(!FIREBASE_CONFIG)return;
+  if(!FIREBASE_CONFIG||cloudRetrying||fb)return;cloudRetrying=true;
   let waited=false; try{waited=!!localStorage.getItem(CLOUD_KEY)}catch(_){}
   renderSync();
-  try{fb=await loadFirebase()}catch(e){cloudState="unavailable";renderSync();if(!db){startData(localDB);setStatus("")}return}
+  try{fb=await loadFirebase()}catch(e){cloudState="unavailable";renderSync();if(!db){startData(localDB);setStatus("")}
+    if(waited)setStatus(L("暂时连不上同步，先记在这台设备上，连上后会自动同步","Can't reach sync right now: saving on this device, it'll sync once connected"));
+    cloudRetrying=false;cloudRetryLater();return}
+  cloudRetrying=false;
   fb.auth.getRedirectResult().catch(()=>{});
   fb.auth.onAuthStateChanged(user=>{
     if(user){if(!cloudUser||cloudUser.uid!==user.uid){setStatus("");onSignedIn(user)}}
