@@ -1826,6 +1826,55 @@ body.jz-on{overflow:hidden}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @keyframes zz{0%,100%{opacity:.2;transform:translate(0,0)}50%{opacity:1;transform:translate(3px,-5px)}}
 @media(max-width:460px){.garden{grid-template-columns:84px 1fr;gap:8px;padding:8px 12px 8px 4px}.buddy{width:84px;height:84px}.meter-top{font-size:12px}h1{font-size:22px}.title-row .jbtn{font-size:15px}.tab{font-size:13.5px;padding:8px 2px;gap:4px}.tab .n{padding:0 6px}nav.tabs{gap:5px}.tab svg{display:none}.tab[data-k=ov]{padding-inline:8px}.tab[data-k=ov] svg{display:none}}
+#srPage{z-index:50}
+.sr-wrap{min-height:100%;display:flex;flex-direction:column}
+.sr-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 14px max(20px,env(safe-area-inset-left));border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.sr-bk{width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);box-shadow:0 2px 0 var(--line);font-size:20px;color:var(--fg);cursor:pointer;flex:none}
+.sr-top h2{margin:0;font-size:20px;flex:1;min-width:0}.sr-top h2 small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.sr-code{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:5px 6px 5px 14px}
+.sr-code b{letter-spacing:.18em;font-size:15px;font-variant-numeric:tabular-nums}
+.sr-code button{border:0;background:var(--study);color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.sr-body{flex:1;display:flex;min-height:0}
+.sr-main{flex:1;padding:22px 24px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.sr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;width:100%;max-width:760px;margin:0 auto}
+.sr-p{background:var(--surface);border-radius:20px;padding:16px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 0 var(--line)}
+.sr-av{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;position:relative}
+.sr-av svg{position:relative;width:64px;height:auto}
+.sr-av.f{background:conic-gradient(var(--study) calc(var(--p)*1%),color-mix(in srgb,var(--study) 14%,transparent) 0)}
+.sr-av.f::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--surface)}
+.sr-av.b{background:color-mix(in srgb,#f3c34a 22%,var(--surface))}
+.sr-av.i{background:color-mix(in srgb,var(--study) 8%,var(--surface))}
+.sr-av.o{background:var(--bg)}
+.sr-nm{font-weight:600;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-st{font-size:12.5px;padding:3px 10px;border-radius:999px;font-weight:600}
+.sr-st.f{background:color-mix(in srgb,var(--study) 14%,transparent);color:var(--study)}
+.sr-st.b{background:color-mix(in srgb,#f3c34a 26%,transparent);color:#8a6410}
+.sr-st.i{color:var(--study);font-weight:500}
+.sr-st.o{color:var(--muted);font-weight:500}
+.sr-me{outline:2px solid var(--study);outline-offset:-2px}
+.sr-go{margin-top:4px;border:0;background:var(--study);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.sr-sum{margin:4px auto 0;color:var(--muted);font-size:13px;text-align:center}
+.sr-leave{margin:auto auto 0;text-align:center}.sr-leave button{border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:8px}.sr-leave button.sure{color:var(--danger-ink);font-weight:600}
+.sr-chat{width:300px;flex:none;border-left:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;position:sticky;top:67px;height:calc(100vh - 67px)}
+.sr-chat.sheet{position:fixed;right:0;top:0;bottom:0;height:auto;width:min(86vw,340px);z-index:5;box-shadow:-8px 0 24px rgba(0,0,0,.12);padding-top:env(safe-area-inset-top)}
+.sr-ch{display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700}.sr-ch span{flex:1}.sr-ch button{border:0;background:none;font-size:20px;color:var(--muted);cursor:pointer;padding:0 6px}
+.sr-msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.sr-m{display:flex;gap:8px;align-items:flex-end}.sr-m svg{width:26px;height:auto;flex:none}
+.sr-m div{background:var(--bg);border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:13.5px;max-width:210px;overflow-wrap:anywhere}.sr-m div small{display:block;font-size:11px;color:var(--muted)}
+.sr-m.me{flex-direction:row-reverse}.sr-m.me div{background:color-mix(in srgb,var(--study) 16%,var(--surface));border-radius:14px 14px 4px 14px}
+.sr-sys{align-self:center;font-size:11.5px;color:var(--muted);text-align:center}
+.sr-q{display:flex;gap:6px;padding:0 12px 8px;flex-wrap:wrap}.sr-q button{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.sr-in{display:flex;gap:8px;padding:10px 12px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}.sr-in input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;background:var(--bg);color:var(--fg)}.sr-in button{border:0;background:var(--study);color:#fff;border-radius:999px;padding:0 14px;font:inherit;font-weight:600;cursor:pointer}
+.sr-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:4;background:var(--surface);color:var(--fg);border:1.5px solid var(--line);border-right:0;border-radius:14px 0 0 14px;padding:12px 8px;writing-mode:vertical-rl;font:inherit;font-weight:700;font-size:13px;box-shadow:-2px 2px 0 var(--line);cursor:pointer}
+.sr-tab i{writing-mode:horizontal-tb;display:inline-grid;place-items:center;margin-top:6px;background:#e5544b;color:#fff;font-style:normal;font-size:11px;border-radius:999px;min-width:18px;height:18px;padding:0 4px}
+.sr-lobby{max-width:460px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.sr-box{background:var(--surface);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 0 var(--line);align-items:stretch}
+.sr-box>svg{align-self:center}.sr-box h3{margin:0;font-size:16px}.sr-box p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.sr-box input{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:var(--bg);color:var(--fg)}
+#sr-code{letter-spacing:.2em;text-transform:uppercase}
+.fcard h4{display:flex;align-items:center}.sr-link{margin-left:auto;border:0;background:none;color:var(--study);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:2px 4px}
+@media(max-width:600px){.sr-top{padding:12px 14px;flex-wrap:wrap}.sr-code{order:3;width:100%;justify-content:space-between}.sr-main{padding:16px 14px}.sr-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+
 </style>
 </head>
 <body>
@@ -4255,7 +4304,7 @@ try{pset={...pset,...JSON.parse(localStorage.getItem(PSET_KEY)||"{}")}}catch(_){
 const savePset=()=>{try{localStorage.setItem(PSET_KEY,JSON.stringify(pset))}catch(_){}};
 let P=null; // live session
 try{P=JSON.parse(localStorage.getItem(POMO_KEY)||"null")}catch(_){P=null}
-const saveP=()=>{try{P?localStorage.setItem(POMO_KEY,JSON.stringify(P)):localStorage.removeItem(POMO_KEY)}catch(_){}};
+const saveP=()=>{try{P?localStorage.setItem(POMO_KEY,JSON.stringify(P)):localStorage.removeItem(POMO_KEY)}catch(_){}if(typeof srPushSoon==="function")srPushSoon()};
 const pomoLen=m=>m==="up"?null:m==="custom"?[pset.custom.f,pset.custom.b]:PMODES[m]||PMODES["25"];
 const TOM_ICON=`<svg class="mt" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="11.5" r="6.5" fill="#ef5d6e"/><path d="M10 5c-2 0-3-1-3-2.4 2 0 2.8 1 3 2.4zM10 5c2 0 3-1 3-2.4-2 0-2.8 1-3 2.4z" fill="#5cc98f"/></svg>`;
 const fmtMins=m=>{m=Math.round(m);if(m<60)return `${m} min`;const h=Math.floor(m/60),r=m%60;return r?`${h}h ${r}min`:`${h}h`};
@@ -4553,7 +4602,7 @@ function focusBar(k){
   if(P&&P.phase==="pick")return `<div class="pick">${SF.star}<div class="pt"><b>${P.ended?L("休息结束啦","Break's over"):L("挑下一件要专注的事","Pick what to focus on next")}</b><span>${P.ended?L("挑下一件，点右边的 ▶ 开始","Pick one and tap ▶ to start"):L("点右边的 ▶ 就开始新的番茄","Tap ▶ on a task to start a new tomato")}</span></div><button class="x" data-act="pickrest">${SF.nap}${P.ended?L("再歇会儿","Rest a bit more"):L("先歇会儿","Rest first")}</button></div>`;
   const live=P&&(P.phase==="focus"||P.phase==="break");
   const pl=live&&!P.deep;
-  return `<div class="fcard"><h4>${L("专注","Focus")}</h4><div class="fc2">
+  return `<div class="fcard"><h4>${L("专注","Focus")}${srOK()?`<button class="sr-link" data-act="sropen">${srCode?L("自习室 · 在里面 ›","Study room ›"):L("自习室 ›","Study room ›")}</button>`:""}</h4><div class="fc2">
     <button class="fct r${pl?" on":""}" data-act="${pl?"pomoopen":"focusstart"}" data-space="${k}">${FB_ICON}<span><b>${L("番茄","Tomato")}</b><small>${pl?(P.phase==="break"?L("休息中 ›","On break ›"):L(`专注中 · ${Math.ceil(remain()/6e4)} 分 ›`,`${Math.ceil(remain()/6e4)} min left ›`)):n||m>=1?L(`今天 ${n} 个 · ${fmtHM(m)}`,`${n} today · ${fmtHM(m)}`):L("专注一会儿","Focus for a while")}</small></span></button>
     <button class="fct b${deepLive()?" on":""}" data-act="deepopen" data-space="${k}"><span class="dpbars" aria-hidden="true"><i style="height:20px"></i><i style="height:20px"></i><i style="height:14px"></i></span><span><b>${L("专注半天","Deep half-day")}</b><small>${deepSub()}</small></span></button></div></div>`;
 }
@@ -7787,6 +7836,7 @@ document.addEventListener("click",async e=>{
   if(act.dataset.act==="focus"){startFocus(id);return}
   if(act.dataset.act==="focusstart"){const t=defaultTask(act.dataset.space);startFocus(t?t.id:null);return}
   if(act.dataset.act==="deepopen"){const fresh=!deepLive();openDeep(act.dataset.space);if(fresh&&act.dataset.from==="ov")deepPrefill();return}
+  if(act.dataset.act==="sropen"){openRoom();return}
   if(act.dataset.act==="pomoopen"){if(P&&P.deep){openDeep();return}if(P){P.open=true;saveP();renderPomo()}return}
   if(act.dataset.act==="pickrest"){P=null;saveP();stopFlash();document.title=BASE_TITLE();render();return}
   if(act.dataset.act==="subtoggle"){const t=tasks.find(x=>x.id===id);if(t)toggleSub(t,+act.dataset.i,act);return}
@@ -8337,7 +8387,7 @@ async function cloudRescue(store,localData,since,uid){let n=0;
   }catch(_){}
   if(n)cheer(L(`这台设备上之前没同步上去的 ${n} 条记录，已经存进你的账号了 ☁️`,`${n} records that never reached your account from this device are synced now ☁️`),"cheer");}
 async function onSignedIn(user){
-  cloudUser=user; cloudState="signedin"; setTimeout(()=>{idCheckDot();if(idOpen)openIdeas()},2500);
+  cloudUser=user; cloudState="signedin"; setTimeout(()=>{idCheckDot();if(idOpen)openIdeas()},2500);setTimeout(srAfterSignIn,1200);
   try{localStorage.setItem(CLOUD_KEY,user.uid)}catch(_){}
   const store=makeCloudDB(user.uid);
   let meta=null; try{meta=await store.meta.get()}catch(_){}
@@ -8449,9 +8499,9 @@ let idMsg=null,idMsgT=null;
 function idSay(t,bad){idMsg={t,bad:!!bad};clearTimeout(idMsgT);idMsgT=setTimeout(()=>{idMsg=null;if(idOpen)renderIdeas()},bad?12000:5000);if(idOpen)renderIdeas()}
 async function idPost(pub){
   const t=document.getElementById("idText"),text=(t?t.value:idDraft.text).trim();if(!text){t&&t.focus();return}
-  if(idBusy)return;idBusy=true;renderIdeas();
+  if(idBusy)return;idBusy=true;renderIdeas();let ref=null;
   try{const fs=await Promise.race([idFs(),new Promise((_,j)=>setTimeout(()=>j({code:"load-timeout"}),15000))]);const name=(userName||(cloudUser&&cloudUser.displayName)||"").slice(0,30);
-    const ref=fs.collection("ideas").doc(),doc={uid:idMe(),name:idDraft.anon?"":name,anon:!!idDraft.anon,text:text.slice(0,1000),public:!!pub,status:"",likes:{},commentCount:0,createdAt:Date.now()};
+    ref=fs.collection("ideas").doc();const doc={uid:idMe(),name:idDraft.anon?"":name,anon:!!idDraft.anon,text:text.slice(0,1000),public:!!pub,status:"",likes:{},commentCount:0,createdAt:Date.now()};
     const w=ref.set(doc);
     // show it straight away; the write finishes in the background
     if(!idMine.some(x=>x.id===ref.id))idMine=[{id:ref.id,...doc},...idMine];if(pub&&!idAll.some(x=>x.id===ref.id))idAll=[{id:ref.id,...doc},...idAll];
@@ -8459,7 +8509,7 @@ async function idPost(pub){
     const r=await Promise.race([w.then(()=>"ok"),new Promise(res=>setTimeout(()=>res("slow"),8000))]);
     if(r==="ok")idSay(pub?L("放进想法箱啦，大家都能看到～","Posted. Everyone can see it～"):L("放好啦，只有你自己能看到","Saved. Only you can see it"));
     else{idSay(L("网有点慢，想法先存在这台设备上，连上网会自动发出去","Slow connection: it's saved here and will send once you're online"));w.catch(e=>{idMine=idMine.filter(x=>x.id!==ref.id);idAll=idAll.filter(x=>x.id!==ref.id);idSay(L(`没放进去（${e&&e.code||"error"}），把这句告诉我`,`Couldn't post (${e&&e.code||"error"})`),true)})}}
-  catch(e){const c=e&&e.code||"";idSay(c==="permission-denied"?L("想法箱现在不让放（没有权限），把这句截图给我","The idea box refused it (no permission)"):c==="load-timeout"?L("连不上想法箱，检查一下网络再试","Can't reach the idea box. Check your connection"):L(`没放进去（${c||"error"}），再试一次`,`Couldn't post (${c||"error"}). Try again`),true);
+  catch(e){if(ref){idMine=idMine.filter(x=>x.id!==ref.id);idAll=idAll.filter(x=>x.id!==ref.id)}const c=e&&e.code||"";idSay(c==="permission-denied"?L("想法箱现在不让放（没有权限），把这句截图给我","The idea box refused it (no permission)"):c==="load-timeout"?L("连不上想法箱，检查一下网络再试","Can't reach the idea box. Check your connection"):L(`没放进去（${c||"error"}），再试一次`,`Couldn't post (${c||"error"}). Try again`),true);
     const el=document.getElementById("idText");if(el&&!el.value)el.value=text;idDraft.text=text}
   idBusy=false;renderIdeas()}
 document.addEventListener("input",e=>{if(e.target.id==="idText")idDraft.text=e.target.value});
@@ -8490,9 +8540,127 @@ document.addEventListener("click",async e=>{
     if(a==="cdel"){const bt=fs.batch();bt.delete(ref.collection("comments").doc(b.dataset.c));bt.update(ref,{commentCount:FV.increment(-1),lastCommentAt:Date.now()});await bt.commit();return}
     if(a==="st"){const x=idAll.find(y=>y.id===id);await ref.update({status:x&&x.status===b.dataset.v?"":b.dataset.v});return}
     if(a==="vis"){const x=idMine.find(y=>y.id===id)||idAll.find(y=>y.id===id);if(!x)return;await ref.update({public:!x.public,editedAt:Date.now()});return}
-    if(a==="del"){if(idSure!==id){idSure=id;renderIdeas();return}idSure=null;await ref.delete();return}
-  }catch(err){cheer(L("没成功，检查一下网络再试试","That didn't work. Check your connection"))}
+    if(a==="del"){if(idSure!==id){idSure=id;renderIdeas();return}idSure=null;const keepM=idMine,keepA=idAll;idMine=idMine.filter(x=>x.id!==id);idAll=idAll.filter(x=>x.id!==id);renderIdeas();
+      try{await ref.delete();idSay(L("删掉啦","Deleted"))}catch(err){if(err&&err.code==="permission-denied"&&!(await ref.get().catch(()=>null))?.exists){idSay(L("删掉啦","Deleted"));return}idMine=keepM;idAll=keepA;throw err}return}
+  }catch(err){idSay(err&&err.code==="permission-denied"?L("没有权限，规则还没加好","No permission: the rules aren't set up yet"):L("没成功，检查一下网络再试试","That didn't work. Check your connection"),true)}
 });
+/* ---------- 自习室 study room: friends focus together (status only, never what you're studying) ---------- */
+const SR_KEY="lifeos-room",SR_CHAT="lifeos-room-chat",SR_SEEN="lifeos-room-seen",SR_MAX=12;
+let srCode=null;try{srCode=localStorage.getItem(SR_KEY)||null}catch(_){}
+let srOpen=false,srRoom=null,srPeople=[],srChat=[],srUnsub=[],srMsg=null,srMsgT=null,srTick=null,srBusy=false,srLastKey="",srLastAt=0,srPushT=null,srJoinCode=null;
+let srChatOn=true;try{srChatOn=localStorage.getItem(SR_CHAT)!=="0"}catch(_){}
+let srSeen=0;try{srSeen=+localStorage.getItem(SR_SEEN)||0}catch(_){}
+const srOK=()=>IS_WEB&&!!FIREBASE_CONFIG;
+const SR_A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const srNewCode=()=>{const r=new Uint8Array(6);crypto.getRandomValues(r);return [...r].map(x=>SR_A[x%SR_A.length]).join("")};
+const srLink=c=>location.origin+location.pathname+"?room="+c;
+const srMe=()=>cloudUser&&cloudUser.uid||null;
+const srMyName=()=>String(userName||(cloudUser&&cloudUser.displayName)||(cloudUser&&cloudUser.email||"").split("@")[0]||L("同学","Friend")).slice(0,20);
+const srWide=()=>matchMedia("(min-width:760px)").matches;
+const srRef=c=>fb.fs.collection("rooms").doc(c||srCode);
+function srSay(t,bad){srMsg={t,bad:!!bad};clearTimeout(srMsgT);srMsgT=setTimeout(()=>{srMsg=null;if(srOpen)renderRoom()},bad?10000:4000);if(srOpen)renderRoom()}
+function srErr(e){const c=e&&e.code||"";return c==="permission-denied"?L("自习室还没开放权限：要先在 Firebase 里加规则","Study rooms aren't enabled yet: the Firebase rules need adding"):c==="unavailable"?L("网络不太好，等会儿再试","Connection's shaky, try again soon"):L(`没成功（${c||"error"}）`,`That didn't work (${c||"error"})`)}
+// what my card shows: focusing / on a break / just here
+function srMyState(){if(!P||P.phase==="pick")return {st:"idle"};
+  if(P.phase==="focus"){if(P.pausedAt)return {st:"idle"};const r=remain(),since=Date.now()-elapsed();return r==null?{st:"focus",since}:{st:"focus",since,until:Date.now()+r}}
+  if(P.phase==="break"){const r=remain();return {st:"break",until:Date.now()+Math.max(0,r||0)}}
+  return {st:"idle"}}
+const srTodayMins=()=>Math.round(minsOn(todayStr())+(P&&P.phase==="focus"&&!P.pausedAt?elapsed()/6e4:0));
+function srPush(force){if(!srCode||!srMe()||!fb||cloudState!=="signedin")return;const s=srMyState(),key=s.st+"|"+Math.round((s.until||s.since||0)/3e4);
+  if(!force&&key===srLastKey&&Date.now()-srLastAt<55e3)return;
+  const was=srLastKey.split("|")[0];srLastKey=key;srLastAt=Date.now();
+  const doc={name:srMyName(),fit:{...(wear||{})},st:s.st,until:s.until||null,since:s.since||null,today:srTodayMins(),day:todayStr(),at:Date.now()};
+  srRef().collection("people").doc(srMe()).set(doc).catch(()=>{});
+  if(s.st==="focus"&&was&&was!=="focus"&&s.until)srSys(L(`${doc.name} 开始专注 ${Math.round((s.until-s.since)/6e4)}′`,`${doc.name} started a ${Math.round((s.until-s.since)/6e4)}′ focus`))}
+function srPushSoon(){clearTimeout(srPushT);srPushT=setTimeout(()=>srPush(false),400)}
+setInterval(()=>{if(document.visibilityState==="visible")srPush(true)},60e3);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")srPush(true)});
+function srSys(text){if(!srCode||!srMe())return;srRef().collection("chat").add({sys:true,uid:srMe(),text:text.slice(0,120),at:Date.now()}).catch(()=>{})}
+async function srCreate(name){if(srBusy)return;srBusy=true;renderRoom();
+  try{let code=null;for(let i=0;i<5&&!code;i++){const c=srNewCode(),s=await srRef(c).get();if(!s.exists)code=c}
+    if(!code)throw {code:"busy"};
+    await srRef(code).set({name:(name||L("一起自习","Study together")).slice(0,24),owner:srMe(),members:[srMe()],createdAt:Date.now()});
+    srEnter(code);srSay(L("建好啦！把邀请链接发给朋友吧","Room ready! Send the invite link to your friends"))}
+  catch(e){srSay(srErr(e),true)}srBusy=false;renderRoom()}
+async function srJoin(code){code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length!==6){srSay(L("房间码是 6 位","Room codes have 6 characters"),true);return}
+  if(srBusy)return;srBusy=true;renderRoom();
+  try{const s=await srRef(code).get();if(!s.exists){srSay(L("没找到这个房间，检查一下房间码","No room with that code"),true);srBusy=false;renderRoom();return}
+    const d=s.data(),mem=d.members||[];
+    if(!mem.includes(srMe())){if(mem.length>=SR_MAX){srSay(L(`这个房间满了（最多 ${SR_MAX} 人）`,`That room is full (max ${SR_MAX})`),true);srBusy=false;renderRoom();return}
+      await srRef(code).update({members:firebase.firestore.FieldValue.arrayUnion(srMe())})}
+    const fresh=!mem.includes(srMe());srEnter(code);if(fresh)srSys(L(`${srMyName()} 进来了`,`${srMyName()} joined`))}
+  catch(e){srSay(srErr(e),true)}srBusy=false;renderRoom()}
+function srEnter(code){if(srCode&&srCode!==code)srStop();srCode=code;try{localStorage.setItem(SR_KEY,code)}catch(_){}srLastKey="";srPush(true);if(srOpen)srListen();render()}
+async function srLeave(){if(!srCode)return;const c=srCode;srStop();
+  try{await srRef(c).collection("people").doc(srMe()).delete();await srRef(c).update({members:firebase.firestore.FieldValue.arrayRemove(srMe())})}catch(_){}
+  srCode=null;srRoom=null;srPeople=[];srChat=[];try{localStorage.removeItem(SR_KEY)}catch(_){}renderRoom();render()}
+function srStop(){srUnsub.forEach(f=>{try{f()}catch(_){}});srUnsub=[]}
+function srListen(){srStop();if(!srCode||!fb||!srMe())return;const r=srRef();
+  srUnsub.push(r.onSnapshot(s=>{if(!s.exists||!(s.data().members||[]).includes(srMe())){srStop();srCode=null;srRoom=null;try{localStorage.removeItem(SR_KEY)}catch(_){}srSay(L("这个自习室已经不在了","That room is gone"),true);renderRoom();return}srRoom={id:s.id,...s.data()};renderRoom()},e=>srSay(srErr(e),true)));
+  srUnsub.push(r.collection("people").onSnapshot(s=>{srPeople=s.docs.map(d=>({id:d.id,...d.data()}));renderRoom()},()=>{}));
+  srUnsub.push(r.collection("chat").orderBy("at","desc").limit(80).onSnapshot(s=>{srChat=s.docs.map(d=>({id:d.id,...d.data()})).reverse();if(srChatVisible())srMarkSeen();renderRoom()},()=>{}))}
+const srChatVisible=()=>srOpen&&srChatOn;
+function srMarkSeen(){const last=srChat.length?srChat[srChat.length-1].at:0;if(last>srSeen){srSeen=last;try{localStorage.setItem(SR_SEEN,String(last))}catch(_){}}}
+const srUnread=()=>srChat.filter(m=>m.at>srSeen&&m.uid!==srMe()&&!m.sys).length;
+function srSend(text){text=String(text||"").trim();if(!text||!srCode)return;
+  srRef().collection("chat").add({uid:srMe(),name:srMyName(),fit:{...(wear||{})},text:text.slice(0,300),at:Date.now()}).catch(e=>srSay(srErr(e),true))}
+function openRoom(code){if(!srOK())return;srOpen=true;document.body.classList.add("mb-on");if(code&&code!==srCode)srJoinCode=code;srListen();renderRoom();
+  clearInterval(srTick);srTick=setInterval(()=>{if(srOpen)renderRoom()},20e3);
+  if(srJoinCode&&srMe()){const c=srJoinCode;srJoinCode=null;srJoin(c)}}
+function closeRoom(){srOpen=false;clearInterval(srTick);srStop();document.body.classList.remove("mb-on");const pg=document.getElementById("srPage");if(pg)pg.remove()}
+// came in through an invite link: join once signed in
+function srAfterSignIn(){if(srCode){srPush(true)}if(srJoinCode){openRoom()}}
+function srCard(x,me){const now=Date.now(),on=x.at>now-3*6e4,f=x.fit||{};
+  let cls="o",txt=L("不在","Away"),p=0;
+  if(on&&x.st==="focus"){cls="f";if(x.until){const left=Math.max(0,Math.ceil((x.until-now)/6e4));p=x.since?Math.min(100,Math.round((now-x.since)/(x.until-x.since)*100)):50;txt=left?L(`还剩 ${left}′`,`${left}′ left`):L("快结束啦","Almost done")}else{const m=Math.round((now-(x.since||now))/6e4);p=Math.min(100,m/60*100);txt=L(`专注中 · ${m}′`,`Focusing · ${m}′`)}}
+  else if(on&&x.st==="break"){cls="b";const left=Math.max(0,Math.ceil(((x.until||now)-now)/6e4));txt=left?L(`休息中 · ${left}′`,`On a break · ${left}′`):L("休息中","On a break")}
+  else if(on){cls="i";txt=L("在","Here")}
+  const btn=me?(P&&(P.phase==="focus"||P.phase==="break")?`<button class="sr-go" data-sr="pomo">${L("看番茄钟","Open timer")}</button>`:`<button class="sr-go" data-sr="focus">${L("开始专注","Start focusing")}</button>`):"";
+  return `<div class="sr-p${me?" sr-me":""}"><div class="sr-av ${cls}" style="--p:${p}">${dressSVG(null,64,f)}</div><span class="sr-nm">${me?L("我","Me"):esc(x.name||L("同学","Friend"))}</span><span class="sr-st ${cls}">${txt}</span>${btn}</div>`}
+function renderRoom(){if(!srOpen)return;let pg=document.getElementById("srPage");
+  if(!pg){pg=document.createElement("div");pg.id="srPage";pg.className="mbpage";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("自习室","Study room"));document.body.appendChild(pg)}
+  const keep={};pg.querySelectorAll("input").forEach(i=>{if(i.id)keep[i.id]=i.value});const foc=document.activeElement&&pg.contains(document.activeElement)?document.activeElement.id:null;
+  const msg=srMsg?`<p class="id-msg${srMsg.bad?" bad":""}" role="status">${esc(srMsg.t)}</p>`:"";
+  const top=(title,sub,right)=>`<div class="sr-top"><button class="sr-bk" data-sr="close" aria-label="${L("返回","Back")}">‹</button><h2>${title}${sub?`<small>${sub}</small>`:""}</h2>${right||""}</div>`;
+  let html;
+  if(!srMe()){html=`${top(L("自习室","Study room"))}<div class="sr-main"><div class="sr-lobby">${msg}<div class="sr-box">${dressSVG(null,72,wear)}<p>${L("自习室要先登录，这样朋友才能看到你。","Sign in first so your friends can see you.")}</p><button class="btn primary" data-sr="signin">${L("登录 / 注册","Sign in / up")}</button></div></div></div>`}
+  else if(!srCode){html=`${top(L("自习室","Study room"))}<div class="sr-main"><div class="sr-lobby">${msg}
+    <div class="sr-box"><h3>${L("新建一个自习室","Make a room")}</h3><p>${L("建好后把链接或房间码发给朋友。大家只看得到彼此在专注还是在休息，看不到在学什么。","Share the link or code. Friends only see whether you're focusing or resting, never what you're working on.")}</p><input id="sr-name" maxlength="24" placeholder="${L("房间名字，比如：期末冲刺","Room name, e.g. Finals sprint")}"><button class="btn primary" data-sr="create" ${srBusy?"disabled":""}>${L("建好","Create")}</button></div>
+    <div class="sr-box"><h3>${L("用房间码加入","Join with a code")}</h3><input id="sr-code" maxlength="6" autocapitalize="characters" placeholder="${L("6 位房间码","6-character code")}" value="${esc(srJoinCode||"")}"><button class="btn" data-sr="join" ${srBusy?"disabled":""}>${L("加入","Join")}</button></div></div></div>`}
+  else{const now=Date.now(),me=srMe(),ppl=[...srPeople],mine=ppl.find(x=>x.id===me)||{name:srMyName(),fit:wear,...srMyState(),at:now};
+    const others=ppl.filter(x=>x.id!==me).sort((a,b)=>(b.at>now-18e4)-(a.at>now-18e4)||(a.name||"").localeCompare(b.name||""));
+    const online=ppl.filter(x=>x.at>now-18e4).length||1,td=todayStr(),tot=ppl.reduce((a,x)=>a+(x.day===td?+x.today||0:0),0);
+    const unread=srUnread(),wide=srWide();
+    const chatHTML=`<aside class="sr-chat${wide?"":" sheet"}"><div class="sr-ch"><span>${L("聊天","Chat")}</span><button data-sr="chat0" aria-label="${L("收起","Hide")}">›</button></div>
+      <div class="sr-msgs" id="srMsgs">${srChat.map(m=>m.sys?`<span class="sr-sys">${esc(m.text)} · ${hhmm(m.at)}</span>`:`<div class="sr-m${m.uid===me?" me":""}">${dressSVG(null,26,m.fit||{})}<div>${m.uid===me?"":`<small>${esc(m.name||"")}</small>`}${esc(m.text)}</div></div>`).join("")||`<span class="sr-sys">${L("还没人说话，打个招呼吧","No messages yet. Say hi")}</span>`}</div>
+      <div class="sr-q">${[L("加油","You got this"),L("我先休息啦","Taking a break"),L("冲！","Let's go!")].map(t=>`<button data-sr="q" data-v="${esc(t)}">${t}</button>`).join("")}</div>
+      <div class="sr-in"><input id="sr-text" maxlength="300" placeholder="${L("说点什么…","Say something…")}" enterkeyhint="send"><button data-sr="send">${L("发送","Send")}</button></div></aside>`;
+    html=`${top(esc(srRoom&&srRoom.name||L("自习室","Study room")),L(`${ppl.length||1} 个人 · ${online} 个在线`,`${ppl.length||1} people · ${online} here`),`<div class="sr-code"><b>${srCode}</b><button data-sr="copy">${L("复制邀请链接","Copy invite link")}</button></div>`)}
+      <div class="sr-body"><div class="sr-main">${msg}<div class="sr-grid">${srCard({...mine,id:me},true)}${others.map(x=>srCard(x,false)).join("")}</div>
+        ${tot?`<p class="sr-sum">${L(`今天大家一起专注了 ${fmtHM(tot)}`,`${fmtHM(tot)} of focus together today`)}</p>`:""}<p class="sr-leave"><button data-sr="leave">${L("退出这个自习室","Leave this room")}</button></p></div>
+      ${srChatOn?chatHTML:""}</div>${srChatOn?"":`<button class="sr-tab" data-sr="chat1">${L("聊天","Chat")}${unread?`<i>${unread}</i>`:""}</button>`}`}
+  pg.innerHTML=`<div class="sr-wrap">${html}</div>`;
+  for(const k in keep){const el=pg.querySelector("#"+CSS.escape(k));if(el)el.value=keep[k]}
+  if(foc){const el=pg.querySelector("#"+CSS.escape(foc));if(el)el.focus()}
+  const ms=pg.querySelector("#srMsgs");if(ms)ms.scrollTop=ms.scrollHeight;
+  if(srChatVisible())srMarkSeen()}
+document.addEventListener("click",e=>{const b=e.target.closest("#srPage [data-sr]");if(!b)return;const a=b.dataset.sr,pg=document.getElementById("srPage");
+  if(a==="close"){closeRoom();return}
+  if(a==="signin"){openSignIn();return}
+  if(a==="create"){srCreate(pg.querySelector("#sr-name").value.trim());return}
+  if(a==="join"){srJoin(pg.querySelector("#sr-code").value);return}
+  if(a==="copy"){const t=L(`来我的自习室一起专注吧：${srLink(srCode)}（房间码 ${srCode}）`,`Come focus with me: ${srLink(srCode)} (code ${srCode})`);
+    Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>srSay(L("复制好啦，发给朋友吧","Copied! Send it to your friends"))).catch(()=>srSay(L(`房间码：${srCode}`,`Room code: ${srCode}`)));return}
+  if(a==="chat0"||a==="chat1"){srChatOn=a==="chat1";try{localStorage.setItem(SR_CHAT,srChatOn?"1":"0")}catch(_){}renderRoom();if(srChatOn)setTimeout(()=>document.getElementById("sr-text")?.focus(),50);return}
+  if(a==="q"){srSend(b.dataset.v);return}
+  if(a==="send"){const i=pg.querySelector("#sr-text"),v=i.value;i.value="";srSend(v);document.getElementById("sr-text")?.focus();return}
+  if(a==="focus"){startFocus(null);srPushSoon();setTimeout(renderRoom,300);return}
+  if(a==="pomo"){if(P){P.open=true;saveP();renderPomo()}return}
+  if(a==="leave"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认退出","Tap again to leave");return}srLeave();return}
+});
+document.addEventListener("keydown",e=>{if(e.target.id==="sr-text"&&e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();const v=e.target.value;e.target.value="";srSend(v)}
+  if(e.target.id==="sr-code"&&e.key==="Enter"&&!e.isComposing){e.preventDefault();srJoin(e.target.value)}});
+
 function openSignIn(){
   if(!fb)return;
   let mode="in", err="";
@@ -8572,6 +8740,8 @@ async function startCloud(){
   sample=null;
   {let sid=null;try{sid=new URLSearchParams(location.search).get("l")}catch(_){}
    if(sid&&(FIREBASE_CONFIG||window.__shareMock)&&/^[A-Za-z0-9]{8,40}$/.test(sid)){friendView(sid);return}}
+  {let rc=null;try{rc=new URLSearchParams(location.search).get("room")}catch(_){}
+   if(rc&&/^[A-Za-z0-9]{6}$/.test(rc)&&FIREBASE_CONFIG){srJoinCode=rc.toUpperCase();try{const u=new URL(location.href);u.searchParams.delete("room");history.replaceState(null,"",u.pathname+u.search+u.hash)}catch(_){}setTimeout(()=>{if(!srOpen)openRoom()},1500)}}
   localDB=makeLocalDB();
   if(localDB.firstRun){db=localDB;seed();db=null}
   let welcomed=false; try{welcomed=!!localStorage.getItem("lifeos-welcomed")}catch(_){}
