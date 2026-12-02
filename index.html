@@ -1899,6 +1899,7 @@ body.jz-on{overflow:hidden}
 .fcard h4{display:flex;align-items:center}.sr-link{margin-left:auto;border:0;background:none;color:var(--study-ink,var(--study));font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:2px 4px}
 @media(max-width:600px){.sr-top{padding:12px 14px;flex-wrap:wrap}.sr-code{order:3;width:100%;justify-content:space-between}.sr-main{padding:16px 14px}.sr-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
 
+.pen,.stpen,.dzmark{display:inline-block;transform:scaleX(-1);font-style:normal}i.pen{color:inherit!important;background:none!important;width:auto!important;height:auto!important;border:0!important;margin:0!important;padding:0!important;box-shadow:none!important;position:static!important;font-size:inherit!important;vertical-align:baseline!important;line-height:inherit!important}
 #dyPage{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;background:#f3eee6;color:#3b3530;z-index:50;display:flex;flex-direction:column;color-scheme:light}
 #dyPage button{font:inherit;color:inherit;cursor:pointer}
 .dy-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));flex-wrap:wrap}
@@ -2982,7 +2983,7 @@ NEWS_MORE.push(()=>({id:"1123b",steps:[
 NEWS_MORE.push(()=>({id:"1124",steps:[
     {sel:"#homeBtn",pad:4,t:L("新功能 · 我的家园","New · My home"),b:L("右上角的小房子是你的家园：买来的花园摆件都在这里，房子、篝火、花圃各有自己的位置，森林里最近种的树也会来。点「摆放」可以拖着换位置、调大小，小猫小狗会自己在草地上走。","The little house at the top right is your home. Garden pieces you buy live here, each with its own spots, and your newest forest trees join them. Tap Arrange to drag things around or resize them; cats and dogs wander on their own.")}]}));
 NEWS_MORE.push(()=>({id:"1124b",steps:[
-    {sel:"#coinBtn",pad:4,t:L("小商店上新","New in the shop"),b:L("主题套装里多了 12 顶星座头套；花园里多了 6 种蜡笔画的花，买来会种进家园的花圃。灵魂画手的东西分到了装扮、表情和花园里，带 ✎ 的就是。","Themed sets now include 12 star-sign hoods. The garden section has 6 crayon flowers that grow in your home's flower bed. Doodle items now sit in Wear, Faces and Garden, marked ✎.")}]}));
+    {sel:"#coinBtn",pad:4,t:L("小商店上新","New in the shop"),b:L("主题套装里多了 12 顶星座头套；花园里多了 6 种蜡笔画的花，买来会种进家园的花圃。灵魂画手的东西分到了装扮、表情和花园里，带 <i class=pen>✎</i> 的就是。","Themed sets now include 12 star-sign hoods. The garden section has 6 crayon flowers that grow in your home's flower bed. Doodle items now sit in Wear, Faces and Garden, marked ✎.")}]}));
 NEWS_MORE.push(()=>({id:"1124c",steps:tarotOn?[
     {sel:"#tarotBtn",pad:4,t:L("塔罗小本子变成占卜小屋","The tarot notebook is now a reading room"),b:L("上面可以在塔罗和雷诺曼之间切换。雷诺曼可以选三张、五张、九宫格或大桌 36 张，相邻两张写组合；牌义本里有 36 张牌和你自己的笔记，还能每天抽一张、每晚练一次「明天会怎样」。","Switch between tarot and Lenormand at the top. Lenormand readings take 3, 5, 9 or 36 cards with notes on each pair; the card book holds all 36 cards with your own notes, a daily card and a nightly practice.")}]:[]}));
 NEWS_MORE.push(()=>({id:"1124d",steps:[
@@ -3146,12 +3147,12 @@ function foodCard(){
       res=`<div class="say3">${SF.star}<span>${home?L(`那就吃 ${nb(x)}<b>${esc(x.name)}</b> 吧！`,`Let's have ${nb(x)}<b>${esc(x.name)}</b>!`):L(`那就去 ${nb(x)}<b>${esc(x.name)}</b> 吧！`,`Let's go to ${nb(x)}<b>${esc(x.name)}</b>!`)}</span></div>
         <div class="rbtn"><button class="pr" data-fd="eat" data-id="${x.id}">${L("就吃这个","Let's eat this")}</button><button data-fd="spin">${L("再转一次","Spin again")}</button></div>${extra}`}}
   const pool=foodPool(), offOf=x=>(x.wheelOff||[]).includes(s);
-  const chip=x=>foodManage?`<button class="fchip" data-fd="${home?"dishedit":"restedit"}" data-id="${x.id}">✎ ${esc(x.name)}</button>`
+  const chip=x=>foodManage?`<button class="fchip" data-fd="${home?"dishedit":"restedit"}" data-id="${x.id}"><i class="pen">✎</i> ${esc(x.name)}</button>`
     :`<button class="fchip pk${offOf(x)?"":" on"}" data-fd="wtoggle" data-id="${x.id}" aria-pressed="${!offOf(x)}">${offOf(x)?"":numbered&&numOf(x)?`<span class="wno">${numOf(x)}</span>`:"<b>✓</b>"}${esc(x.name)}</button>`;
   const addBtns=`<button class="fchip add" data-fd="${home?"dishnew":"restnew"}">＋ ${home?L("加一道","Add a dish"):L("加一家","Add a place")}</button>${home&&!meals.length?`<button class="fchip add" data-fd="seeddish">${L("先用几道家常菜","Start with a few classics")}</button>`:""}${!home&&wishes.some(w=>w.kind==="go"&&!w.done&&!rests.some(r=>norm(r.name)===norm(w.title)))?`<button class="fchip add" data-fd="restwish">${L("从愿望「想去」导入","Import from wishlist")}</button>`:""}`;
   const groups=home?`<div class="dish">${pool.map(chip).join("")}${addBtns}</div>`
     :(()=>{const fav=pool.filter(x=>!isWant(x)),want=pool.filter(isWant);return `${fav.length?`<div class="pkg"><small>${L("常去的","Regulars")}</small><div class="dish">${fav.map(chip).join("")}</div></div>`:""}<div class="pkg">${want.length?`<small>${L("想去还没去","Want to try")}</small>`:""}<div class="dish">${want.map(chip).join("")}${addBtns}</div></div>`})();
-  const picker=`<div class="pickw"><div class="pkh"><b>${home?L("转盘上放哪几道？","Which dishes go on the wheel?"):L("转盘上放哪几家？","Which places go on the wheel?")}</b><span>${pool.length?L(`已选 ${list.length} ${home?"道":"家"}`,`${list.length} selected`):""}</span>${pool.length?`<button class="pked" data-fd="manage">${foodManage?L("完成","Done"):"✎ "+L("管理","Edit")}</button>`:""}</div>${groups}</div>`;
+  const picker=`<div class="pickw"><div class="pkh"><b>${home?L("转盘上放哪几道？","Which dishes go on the wheel?"):L("转盘上放哪几家？","Which places go on the wheel?")}</b><span>${pool.length?L(`已选 ${list.length} ${home?"道":"家"}`,`${list.length} selected`):""}</span>${pool.length?`<button class="pked" data-fd="manage">${foodManage?L("完成","Done"):'<i class="pen">✎</i> '+L("管理","Edit")}</button>`:""}</div>${groups}</div>`;
   const emptyMsg=!pool.length?(home?L(`还没有${SLOTS().find(x=>x[0]===s)[1]}的菜。加几道常做的，以后就交给转盘。`,`No ${SLOTS().find(x=>x[0]===s)[1].toLowerCase()} dishes yet. Add a few you often make.`):L("还没有店。把常去的、想去的店加进来。","No places yet. Add your regulars and places you want to try.")):!items.length?L("点下面的名字，放几个到转盘上。","Tap names below to put a few on the wheel."):"";
   return `<div class="food card">
     <div class="fhd"><span class="fic">${FI.WHEEL}</span><h3>${L("整点什么吃","What to eat")}</h3><div class="meals">${SLOTS().map(([k,n])=>`<button class="${s===k?"on":""}" data-fd="slot" data-v="${k}">${n}</button>`).join("")}</div></div>
@@ -4392,7 +4393,7 @@ function dyLayout(meas){const out=[];dyPages().forEach(p=>{if(p.k==="day")out.pu
 function dyCoverHTML(c,edit){const pat=c.photo?"":c.pat;
   return `<div class="dy-cv${edit?" ed":""} p-${pat}" style="--cv:${c.color}${c.photo?`;background-image:url(${c.photo})`:""}" id="dyCv"><div class="dy-band"></div>
     ${(c.stickers||[]).map((s,i)=>{const t=forest.find(x=>x.id===s.id);return t?`<div class="dy-st${dySel===i?" sel":""}" data-sti="${i}" style="left:${s.x}%;top:${s.y}%;--r:${s.r||0}deg;--s:${s.s||1}">${dyTreeSVG(t)}</div>`:""}).join("")}
-    <div class="dy-lbl"><small>${dyYear||todayStr().slice(0,4)}</small><b>${esc(c.title)}</b>${c.sub?`<small>${esc(c.sub)}</small>`:""}</div></div>`}
+    <div class="dy-lbl"><small>${dyYear||todayStr().slice(0,4)}</small><b>${esc(c.title)}</b></div></div>`}
 function renderDiary(){if(!dyOpen)return;let pg=document.getElementById("dyPage");
   if(!pg){pg=document.createElement("div");pg.id="dyPage";pg.className="mbpage dy";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("日记本","Diary"));document.body.appendChild(pg);
     pg.addEventListener("pointerdown",dyDown);}
@@ -4404,7 +4405,6 @@ function renderDiary(){if(!dyOpen)return;let pg=document.getElementById("dyPage"
   if(dyView==="cover"){const ts=dyTrees(),st=dySel!=null&&c.stickers[dySel];
     stage=`<div class="dy-stage dy-cvw"><div class="dy-cvbox">${dyCoverHTML(c,true)}${st?`<div class="dy-stt" role="toolbar"><button data-dy="rot" data-v="-12" aria-label="${L("往左转","Rotate left")}">↺</button><button data-dy="rot" data-v="12" aria-label="${L("往右转","Rotate right")}">↻</button><button data-dy="sz" data-v="-0.15" aria-label="${L("小一点","Smaller")}">−</button><button data-dy="sz" data-v="0.15" aria-label="${L("大一点","Bigger")}">＋</button><button data-dy="strm" aria-label="${L("撕掉","Remove")}">✕</button></div>`:`<p class="dy-hint">${ts.length?L("点右边的树贴上去，拖着它换位置","Tap a tree to stick it on, then drag it around"):""}</p>`}</div>
       <div class="dy-diy"><label><span>${L("书名","Title")}</span><input id="dyTitle" maxlength="20" value="${esc(c.title)}"></label>
-        <label><span>${L("小字 · 可以不写","Subtitle · optional")}</span><input id="dySub" maxlength="24" value="${esc(c.sub||"")}" placeholder="${L("比如：伦敦 · 第一年","e.g. London · year one")}"></label>
         <div><span class="dy-k">${L("颜色","Colour")}</span><div class="dy-sw">${DY_COLORS.map(x=>`<button class="${c.color===x&&!c.photo?"on":""}" style="background:${x}" data-dy="color" data-v="${x}" aria-label="${x}"></button>`).join("")}</div></div>
         <div><span class="dy-k">${L("花纹","Pattern")}</span><div class="dy-pt">${DY_PATS.map(x=>`<button class="p-${x}${c.pat===x&&!c.photo?" on":""}" style="--cv:${c.color}" data-dy="pat" data-v="${x}" aria-label="${x}"></button>`).join("")}</div></div>
         <div><span class="dy-k">${L("贴纸 · 你种成的树","Stickers · trees you grew")}</span>${ts.length?`<div class="dy-sk">${ts.map(t=>`<button data-dy="stick" data-id="${t.id}">${dyTreeSVG(t)}<small>${esc(treeName(t))}<br>${md2(dayOf(t.grownAt))}</small></button>`).join("")}</div>`:`<p class="dy-hint">${L("种成第一棵树后，它就会变成贴纸出现在这里","Once your first tree grows, it shows up here as a sticker")}</p>`}</div>
@@ -5984,7 +5984,7 @@ function calendarCard(sel){
     const lbl=L(`${m}月${dd}日`,`${dd} ${MON[m-1]}`)+(c?" · "+keys.filter(k=>c[k]).map(k=>`${name[k]} ${c[k]}`).join(", "):"")+(hasJ(J)?" · "+L("有感想","has a reflection"):"")+(msOn(d).length?" · "+L("值得记住：","Moment: ")+msOn(d).map(x=>x.title).join(", "):"");
     const msN=msOn(d).length, bd=bdOnDay(d)[0];
     cells+=`<button class="cal-day${d===sel?" sel":""}${d===t?" today":""}${moonAt(d)?" moon":""}${msN?" ms":""}${bd?" bd":""}" data-act="jday" data-v="${d}" ${future?"disabled":""} aria-label="${lbl}${bd?" · "+esc(bdTitle(bd)):""}" aria-pressed="${d===sel}"${bd?` style="--bdc:${bdCol(bd)}"`:""}>
-      ${msN?`<span class="cal-ms">${milestoneFace()}</span>`:""}<span class="cal-top"><b>${dd}</b>${mood?`<span class="cal-mood">${mood}</span>`:hasJ(J)?`<span class="cal-note">✎</span>`:""}</span>
+      ${msN?`<span class="cal-ms">${milestoneFace()}</span>`:""}<span class="cal-top"><b>${dd}</b>${mood?`<span class="cal-mood">${mood}</span>`:hasJ(J)?`<span class="cal-note"><i class="pen">✎</i></span>`:""}</span>
       ${bd?`<span class="cal-bd">${bdIcon(bd)}</span>`:`<span class="pills">${pills}</span>`}</button>`;
   }
   const wd=L(["一","二","三","四","五","六","日"],["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]);
@@ -5992,7 +5992,7 @@ function calendarCard(sel){
     ${recapButtons()}
     <div class="cal-head"><button data-act="calprev" aria-label="${L("上个月","Previous month")}">‹</button><h3>${L(`${y}年${m}月`,`${MONFULL[m-1]} ${y}`)}</h3><button data-act="calnext" aria-label="${L("下个月","Next month")}">›</button></div>
     <div class="cal-grid">${wd.map(w=>`<span class="cal-wd">${w}</span>`).join("")}${cells}</div>
-    <div class="cal-legend">${keys.map(k=>`<span><i style="background:var(--${k})"></i>${name[k]}</span>`).join("")}${moonList().some(r=>r.s.slice(0,7)<=cm&&moonEnd(r).slice(0,7)>=cm)?`<span><i class="lgmoon"></i>${L("小月亮","Little moon")}</span>`:""}<span>✎ ${L("写了感想","Reflection")}</span><span>${milestoneFace()}${L("值得记住","Moment")}</span>${["birthday","anniv"].filter(k=>yearlyDays.some(x=>x.type===k)).map(k=>`<span class="lgi">${BD_IC[k]}${k==="birthday"?L("生日","Birthday"):L("纪念日","Anniversary")}</span>`).join("")}<span>${L("点一天看详情","Tap a day for details")}</span></div>
+    <div class="cal-legend">${keys.map(k=>`<span><i style="background:var(--${k})"></i>${name[k]}</span>`).join("")}${moonList().some(r=>r.s.slice(0,7)<=cm&&moonEnd(r).slice(0,7)>=cm)?`<span><i class="lgmoon"></i>${L("小月亮","Little moon")}</span>`:""}<span><i class="pen">✎</i> ${L("写了感想","Reflection")}</span><span>${milestoneFace()}${L("值得记住","Moment")}</span>${["birthday","anniv"].filter(k=>yearlyDays.some(x=>x.type===k)).map(k=>`<span class="lgi">${BD_IC[k]}${k==="birthday"?L("生日","Birthday"):L("纪念日","Anniversary")}</span>`).join("")}<span>${L("点一天看详情","Tap a day for details")}</span></div>
     ${bdSection()}
     ${milestoneWall()}
   </div>`;
@@ -6215,7 +6215,7 @@ function renderShop(){
   const pet=s=>s.replaceAll("{pet}",petName());
   let body="";
   if(shTab==="acc"){const all=[...keys("acc"),...keys("dood").filter(k=>!["expr","garden"].includes(SHOPI[k].slot))];const G=[[["hat"],L("头上","On the head")],[["face"],L("脸上","On the face")],[["neck"],L("脖子","Neck")],[["body","outfit"],L("身上","Body")]];
-    body=`<p class="cap">${pet(L("点一件就给{pet}穿上看看，可以叠着穿：帽子、眼镜、衣服、领口、耳机各一件，同一个位置会替换。带 ✎ 的是蜡笔画的。","Tap to try things on. Mix and match: one hat, glasses, top, collar and headphones at a time. ✎ marks the crayon-drawn ones."))}</p>${G.map(([sl,n])=>{const a=all.filter(k=>sl.includes(SHOPI[k].slot));return a.length?`<h4>${n}</h4>${grid(a)}`:""}).join("")}${(()=>{const rest=all.filter(k=>!G.some(([sl])=>sl.includes(SHOPI[k].slot)));return rest.length?`<h4>${L("其他","Other")}</h4>${grid(rest)}`:""})()}`}
+    body=`<p class="cap">${pet(L("点一件就给{pet}穿上看看，可以叠着穿：帽子、眼镜、衣服、领口、耳机各一件，同一个位置会替换。带 <i class=pen>✎</i> 的是蜡笔画的。","Tap to try things on. Mix and match: one hat, glasses, top, collar and headphones at a time. <i class=pen>✎</i> marks the crayon-drawn ones."))}</p>${G.map(([sl,n])=>{const a=all.filter(k=>sl.includes(SHOPI[k].slot));return a.length?`<h4>${n}</h4>${grid(a)}`:""}).join("")}${(()=>{const rest=all.filter(k=>!G.some(([sl])=>sl.includes(SHOPI[k].slot)));return rest.length?`<h4>${L("其他","Other")}</h4>${grid(rest)}`:""})()}`}
   else if(shTab==="expr")body=`<p class="cap">${pet(L("换上以后，{pet}平时就是这个表情；专注、休息的时候还是会闭眼、打盹。","{pet} wears this face most of the time; it still closes its eyes to focus and rest."))}</p>${grid([...keys("expr"),...keys("dood").filter(k=>SHOPI[k].slot==="expr")])}`;
   else if(shTab==="prop")body=`<p class="cap">${pet(L("花园摆件放在首页花园里{pet}的旁边，最多摆 3 个；书桌摆件放在自习室你的书桌上（自习室做好后就能看到），最多 2 个。","Garden pieces sit next to {pet} on your home page (up to 3). Desk pieces go on your study-room desk once it opens (up to 2)."))}</p>${seedCard(st)}<h4>${L("花园","Garden")}</h4>${grid([...keys("prop").filter(k=>SHOPI[k].slot==="garden"),...keys("dood").filter(k=>SHOPI[k].slot==="garden"&&!SHOPI[k].fl)])}<h4>${L("花圃里的花","Flowers for the bed")}</h4>${grid(keys("dood").filter(k=>SHOPI[k].fl))}<h4>${L("书桌","Desk")}</h4>${grid(keys("prop").filter(k=>SHOPI[k].slot==="desk"))}`;
   else if(shTab==="lim"){const xm=keys("lim").filter(k=>SHOPI[k].win==="x:12-20:12-26");
@@ -6972,7 +6972,7 @@ function openTree(id){
   const d=new Date(t.grownAt||Date.now());
   const bg=document.createElement("div");bg.className="sheet-bg";
   bg.innerHTML=`<div class="sheet ft-sheet" role="dialog" aria-label="${esc(treeName(t))}"><div class="ft-hero">${spSVG(k,t.theme,"cheer",1)}</div>
-    <label class="ft-name"><input id="ftName" maxlength="20" value="${esc(treeName(t))}" aria-label="${L("树的名字","Tree name")}"><span aria-hidden="true">✎</span></label>
+    <label class="ft-name"><input id="ftName" maxlength="20" value="${esc(treeName(t))}" aria-label="${L("树的名字","Tree name")}"><span class="pen" aria-hidden="true">✎</span></label>
     <div class="ft-meta"><span class="ft-sp${kd?" r"+kd:""}">${spName(k)}${kd===1?" · "+L("稀有","Rare"):kd===2?" · "+L("隐藏款","Hidden"):""}</span><span>${L(`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日种下`,`Planted ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`)} · ${L(`喝了 ${t.drops||MAXW} 滴水`,`${t.drops||MAXW} drops`)}</span></div>
     <div class="sheet-actions"><button class="btn primary" data-p="close">${L("好","Done")}</button></div></div>`;
   document.body.appendChild(bg);
@@ -7270,7 +7270,7 @@ function renderPreview(){
   box.innerHTML=(tdAll.length?`<div class="pv-today"><button class="chip hz${allOn?" on":""}" data-pv="todayall" aria-pressed="${!!allOn}">${allOn?"✓ ":""}${L("没写日期的都是今天要做的","Undated ones are for today")}</button></div>`:"")+pending.map((p,i)=>`<div class="pv">
     <input type="checkbox" id="pv-c-${i}" data-pv="keep" data-i="${i}" ${p.keep?"checked":""} aria-label="${L("保留这条","Keep this")}">
     <div class="pv-body">
-      <div class="pv-top"><input class="pv-title" id="pv-t-${i}" data-pv="title" data-i="${i}" value="${esc(p.title)}" aria-label="${L("任务标题","Task title")}">${p.space!=="shop"?`<button class="pv-ed" data-pv="edit" data-i="${i}">✎ ${L("详细","Details")}</button>`:""}</div>
+      <div class="pv-top"><input class="pv-title" id="pv-t-${i}" data-pv="title" data-i="${i}" value="${esc(p.title)}" aria-label="${L("任务标题","Task title")}">${p.space!=="shop"?`<button class="pv-ed" data-pv="edit" data-i="${i}"><i class="pen">✎</i> ${L("详细","Details")}</button>`:""}</div>
       <div class="chips">
         ${["life","study","work","shop"].filter(on).map(s=>`<button class="chip ${s==="shop"?"life":s}${p.space===s?" on":""}" data-pv="space" data-v="${s}" data-i="${i}">${s==="shop"?"🛒 "+SPACE.shop:SPACE[s]}</button>`).join("")}
         ${p.space==="shop"?"":`<span class="gap"></span>`+HZ.map(h=>`<button class="chip hz${p.horizon===h.k?" on":""}" data-pv="hz" data-v="${h.k}" data-i="${i}">${h.name}</button>`).join("")}
