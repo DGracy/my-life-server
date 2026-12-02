@@ -1946,7 +1946,7 @@ body.jz-on{overflow:hidden}
 .dy-pg h5{margin:10px 0 4px;font-size:12px;color:var(--pm);font-weight:500;letter-spacing:.15em}
 .dy-txt{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:15.5px;line-height:1.9;margin:0 0 6px;overflow-wrap:anywhere}
 .dy-gr{margin:0;padding-left:22px;font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:15px;line-height:1.9;overflow-wrap:anywhere}
-.dy-mm{display:flex;flex-wrap:wrap;gap:8px}.dy-mm span{display:inline-flex;gap:6px;align-items:center;background:#fff3d6;border-radius:8px;padding:2px 10px;font-size:14px;line-height:28px;transform:rotate(-1deg)}.dy-mm span:nth-child(2n){transform:rotate(1.2deg)}.dy-mm b{color:#e6a817;font-weight:400}
+.dy-mm{display:flex;flex-wrap:wrap;gap:8px}.dy-mm span{display:inline-flex;gap:6px;align-items:center;background:#fff3d6;border-radius:8px;padding:2px 10px;font-size:14px;line-height:28px;transform:rotate(-1deg)}.dy-mm span:nth-child(2n){transform:rotate(1.2deg)}.dy-mm b{color:#8a5a00;font-weight:400}
 .dy-grown{display:flex;gap:12px;align-items:center;margin-top:14px;background:#eef5ec;border-radius:14px;padding:8px 14px 8px 8px;width:fit-content;max-width:100%;box-sizing:border-box}.dy-grown .gt{width:52px;height:52px;flex:none}.dy-grown .gt svg{width:100%;height:100%}.dy-grown b{display:block;font-size:14px}.dy-grown small{font-size:12px;color:var(--pm)}
 .dy-corner{position:absolute;right:26px;bottom:22px;width:78px;height:78px;transform:rotate(-8deg);opacity:.95}.dy-corner svg{width:100%;height:100%}
 .dy-no{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:11px;color:var(--pm)}
@@ -1965,9 +1965,19 @@ body.jz-on{overflow:hidden}
 .dy-pnav{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:520px;font-size:13px;color:var(--pm)}.dy-pnav button{border:0;background:#fffaf2;border-radius:999px;padding:8px 14px;box-shadow:0 2px 0 #e3d9c9}.dy-pnav button:disabled{opacity:.4}
 .dy-empty{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:380px;text-align:center}.dy-empty p{margin:0;color:var(--pm);font-size:14px;line-height:1.6}
 @media(max-width:1180px){.dy-nav{display:none}}
-@media(max-width:819px){.dy-bk.one{min-height:0}.dy-pg{padding:24px 22px 46px}.dy-nav{display:none}.dy-tabs{width:100%;order:3;justify-content:center}.dy-cv{width:min(300px,80vw)}}
+@media(max-width:819px){.dy-bk.one{min-height:0}.dy-bk.one .dy-pg{min-height:min(560px,62vh)}.dy-pg{padding:24px 22px 46px}.dy-nav{display:none}.dy-tabs{width:100%;order:3;justify-content:center}.dy-cv{width:min(300px,80vw)}}
 .rc-btns .rc-dy{flex:0 0 40px;width:40px;padding:0;display:inline-grid;place-items:center}
 .dy-jl{border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;padding:4px 6px}
+
+.dy-bk{perspective:1800px}.dy-pg{cursor:pointer;backface-visibility:hidden}
+.dy-bk.turn-n .dy-pg:last-child{animation:dyTurnN .55s cubic-bezier(.3,.7,.3,1);transform-origin:left center}
+.dy-bk.turn-p .dy-pg:first-child{animation:dyTurnP .55s cubic-bezier(.3,.7,.3,1);transform-origin:right center}
+.dy-bk.one.turn-n .dy-pg{animation:dyTurnN .5s cubic-bezier(.3,.7,.3,1);transform-origin:left center}
+.dy-bk.one.turn-p .dy-pg{animation:dyTurnP .5s cubic-bezier(.3,.7,.3,1);transform-origin:right center}
+@keyframes dyTurnN{from{transform:rotateY(-70deg);opacity:.2;box-shadow:-30px 0 40px rgba(80,60,40,.25)}to{transform:none;opacity:1;box-shadow:none}}
+@keyframes dyTurnP{from{transform:rotateY(70deg);opacity:.2;box-shadow:30px 0 40px rgba(80,60,40,.25)}to{transform:none;opacity:1;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.dy-bk .dy-pg{animation:none!important}}
+.dy-pnav{margin:0 auto}
 
 </style>
 </head>
@@ -4290,7 +4300,7 @@ function dyDayHTML(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,dd]
     ${mood?`<div class="dy-meta"><span>${L("心情","Mood")} · ${esc(mood)}</span></div>`:""}
     ${(J.note||"").trim()?`<h5>${L("今日感想","Reflection")}</h5><p class="dy-txt">${esc(J.note.trim()).replace(/\n/g,"<br>")}</p>`:""}
     ${grat.length?`<h5>${L("感恩的小事","Small thanks")}</h5><ol class="dy-gr">${grat.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
-    ${ms.length?`<h5>${L("值得记住","Worth remembering")}</h5><div class="dy-mm">${ms.map(x=>`<span>${x.stars?`<b>${"★".repeat(x.stars)}</b>`:""}${esc(x.title)}</span>`).join("")}</div>`:""}
+    ${ms.length?`<h5>${L("值得记住","Worth remembering")}</h5><div class="dy-mm">${ms.map(x=>`<span>${x.stars?`<b aria-label="${x.stars} 星">${"★".repeat(x.stars)}</b>`:""}${esc(x.title)}</span>`).join("")}</div>`:""}
     ${grown.map(t=>`<div class="dy-grown"><span class="gt">${dyTreeSVG(t)}</span><div><b>${L(`这天种成了一棵${esc(treeName(t))}`,`Grew a ${esc(treeName(t))} today`)}</b><small>${L(`第 ${all.indexOf(t)+1} 棵 · 浇了 ${t.drops||MAXW} 滴水`,`Tree no. ${all.indexOf(t)+1} · ${t.drops||MAXW} drops`)}</small></div></div>`).join("")}
     ${corner&&!grown.length?`<div class="dy-corner" aria-hidden="true">${dyTreeSVG(corner)}</div>`:""}
     <span class="dy-no">— ${pad(m)}.${pad(dd)} —</span>`}
@@ -4329,13 +4339,15 @@ function renderDiary(){if(!dyOpen)return;let pg=document.getElementById("dyPage"
         ${c.photo?`<button class="dy-up" data-dy="cvphdel">${L("去掉封面照片","Remove cover photo")}</button>`:`<button class="dy-up" data-dy="cvph">＋ ${L("用一张自己的照片当封面","Use your own photo as the cover")}</button>`}
         <button class="dy-go" data-dy="tab" data-v="book">${L("好了，打开看看","Done, open it")}</button></div></div>`}
   else if(!pages.length){stage=`<div class="dy-stage"><div class="dy-empty">${dyCoverHTML(c,false)}<p>${dyOnlyMs?L("还没有记下值得记住的事。在今日小记里写一件吧。","No moments yet. Add one in today's notes."):L("日记本还是空的。写一段今日感想、记一件值得记住的事，或者种成一棵树，这里就会有第一页。","The diary is empty. Write a reflection, note a moment or grow a tree and the first page appears.")}</p><button class="dy-go" data-dy="close">${L("去写今天的","Write today's")}</button></div></div>`}
-  else{const months=[...new Set(pages.map(dyPageMonth))],curM=dyPageMonth(pages[dyPage]),yNow=todayStr().slice(0,4);
-    stage=`<div class="dy-stage dy-read"><div class="dy-mon">${months.map(m=>`<button class="${m===curM?"on":""}" data-dy="mon" data-v="${m}">${m.slice(0,4)!==yNow?m.slice(0,4)+" · ":""}${L(+m.slice(5)+"月",MON[+m.slice(5)-1])}</button>`).join("")}</div>
+  else{
+    stage=`<div class="dy-stage dy-read">
       <div class="dy-bk${wide?"":" one"}"><button class="dy-nav l" data-dy="prev" ${dyPage<=0?"disabled":""} aria-label="${L("上一页","Previous")}">‹</button><button class="dy-nav r" data-dy="next" ${dyPage+step>=pages.length?"disabled":""} aria-label="${L("下一页","Next")}">›</button>
         <div class="dy-pg pp-${c.paper}">${dyPageHTML(pages[dyPage])}</div>${wide?`<div class="dy-pg pp-${c.paper}">${dyPageHTML(pages[dyPage+1])}</div>`:""}</div>
-      ${wide?"":`<div class="dy-pnav"><button data-dy="prev" ${dyPage<=0?"disabled":""}>‹ ${L("上一页","Previous")}</button><span>${dyPage+1} / ${pages.length}</span><button data-dy="next" ${dyPage+1>=pages.length?"disabled":""}>${L("下一页","Next")} ›</button></div>`}</div>`}
+      <div class="dy-pnav"><button data-dy="prev" ${dyPage<=0?"disabled":""}>‹ ${L("上一页","Previous")}</button><span>${wide&&pages[dyPage+1]?`${dyPage+1}–${dyPage+2}`:dyPage+1} / ${pages.length}</span><button data-dy="next" ${dyPage+step>=pages.length?"disabled":""}>${L("下一页","Next")} ›</button></div></div>`}
   pg.innerHTML=`<div class="dy-top"><button class="dy-bk2" data-dy="close" aria-label="${L("返回","Back")}">‹</button><h2>${L("日记本","Diary")}</h2>${tabs}</div>${stage}<input type="file" accept="image/*" id="dyFile" hidden>`;
   for(const k in keep){const el=pg.querySelector("#"+k);if(el)el.value=keep[k]}}
+function dyTurn(dir){const pages=dyPages(),step=matchMedia("(min-width:820px)").matches?2:1,n=dyPage+dir*step;if(n<0||n>=pages.length)return;dyPage=n;renderDiary();
+  const bk=document.querySelector("#dyPage .dy-bk");if(bk){bk.classList.remove("turn-n","turn-p");void bk.offsetWidth;bk.classList.add(dir>0?"turn-n":"turn-p")}}
 function openDiary(d){dyOpen=true;dySel=null;document.body.classList.add("mb-on");const pages=dyPages();dyView=pages.length||forest.length?"book":"cover";
   if(!pages.length&&!diary.cover)dyView="cover";
   const i=d?pages.findIndex(p=>p.k!=="forest"&&p.d===d):-1;dyPage=i>=0?i:Math.max(0,pages.length-1);renderDiary()}
@@ -4345,12 +4357,16 @@ function dySaveCover(patch){const c={...dyCover(),...patch};diary.cover=c;const 
 function dyShrink(file,max){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL("image/jpeg",.72))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
 let dyPick=null;
 function dyAskPhoto(cb){const f=document.getElementById("dyFile");if(!f)return;dyPick=cb;f.value="";f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;try{const url=await dyShrink(file,760);dyPick&&dyPick(url)}catch(_){cheer(L("这张照片打不开，换一张试试","Couldn't open that photo, try another"))}};f.click()}
-document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy]");if(!b){if(e.target.closest("#dyPage .dy-cv")&&!e.target.closest(".dy-st")&&dySel!=null){dySel=null;renderDiary()}return}
+document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy]");
+  if(!b&&dyView==="book"){const pg=e.target.closest("#dyPage .dy-pg");if(pg&&!e.target.closest("button,a,input")){const all=[...document.querySelectorAll("#dyPage .dy-pg")];const r=pg.getBoundingClientRect();
+      const fwd=all.length>1?all.indexOf(pg)===1:(e.clientX>r.left+r.width/2);dyTurn(fwd?1:-1);return}}
+  if(!b){if(e.target.closest("#dyPage .dy-cv")&&!e.target.closest(".dy-st")&&dySel!=null){dySel=null;renderDiary()}return}
   const a=b.dataset.dy,pages=dyPages(),step=matchMedia("(min-width:820px)").matches?2:1;
   if(a==="close"){closeDiary();if(b.closest(".dy-empty")){tab="journal";jDate=todayStr();render()}return}
-  if(a==="tab"){const v=b.dataset.v;if(v==="cover"){dyView="cover"}else{const was=dyOnlyMs;dyView="book";dyOnlyMs=v==="ms";if(was!==dyOnlyMs)dyPage=0;const t=document.getElementById("dyTitle"),s2=document.getElementById("dySub");if(t&&(t.value.trim()!==dyCover().title||(s2&&s2.value.trim()!==(dyCover().sub||"")))){dySaveCover({title:t.value.trim()||dyCover().title,sub:s2?s2.value.trim():""});return}}dySel=null;renderDiary();return}
-  if(a==="prev"){dyPage=Math.max(0,dyPage-step);renderDiary();return}
-  if(a==="next"){dyPage=Math.min(pages.length-1,dyPage+step);renderDiary();return}
+  if(a==="tab"){const v=b.dataset.v;if(v==="cover"){dyView="cover"}else{const was=dyOnlyMs,cur=pages[dyPage],curD=cur&&(cur.d||cur.m);dyView="book";dyOnlyMs=v==="ms";
+      if(was!==dyOnlyMs){const np=dyPages();let i=curD?np.findIndex(p=>(p.d||p.m+"-99")>=curD):-1;if(i<0)i=np.length-1;dyPage=Math.max(0,i)}const t=document.getElementById("dyTitle"),s2=document.getElementById("dySub");if(t&&(t.value.trim()!==dyCover().title||(s2&&s2.value.trim()!==(dyCover().sub||"")))){dySaveCover({title:t.value.trim()||dyCover().title,sub:s2?s2.value.trim():""});return}}dySel=null;renderDiary();return}
+  if(a==="prev"){dyTurn(-1);return}
+  if(a==="next"){dyTurn(1);return}
   if(a==="mon"){const i=pages.findIndex(p=>dyPageMonth(p)===b.dataset.v);if(i>=0){dyPage=i;renderDiary()}return}
   if(a==="color"){dySaveCover({color:b.dataset.v,photo:null});return}
   if(a==="paper"){dySaveCover({paper:b.dataset.v});return}
@@ -4372,6 +4388,8 @@ function dyDown(e){const el=e.target.closest(".dy-cv.ed .dy-st");if(!el)return;e
   const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);if(moved&&dyDrag){const st=(dyCover().stickers||[]).map(x=>({...x}));if(st[i]){st[i].x=Math.round(dyDrag.x);st[i].y=Math.round(dyDrag.y);dySaveCover({stickers:st})}}dyDrag=null};
   addEventListener("pointermove",mv);addEventListener("pointerup",up)}
 addEventListener("resize",()=>{if(dyOpen)renderDiary()});
+let dyTX=null;document.addEventListener("touchstart",e=>{if(dyOpen&&dyView==="book"&&e.target.closest("#dyPage .dy-bk"))dyTX=e.touches[0].clientX;else dyTX=null},{passive:true});
+document.addEventListener("touchend",e=>{if(dyTX==null)return;const dx=e.changedTouches[0].clientX-dyTX;dyTX=null;if(Math.abs(dx)>50)dyTurn(dx<0?1:-1)},{passive:true});
 
 /* ---------- timeline ---------- */
 function timelineItems(d){
