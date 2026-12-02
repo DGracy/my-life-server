@@ -8970,7 +8970,7 @@ function renderRoom(){if(!srOpen)return;let pg=document.getElementById("srPage")
       <div class="sr-in"><input id="sr-text" maxlength="300" placeholder="${L("说点什么…","Say something…")}" enterkeyhint="send"><button data-sr="send">${L("发送","Send")}</button></div></aside>`;
     html=`${top(esc(srRoom&&srRoom.name||L("自习室","Study room")),L(`${ppl.length||1} 个人 · ${online} 个在线`,`${ppl.length||1} people · ${online} here`),`<div class="sr-code"><b>${srCode}</b><button data-sr="copy">${L("复制邀请链接","Copy invite link")}</button></div>`)}
       <div class="sr-body"><div class="sr-main">${msg}<div class="sr-grid">${srCard({...mine,id:me},true)}${others.map(x=>srCard(x,false)).join("")}</div>
-        ${tot?`<p class="sr-sum">${L(`今天大家一起专注了 ${fmtHM(tot)}`,`${fmtHM(tot)} of focus together today`)}</p>`:""}<p class="sr-leave"><button data-sr="leave">${L("退出这个自习室","Leave this room")}</button></p></div>
+        ${tot?`<p class="sr-sum">${ppl.filter(x=>x.day===td&&+x.today>0&&x.id!==me).length?L(`今天大家一共专注了 ${fmtHM(tot)}`,`${fmtHM(tot)} of focus together today`):L(`今天你专注了 ${fmtHM(tot)}`,`You focused ${fmtHM(tot)} today`)}</p>`:""}<p class="sr-leave"><button data-sr="leave">${L("退出这个自习室","Leave this room")}</button></p></div>
       ${srChatOn?chatHTML:""}</div>${srChatOn?"":`<button class="sr-tab" data-sr="chat1">${L("聊天","Chat")}${unread?`<i>${unread}</i>`:""}</button>`}`}
   pg.innerHTML=`<div class="sr-wrap">${html}</div>`;
   for(const k in keep){const el=pg.querySelector("#"+CSS.escape(k));if(el)el.value=keep[k]}
