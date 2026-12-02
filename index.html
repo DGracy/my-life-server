@@ -2086,6 +2086,7 @@ body.jz-on{overflow:hidden}
 .dy-lb figure{margin:0;background:#fff;padding:12px 12px 16px;box-shadow:0 20px 50px rgba(0,0,0,.4);max-width:min(92vw,900px);display:flex;flex-direction:column;gap:10px;transform:rotate(-1deg)}
 .dy-lb img{display:block;max-width:100%;max-height:74vh;object-fit:contain;margin:0 auto}
 .dy-lb figcaption{display:flex;flex-direction:column;gap:2px;text-align:center;font-family:"Xiaolai SC","Noto Serif SC",serif;color:#40362d}.dy-lb figcaption b{font-weight:400;font-size:17px}.dy-lb figcaption span{font-size:14px;color:#6b5d4f}
+.dy-tbs{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 
 </style>
 </head>
@@ -4504,7 +4505,7 @@ function renderDiary(){if(!dyOpen)return;let pg=document.getElementById("dyPage"
   const c=dyCover(),pages=dyPages(),wide=matchMedia("(min-width:820px)").matches,step=wide?2:1;
   const keep={};pg.querySelectorAll("input[id]").forEach(i=>keep[i.id]=i.value);
   const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z" fill="currentColor"/></svg>';
-  const tabs=dyView==="book"&&milestones.some(m=>m.date)?`<button class="dy-msb" data-dy="mslist">${STAR}${L("值得记住的事","Moments")}</button>`:"";
+  const tabs=dyView==="book"&&dyPages().length?`<div class="dy-tbs"><button class="dy-msb" data-dy="today">${L("回到今天","Today")}</button>${milestones.some(m=>m.date)?`<button class="dy-msb" data-dy="mslist">${STAR}${L("值得记住的事","Moments")}</button>`:""}</div>`:"";
   let stage;
   if(dyView==="cover"){const ts=dyTrees(),st=dySel!=null&&c.stickers[dySel];
     stage=`<div class="dy-stage dy-cvw"><div class="dy-cvbox">${dyCoverHTML(c,true)}${st?`<div class="dy-stt" role="toolbar"><button data-dy="rot" data-v="-12" aria-label="${L("往左转","Rotate left")}">↺</button><button data-dy="rot" data-v="12" aria-label="${L("往右转","Rotate right")}">↻</button><button data-dy="sz" data-v="-0.15" aria-label="${L("小一点","Smaller")}">−</button><button data-dy="sz" data-v="0.15" aria-label="${L("大一点","Bigger")}">＋</button><button data-dy="strm" aria-label="${L("撕掉","Remove")}">✕</button></div>`:`<p class="dy-hint">${ts.length?L("点右边的树贴上去，拖着它换位置","Tap a tree to stick it on, then drag it around"):""}</p>`}</div>
@@ -4546,7 +4547,7 @@ function dyTurn(dir){const pages=dyPhys,step=matchMedia("(min-width:820px)").mat
   const bk=document.querySelector("#dyPage .dy-bk");if(bk){bk.classList.remove("turn-n","turn-p");void bk.offsetWidth;bk.classList.add(dir>0?"turn-n":"turn-p")}}
 function openDiary(d){dyOpen=true;dyFonts();dySel=null;document.body.classList.add("mb-on");const pages=dyPages();dyView=pages.length||forest.length?"book":"cover";
   if(!pages.length&&!diary.cover)dyView="cover";
-  dyWant=d||"9999";dyPage=0;renderDiary()}
+  if(d){dyWant=d;dyPage=0}else{dyWant=null;dyPage=-1}renderDiary()}
 let dyFontIn=false;
 function dyFonts(){if(dyFontIn)return;dyFontIn=true;try{const l=document.createElement("link");l.rel="stylesheet";l.href="https://cdn.jsdelivr.net/npm/@chinese-fonts/xiaolai@3.0.0/dist/Xiaolai/result.css";l.onload=()=>{dyLayCache.clear();setTimeout(()=>{if(dyOpen)renderDiary()},300)};document.head.appendChild(l)}catch(_){}}
 function closeDiary(){dyOpen=false;document.body.classList.remove("mb-on");const pg=document.getElementById("dyPage");if(pg)pg.remove()}
@@ -4563,6 +4564,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy
   const a=b.dataset.dy,pages=dyPages(),step=matchMedia("(min-width:820px)").matches?2:1;
   if(a==="close"){closeDiary();if(b.closest(".dy-empty")){tab="journal";jDate=todayStr();render()}return}
   if(a==="cvedit"){dyView="cover";dySel=null;renderDiary();return}
+  if(a==="today"){dyMsOpen=false;dyWant=todayStr();dyPage=0;renderDiary();return}
   if(a==="mslist"){dyMsOpen=true;renderDiary();return}
   if(a==="tripph"){dyPhotoId=b.dataset.id;renderDiary();return}
   if(a==="phx"){dyPhotoId=null;renderDiary();return}
