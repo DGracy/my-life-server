@@ -1850,7 +1850,7 @@ body.jz-on{overflow:hidden}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @keyframes zz{0%,100%{opacity:.2;transform:translate(0,0)}50%{opacity:1;transform:translate(3px,-5px)}}
 @media(max-width:460px){.garden{grid-template-columns:84px 1fr;gap:8px;padding:8px 12px 8px 4px}.buddy{width:84px;height:84px}.meter-top{font-size:12px}h1{font-size:22px}.title-row .jbtn{font-size:15px}.tab{font-size:13.5px;padding:8px 2px;gap:4px}.tab .n{padding:0 6px}nav.tabs{gap:5px}.tab svg{display:none}.tab[data-k=ov]{padding-inline:8px}.tab[data-k=ov] svg{display:none}}
-#srPage{z-index:50}#srPage~.sheet-bg,#srPage~.toast{z-index:55}
+#srPage{z-index:50}.vc-b{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--surface);z-index:2;box-sizing:border-box;transition:box-shadow .15s}.sr-av .vc-b svg{width:15px;height:15px;position:static}.vc-b.on{background:#3a9d69;color:#fff}.vc-b.on.talk{box-shadow:0 0 0 4px color-mix(in srgb,#3fae74 32%,transparent),0 0 0 9px color-mix(in srgb,#3fae74 14%,transparent)}.vc-b.hp{background:color-mix(in srgb,var(--study) 18%,var(--surface));color:var(--study-ink,var(--study))}.vc-dock{position:sticky;bottom:14px;margin:auto auto 0;width:100%;max-width:560px;box-sizing:border-box;background:var(--surface);border-radius:22px;box-shadow:0 2px 0 var(--line),0 10px 30px rgba(40,50,90,.12);padding:10px 12px 10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;z-index:1}.vc-dock .vc-t{flex:1;min-width:150px;display:flex;flex-direction:column;line-height:1.35}.vc-dock .vc-t b{font-size:14.5px}.vc-dock .vc-t small{font-size:12.5px;color:var(--muted)}.vc-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--study) 14%,var(--surface));color:var(--study-ink,var(--study))}.vc-ic svg{width:20px;height:20px}.vc-mic{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:#3a9d69;color:#fff;box-shadow:0 3px 0 #2e7f55;flex:none;cursor:pointer}.vc-mic svg{width:22px;height:22px}.vc-mic.off{background:var(--bg);color:var(--muted);box-shadow:0 3px 0 var(--line)}.vc-go{border:0;background:var(--study);color:#fff;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;font-weight:600;box-shadow:0 3px 0 color-mix(in srgb,var(--study) 70%,#000);cursor:pointer}.vc-sw{display:flex;align-items:center;gap:8px;font:inherit;font-size:13px;color:var(--fg);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;background:var(--surface);cursor:pointer}.vc-sw i{width:30px;height:18px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .15s}.vc-sw i::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}.vc-sw.on i{background:#3a9d69}.vc-sw.on i::after{left:14px}.vc-out{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;padding:6px;cursor:pointer}.vc-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#srPage~.sheet-bg,#srPage~.toast{z-index:55}
 .sr-wrap{min-height:100%;display:flex;flex-direction:column}
 .sr-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 14px max(20px,env(safe-area-inset-left));border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
 .sr-bk{width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);box-shadow:0 2px 0 var(--line);font-size:20px;color:var(--fg);cursor:pointer;flex:none}
@@ -1896,7 +1896,7 @@ body.jz-on{overflow:hidden}
 .sr-box>svg{align-self:center}.sr-box h3{margin:0;font-size:16px}.sr-box p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
 .sr-box input{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:var(--bg);color:var(--fg)}
 #sr-code{letter-spacing:.2em;text-transform:uppercase}
-.fcard h4{display:flex;align-items:center}.sr-link{margin-left:auto;border:0;background:none;color:var(--study);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:2px 4px}
+.fcard h4{display:flex;align-items:center}.sr-link{margin-left:auto;border:0;background:none;color:var(--study-ink,var(--study));font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:2px 4px}
 @media(max-width:600px){.sr-top{padding:12px 14px;flex-wrap:wrap}.sr-code{order:3;width:100%;justify-content:space-between}.sr-main{padding:16px 14px}.sr-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
 
 #dyPage{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;background:#f3eee6;color:#3b3530;z-index:50;display:flex;flex-direction:column;color-scheme:light}
@@ -1932,7 +1932,7 @@ body.jz-on{overflow:hidden}
 .dy-mon{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}.dy-mon button{border:0;background:none;font-size:12.5px!important;color:var(--pm)!important;padding:4px 10px;border-radius:999px}.dy-mon button.on{background:var(--pi);color:#fffaf2!important}
 .dy-bk{display:flex;width:min(1040px,100%);height:min(600px,72vh);background:var(--pp);border-radius:14px;box-shadow:0 20px 50px rgba(80,60,40,.22);position:relative}
 .dy-bk:not(.one)::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(120,90,60,.10),transparent);pointer-events:none}
-.dy-pg{flex:1;min-width:0;padding:34px 40px 46px;position:relative;box-sizing:border-box;overflow:hidden}.dy-pg:has(.dy-fg){overflow:auto}
+.dy-pg{flex:1;min-width:0;padding:34px 40px 46px;position:relative;box-sizing:border-box;overflow:hidden}
 .dy-dt.cont b{font-size:18px}.dy-dt.cont span{font-size:12px}
 .pp-grid{background-image:linear-gradient(var(--pl) 1px,transparent 1px),linear-gradient(90deg,var(--pl) 1px,transparent 1px);background-size:24px 24px}
 .pp-dot{background-image:radial-gradient(#e4d8c5 1.3px,transparent 1.6px);background-size:22px 22px}
@@ -1966,8 +1966,8 @@ body.jz-on{overflow:hidden}
 .dy-phx{position:absolute;right:8px;bottom:8px;border:0;background:rgba(255,250,242,.9);border-radius:999px;padding:4px 10px;font-size:12px!important}
 .dy-stamp{position:absolute;right:-12px;top:-18px;width:74px;height:74px;border-radius:50%;border:3px solid #d36d5b;color:#d36d5b;display:grid;place-items:center;font-size:13px;font-weight:700;transform:rotate(14deg);background:rgba(255,246,234,.9);z-index:1;letter-spacing:.05em}
 .dy-fh{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:24px;margin:6px 0 2px}.dy-fp{margin:0 0 14px;color:var(--pm);font-size:13px}
-.dy-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}.dy-fg>div{background:#fff;border-radius:14px;padding:8px 6px;text-align:center;box-shadow:0 2px 0 var(--pl)}.dy-fg svg{width:78px;height:78px}.dy-fg b{display:block;font-size:13px}.dy-fg small{font-size:11px;color:var(--pm)}
-.dy-fg .nx{border:1.5px dashed #d8ccb9;box-shadow:none;background:none;display:grid;place-items:center;font-size:12px;color:var(--pm);min-height:120px}
+.dy-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}.dy-fg>div{background:#fff;border-radius:14px;padding:8px 6px;text-align:center;box-shadow:0 2px 0 var(--pl)}.dy-fg svg{width:60px;height:60px}.dy-fg b{display:block;font-size:13px}.dy-fg small{font-size:11px;color:var(--pm)}
+.dy-fg .nx{border:1.5px dashed #d8ccb9;box-shadow:none;background:none;display:grid;place-items:center;font-size:12px;color:var(--pm);min-height:100px}
 .dy-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:#fffaf2;box-shadow:0 2px 0 #e3d9c9;font-size:20px!important;z-index:2}.dy-nav:disabled{opacity:.35;cursor:default}
 .dy-nav.l{left:-56px}.dy-nav.r{right:-56px}
 .dy-pnav{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:520px;font-size:13px;color:var(--pm)}.dy-pnav button{border:0;background:#fffaf2;border-radius:999px;padding:8px 14px;box-shadow:0 2px 0 #e3d9c9}.dy-pnav button:disabled{opacity:.4}
@@ -1988,18 +1988,20 @@ body.jz-on{overflow:hidden}
 .dy-pnav{margin:0 auto}
 
 .dy-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.dy-head .dy-dt{margin-bottom:0;min-width:0}.dy-head .dy-meta{margin:0;flex:none}
-.dy-gsp{height:58px}
+.dy-gsp{height:50px}
 /* every page stands on a strip of grass; a tree grown that day is planted on it */
-.dy-pg{padding-bottom:56px}
-.dy-pg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38px;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 100%,#bfdcae 0 62%,transparent 63%) 0 0/26px 10px repeat-x,linear-gradient(#bfdcae,#bfdcae) 0 8px/100% 30px no-repeat}
+.dy-pg{padding-bottom:40px}
+.dy-pg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 100%,#bfdcae 0 62%,transparent 63%) 0 0/18px 7px repeat-x,linear-gradient(#bfdcae,#bfdcae) 0 6px/100% 18px no-repeat}
 .dy-bk:not(.one) .dy-pg:first-child::after{border-bottom-left-radius:14px}.dy-bk .dy-pg:last-child::after{border-bottom-right-radius:14px}.dy-bk.one .dy-pg::after{border-radius:0 0 14px 14px}
-.dy-no{bottom:9px;color:#4c6a40;z-index:2}
-.dy-ground{position:absolute;left:24px;right:24px;bottom:30px;height:66px;display:flex;justify-content:flex-end;align-items:flex-end;gap:10px;pointer-events:none;z-index:1}
+.dy-no{bottom:3px;color:#4c6a40;z-index:2;font-size:11px}
+.dy-ground{position:absolute;left:24px;right:24px;bottom:19px;height:66px;display:flex;justify-content:flex-end;align-items:flex-end;gap:10px;pointer-events:none;z-index:1}
 .dy-ground figure{margin:0;display:flex;align-items:flex-end;gap:6px}
 .dy-ground svg{width:64px;height:64px;display:block;margin-bottom:-2px}
 .dy-ground figcaption{order:-1;font-size:11.5px;color:#4c6a40;white-space:nowrap;margin-bottom:6px;font-family:"Noto Serif SC","Noto Serif CJK SC",serif}
-.dy-corner{bottom:30px;width:60px;height:60px;transform:none;right:24px}
+.dy-corner{bottom:19px;width:60px;height:60px;transform:none;right:24px}
+.dy-tk[data-dy="tk"]{cursor:pointer}
+.dy-ph.add.sm{height:auto;padding:9px 0;margin-top:12px;border:1.5px dashed #e2b77e;background:none;cursor:pointer}
 
 </style>
 </head>
@@ -4342,19 +4344,30 @@ function dySplitDay(d,meas){const {B,corner,label}=dyDayBlocks(d),key=d+"|"+meas
   dyLayCache.set(key,out);return out}
 function dyMsHTML(p){const x=p.ms,[,m,dd]=p.d.split("-").map(Number),ph=diary["ph-"+x.id];
   return `<span class="dy-tag">${"★".repeat(x.stars||3)} ${L("值得记住","Worth remembering")}</span>
-    <div class="dy-tk"><div class="dy-stamp">${pad(m)}·${pad(dd)}</div>
-      ${ph&&ph.img?`<div class="dy-ph" style="background-image:url(${ph.img})"><button class="dy-phx" data-dy="phdel" data-id="${x.id}" aria-label="${L("换一张","Change photo")}">${L("换一张","Change")}</button></div>`:`<button class="dy-ph add" data-dy="photo" data-id="${x.id}">＋ ${L("加一张照片","Add a photo")}</button>`}
-      <b>${esc(x.title)}</b>${x.note?`<small>${esc(x.note)}</small>`:""}</div>
+    <div class="dy-tk"${ph&&ph.img?"":` data-dy="tk" data-id="${x.id}"`}><div class="dy-stamp">${pad(m)}·${pad(dd)}</div>
+      ${ph&&ph.img?`<div class="dy-ph" style="background-image:url(${ph.img})"><button class="dy-phx" data-dy="phdel" data-id="${x.id}" aria-label="${L("换一张","Change photo")}">${L("换一张","Change")}</button></div>`:""}
+      <b>${esc(x.title)}</b>${x.note?`<small>${esc(x.note)}</small>`:""}${!(ph&&ph.img)&&dyTkOn===x.id?`<button class="dy-ph add sm" data-dy="photo" data-id="${x.id}">＋ ${L("加一张照片","Add a photo")}</button>`:""}</div>
 `}
-function dyForestHTML(p){const ts=p.trees,[y,m]=p.m.split("-").map(Number),growing=forest.length?false:true;
-  return `<span class="dy-tag">${L("我的小森林","My little forest")}</span><h3 class="dy-fh">${L(`种了 ${ts.length} 棵树`,`${ts.length} ${ts.length>1?"trees":"tree"} grown`)}</h3>
-    <p class="dy-fp">${L(`到 ${m} 月底 · 一共浇了 ${ts.reduce((a,t)=>a+(+t.drops||MAXW),0)} 滴水`,`By the end of ${MON[m-1]} · ${ts.reduce((a,t)=>a+(+t.drops||MAXW),0)} drops in all`)}</p>
-    <div class="dy-fg">${ts.map((t,i)=>`<div>${dyTreeSVG(t)}<b>${esc(treeName(t))}</b><small>${md2(dayOf(t.grownAt))} · ${L(`第 ${i+1} 棵`,`No. ${i+1}`)}</small></div>`).join("")}${p.m===todayStr().slice(0,7)?`<div class="nx">${L("下一棵<br>还在长","Next one<br>still growing")}</div>`:""}</div>
+function dyForestHTML(p){const ts=p.trees,all=p.all||ts,[y,m]=p.m.split("-").map(Number),off=p.off||0;
+  return `<span class="dy-tag">${L("我的小森林","My little forest")}</span>${p.cont?"":`<h3 class="dy-fh">${L(`种了 ${all.length} 棵树`,`${all.length} ${all.length>1?"trees":"tree"} grown`)}</h3>
+    <p class="dy-fp">${L(`到 ${m} 月底 · 一共浇了 ${all.reduce((a,t)=>a+(+t.drops||MAXW),0)} 滴水`,`By the end of ${MON[m-1]} · ${all.reduce((a,t)=>a+(+t.drops||MAXW),0)} drops in all`)}</p>`}
+    <div class="dy-fg">${ts.map((t,i)=>`<div>${dyTreeSVG(t)}<b>${esc(treeName(t))}</b><small>${md2(dayOf(t.grownAt))} · ${L(`第 ${off+i+1} 棵`,`No. ${off+i+1}`)}</small></div>`).join("")}${p.last!==false&&p.m===todayStr().slice(0,7)?`<div class="nx">${L("下一棵<br>还在长","Next one<br>still growing")}</div>`:""}</div>
 `}
 const dyPageHTML=(p,i)=>!p?"":(p.k==="day"?p.h+(p.corner?`<div class="dy-corner" aria-hidden="true">${dyTreeSVG(p.corner)}</div>`:""):p.k==="ms"?dyMsHTML(p):dyForestHTML(p))+`<span class="dy-no">— ${i+1} —</span>`;
 // the pages as they're actually laid out (a long day takes two)
 let dyPhys=[];
-function dyLayout(meas){const out=[];dyPages().forEach(p=>{if(p.k==="day")out.push(...dySplitDay(p.d,meas));else out.push(p)});return out}
+// a big forest spreads over as many pages as it needs
+function dySplitForest(p,meas){const key="f|"+p.m+"|"+meas.clientWidth+"x"+meas.clientHeight+"|"+p.trees.map(t=>t.id).join(",");
+  if(dyLayCache.has(key))return dyLayCache.get(key);
+  const fits=q=>{meas.innerHTML=dyForestHTML(q);return meas.scrollHeight<=meas.clientHeight+1};
+  const out=[];let i=0;
+  while(i<p.trees.length){let n=1;const base={...p,all:p.trees,cont:i>0,off:i};
+    while(i+n<p.trees.length&&fits({...base,trees:p.trees.slice(i,i+n+1),last:false}))n++;
+    if(i+n>=p.trees.length&&!fits({...base,trees:p.trees.slice(i),last:true})&&n>1){n--}
+    out.push({...base,trees:p.trees.slice(i,i+n),last:i+n>=p.trees.length});i+=n}
+  if(!out.length)out.push(p);
+  dyLayCache.set(key,out);return out}
+function dyLayout(meas){const out=[];dyPages().forEach(p=>{if(p.k==="day")out.push(...dySplitDay(p.d,meas));else if(p.k==="forest")out.push(...dySplitForest(p,meas));else out.push(p)});return out}
 function dyCoverHTML(c,edit){const pat=c.photo?"":c.pat;
   return `<div class="dy-cv${edit?" ed":""} p-${pat}" style="--cv:${c.color}${c.photo?`;background-image:url(${c.photo})`:""}" id="dyCv"><div class="dy-band"></div>
     ${(c.stickers||[]).map((s,i)=>{const t=forest.find(x=>x.id===s.id);return t?`<div class="dy-st${dySel===i?" sel":""}" data-sti="${i}" style="left:${s.x}%;top:${s.y}%;--r:${s.r||0}deg;--s:${s.s||1}">${dyTreeSVG(t)}</div>`:""}).join("")}
@@ -4402,7 +4415,7 @@ function closeDiary(){dyOpen=false;document.body.classList.remove("mb-on");const
 function dySaveCover(patch){const c={...dyCover(),...patch};diary.cover=c;const ref=db.doc("diary/cover");queued(ref.path,()=>ref.set(c));renderDiary()}
 // shrink a photo so it fits comfortably in one record
 function dyShrink(file,max){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL("image/jpeg",.72))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
-let dyPick=null;
+let dyPick=null,dyTkOn=null;
 function dyAskPhoto(cb){const f=document.getElementById("dyFile");if(!f)return;dyPick=cb;f.value="";f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;try{const url=await dyShrink(file,760);dyPick&&dyPick(url)}catch(_){cheer(L("这张照片打不开，换一张试试","Couldn't open that photo, try another"))}};f.click()}
 document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy]");
   if(!b&&dyView==="book"){const pg=e.target.closest("#dyPage .dy-pg");if(pg&&!e.target.closest("button,a,input")){const all=[...document.querySelectorAll("#dyPage .dy-pg")];const r=pg.getBoundingClientRect();
@@ -4412,6 +4425,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy
   if(a==="close"){closeDiary();if(b.closest(".dy-empty")){tab="journal";jDate=todayStr();render()}return}
   if(a==="tab"){const v=b.dataset.v;if(v==="cover"){dyView="cover"}else{const was=dyOnlyMs,cur=dyPhys[dyPage],curD=cur&&(cur.d||cur.m+"-99");dyView="book";dyOnlyMs=v==="ms";
       if(was!==dyOnlyMs)dyWant=curD||"9999";const t=document.getElementById("dyTitle"),s2=document.getElementById("dySub");if(t&&(t.value.trim()!==dyCover().title||(s2&&s2.value.trim()!==(dyCover().sub||"")))){dySaveCover({title:t.value.trim()||dyCover().title,sub:s2?s2.value.trim():""});return}}dySel=null;renderDiary();return}
+  if(a==="tk"){dyTkOn=dyTkOn===b.dataset.id?null:b.dataset.id;dyLayCache.clear();renderDiary();return}
   if(a==="prev"){dyTurn(-1);return}
   if(a==="next"){dyTurn(1);return}
   if(a==="mon"){const i=pages.findIndex(p=>dyPageMonth(p)===b.dataset.v);if(i>=0){dyPage=i;renderDiary()}return}
@@ -4933,7 +4947,7 @@ function focusBar(k){
   if(P&&P.phase==="pick")return `<div class="pick">${SF.star}<div class="pt"><b>${P.ended?L("休息结束啦","Break's over"):L("挑下一件要专注的事","Pick what to focus on next")}</b><span>${P.ended?L("挑下一件，点右边的 ▶ 开始","Pick one and tap ▶ to start"):L("点右边的 ▶ 就开始新的番茄","Tap ▶ on a task to start a new tomato")}</span></div><button class="x" data-act="pickrest">${SF.nap}${P.ended?L("再歇会儿","Rest a bit more"):L("先歇会儿","Rest first")}</button></div>`;
   const live=P&&(P.phase==="focus"||P.phase==="break");
   const pl=live&&!P.deep;
-  return `<div class="fcard"><h4>${L("专注","Focus")}${srOK()?`<button class="sr-link" data-act="sropen">${srCode?L("自习室 · 在里面 ›","Study room ›"):L("自习室 ›","Study room ›")}</button>`:""}</h4><div class="fc2">
+  return `<div class="fcard"><h4>${L("专注","Focus")}${srOK()?`<button class="sr-link" data-act="sropen">${srCode?(typeof vcOn!=="undefined"&&vcOn?L("自习室 · 语音中 ›","Study room · voice ›"):L("自习室 · 在里面 ›","Study room ›")):L("自习室 ›","Study room ›")}</button>`:""}</h4><div class="fc2">
     <button class="fct r${pl?" on":""}" data-act="${pl?"pomoopen":"focusstart"}" data-space="${k}">${FB_ICON}<span><b>${L("番茄","Tomato")}</b><small>${pl?(P.phase==="break"?L("休息中 ›","On break ›"):L(`专注中 · ${Math.ceil(remain()/6e4)} 分 ›`,`${Math.ceil(remain()/6e4)} min left ›`)):n||m>=1?L(`今天 ${n} 个 · ${fmtHM(m)}`,`${n} today · ${fmtHM(m)}`):L("专注一会儿","Focus for a while")}</small></span></button>
     <button class="fct b${deepLive()?" on":""}" data-act="deepopen" data-space="${k}"><span class="dpbars" aria-hidden="true"><i style="height:20px"></i><i style="height:20px"></i><i style="height:14px"></i></span><span><b>${L("专注半天","Deep half-day")}</b><small>${deepSub()}</small></span></button></div></div>`;
 }
@@ -8930,12 +8944,12 @@ async function srJoin(code){code=String(code||"").toUpperCase().replace(/[^A-Z0-
       await srRef(code).update({members:firebase.firestore.FieldValue.arrayUnion(srMe())})}
     const fresh=!mem.includes(srMe());srEnter(code);if(fresh)srSys(L(`${srMyName()} 进来了`,`${srMyName()} joined`))}
   catch(e){srSay(srErr(e),true)}srBusy=false;renderRoom()}
-function srEnter(code){if(srCode&&srCode!==code)srStop();srCode=code;try{localStorage.setItem(SR_KEY,code)}catch(_){}srLastKey="";srPush(true);if(srOpen)srListen();render()}
-async function srLeave(){if(!srCode)return;const c=srCode;srStop();
+function srEnter(code){if(srCode&&srCode!==code){srStop();vcLeave(true)}srCode=code;try{localStorage.setItem(SR_KEY,code)}catch(_){}srLastKey="";srPush(true);if(srOpen)srListen();render()}
+async function srLeave(){if(!srCode)return;await vcLeave(true);const c=srCode;srStop();
   try{await srRef(c).collection("people").doc(srMe()).delete();await srRef(c).update({members:firebase.firestore.FieldValue.arrayRemove(srMe())})}catch(_){}
   srCode=null;srRoom=null;srPeople=[];srChat=[];try{localStorage.removeItem(SR_KEY)}catch(_){}renderRoom();render()}
 function srStop(){srUnsub.forEach(f=>{try{f()}catch(_){}});srUnsub=[]}
-function srListen(){srStop();if(!srCode||!fb||!srMe())return;const r=srRef();
+function srListen(){srStop();if(!srCode||!fb||!srMe())return;const r=srRef();vcSync();
   srUnsub.push(r.onSnapshot(s=>{if(!s.exists||!(s.data().members||[]).includes(srMe())){srStop();srCode=null;srRoom=null;try{localStorage.removeItem(SR_KEY)}catch(_){}srSay(L("这个自习室已经不在了","That room is gone"),true);renderRoom();return}srRoom={id:s.id,...s.data()};renderRoom()},e=>srSay(srErr(e),true)));
   srUnsub.push(r.collection("people").onSnapshot(s=>{srPeople=s.docs.map(d=>({id:d.id,...d.data()}));renderRoom()},()=>{}));
   srUnsub.push(r.collection("chat").orderBy("at","desc").limit(80).onSnapshot(s=>{srChat=s.docs.map(d=>({id:d.id,...d.data()})).reverse();if(srChatVisible())srMarkSeen();renderRoom()},()=>{}))}
@@ -8944,10 +8958,10 @@ function srMarkSeen(){const last=srChat.length?srChat[srChat.length-1].at:0;if(l
 const srUnread=()=>srChat.filter(m=>m.at>srSeen&&m.uid!==srMe()&&!m.sys).length;
 function srSend(text){text=String(text||"").trim();if(!text||!srCode)return;
   srRef().collection("chat").add({uid:srMe(),name:srMyName(),fit:{...(wear||{})},text:text.slice(0,300),at:Date.now()}).catch(e=>srSay(srErr(e),true))}
-function openRoom(code){if(!srOK())return;srOpen=true;document.body.classList.add("mb-on");if(code&&code!==srCode)srJoinCode=code;srListen();renderRoom();
+function openRoom(code){if(!srOK())return;srOpen=true;setTimeout(vcSync,0);document.body.classList.add("mb-on");if(code&&code!==srCode)srJoinCode=code;srListen();renderRoom();
   clearInterval(srTick);srTick=setInterval(()=>{if(srOpen)renderRoom()},20e3);
   if(srJoinCode&&srMe()){const c=srJoinCode;srJoinCode=null;srJoin(c)}}
-function closeRoom(){srOpen=false;clearInterval(srTick);srStop();document.body.classList.remove("mb-on");const pg=document.getElementById("srPage");if(pg)pg.remove()}
+function closeRoom(){srOpen=false;clearInterval(srTick);srStop();vcSync();document.body.classList.remove("mb-on");const pg=document.getElementById("srPage");if(pg)pg.remove()}
 // came in through an invite link: join once signed in
 function srAfterSignIn(){if(srCode){srPush(true)}if(srJoinCode){openRoom()}}
 function srCard(x,me){const now=Date.now(),on=x.at>now-3*6e4,f=x.fit||{};
@@ -8956,7 +8970,7 @@ function srCard(x,me){const now=Date.now(),on=x.at>now-3*6e4,f=x.fit||{};
   else if(on&&x.st==="break"){cls="b";const left=Math.max(0,Math.ceil(((x.until||now)-now)/6e4));txt=left?L(`休息中 · ${left}′`,`On a break · ${left}′`):L("休息中","On a break")}
   else if(on){cls="i";txt=L("在","Here")}
   const btn=me?(P&&(P.phase==="focus"||P.phase==="break")?`<button class="sr-go" data-sr="pomo">${L("看番茄钟","Open timer")}</button>`:`<button class="sr-go" data-sr="focus">${L("开始专注","Start focusing")}</button>`):"";
-  return `<div class="sr-p${me?" sr-me":""}"><div class="sr-av ${cls}" style="--p:${p}">${dressSVG(null,64,f)}</div><span class="sr-nm">${me?L("我","Me"):esc(x.name||L("同学","Friend"))}</span><span class="sr-st ${cls}">${txt}</span>${btn}</div>`}
+  return `<div class="sr-p${me?" sr-me":""}"><div class="sr-av ${cls}" style="--p:${p}">${dressSVG(null,64,f)}${vcBadge(x.id)}</div><span class="sr-nm">${me?L("我","Me"):esc(x.name||L("同学","Friend"))}</span><span class="sr-st ${cls}">${txt}</span>${btn}</div>`}
 function renderRoom(){if(!srOpen)return;let pg=document.getElementById("srPage");
   if(!pg){pg=document.createElement("div");pg.id="srPage";pg.className="mbpage";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("自习室","Study room"));document.body.appendChild(pg)}
   const keep={};pg.querySelectorAll("input").forEach(i=>{if(i.id)keep[i.id]=i.value});const foc=document.activeElement&&pg.contains(document.activeElement)?document.activeElement.id:null;
@@ -8977,7 +8991,7 @@ function renderRoom(){if(!srOpen)return;let pg=document.getElementById("srPage")
       <div class="sr-in"><input id="sr-text" maxlength="300" placeholder="${L("说点什么…","Say something…")}" enterkeyhint="send"><button data-sr="send">${L("发送","Send")}</button></div></aside>`;
     html=`${top(esc(srRoom&&srRoom.name||L("自习室","Study room")),L(`${ppl.length||1} 个人 · ${online} 个在线`,`${ppl.length||1} people · ${online} here`),`<div class="sr-code"><b>${srCode}</b><button data-sr="copy">${L("复制邀请链接","Copy invite link")}</button></div>`)}
       <div class="sr-body"><div class="sr-main">${msg}<div class="sr-grid">${srCard({...mine,id:me},true)}${others.map(x=>srCard(x,false)).join("")}</div>
-        ${tot?`<p class="sr-sum">${ppl.filter(x=>x.day===td&&+x.today>0&&x.id!==me).length?L(`今天大家一共专注了 ${fmtHM(tot)}`,`${fmtHM(tot)} of focus together today`):L(`今天你专注了 ${fmtHM(tot)}`,`You focused ${fmtHM(tot)} today`)}</p>`:""}<p class="sr-leave"><button data-sr="leave">${L("退出这个自习室","Leave this room")}</button></p></div>
+        ${tot?`<p class="sr-sum">${ppl.filter(x=>x.day===td&&+x.today>0&&x.id!==me).length?L(`今天大家一共专注了 ${fmtHM(tot)}`,`${fmtHM(tot)} of focus together today`):L(`今天你专注了 ${fmtHM(tot)}`,`You focused ${fmtHM(tot)} today`)}</p>`:""}${vcDockHTML()}<p class="sr-leave"><button data-sr="leave">${L("退出这个自习室","Leave this room")}</button></p></div>
       ${srChatOn?chatHTML:""}</div>${srChatOn?"":`<button class="sr-tab" data-sr="chat1">${L("聊天","Chat")}${unread?`<i>${unread}</i>`:""}</button>`}`}
   pg.innerHTML=`<div class="sr-wrap">${html}</div>`;
   for(const k in keep){const el=pg.querySelector("#"+CSS.escape(k));if(el)el.value=keep[k]}
@@ -8986,6 +9000,10 @@ function renderRoom(){if(!srOpen)return;let pg=document.getElementById("srPage")
   if(srChatVisible())srMarkSeen()}
 document.addEventListener("click",e=>{const b=e.target.closest("#srPage [data-sr]");if(!b)return;const a=b.dataset.sr,pg=document.getElementById("srPage");
   if(a==="close"){closeRoom();return}
+  if(a==="vcjoin"){vcJoin();return}
+  if(a==="vcmic"){vcSetMic(!vcMic);return}
+  if(a==="vcout"){vcLeave();return}
+  if(a==="vcquiet"){vcQuiet=!vcQuiet;try{localStorage.setItem(VC_QUIET,vcQuiet?"1":"0")}catch(_){}renderRoom();return}
   if(a==="signin"){openSignIn();return}
   if(a==="create"){srCreate(pg.querySelector("#sr-name").value.trim());return}
   if(a==="join"){srJoin(pg.querySelector("#sr-code").value);return}
@@ -9000,6 +9018,90 @@ document.addEventListener("click",e=>{const b=e.target.closest("#srPage [data-sr
 });
 document.addEventListener("keydown",e=>{if(e.target.id==="sr-text"&&e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();const v=e.target.value;e.target.value="";srSend(v)}
   if(e.target.id==="sr-code"&&e.key==="Enter"&&!e.isComposing){e.preventDefault();srJoin(e.target.value)}});
+
+/* ---------- 自习室语音 voice: peer-to-peer audio between the people in a room (nothing recorded, nothing stored) ---------- */
+const VC_QUIET="lifeos-vc-quiet",VC_ICE=[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]}];
+let vcOn=false,vcMic=false,vcSess="",vcStream=null,vcAC=null,vcPeers={},vcPeople={},vcVoiceUnsub=null,vcSigUnsub=null,vcBeat=null,vcLoop=null,vcBusy=false,vcLevels={},vcQuiet=true;
+try{vcQuiet=localStorage.getItem(VC_QUIET)!=="0"}catch(_){}
+const vcOK=()=>srOK()&&typeof RTCPeerConnection!=="undefined"&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+const vcRef=()=>srRef().collection("voice");
+const vcFresh=x=>x&&x.at>Date.now()-9e4;
+const vcOthers=()=>Object.values(vcPeople).filter(x=>x.id!==srMe()&&vcFresh(x));
+const vcHushed=()=>vcOn&&vcQuiet&&srMyState().st==="focus";
+// keep the list of who's in voice while the room page is open or I'm in voice
+function vcSync(){const need=!!((srOpen||vcOn)&&srCode&&fb&&srMe());
+  if(need&&!vcVoiceUnsub){const code=srCode;vcVoiceUnsub=vcRef().onSnapshot(s=>{if(code!==srCode)return;const m={};s.docs.forEach(d=>m[d.id]={id:d.id,...d.data()});vcPeople=m;vcMesh();if(srOpen)renderRoom()},()=>{})}
+  if(!need&&vcVoiceUnsub){vcVoiceUnsub();vcVoiceUnsub=null;vcPeople={}}}
+function vcDoc(){return {name:srMyName(),mic:vcMic,sess:vcSess,at:Date.now()}}
+async function vcJoin(){if(vcOn||vcBusy||!vcOK()||!srCode||!srMe())return;vcBusy=true;
+  try{vcAC=vcAC||new (window.AudioContext||window.webkitAudioContext)();vcAC.resume&&vcAC.resume()}catch(_){vcAC=null}
+  vcSess=Math.random().toString(36).slice(2,10);vcMic=false;
+  try{await vcRef().doc(srMe()).set(vcDoc())}catch(e){vcBusy=false;srSay(e&&e.code==="permission-denied"?L("语音还没开放权限：要先在 Firebase 里加规则","Voice isn't enabled yet: the Firebase rules need adding"):srErr(e),true);return}
+  vcOn=true;vcBusy=false;
+  vcSigUnsub=srRef().collection("sig").where("to","==",srMe()).onSnapshot(s=>s.docChanges().forEach(c=>{if(c.type==="added")vcSignal(c.doc)}),()=>{});
+  clearInterval(vcBeat);vcBeat=setInterval(()=>{if(vcOn)vcRef().doc(srMe()).set(vcDoc()).catch(()=>{});vcMesh()},3e4);
+  clearInterval(vcLoop);vcLoop=setInterval(vcFrame,150);
+  vcSync();vcMesh();renderRoom();render()}
+async function vcLeave(quiet){if(!vcOn)return;vcOn=false;vcMic=false;
+  if(vcSigUnsub){vcSigUnsub();vcSigUnsub=null}clearInterval(vcBeat);clearInterval(vcLoop);
+  Object.keys(vcPeers).forEach(vcDrop);
+  if(vcStream){vcStream.getTracks().forEach(t=>t.stop());vcStream=null}
+  const code=srCode,me=srMe();if(code&&me)try{const p=srRef(code).collection("voice").doc(me).delete();if(!quiet)await p}catch(_){}
+  vcSync();if(srOpen)renderRoom();if(!quiet)render()}
+async function vcSetMic(on){if(!vcOn)return;
+  if(on&&!vcStream){try{vcStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})}
+    catch(e){srSay(L("麦克风没打开：在浏览器地址栏旁边允许使用麦克风，再点一次","Mic is blocked: allow the microphone next to the address bar, then try again"),true);return}
+    vcMeter("me",vcStream)}
+  vcMic=on;const t=vcStream&&vcStream.getAudioTracks()[0];if(t)t.enabled=on;
+  Object.values(vcPeers).forEach(p=>{if(p.tx&&t&&p.tx.sender.track!==t)p.tx.sender.replaceTrack(t).catch(()=>{})});
+  vcRef().doc(srMe()).set(vcDoc()).catch(()=>{});renderRoom()}
+// one connection per person; the one whose id sorts first calls
+function vcMesh(){if(!vcOn)return;const want={};
+  vcOthers().forEach(x=>{if(!x.sess)return;want[x.id]=x.sess;const p=vcPeers[x.id];
+    if(p&&p.rs!==x.sess){vcDrop(x.id)}
+    if(!vcPeers[x.id]&&srMe()<x.id)vcCall(x.id,x.sess)});
+  Object.keys(vcPeers).forEach(id=>{const p=vcPeers[id];if(want[id])p.seen=1;else if(p.seen||Date.now()-p.t0>15e3)vcDrop(id)})}
+function vcPC(id,rs){const pc=new RTCPeerConnection({iceServers:VC_ICE});const tx=pc.addTransceiver("audio",{direction:"sendrecv"});
+  const t=vcStream&&vcStream.getAudioTracks()[0];if(t)tx.sender.replaceTrack(t).catch(()=>{});
+  const p={pc,tx,rs,q:[],el:null,state:"new",t0:Date.now()};vcPeers[id]=p;
+  pc.onicecandidate=e=>{if(e.candidate)vcSend(id,rs,"ice",e.candidate.toJSON())};
+  pc.ontrack=e=>{const ms=e.streams&&e.streams[0]||new MediaStream([e.track]);let el=p.el;
+    if(!el){el=document.createElement("audio");el.autoplay=true;el.setAttribute("playsinline","");el.dataset.vc=id;(document.getElementById("vcAudio")||document.body.appendChild(Object.assign(document.createElement("div"),{id:"vcAudio",hidden:true}))).appendChild(el);p.el=el}
+    el.srcObject=ms;el.muted=vcHushed();el.play&&el.play().catch(()=>{});vcMeter(id,ms)};
+  pc.onconnectionstatechange=()=>{p.state=pc.connectionState;if(srOpen)renderRoom();
+    if(pc.connectionState==="failed"&&vcPeers[id]===p&&srMe()<id){vcDrop(id);setTimeout(()=>{if(vcOn&&!vcPeers[id]&&vcPeople[id]&&vcPeople[id].sess===rs)vcCall(id,rs)},2500)}};
+  return p}
+async function vcCall(id,rs){const p=vcPC(id,rs);try{const o=await p.pc.createOffer();await p.pc.setLocalDescription(o);vcSend(id,rs,"offer",{type:o.type,sdp:o.sdp})}catch(_){vcDrop(id)}}
+function vcSend(to,ts,t,d){srRef().collection("sig").add({from:srMe(),fs:vcSess,to,ts,t,d:JSON.stringify(d),at:Date.now()}).catch(()=>{})}
+async function vcSignal(doc){const m=doc.data();doc.ref.delete().catch(()=>{});
+  if(!vcOn||m.ts!==vcSess||Date.now()-(m.at||0)>12e4)return;let d;try{d=JSON.parse(m.d)}catch(_){return}
+  let p=vcPeers[m.from];
+  try{if(m.t==="offer"){if(p)vcDrop(m.from);p=vcPC(m.from,m.fs);await p.pc.setRemoteDescription(d);const a=await p.pc.createAnswer();await p.pc.setLocalDescription(a);vcSend(m.from,m.fs,"answer",{type:a.type,sdp:a.sdp});vcFlush(p)}
+    else if(m.t==="answer"){if(p&&p.rs===m.fs&&p.pc.signalingState==="have-local-offer"){await p.pc.setRemoteDescription(d);vcFlush(p)}}
+    else if(m.t==="ice"){if(p&&p.rs===m.fs){if(p.pc.remoteDescription)await p.pc.addIceCandidate(d);else p.q.push(d)}}}catch(_){}}
+function vcFlush(p){const q=p.q;p.q=[];q.forEach(c=>p.pc.addIceCandidate(c).catch(()=>{}))}
+function vcDrop(id){const p=vcPeers[id];if(!p)return;delete vcPeers[id];try{p.pc.close()}catch(_){}if(p.el){p.el.srcObject=null;p.el.remove()}delete vcLevels[id]}
+// who's talking: listen to the level of each voice right here, nothing is sent
+function vcMeter(id,ms){if(!vcAC)return;try{const src=vcAC.createMediaStreamSource(ms),an=vcAC.createAnalyser();an.fftSize=2048;src.connect(an);vcLevels[id]={an,buf:new Uint8Array(an.fftSize),lvl:0,hold:0}}catch(_){}}
+function vcFrame(){const now=Date.now(),hush=vcHushed();
+  Object.values(vcPeers).forEach(p=>{if(p.el&&p.el.muted!==hush)p.el.muted=hush});
+  for(const id in vcLevels){const v=vcLevels[id];v.an.getByteTimeDomainData(v.buf);let s=0;for(let i=0;i<v.buf.length;i++){const x=(v.buf[i]-128)/128;s+=x*x}
+    const rms=Math.sqrt(s/v.buf.length);if(rms>.04&&(id!=="me"||vcMic))v.hold=now+500;
+    const talk=v.hold>now;document.querySelectorAll(`[data-vcb="${CSS.escape(id==="me"?srMe():id)}"]`).forEach(el=>el.classList.toggle("talk",talk))}
+  const hl=document.querySelector(".vc-dock .vc-hush");if(hl)hl.hidden=!hush}
+function vcBadge(id){const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
+  const HP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.6"/><rect x="17" y="14" width="4" height="6" rx="1.6"/></svg>';
+  const me=id===srMe(),x=vcPeople[id];if(me?!vcOn:!vcFresh(x))return "";const mic=me?vcMic:!!x.mic;
+  return `<span class="vc-b ${mic?"on":"hp"}" data-vcb="${esc(id)}" title="${mic?L("开着麦","Mic on"):L("在语音里，只听","Listening")}">${mic?MIC:HP}</span>`}
+function vcDockHTML(){if(!vcOK())return "";const o=vcOthers(),names=o.map(x=>esc(x.name||L("同学","Friend"))).slice(0,3).join(L("、",", "))+(o.length>3?L(` 等 ${o.length} 人`,` +${o.length-3}`):"");
+  const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'+(vcMic?"":'<path d="M4 4l16 16"/>')+'</svg>';
+  const HP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.6"/><rect x="17" y="14" width="4" height="6" rx="1.6"/></svg>';
+  if(!vcOn)return `<div class="vc-dock"><span class="vc-ic">${HP}</span><div class="vc-t"><b>${o.length?L(`${names} 在语音里`,`${names} in voice`):L("语音","Voice")}</b><small>${L("进来先只听，想说话再开麦","You join listening; turn the mic on to talk")}</small></div><button class="vc-go" data-sr="vcjoin" ${vcBusy?"disabled":""}>${L("加入语音","Join voice")}</button></div>`;
+  const wait=o.filter(x=>{const p=vcPeers[x.id];return !p||p.state!=="connected"});
+  const sub=!o.length?L("还没有别人进来","Nobody else here yet"):wait.length?L(`正在连上 ${wait.map(x=>esc(x.name||"")).join("、")}…`,`Connecting to ${wait.map(x=>esc(x.name||"")).join(", ")}…`):L(`和 ${names} 连上了`,`Connected with ${names}`);
+  return `<div class="vc-dock on"><button class="vc-mic${vcMic?"":" off"}" data-sr="vcmic" aria-pressed="${vcMic}" aria-label="${vcMic?L("关麦","Mute"):L("开麦","Unmute")}">${MIC}</button><div class="vc-t"><b>${vcMic?L("你在语音里 · 麦克风开着","In voice · mic on"):L("你在语音里 · 只听不说","In voice · listening")}</b><small>${sub}</small><small class="vc-hush" ${vcHushed()?"":"hidden"}>${L("你在专注，先帮你静音了大家","You're focusing, so everyone's muted for now")}</small></div>
+    <div class="vc-row"><button class="vc-sw${vcQuiet?" on":""}" data-sr="vcquiet" aria-pressed="${vcQuiet}"><i></i>${L("专注时先静音大家","Mute everyone while I focus")}</button><button class="vc-out" data-sr="vcout">${L("离开语音","Leave voice")}</button></div></div>`}
+window.addEventListener("pagehide",()=>{if(vcOn)vcLeave(true)});
 
 function openSignIn(){
   if(!fb)return;
