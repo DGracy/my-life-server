@@ -1808,7 +1808,7 @@ body.jz-on{overflow:hidden}
 .field > span{font-size:12.5px;color:var(--muted)}
 .field input,.field textarea{border:2px solid var(--line);border-radius:14px;background:var(--bg-2);padding:8px 12px;width:100%}
 .field textarea{min-height:76px;resize:vertical}
-.sheet-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.tl-acts{align-items:center}.sh-log{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.sh-log h4{margin:0;font-size:13px;font-weight:600}.sh-log ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}.sh-log li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;font-size:13px}.cl-w{color:var(--muted);font-size:12px;white-space:nowrap}.cl-n{min-width:0;overflow-wrap:anywhere}.cl-p{color:var(--danger-ink);font-variant-numeric:tabular-nums}.id-msg{margin:0;padding:8px 12px;border-radius:10px;background:var(--habit-soft,#eaf6ee);color:var(--habit-ink,#2b6b45);font-size:13px}.id-msg.bad{background:var(--danger-soft,#fdecec);color:var(--danger-ink)}.pe-row{display:flex;align-items:center;gap:8px;margin:12px 0 8px}.pe-row input{width:110px;font-size:22px;font-weight:600;text-align:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg)}.pe-q{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pv-subs{margin:6px 0 2px;padding:0 0 0 4px;list-style:none;display:flex;flex-direction:column;gap:3px}.pv-subs li{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:baseline}.pv-subs li::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid var(--line);border-radius:3px;transform:translateY(1px)}.pv-subs li.d{text-decoration:line-through}.pv-subs li.d::before{background:var(--line)}.tl-hbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.tl-rest{color:var(--muted)}.tl-sp{flex:1}.tl-del{color:var(--danger-ink)}.tl-del.sure{background:var(--danger-ink);color:#fff;border-color:var(--danger-ink)}
+.sheet-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.tl-acts{align-items:center}.sh-log{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.sh-log h4{margin:0;font-size:13px;font-weight:600}.sh-log ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}.sh-log li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;font-size:13px}.cl-w{color:var(--muted);font-size:12px;white-space:nowrap}.cl-n{min-width:0;overflow-wrap:anywhere}.cl-p{color:var(--danger-ink);font-variant-numeric:tabular-nums}.id-msg{margin:0;padding:8px 12px;border-radius:10px;background:var(--habit-soft,#eaf6ee);color:var(--habit-ink,#2b6b45);font-size:13px}.id-msg.bad{background:var(--danger-soft,#fdecec);color:var(--danger-ink)}.pe-row{display:flex;align-items:center;gap:8px;margin:12px 0 8px}.pe-row input{width:110px;font-size:22px;font-weight:600;text-align:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg)}.pe-q{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pv-subs{margin:6px 0 2px;padding:0 0 0 4px;list-style:none;display:flex;flex-direction:column;gap:3px}.pv-subs li{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:baseline}.pv-subs li::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid var(--line);border-radius:3px;transform:translateY(1px)}.pv-subs li.d{text-decoration:line-through}.pv-subs li.d::before{background:var(--line)}.tl-hbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.tl-rest{color:var(--muted)}.tl-rest small{margin-left:4px;font-size:11px;opacity:.7}.tl-sp{flex:1}.tl-del{color:var(--danger-ink)}.tl-del.sure{background:var(--danger-ink);color:#fff;border-color:var(--danger-ink)}
 .btn.danger{color:var(--danger-ink)}
 
 /* confetti */
@@ -4150,7 +4150,7 @@ function timelineItems(d){
 function timelineCard(d){
   const it=timelineItems(d);
   const col=k=>({sleep:"#b9a4ff",habit:"var(--habit)",life:"var(--life)",study:"var(--study)",work:"var(--work)",pomo:"#ef5d6e",grey:"#aab6cf"})[k]||"#aab6cf";
-  return `<div class="tline card"><div class="fhd"><h3>${d===todayStr()?L("今天的时间轴","Today's timeline"):L("这天的时间轴","Timeline")}</h3><span class="tl-hbtns">${tlTrash&&Date.now()-tlTrash.at<7*864e5?`<button class="cbtn2 tl-rest" data-tlrest="1" title="${esc(tlTrash.title||"")}">↶ ${L("恢复刚删的","Undo delete")}</button>`:""}<button class="cbtn2" data-tl="new" data-d="${d}">＋ ${L("补一条","Add")}</button></span></div>
+  return `<div class="tline card"><div class="fhd"><h3>${d===todayStr()?L("今天的时间轴","Today's timeline"):L("这天的时间轴","Timeline")}</h3><span class="tl-hbtns">${tlHist.length?`<button class="cbtn2 tl-rest" data-tlrest="1" title="${esc(tlHist[tlHist.length-1].title||"")}">↶ ${L("返回上一步","Step back")}<small>${tlHist.length}</small></button>`:""}<button class="cbtn2" data-tl="new" data-d="${d}">＋ ${L("补一条","Add")}</button></span></div>
     ${it.length?`<div class="tlist">${it.map(x=>{const blk=x.mins>=10;const h=blk?Math.min(120,Math.max(34,Math.round(x.mins*.9))):0;
       return `<div class="tli${blk?" blk":""}${x.ed||x.tl?" tled":""}"${x.tl?` data-tl="edit" data-id="${x.tl}" role="button" tabindex="0"`:x.ed?` data-tle="${x.ed}" data-t="${x.t}" role="button" tabindex="0" title="${L("点一下改时间","Tap to change the time")}"`:""}><span class="tt">${hhmm(x.t)}</span><span class="tm2"><i style="background:${col(x.k)};${blk?`height:${h}px`:""}"></i></span><span class="tx"><span>${x.txt}</span>${x.sub?`<small>${x.sub}</small>`:""}</span></div>`}).join("")}</div>`
       :`<p class="hint" style="margin:0">${L("这天还没有带时间的记录。打卡、完成任务、番茄专注、吃饭都会自动出现在这里。","Nothing timed yet. Check-ins, finished tasks, focus sessions and meals show up here by themselves.")}</p>`}</div>`;
@@ -4175,14 +4175,27 @@ function openTl(d,id){
       const doc={day:d,title:st.title.trim().slice(0,60),start:st.start,end:st.end&&tmin(st.end)>tmin(st.start)?st.end:null,space:st.space||null};
       const r=x?db.doc("tlog/"+id):db.collection("tlog").doc();queued(r.path,()=>x?r.update(doc):r.set({...doc,createdAt:Date.now()}))}});
 }
-// the last thing deleted from the timeline, so it can be put back
-let tlTrash=null;try{tlTrash=JSON.parse(localStorage.getItem("lifeos-tltrash")||"null")}catch(_){}
-function tlTrashPut(o){tlTrash={...o,at:Date.now()};try{localStorage.setItem("lifeos-tltrash",JSON.stringify(tlTrash))}catch(_){}
-  snack(L(`删掉了「${esc(o.title||"")}」`,`Deleted “${esc(o.title||"")}”`),L("删错了可以恢复","Undo if that was a mistake"),L("恢复","Undo"),tlRestore)}
-function tlRestore(){const o=tlTrash;if(!o||!db)return;
-  if(o.kind==="task"){const t=tasks.find(x=>x.id===o.id);if(t)t.deleted=false;const ref=db.doc("tasks/"+o.id);queued(ref.path,()=>ref.update({deleted:false}))}
-  else if(o.col&&o.data){const ref=db.doc(o.col+"/"+o.id);(o.kind==="eat"?eats:trips).push({id:o.id,...o.data});queued(ref.path,()=>ref.set(o.data))}
-  tlTrash=null;try{localStorage.removeItem("lifeos-tltrash")}catch(_){}render();cheer(L("恢复好啦","Restored"),"happy")}
+// the last five changes made on the timeline (times moved, lines deleted), so each can be taken back
+const TLH_KEY="lifeos-tlhist",TLH_MAX=5;
+let tlHist=[];try{tlHist=JSON.parse(localStorage.getItem(TLH_KEY)||"[]");if(!Array.isArray(tlHist))tlHist=[]}catch(_){}
+try{const old=JSON.parse(localStorage.getItem("lifeos-tltrash")||"null");if(old&&!tlHist.length){tlHist=[{k:old.kind==="task"?"deltask":"deldoc",id:old.id,col:old.col,data:old.data,title:old.title,at:old.at}]}localStorage.removeItem("lifeos-tltrash")}catch(_){}
+const tlHSave=()=>{try{localStorage.setItem(TLH_KEY,JSON.stringify(tlHist))}catch(_){}};
+function tlPush(e){tlHist.push({...e,at:Date.now()});tlHist=tlHist.slice(-TLH_MAX);tlHSave()}
+function tlTrashPut(o){tlPush(o.kind==="task"?{k:"deltask",id:o.id,title:o.title}:{k:"deldoc",col:o.col,id:o.id,data:o.data,title:o.title})}
+// put a timeline time back to what it was
+function tlSetTime(kind,a,b,ts){
+  if(kind==="habit"){const cur={...(checkins[a]||{}),[b]:ts};checkins[a]=cur;const ref=db.doc("checkins/"+a);queued(ref.path,()=>db.mergeSet?ref.set({date:a,done:{[b]:ts}},{merge:true}):ref.set({date:a,done:cur}))}
+  if(kind==="task"){const t=tasks.find(x=>x.id===a);if(t){t.doneAt=ts;const ref=db.doc("tasks/"+a);queued(ref.path,()=>ref.update({doneAt:ts}))}}
+  if(kind==="trip"||kind==="eat"){const x=(kind==="trip"?trips:eats).find(y=>y.id===a);if(x){x.at=ts;const ref=db.doc((kind==="trip"?"trips/":"eats/")+a);queued(ref.path,()=>ref.update({at:ts}))}}
+  if(kind==="sleep")saveSleep(a,{[b]:ts});
+  if(kind==="slot"){const t=tasks.find(x=>x.id===a);if(t){const sd={...t.slotDone,[b]:ts};t.slotDone=sd;const ref=db.doc("tasks/"+a);queued(ref.path,()=>ref.update({slotDone:sd}))}}}
+function tlUndo(){const e=tlHist.pop();tlHSave();if(!e||!db){render();return}
+  if(e.k==="time")tlSetTime(e.kind,e.a,e.b,e.prev);
+  else if(e.k==="pomo"){const p=pomos.find(x=>x.id===e.id);if(p)Object.assign(p,e.prev);const ref=db.doc("pomos/"+e.id);queued(ref.path,()=>ref.update(e.prev))}
+  else if(e.k==="deltask"){const t=tasks.find(x=>x.id===e.id);if(t)t.deleted=false;const ref=db.doc("tasks/"+e.id);queued(ref.path,()=>ref.update({deleted:false}))}
+  else if(e.k==="deldoc"&&e.col&&e.data){const arr=e.col==="eats"?eats:e.col==="trips"?trips:e.col==="pomos"?pomos:null;if(arr&&!arr.some(x=>x.id===e.id))arr.push({id:e.id,...e.data});const ref=db.doc(e.col+"/"+e.id);queued(ref.path,()=>ref.set(e.data))}
+  render();cheer(L(`回到上一步了：${e.title||""}`,`Stepped back: ${e.title||""}`),"happy")}
+const tlRestore=tlUndo;
 // take a line back out of the day's notes
 function tlDelete(kind,a,b){
   if(kind==="task"){let t=tasks.find(x=>x.id===a);if(!t)return;
@@ -4217,18 +4230,19 @@ function openPomoEdit(id){const p=pomos.find(x=>x.id===id);if(!p)return;
     if(a==="close"){bg.remove();return}
     if(a==="q"){inp.value=b.dataset.v;return}
     if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}
+      {const {id:_i,...data}=p;tlPush({k:"deldoc",col:"pomos",id,data,title:L(`专注 ${m0} 分钟`,`${m0} min focus`)})}
       pomos=pomos.filter(x=>x.id!==id);queued(ref.path,()=>ref.delete());bg.remove();render();cheer(L("删掉啦","Deleted"),"happy");return}
     if(a==="save"){const m=Math.round(+inp.value);const er=bg.querySelector("#pe-err");
       if(!(m>=1)){er.hidden=false;er.textContent=L("至少 1 分钟","At least 1 minute");return}
       if(m>maxM){er.hidden=false;er.textContent=L(`最多 ${maxM} 分钟（从 ${hhmm(st)} 开始，不能超过现在）`,`At most ${maxM} min (from ${hhmm(st)} up to now)`);return}
-      const patch={mins:m,end:st+m*6e4};if(p.tomato&&m<10)patch.tomato=false;if(!p.tomato&&m>=10&&p.mode!=="deep")patch.tomato=true;Object.assign(p,patch);queued(ref.path,()=>ref.update(patch));
+      tlPush({k:"pomo",id,prev:{mins:p.mins,end:p.end,tomato:!!p.tomato},title:L(`专注时长改回 ${fmtHM(m0)}`,`Back to ${fmtHM(m0)}`)});const patch={mins:m,end:st+m*6e4};if(p.tomato&&m<10)patch.tomato=false;if(!p.tomato&&m>=10&&p.mode!=="deep")patch.tomato=true;Object.assign(p,patch);queued(ref.path,()=>ref.update(patch));
       bg.remove();render();cheer(L(`改成 ${fmtHM(m)} 啦`,`Changed to ${fmtHM(m)}`),"happy")}});
 }
 function openTlTime(ed,ts,label){
   const [kind,a,b]=ed.split("|");
   if(kind==="slot"){openSlotTime(a,b);return}
   const old=new Date(+ts);const pad=v=>String(v).padStart(2,"0"),hl=h=>L(`${h<5?"凌晨":h<12?"上午":h<13?"中午":h<18?"下午":"晚上"} ${h<=12?h:h-12} 点`,`${h%12||12} ${h<12?"AM":"PM"}`);
-  const mins=[...new Set([...Array(12)].map((_,i)=>i*5).concat(old.getMinutes()))].sort((x,y)=>x-y);
+  const mins=[...new Set([...Array(60)].map((_,i)=>i).concat(old.getMinutes()))].sort((x,y)=>x-y);
   const q=kind==="sleep"?(b==="bed"?L("几点去睡的？","When did you go to bed?"):L("几点起床的？","When did you get up?")):kind==="eat"?L("几点吃的？","When did you eat?"):kind==="trip"?L("几点去的超市？","When did you go shopping?"):L("这件事是几点完成的？","When did you finish it?");
   const bg=document.createElement("div");bg.className="sheet-bg";
   bg.innerHTML=`<div class="sheet st-sheet" role="dialog" aria-label="${L("改时间","Change the time")}"><h3>${q}</h3><p class="hint" style="margin:0">${label}${L(` · 现在记的是 ${hhmm(+ts)}`,` · logged at ${hhmm(+ts)}`)}</p>
@@ -4251,6 +4265,7 @@ function openTlTime(ed,ts,label){
     if(kind==="trip"){const x=trips.find(y=>y.id===a);if(x){x.at=nts;const ref=db.doc("trips/"+a);queued(ref.path,()=>ref.update({at:nts}))}}
     if(kind==="eat"){const x=eats.find(y=>y.id===a);if(x){x.at=nts;const ref=db.doc("eats/"+a);queued(ref.path,()=>ref.update({at:nts}))}}
     if(kind==="sleep"){const sl=sleeps[a]||{};if(b==="wake"&&sl.bed&&nts<=sl.bed||b==="bed"&&sl.wake&&nts>=sl.wake){const er=bg.querySelector("#st-err");er.textContent=L("起床要比睡觉晚哦","Wake-up has to be after bedtime");er.hidden=false;return}saveSleep(a,{[b]:nts})}
+    if(nts!==+old){const nm=String(label||"").replace(/<[^>]+>/g,"").slice(0,30);tlPush({k:"time",kind,a,b,prev:+old,title:L(`${nm} 改回 ${hhmm(+old)}`,`${hhmm(+old)} again`)})}
     bg.remove();render();cheer(L(`改好啦，记成 ${hhmm(nts)}`,`Done. Now ${hhmm(nts)}`),"happy")});
 }
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tle]");if(!t||!db)return;if(t.dataset.tle.startsWith("pomo|")){openPomoEdit(t.dataset.tle.slice(5));return}const lab=t.querySelector(".tx>span");openTlTime(t.dataset.tle,t.dataset.t,lab?lab.innerHTML:"")});
@@ -4710,7 +4725,7 @@ function openSlotTime(id,k){
   document.querySelector(".snack")?.remove();
   const n=(TOD().find(x=>x[0]===k)||[k,k])[1], old=new Date(t.slotDone[k]);
   const pad=v=>String(v).padStart(2,"0"), hl=h=>L(`${h<5?"凌晨":h<12?"上午":h<13?"中午":h<18?"下午":"晚上"} ${h<=12?h:h-12} 点`,`${h%12||12} ${h<12?"AM":"PM"}`);
-  const mins=[...new Set([...Array(12)].map((_,i)=>i*5).concat(old.getMinutes()))].sort((a,b)=>a-b);
+  const mins=[...new Set([...Array(60)].map((_,i)=>i).concat(old.getMinutes()))].sort((a,b)=>a-b);
   const bg=document.createElement("div"); bg.className="sheet-bg";
   bg.innerHTML=`<div class="sheet st-sheet" role="dialog" aria-label="${L("改完成时间","Change the time")}">
     <h3>${L(`${n}那次是几点完成的？`,`When did you finish the ${n.toLowerCase()} one?`)}</h3>
@@ -4730,6 +4745,7 @@ function openSlotTime(id,k){
       bg.remove();render();cheer(L(`撤销了「${t.title}」${n}这次`,`Undid the ${n.toLowerCase()} “${t.title}”`),"happy");return}
     const d=new Date(old);d.setHours(+bg.querySelector("#st-h").value,+bg.querySelector("#st-m").value,0,0);const ts=d.getTime();
     if(ts>Date.now()+60000){const er=bg.querySelector("#st-err");er.textContent=L("还没到这个时间哦","That time hasn't happened yet");er.hidden=false;return}
+    if(t.slotDone&&t.slotDone[k])tlPush({k:"time",kind:"slot",a:t.id,b:k,prev:t.slotDone[k],title:L(`「${t.title}」${n} 改回 ${hhmm(t.slotDone[k])}`,`${hhmm(t.slotDone[k])} again`)});
     const sd={...t.slotDone,[k]:ts};t.slotDone=sd;const ref=db.doc("tasks/"+t.id);queued(ref.path,()=>ref.update({slotDone:sd}));
     bg.remove();render();cheer(L(`改好啦，${n}那次记成 ${hhmm(ts)}`,`Done. The ${n.toLowerCase()} one is now ${hhmm(ts)}`),"happy")});
 }
@@ -8543,7 +8559,7 @@ document.addEventListener("click",async e=>{
     if(a==="st"){const x=idAll.find(y=>y.id===id);await ref.update({status:x&&x.status===b.dataset.v?"":b.dataset.v});return}
     if(a==="vis"){const x=idMine.find(y=>y.id===id)||idAll.find(y=>y.id===id);if(!x)return;await ref.update({public:!x.public,editedAt:Date.now()});return}
     if(a==="del"){if(idSure!==id){idSure=id;renderIdeas();return}idSure=null;const keepM=idMine,keepA=idAll;idMine=idMine.filter(x=>x.id!==id);idAll=idAll.filter(x=>x.id!==id);renderIdeas();
-      try{await ref.delete();idSay(L("删掉啦","Deleted"))}catch(err){if(err&&err.code==="permission-denied"&&!(await ref.get().catch(()=>null))?.exists){idSay(L("删掉啦","Deleted"));return}idMine=keepM;idAll=keepA;throw err}return}
+      try{await ref.delete()}catch(err){if(err&&err.code==="permission-denied"&&!(await ref.get().catch(()=>null))?.exists)return;idMine=keepM;idAll=keepA;throw err}return}
   }catch(err){idSay(err&&err.code==="permission-denied"?L("没有权限，规则还没加好","No permission: the rules aren't set up yet"):L("没成功，检查一下网络再试试","That didn't work. Check your connection"),true)}
 });
 /* ---------- 自习室 study room: friends focus together (status only, never what you're studying) ---------- */
