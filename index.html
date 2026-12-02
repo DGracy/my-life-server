@@ -4203,11 +4203,13 @@ function tlDelete(kind,a,b){
 // fix a focus session that ran on after you'd left (forgot to stop the timer)
 function openPomoEdit(id){const p=pomos.find(x=>x.id===id);if(!p)return;
   const m0=Math.max(1,Math.round(+p.mins||0)),st=p.end?p.end-(+p.mins)*6e4:p.start;
+  // can be made longer too (kept going after the timer stopped), but not past now
+  const maxM=Math.max(m0,Math.min(720,Math.floor((Date.now()-st)/6e4)));
   const bg=document.createElement("div");bg.className="sheet-bg";
   bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pe-h"><h3 id="pe-h">${L("这次其实专注了多久？","How long did you really focus?")}</h3>
     <p class="hint">${L(`${hhmm(st)} 开始 · 现在记的是 ${fmtHM(m0)}`,`Started ${hhmm(st)} · recorded ${fmtHM(m0)}`)}</p>
-    <div class="pe-row"><input type="number" id="pe-m" min="1" max="${m0}" step="1" value="${m0}" inputmode="numeric" aria-label="${L("分钟","Minutes")}"><span>${L("分钟","min")}</span></div>
-    <div class="pe-q">${[25,45,60,90].filter(k=>k<m0).map(k=>`<button type="button" class="chip" data-pe="q" data-v="${k}">${k}′</button>`).join("")}</div>
+    <div class="pe-row"><input type="number" id="pe-m" min="1" max="${maxM}" step="1" value="${m0}" inputmode="numeric" aria-label="${L("分钟","Minutes")}"><span>${L("分钟","min")}</span></div>
+    <div class="pe-q">${[25,45,60,90,120,150].filter(k=>k!==m0&&k<=maxM).map(k=>`<button type="button" class="chip" data-pe="q" data-v="${k}">${k}′</button>`).join("")}</div>
     <p class="hint bd-err" id="pe-err" hidden></p>
     <div class="sheet-actions tl-acts"><button class="btn tl-del" data-pe="del">${L("删掉这条","Delete")}</button><span class="tl-sp"></span><button class="btn" data-pe="close">${L("取消","Cancel")}</button><button class="btn primary" data-pe="save">${L("改好了","Save")}</button></div></div>`;
   document.body.appendChild(bg);const inp=bg.querySelector("#pe-m");inp.focus();inp.select();
@@ -4218,8 +4220,8 @@ function openPomoEdit(id){const p=pomos.find(x=>x.id===id);if(!p)return;
       pomos=pomos.filter(x=>x.id!==id);queued(ref.path,()=>ref.delete());bg.remove();render();cheer(L("删掉啦","Deleted"),"happy");return}
     if(a==="save"){const m=Math.round(+inp.value);const er=bg.querySelector("#pe-err");
       if(!(m>=1)){er.hidden=false;er.textContent=L("至少 1 分钟","At least 1 minute");return}
-      if(m>m0){er.hidden=false;er.textContent=L("只能改短，不能比记下的更长","You can only make it shorter");return}
-      const patch={mins:m,end:st+m*6e4};if(p.tomato&&m<10)patch.tomato=false;Object.assign(p,patch);queued(ref.path,()=>ref.update(patch));
+      if(m>maxM){er.hidden=false;er.textContent=L(`最多 ${maxM} 分钟（从 ${hhmm(st)} 开始，不能超过现在）`,`At most ${maxM} min (from ${hhmm(st)} up to now)`);return}
+      const patch={mins:m,end:st+m*6e4};if(p.tomato&&m<10)patch.tomato=false;if(!p.tomato&&m>=10&&p.mode!=="deep")patch.tomato=true;Object.assign(p,patch);queued(ref.path,()=>ref.update(patch));
       bg.remove();render();cheer(L(`改成 ${fmtHM(m)} 啦`,`Changed to ${fmtHM(m)}`),"happy")}});
 }
 function openTlTime(ed,ts,label){
