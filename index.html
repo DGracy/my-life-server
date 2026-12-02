@@ -1619,10 +1619,32 @@ button.bk{border:0;text-align:left;font:inherit;cursor:pointer}.dp-tr .bk .ed{po
 .dp-done{height:54px;padding:0 30px;border:0;border-radius:27px;background:var(--dp-acc);color:#fff;font:inherit;font-weight:700;font-size:16px;box-shadow:0 6px 16px rgba(61,99,221,.25);cursor:pointer}
 .dp-link{border:0;background:none;font:inherit;font-size:13px;color:var(--dp-mut);text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:-20px}
 .dp-side{display:none;flex-direction:column;gap:14px;width:360px}
+.dp.lst-on[data-step="run"] .dp-side{display:flex;width:100%;max-width:520px;margin:0 auto 30px;padding:0 18px;box-sizing:border-box}
+button.dp-cap{border:0;font-family:inherit;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dp-ovl{position:absolute;left:0;right:0;top:29%;text-align:center;font-size:14px;font-weight:600;color:var(--dp-mut);letter-spacing:.08em}
+.dp-ring{position:relative}
+.dp-over{width:min(100%,420px);margin:18px auto 0;box-sizing:border-box;background:var(--dp-card);border-radius:22px;box-shadow:0 12px 36px rgba(40,50,120,.14);padding:16px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.dp-over h4{margin:0;font-size:15.5px;color:var(--dp-fg)}.dp-over p{margin:0;font-size:13px;color:var(--dp-mut);line-height:1.5}
+.dp-ovw{background:color-mix(in srgb,var(--dp-acc) 10%,var(--dp-card));color:var(--dp-acc);border-radius:10px;padding:7px 10px;font-size:12.5px}
+.dp-ovb{display:flex;gap:8px}.dp-ovb button{flex:1;border:1.5px solid var(--dp-line);background:var(--dp-card);border-radius:14px;padding:10px 6px;font:inherit;font-size:14px;font-weight:600;color:var(--dp-fg);cursor:pointer}
+.dp-ovb button{min-height:44px;box-shadow:none;transform:none;line-height:1.2}.dp-ovb button.pri{background:#6b7ff0;border-color:#6b7ff0;color:#fff}
+@media (max-width:899px){.dp.lst-on[data-step="run"] .dp-body{flex-direction:column;align-items:stretch}}
 .dp-lst{background:var(--dp-card);border-radius:22px;padding:14px 18px;box-shadow:0 2px 0 var(--dp-line);display:flex;flex-direction:column}
 .dp-lst h4{margin:0 0 4px;font-size:12.5px;color:var(--dp-mut);font-weight:500;letter-spacing:.1em;display:flex;justify-content:space-between}
 .dp-r{display:flex;align-items:center;gap:11px;padding:10px 0;font:inherit;font-size:14.5px;border:0;border-top:1px solid var(--dp-line);background:none;color:var(--dp-fg);text-align:left;cursor:pointer}.dp-lst h4+.dp-r{border-top:0}
-.dp-r i{width:19px;height:19px;border-radius:6px;border:2px solid #c3d0e8;flex:none;box-sizing:border-box}.dp-r.d i{background:#8ee0b2;border-color:#8ee0b2}.dp-r.d span{text-decoration:line-through;opacity:.5}
+.dp-r{cursor:default}
+.dp-bg{border-top:1px solid var(--dp-line)}.dp-lst h4+.dp-bg{border-top:0}.dp-bg>.dp-r{border-top:0;width:100%;box-sizing:border-box}
+.dp-r>span{flex:1;min-width:0}.dp-cnt{margin-left:6px;font-size:11.5px;color:var(--dp-mut);font-weight:500}
+.dp-mv{border:0;background:none;color:var(--dp-mut);font-size:14px;padding:4px 6px;cursor:pointer;opacity:.6;flex:none}.dp-mv:hover{opacity:1}.dp-pen{border:0;background:none;color:var(--dp-mut);font-size:14px;padding:4px 6px;cursor:pointer;transform:scaleX(-1);opacity:.75;flex:none}.dp-pen:hover{opacity:1}
+.dp-subs{display:flex;flex-direction:column;padding:0 0 6px 30px}
+.dp-s{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--dp-fg);padding:4px 0}
+.dp-s i{width:15px;height:15px;border-radius:5px;border:2px solid #c3d0e8;flex:none;box-sizing:border-box;display:block}
+.dp-s.d i{background:#8ee0b2;border-color:#8ee0b2}.dp-s.d span{text-decoration:line-through;opacity:.55}
+.dp-s span{flex:1;min-width:0}.dp-s em{font-style:normal;font-size:12px;color:#3f9d6b;font-weight:600;white-space:nowrap}
+.dp-subin{border:0;background:none;font:inherit;font-size:13px;padding:5px 0;color:var(--dp-fg);outline:none}.dp-subin::placeholder{color:var(--dp-mut)}
+.dp-bed{display:flex;gap:8px;align-items:center;padding:8px 0}
+.dp-bed input{flex:1;min-width:0;border:1.5px solid #6b8cf5;border-radius:10px;padding:7px 10px;font:inherit;font-size:14.5px;background:var(--dp-card);color:var(--dp-fg)}
+.dp-bed button{border:0;background:#4a6cf0;color:#fff;border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.dp-ck{border:0;background:none;padding:6px;margin:-6px;cursor:pointer;display:grid;place-items:center;flex:none}.dp-r i{width:19px;height:19px;border-radius:6px;border:2px solid #c3d0e8;flex:none;box-sizing:border-box}.dp-r.d i{background:#8ee0b2;border-color:#8ee0b2}.dp-r.d span{text-decoration:line-through;opacity:.5}
 .dp-r.now{background:color-mix(in srgb,var(--dp-acc) 10%,var(--dp-card));margin:0 -10px;padding:10px;border-radius:12px;border-top-color:transparent;font-weight:600;color:var(--dp-acc)}.dp-r.now i{border-color:#6b8cf5}
 .dp[data-step="between"] .dp-side,.dp[data-step="break"] .dp-side,.dp[data-step="hold"] .dp-side{display:flex;width:auto;max-width:520px;margin:0 auto 30px;padding:0 18px;box-sizing:border-box;width:100%}
 .dp-mid{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:70px 18px 20px;max-width:520px;width:100%;box-sizing:border-box;margin:0 auto}
@@ -3938,7 +3960,7 @@ const hm2m=s=>{const [h,m]=(s||"0:0").split(":").map(Number);return h*60+m};
 const m2hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`};
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const segLeft=i=>{const s=DS.segs[i];return Math.max(0,s.min*6e4-(s.used||0))};
-const deepTotalLeft=()=>DS.segs.reduce((a,s,i)=>a+(s.done?0:segLeft(i)),0)-(deepRunning()?elapsed():0);
+const deepTotalLeft=()=>DS.segs.reduce((a,s,i)=>a+(s.done?0:segLeft(i)),0)-(deepRunning()?Math.min(elapsed(),segLeft(DS.cur)):0);
 function deepRepSmalls(){const td=todayStr();return tasks.filter(t=>t.repeat&&!t.done&&!t.deleted&&!t.letGo&&!isPaused(t)&&t.due&&t.due<=td).sort(sortTasks).slice(0,8).map(t=>({t:t.title.slice(0,40),taskId:t.id,rep:true,done:false}))}
 function deepNew(space){DS={id:Date.now().toString(36),day:todayStr(),space:space||(tab==="work"?"work":"study"),step:"dump",bigs:[{t:""},{t:""},{t:""}],smalls:deepRepSmalls(),segs:DEEP_PRESETS[0].map((min,i)=>({min,big:i,used:0,done:false})),evts:[],start:m2hm(Math.ceil((nowMin()+5)/5)*5),ready:{},cur:0,focusMs:0};saveDS()}
 // planned start of each block: segments in order, 15-minute breaks between them, events push later blocks past them
@@ -3976,6 +3998,16 @@ function deepStopSeg(why){if(!deepRunning())return;const e=elapsed();const r=rec
   if(why==="evt"){const e2=DS.evtNow;tflash([L(`❗ ${e2?e2.name:"有事"}时间到啦`,`❗ Time for ${e2?e2.name:"your thing"}`)],8000);notify(L(`${e2?e2.name:"有事"}时间到啦`,`Time for ${e2?e2.name:"your thing"}`),L("这一段先停在这，回来再继续。","This block is paused. Carry on when you're back."),"pomo");buzz();ding()}
   if(!deepOpen&&(why==="time"||why==="evt")){deepOpen=true;document.body.classList.add("dp-on")}
   renderDeep();render()}
+// a block's time is up: say so once and keep counting; only "done" or "stop here" ends it
+function deepOver(){if(!deepRunning()||P.over)return;P.over=Date.now();saveP();
+  tflash([L("90 分钟到啦","Block time's up")],8000);notify(L("这一段的时间到啦","Block time's up"),L("做得顺就接着做，计时不会停。","On a roll? Keep going, the clock won't stop."),"pomo");buzz();ding();renderDeep()}
+const deepOverMs=()=>deepRunning()&&remain()<0?-remain():0;
+function deepEvtRoom(){const n=DS.evts.map(e=>hm2m(e.from)).filter(f=>f>nowMin()).sort((a,b)=>a-b)[0];return n==null?null:{min:n-nowMin(),e:DS.evts.find(x=>hm2m(x.from)===n)}}
+function deepOverCard(){if(!P.over||remain()>0)return "";const room=deepEvtRoom(),cap=room&&room.min<60?room.min:null,segMin=Math.round(P.focusMin);
+  const opts=[15,30].filter(k=>cap==null||k<=cap);
+  return `<div class="dp-over"><h4>${L(`${segMin} 分钟到啦，正做得顺吗？`,`${segMin} minutes are up. On a roll?`)}</h4><p>${L("不点也没关系，计时会一直接着走，不会自己结束，等你回来点「做完了」才停","No need to tap: the clock keeps going and won't end by itself until you tap Done")}</p>
+    ${cap!=null?`<div class="dp-ovw">${L(`${esc(room.e.from)} 有${esc(room.e.name)}，最多还能再做 ${Math.max(0,cap)} 分钟`,`${esc(room.e.name)} at ${esc(room.e.from)}: ${Math.max(0,cap)} more minutes at most`)}</div>`:""}
+    <div class="dp-ovb">${opts.map((k,j)=>`<button class="${j?"":"pri"}" data-dp="more" data-v="${k}">${L(`再给 ${k} 分钟`,`${k} more minutes`)}</button>`).join("")}<button data-dp="stopnow">${L("到这里先停","Stop here")}</button></div></div>`}
 function deepBigDone(i,v){const b=DS.bigs[i];if(!b)return;b.done=v;if(v&&b.taskId){const t=tasks.find(x=>x.id===b.taskId);if(t&&!t.done)completeTask(t,null)}saveDS()}
 function deepFinish(){if(deepRunning())deepStopSeg("hold");DS.step="done";DS.ended=Date.now();saveDS();renderDeep();render()}
 function deepSave(){const bigs=DS.bigs.filter(b=>b.t);const doc={day:DS.day,mins:Math.round((DS.focusMs||0)/6e4),bigs:bigs.map(b=>({t:b.t,done:!!b.done})),smalls:DS.smalls.length,smallsDone:DS.smalls.filter(x=>x.done).length,at:DS.ended||Date.now(),began:DS.began||null};
@@ -4003,20 +4035,43 @@ function deepTick(){if(!DS)return;
   if(deepRunning()&&P.pausedAt&&Date.now()-P.pausedAt>15*6e4&&deepWarned!==P.pausedAt){deepWarned=P.pausedAt;tflash([L("还回来吗？","Coming back?")],0)}
   if(DS.step==="break"&&DS.breakEnd&&Date.now()>=DS.breakEnd&&!DS.breakRang){DS.breakRang=true;saveDS();tflash([L("❗ 休息结束啦","❗ Break's over")],0);notify(L("休息结束啦","Break's over"),L("回来开始下一段吧。","Come back for the next block."),"pomo");buzz();ding()}
   const r=document.getElementById("deepRoot");if(!r)return;
-  r.querySelectorAll("[data-dp-tm]").forEach(el=>{const k=el.dataset.dpTm;el.textContent=k==="seg"?mmss(remain()):k==="brk"?mmss((DS.breakEnd||0)-Date.now()):k==="away"?(P&&P.pausedAt?L(`离开 ${Math.floor((Date.now()-P.pausedAt)/6e4)} 分钟`,`away ${Math.floor((Date.now()-P.pausedAt)/6e4)} mins`):""):k==="tot"?deepLeftTxt():""});
-  const arc=r.querySelector(".dp-arc");if(arc&&deepRunning()){const len=P.focusMin*6e4,c=+arc.dataset.c;arc.setAttribute("stroke-dasharray",`${(c*Math.max(0,remain())/len).toFixed(1)} ${c}`)}
+  r.querySelectorAll("[data-dp-tm]").forEach(el=>{const k=el.dataset.dpTm;el.textContent=k==="seg"?dpSegTxt():k==="brk"?mmss((DS.breakEnd||0)-Date.now()):k==="away"?(P&&P.pausedAt?L(`离开 ${Math.floor((Date.now()-P.pausedAt)/6e4)} 分钟`,`away ${Math.floor((Date.now()-P.pausedAt)/6e4)} mins`):""):k==="tot"?deepLeftTxt():""});
+  const arc=r.querySelector(".dp-arc");if(arc&&deepRunning()){const len=P.focusMin*6e4,c=+arc.dataset.c;arc.setAttribute("stroke-dasharray",`${(c*(remain()<0?1:Math.max(0,remain())/len)).toFixed(1)} ${c}`)}
+  if(deepRunning()&&remain()<0&&!r.querySelector(".dp-ovl"))renderDeep();
   r.querySelectorAll(".dp-segs i[data-i]").forEach(el=>{const i=+el.dataset.i,s=DS.segs[i];let u=s.used||0;if(deepRunning()&&DS.cur===i)u+=elapsed();el.style.width=(s.done?100:Math.min(100,u/(s.min*6e4)*100))+"%"})}
-const deepLeftTxt=()=>{const m=Math.max(0,Math.round(deepTotalLeft()/6e4)),h=Math.floor(m/60),r=m%60;return h?L(`还剩 ${h} 小时 ${r} 分`,`${h} h ${r} min to go`):L(`还剩 ${r} 分`,`${r} min to go`)};
+const deepLeftTxt=()=>{const m=Math.max(0,Math.round(deepTotalLeft()/6e4)),h=Math.floor(m/60),r=m%60,ov=Math.ceil(deepOverMs()/6e4);return (h?L(`还剩 ${h} 小时 ${r} 分`,`${h} h ${r} min to go`):L(`还剩 ${r} 分`,`${r} min to go`))+(ov?L(` · 后面都顺延 ${ov}′`,` · rest shifts ${ov}′`):"")};
 const DP_PAUSE=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg>`;
 const DP_PLAY=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>`;
 const DP_PIP=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="11" width="7" height="6" rx="1.5" fill="currentColor"/></svg>`;
 const DP_IC={tabs:`<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect x="5" y="9" width="30" height="22" rx="4" fill="#fff" stroke="#5a6fd6" stroke-width="2"/><path d="M5 15h30" stroke="#5a6fd6" stroke-width="2"/><path d="M16 20l8 8M24 20l-8 8" stroke="#ef5d6e" stroke-width="2.4" stroke-linecap="round"/></svg>`,
  phone:`<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g transform="rotate(-18 20 20)"><rect x="13" y="6" width="14" height="26" rx="3.5" fill="#fff" stroke="#e8789a" stroke-width="2"/><path d="M18 9h4" stroke="#e8789a" stroke-width="1.6" stroke-linecap="round"/></g><path d="M30 28q4 2 6 6M6 12q-2-3 0-6" stroke="#e8789a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".6"/></svg>`,
  water:`<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M10 13h18l-2 19q-.2 2-2.2 2h-9.6q-2 0-2.2-2z" fill="#d6ecfc" stroke="#4a9ad6" stroke-width="2" stroke-linejoin="round"/><path d="M28 17h3q3 0 3 3.5T31 24h-3.4" stroke="#4a9ad6" stroke-width="2" fill="none"/><path d="M16 9q1-2 0-4M21 9q1-2 0-4" stroke="#9fc9e6" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>`};
-function dpRing(w,sw){const r=w/2-sw,c=2*Math.PI*r,len=P?P.focusMin*6e4:1,fr=P?Math.max(0,remain())/len:1;
-  return `<div class="dp-ring" style="width:${w}px;height:${w}px"><svg viewBox="0 0 ${w} ${w}" width="${w}" height="${w}" aria-hidden="true"><defs><linearGradient id="dpg" x1="0" x2="1"><stop offset="0" stop-color="#6b8cf5"/><stop offset="1" stop-color="#9b7af0"/></linearGradient></defs><circle cx="${w/2}" cy="${w/2}" r="${r}" fill="none" class="dp-track" stroke-width="${sw}"/><circle class="dp-arc" data-c="${c.toFixed(1)}" cx="${w/2}" cy="${w/2}" r="${r}" fill="none" stroke="url(#dpg)" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(c*fr).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${w/2} ${w/2})"/></svg><b data-dp-tm="seg">${mmss(remain())}</b></div>`}
+function dpRing(w,sw){const r=w/2-sw,c=2*Math.PI*r,len=P?P.focusMin*6e4:1,fr=P?(remain()<0?1:Math.max(0,remain())/len):1;
+  return `<div class="dp-ring" style="width:${w}px;height:${w}px"><svg viewBox="0 0 ${w} ${w}" width="${w}" height="${w}" aria-hidden="true"><defs><linearGradient id="dpg" x1="0" x2="1"><stop offset="0" stop-color="#6b8cf5"/><stop offset="1" stop-color="#9b7af0"/></linearGradient></defs><circle cx="${w/2}" cy="${w/2}" r="${r}" fill="none" class="dp-track" stroke-width="${sw}"/><circle class="dp-arc" data-c="${c.toFixed(1)}" cx="${w/2}" cy="${w/2}" r="${r}" fill="none" stroke="url(#dpg)" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(c*fr).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${w/2} ${w/2})"/></svg>${P&&remain()<0?`<span class="dp-ovl">${L("已经多做了","Extra time")}</span>`:""}<b data-dp-tm="seg">${dpSegTxt()}</b></div>`}
+const dpSegTxt=()=>P&&remain()<0?"+"+mmss(-remain()):mmss(remain());
 function dpSegsBar(){return `<div class="dp-bar"><div class="dp-segs">${DS.segs.map((s,i)=>`<div style="flex:${s.min}"><i data-i="${i}" style="width:${s.done?100:Math.min(100,(s.used||0)/(s.min*6e4)*100)}%"></i></div>`).join("")}</div><div class="dp-lab"><span>${L(`第 ${Math.min(DS.cur+1,DS.segs.length)} / ${DS.segs.length} 段`,`Block ${Math.min(DS.cur+1,DS.segs.length)} of ${DS.segs.length}`)}</span><span data-dp-tm="tot">${deepLeftTxt()}</span></div></div>`}
-function dpLists(){return `<div class="dp-side"><div class="dp-lst"><h4><span>${L("三件大事","Big things")}</span><span>${DS.bigs.filter(b=>b.t&&b.done).length}/${DS.bigs.filter(b=>b.t).length}</span></h4>${DS.bigs.map((b,i)=>b.t?`<button class="dp-r${b.done?" d":""}${deepRunning()&&DS.segs[DS.cur].big===i?" now":""}" data-dp="bigck" data-i="${i}"><i></i><span>${esc(b.t)}</span></button>`:"").join("")}</div>
+// a big thing on the right: tick box, name (pencil to rename), and its little steps with the time each was done
+const dpBigTask=b=>b.taskId?tasks.find(x=>x.id===b.taskId&&!x.deleted):null;
+function dpBigHTML(b,i){const t=dpBigTask(b),subs=t&&t.subs||[],dn=subs.filter(x=>x.done).length,ed=deepEdI===i;
+  const row=ed?`<div class="dp-bed"><input data-dp-in="bigname" data-i="${i}" maxlength="60" value="${esc(b.t)}" aria-label="${L("改名字","Rename")}"><button data-dp="bigsave" data-i="${i}">${L("好","OK")}</button></div>`
+    :`<div class="dp-r${b.done?" d":""}${deepRunning()&&DS.segs[DS.cur].big===i?" now":""}"><button class="dp-ck" data-dp="bigck" data-i="${i}" aria-label="${b.done?L("标成没做完","Mark not done"):L("做完了","Done")}" aria-pressed="${!!b.done}"><i></i></button><span>${esc(b.t)}${subs.length?`<small class="dp-cnt">${dn}/${subs.length}</small>`:""}</span>${i>0?`<button class="dp-mv" data-dp="bigup" data-i="${i}" aria-label="${L("往上挪","Move up")}" title="${L("往上挪","Move up")}">↑</button>`:""}<button class="dp-pen" data-dp="biged" data-i="${i}" aria-label="${L("改名字","Rename")}" title="${L("改名字","Rename")}">✎</button></div>`;
+  return `<div class="dp-bg">${row}<div class="dp-subs">${subs.map((x,j)=>`<div class="dp-s${x.done?" d":""}"><button class="dp-ck" data-dp="subck" data-i="${i}" data-j="${j}" aria-pressed="${!!x.done}" aria-label="${esc(x.t)}"><i></i></button><span>${esc(x.t)}</span>${x.done&&x.at?`<em>✓ ${hhmm(x.at)}</em>`:""}</div>`).join("")}<input class="dp-subin" data-dp-in="sub" data-i="${i}" maxlength="60" placeholder="${L("＋ 加一小步","＋ Add a step")}" aria-label="${L("加一小步","Add a step")}"></div></div>`}
+let deepEdI=-1;
+function dpMoveBig(from,to){const n=DS.bigs.length;if(to<0||to>=n||from===to)return;
+  const order=[...Array(n).keys()];const [x]=order.splice(from,1);order.splice(to,0,x);
+  const map={};order.forEach((old,nw)=>map[old]=nw);DS.bigs=order.map(o=>DS.bigs[o]);
+  const run=deepRunning()?DS.cur:-1;DS.segs.forEach(s=>{if(s.big!=null)s.big=map[s.big]});
+  const runBig=run>=0?DS.segs[run].big:-1;
+  const pend=DS.bigs.map((b,k)=>k).filter(k=>DS.bigs[k].t&&!DS.bigs[k].done&&k!==runBig);
+  let p=0;DS.segs.forEach((s,k)=>{if(s.done||k===run)return;if(p<pend.length)s.big=pend[p++]});
+  saveDS();renderDeep()}
+// a big thing that's only typed here becomes a real task the first time it gets steps, so the steps live in one place
+function dpEnsureTask(b){let t=dpBigTask(b);if(t)return t;const r=db.collection("tasks").doc();const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:todayStr(),note:"",done:!!b.done,subs:[],createdAt:Date.now()};
+  tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row));b.taskId=r.id;saveDS();return tasks.find(x=>x.id===r.id)}
+function dpAddSub(i,v){const b=DS.bigs[i];v=String(v||"").trim();if(!b||!v)return;const t=dpEnsureTask(b);setSubs(t,[...(t.subs||[]),{t:v.slice(0,60),done:false}]);renderDeep();
+  const n=document.querySelector(`#deepRoot [data-dp-in="sub"][data-i="${i}"]`);if(n)n.focus()}
+function dpRename(i,v){const b=DS.bigs[i];v=String(v||"").trim();deepEdI=-1;if(b&&v&&v!==b.t){b.t=v.slice(0,60);const t=dpBigTask(b);if(t){t.title=b.t;const ref=db.doc("tasks/"+t.id);queued(ref.path,()=>ref.update({title:b.t}))}saveDS()}renderDeep()}
+function dpLists(){return `<div class="dp-side"><div class="dp-lst"><h4><span>${L("三件大事","Big things")}</span><span>${DS.bigs.filter(b=>b.t&&b.done).length}/${DS.bigs.filter(b=>b.t).length}</span></h4>${DS.bigs.map((b,i)=>b.t?dpBigHTML(b,i):"").join("")}</div>
   <div class="dp-lst"><h4><span>${L("杂事","Little things")}</span><span>${DS.smalls.filter(x=>x.done).length}/${DS.smalls.length}</span></h4>${DS.smalls.map((x,i)=>`<button class="dp-r${x.done?" d":""}" data-dp="smallck" data-i="${i}"><i></i><span>${esc(x.t)}</span>${x.rep?`<em class="dp-rep">${REP_SVG}</em>`:""}</button>`).join("")}<input class="dp-addin" data-dp-in="small" maxlength="40" placeholder="${L("＋ 想到就写","＋ Jot it down")}" aria-label="${L("加一件杂事","Add a little thing")}"></div></div>`}
 function deepDumpHTML(){const cand=tasks.filter(t=>(t.space==="study"||t.space==="work")&&!t.done&&!t.deleted&&!t.letGo&&t.horizon!=="long"&&!(t.repeat&&t.due&&t.due>todayStr())&&!DS.bigs.some(b=>b.taskId===t.id)).sort(sortTasks);
   const qd=QDEF(),groups=qd.map(([k,n])=>[n,cand.filter(t=>qOf(t)===k).slice(0,8)]).filter(g=>g[1].length);
@@ -4039,10 +4094,10 @@ function deepReadyHTML(){const R=DS.ready,all=R.tabs&&R.phone&&R.water,plan=deep
   ${deepEvtOpen?`<div class="dp-evf"><input data-dp-in="evname" maxlength="20" placeholder="${L("比如：组会","e.g. Lab meeting")}" aria-label="${L("什么事","What")}"><input type="time" data-dp-in="evfrom" aria-label="${L("开始","From")}"><span>–</span><input type="time" data-dp-in="evto" aria-label="${L("结束","To")}"><button class="btn primary" data-dp="evtadd">${L("加上","Add")}</button></div>`:`<button class="dp-addev" data-dp="evtopen">${L("＋ 中间有事","＋ Something in between")}</button>`}</div></div>
   <div class="dp-bot"><button class="dp-go" data-dp="start" ${all?"":"disabled"}>${L(`开始专注`,`Start focusing`)}</button><button class="dp-back" data-dp="back">${L("‹ 回去改大事","‹ Back to the list")}</button></div>`}
 function deepRunHTML(){const s=DS.segs[DS.cur],b=DS.bigs[s.big]||{},paused=!!P.pausedAt;
-  return `${dpSegsBar()}<div class="dp-body"><div class="dp-main">${dpRing(260,12)}<div class="dp-cap">${esc(b.t||L("收尾","Wrap up"))}</div>
+  return `${dpSegsBar()}<div class="dp-body"><div class="dp-main">${dpRing(260,12)}<button class="dp-cap" data-dp="lst" title="${L("看三件大事","See the big things")}">${esc(b.t||L("收尾","Wrap up"))}</button>
   ${paused?`<p class="dp-away"><span>${L("暂停中","Paused")}</span> · <span data-dp-tm="away"></span></p>`:""}
   <div class="dp-btns"><button class="dp-ic" data-dp="pause" aria-label="${paused?L("继续","Resume"):L("暂停","Pause")}">${paused?DP_PLAY:DP_PAUSE}</button><button class="dp-done" data-dp="done">${L("做完了 ✓","Done ✓")}</button>${pipOK()?`<button class="dp-ic" data-dp="pip" aria-label="${L("小窗","Mini window")}" title="${L("小窗","Mini window")}">${DP_PIP}</button>`:`<button class="dp-ic" data-dp="hold" aria-label="${L("先停在这","Stop here")}" title="${L("先停在这","Stop here")}">■</button>`}</div>
-  ${paused?`<button class="dp-link" data-dp="hold">${L("先停在这，回来再继续","Stop here, carry on later")}</button>`:""}</div>${dpLists()}</div>`}
+  ${paused?`<button class="dp-link" data-dp="hold">${L("先停在这，回来再继续","Stop here, carry on later")}</button>`:""}${deepOverCard()}</div>${dpLists()}</div>`}
 function deepBetweenHTML(){const why=DS.why,s=DS.segs[DS.cur],b=DS.bigs[s.big]||{},next=DS.segs.findIndex(x=>!x.done),nb=next>=0?DS.bigs[DS.segs[next].big]||{}:null;
   const nextEvt=DS.evts.map(e=>({...e,f:hm2m(e.from)})).filter(e=>e.f>nowMin()).sort((a,b)=>a.f-b.f)[0];
   const head=why==="time"?L(`第${["一","二","三"][DS.cur]}段完成啦！`,`Block ${DS.cur+1} done!`):why==="early"?L(`提前 ${Math.round(segLeft(DS.cur)/6e4)} 分钟做完啦！`,`Done ${Math.round(segLeft(DS.cur)/6e4)} mins early!`):L("好，先停一下","OK, a pause");
@@ -4069,6 +4124,9 @@ function renderDeep(){if(!deepOpen||!DS)return;let r=document.getElementById("de
   if(keep){const el=r.querySelector(`[data-dp-in="${keep}"]`);if(el&&keep==="small")el.focus()}
   if(pipWin)drawPip(true)}
 function deepKey(e){const el=e.target;if(e.key==="Escape"){closeDeep();return}
+  if(e.key==="Enter"&&!imeOn&&el.dataset&&el.dataset.dpIn==="sub"){e.preventDefault();const v=el.value;el.value="";dpAddSub(+el.dataset.i,v);return}
+  if(e.key==="Enter"&&!imeOn&&el.dataset&&el.dataset.dpIn==="bigname"){e.preventDefault();dpRename(+el.dataset.i,el.value);return}
+  if(e.key==="Escape"&&el.dataset&&el.dataset.dpIn==="bigname"){deepEdI=-1;renderDeep();return}
   if(e.key==="Enter"&&!imeOn&&el.dataset&&el.dataset.dpIn==="small"){e.preventDefault();const v=el.value.trim();if(v){el.value="";DS.smalls.push({t:v.slice(0,40),done:false});saveDS();renderDeep();const n=document.querySelector('#deepRoot [data-dp-in="small"]');if(n)n.focus()}}
   if(e.key==="Enter"&&!imeOn&&el.dataset&&el.dataset.dpIn==="big"){e.preventDefault();const nx=document.querySelector(`#deepRoot [data-dp-in="big"][data-i="${+el.dataset.i+1}"]`);if(nx)nx.focus();else el.blur()}}
 function deepInput(e){const el=e.target;if(el.dataset.dpIn==="big"){const b=DS.bigs[+el.dataset.i];b.t=el.value.slice(0,40);if(b.taskId){const t=tasks.find(x=>x.id===b.taskId);if(!t||t.title!==b.t)delete b.taskId}saveDS();const go=document.querySelector('#deepRoot [data-dp="toready"]');if(go)go.disabled=!DS.bigs.some(x=>x.t.trim())}}
@@ -4076,6 +4134,13 @@ function deepChange(e){const el=e.target;if(el.dataset.dpIn==="start"&&el.value)
   if(el.dataset.dpIn==="small"&&el.value.trim()){const v=el.value.trim().slice(0,40);el.value="";DS.smalls.push({t:v,done:false});saveDS();renderDeep()}}
 function deepClick(e){const b=e.target.closest("[data-dp]");if(!b)return;const a=b.dataset.dp,i=+b.dataset.i;
   if(a==="close"){closeDeep();return}
+  if(a==="bigup"){dpMoveBig(i,i-1);return}
+  if(a==="biged"){deepEdI=i;renderDeep();const n=document.querySelector(`#deepRoot [data-dp-in="bigname"]`);if(n){n.focus();n.select()}return}
+  if(a==="bigsave"){const n=document.querySelector(`#deepRoot [data-dp-in="bigname"]`);dpRename(i,n?n.value:"");return}
+  if(a==="subck"){const bg=DS.bigs[i],t=bg&&dpBigTask(bg),j=+b.dataset.j;if(!t)return;toggleSub(t,j,null);if(t.done&&!bg.done){bg.done=true;saveDS()}renderDeep();return}
+  if(a==="more"&&deepRunning()){P.focusMin=elapsed()/6e4+(+b.dataset.v);P.over=0;saveP();renderDeep();return}
+  if(a==="stopnow"&&deepRunning()){deepStopSeg("time");return}
+  if(a==="lst"){const r=document.getElementById("deepRoot");if(r)r.classList.toggle("lst-on");return}
   if(a==="pick"){deepPickOpen=!deepPickOpen;renderDeep();return}
   if(a==="pickt"){const t=tasks.find(x=>x.id===b.dataset.id);if(!t)return;let k=DS.bigs.findIndex(x=>!x.t.trim());if(k<0)k=DS.bigs.length-1;DS.bigs[k]={t:t.title.slice(0,40),taskId:t.id};if(!DS.bigs.some(x=>!x.t.trim()))deepPickOpen=false;saveDS();renderDeep();return}
   if(a==="smalldel"){DS.smalls.splice(i,1);saveDS();renderDeep();return}
@@ -4118,10 +4183,10 @@ function drawDeepPip(force){const d=pipWin.document;
 body:hover .dqp .bt,.dqp .bt.show{opacity:1}`;d.head.appendChild(st)}
   d.body.className="dq";
   const run=deepRunning(),paused=run&&!!P.pausedAt;let fr=1,t1,t2="";
-  if(run){const len=P.focusMin*6e4;fr=Math.max(0,remain())/len;t1=paused?"Paused":`${Math.max(1,Math.ceil(remain()/6e4))} mins left`;if(paused)t2=`away ${Math.floor((Date.now()-P.pausedAt)/6e4)} mins`}
+  if(run){const len=P.focusMin*6e4;fr=remain()<0?1:Math.max(0,remain())/len;t1=paused?"Paused":remain()<0?`+${Math.ceil(-remain()/6e4)} mins`:`${Math.max(1,Math.ceil(remain()/6e4))} mins left`;if(paused)t2=`away ${Math.floor((Date.now()-P.pausedAt)/6e4)} mins`}
   else if(DS&&DS.step==="break"&&DS.breakEnd){fr=Math.max(0,(DS.breakEnd-Date.now())/(15*6e4));t1=`Break · ${Math.max(0,Math.ceil((DS.breakEnd-Date.now())/6e4))} mins`}
   else{fr=0;t1=DS&&DS.step==="done"?"All done":"Paused here"}
-  const key=[run,paused,Math.ceil((run?remain():0)/6e4),t1,t2].join("|");if(!force&&d.body.dataset.k===key)return;d.body.dataset.k=key;
+  const key=[run,paused,Math.ceil((run?Math.abs(remain()):0)/6e4),t1,t2].join("|");if(!force&&d.body.dataset.k===key)return;d.body.dataset.k=key;
   d.body.innerHTML=`<div class="dqp">${dpPipTimer(fr,paused||!run)}<div class="t">${t1}${t2?`<small>${t2}</small>`:""}</div>${run?`<button class="bt${paused?" show":""}" data-pp="dpause" title="${paused?"Resume":"Pause"}">${paused?`<svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5l11 7-11 7z" fill="#3d63dd"/></svg>`:`<svg viewBox="0 0 24 24" width="14" height="14"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="#5b6d8f"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="#5b6d8f"/></svg>`}</button>`:""}</div>`}
 
 /* ---------- timeline ---------- */
@@ -4433,7 +4498,7 @@ function pomoTitle(){
 let pomoTimer=null;
 function pomoTick(){
   if(!P||P.phase==="pick"&&!(P.ended&&flashMsgs)){if(document.title!==BASE_TITLE()&&!P)document.title=BASE_TITLE();if(P&&P.phase==="pick")document.title=BASE_TITLE();return}
-  if(P.phase==="focus"&&!P.pausedAt&&P.focusMin&&remain()<=0){if(P.deep){deepStopSeg("time");return}toBreak(null);return}
+  if(P.phase==="focus"&&!P.pausedAt&&P.focusMin&&remain()<=0){if(P.deep){deepOver();return}toBreak(null);return}
   if(P.phase==="break"&&!P.pausedAt&&remain()<=0){toPick(true);return}
   document.title=pomoTitle();
   const pg=$("#pomoPage");
