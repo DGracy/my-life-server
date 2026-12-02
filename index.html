@@ -1897,6 +1897,78 @@ body.jz-on{overflow:hidden}
 .fcard h4{display:flex;align-items:center}.sr-link{margin-left:auto;border:0;background:none;color:var(--study);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:2px 4px}
 @media(max-width:600px){.sr-top{padding:12px 14px;flex-wrap:wrap}.sr-code{order:3;width:100%;justify-content:space-between}.sr-main{padding:16px 14px}.sr-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
 
+#dyPage{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;background:#f3eee6;color:#3b3530;z-index:50;display:flex;flex-direction:column;color-scheme:light}
+#dyPage button{font:inherit;color:inherit;cursor:pointer}
+.dy-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));flex-wrap:wrap}
+.dy-bk2{width:38px;height:38px;border-radius:50%;border:0;background:#fffaf2;box-shadow:0 2px 0 #e3d9c9;font-size:20px!important}
+.dy-top h2{margin:0;font-size:19px;flex:1;min-width:0}
+.dy-tabs{display:flex;gap:4px}.dy-tabs button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-size:13px!important;color:var(--pm)!important}.dy-tabs button.on{background:#fffaf2;color:var(--pi)!important;font-weight:600;box-shadow:0 1px 0 #e3d9c9}
+.dy-stage{flex:1;display:flex;align-items:center;justify-content:center;gap:40px;padding:10px max(20px,env(safe-area-inset-right)) 30px max(20px,env(safe-area-inset-left));min-height:0;flex-wrap:wrap}
+.dy-read{flex-direction:column;gap:14px;flex-wrap:nowrap}
+.dy-cv{width:300px;aspect-ratio:3/4;border-radius:8px 18px 18px 8px;position:relative;background-color:var(--cv);background-size:cover;background-position:center;box-shadow:inset 14px 0 0 rgba(0,0,0,.08),inset 16px 0 0 rgba(255,255,255,.25),0 18px 40px rgba(80,60,40,.25);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none;touch-action:none}
+.dy-cv.p-dots{background-image:radial-gradient(rgba(255,255,255,.35) 2px,transparent 2.5px);background-size:22px 22px}
+.dy-cv.p-stripes{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 8px,transparent 8px 22px)}
+.dy-cv.p-grid{background-image:linear-gradient(rgba(255,255,255,.28) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.28) 1.5px,transparent 1.5px);background-size:22px 22px}
+.dy-band{position:absolute;right:24px;top:0;bottom:0;width:13px;background:#e9a6a0;opacity:.9}
+.dy-lbl{position:relative;z-index:1;background:#fffaf2;border-radius:10px;padding:14px 20px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.08);max-width:76%;pointer-events:none}
+.dy-lbl b{display:block;font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:21px;letter-spacing:.06em;overflow-wrap:anywhere}.dy-lbl small{display:block;font-size:11.5px;color:var(--pm);letter-spacing:.18em}
+.dy-st{position:absolute;width:30%;aspect-ratio:1;transform:rotate(var(--r)) scale(var(--s));z-index:2;filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 4px 3px rgba(40,50,30,.22))}
+.dy-st svg{width:100%;height:100%;display:block}
+.dy-cv.ed .dy-st{cursor:grab}.dy-st.sel{outline:2px dashed rgba(255,255,255,.95);outline-offset:4px;border-radius:12px}
+.dy-cvbox{display:flex;flex-direction:column;align-items:center;gap:12px}
+.dy-stt{display:flex;gap:6px;background:#fffaf2;border-radius:999px;padding:5px;box-shadow:0 2px 0 #e3d9c9}.dy-stt button{width:34px;height:34px;border:0;border-radius:50%;background:var(--pa);font-size:15px!important}
+.dy-hint{margin:0;font-size:12.5px;color:var(--pm);text-align:center;max-width:300px}
+.dy-diy{width:300px;max-width:100%;background:#fffaf2;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 0 #e3d9c9;box-sizing:border-box}
+.dy-diy label,.dy-diy>div{display:flex;flex-direction:column;gap:6px}.dy-diy label span,.dy-k{font-size:13px;color:var(--pm)}
+.dy-diy input{border:1.5px solid #e3d9c9;border-radius:10px;padding:8px 10px;font:inherit;background:#fff;color:var(--pi)}
+.dy-sw{display:flex;gap:8px;flex-wrap:wrap}.dy-sw button{width:30px;height:30px;border-radius:50%;border:0;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06)}.dy-sw button.on{box-shadow:0 0 0 2px #fffaf2,0 0 0 4px var(--pi)}
+.dy-pt{display:flex;gap:8px}.dy-pt button{width:44px;height:30px;border-radius:8px;border:0;background-color:var(--cv)}.dy-pt button.on{outline:2px solid var(--pi);outline-offset:2px}
+.dy-pt .p-dots{background-image:radial-gradient(rgba(255,255,255,.5) 2px,transparent 2.5px);background-size:8px 8px}.dy-pt .p-stripes{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 3px,transparent 3px 8px)}.dy-pt .p-grid{background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);background-size:8px 8px}
+.dy-sk{display:flex;gap:8px;flex-wrap:wrap}.dy-sk button{width:74px;border:0;border-radius:12px;background:var(--pa);display:flex;flex-direction:column;align-items:center;padding:6px 0}.dy-sk svg{width:52px;height:52px}.dy-sk small{font-size:11px;color:var(--pm);line-height:1.3}
+.dy-up{border:1.5px dashed #cfc3b1;border-radius:12px;padding:10px;background:none;font-size:13px!important;color:var(--pm)!important}
+.dy-go{border:0;background:var(--pi);color:#fffaf2!important;border-radius:999px;padding:11px 18px;font-weight:600}
+.dy-mon{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}.dy-mon button{border:0;background:none;font-size:12.5px!important;color:var(--pm)!important;padding:4px 10px;border-radius:999px}.dy-mon button.on{background:var(--pi);color:#fffaf2!important}
+.dy-bk{display:flex;width:min(1040px,100%);min-height:min(600px,72vh);background:var(--pp);border-radius:14px;box-shadow:0 20px 50px rgba(80,60,40,.22);position:relative}
+.dy-bk:not(.one)::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(120,90,60,.10),transparent);pointer-events:none}
+.dy-pg{flex:1;min-width:0;padding:34px 40px 46px;position:relative;box-sizing:border-box}
+.pp-grid{background-image:linear-gradient(var(--pl) 1px,transparent 1px),linear-gradient(90deg,var(--pl) 1px,transparent 1px);background-size:24px 24px}
+.pp-dot{background-image:radial-gradient(#e4d8c5 1.3px,transparent 1.6px);background-size:22px 22px}
+.dy-pg.pp-line{background-image:repeating-linear-gradient(transparent 0 31px,var(--pl) 31px 32px);background-position:0 26px}
+.dy-pg.pp-line .dy-txt,.dy-pg.pp-line .dy-gr{line-height:32px}
+.dy-pp{display:flex;gap:8px}.dy-pp button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px!important;color:var(--pm)!important;padding:0}
+.dy-pp i{display:block;width:100%;height:34px;border-radius:8px;background-color:#fffdf8;box-shadow:inset 0 0 0 1.5px #e3d9c9}
+.dy-pp .pp-grid i{background-image:linear-gradient(#e7dccb 1px,transparent 1px),linear-gradient(90deg,#e7dccb 1px,transparent 1px);background-size:8px 8px}
+.dy-pp .pp-dot i{background-image:radial-gradient(#d8ccb9 1px,transparent 1.3px);background-size:7px 7px}
+.dy-pp .pp-line i{background-image:repeating-linear-gradient(transparent 0 7px,#e7dccb 7px 8px)}
+.dy-pp button.on i{box-shadow:0 0 0 2px #fffaf2,0 0 0 4px var(--pi)}.dy-pp button.on{color:var(--pi)!important;font-weight:600}
+.dy-dt{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}.dy-dt b{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:30px}.dy-dt span{color:var(--pm);font-size:13px}
+.dy-meta{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.dy-meta span{background:var(--pa);border-radius:999px;padding:3px 10px;font-size:12px}
+.dy-pg h5{margin:10px 0 4px;font-size:12px;color:var(--pm);font-weight:500;letter-spacing:.15em}
+.dy-txt{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:15.5px;line-height:1.9;margin:0 0 6px;overflow-wrap:anywhere}
+.dy-gr{margin:0;padding-left:22px;font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:15px;line-height:1.9;overflow-wrap:anywhere}
+.dy-mm{display:flex;flex-wrap:wrap;gap:8px}.dy-mm span{display:inline-flex;gap:6px;align-items:center;background:#fff3d6;border-radius:8px;padding:2px 10px;font-size:14px;line-height:28px;transform:rotate(-1deg)}.dy-mm span:nth-child(2n){transform:rotate(1.2deg)}.dy-mm b{color:#e6a817;font-weight:400}
+.dy-grown{display:flex;gap:12px;align-items:center;margin-top:14px;background:#eef5ec;border-radius:14px;padding:8px 14px 8px 8px;width:fit-content;max-width:100%;box-sizing:border-box}.dy-grown .gt{width:52px;height:52px;flex:none}.dy-grown .gt svg{width:100%;height:100%}.dy-grown b{display:block;font-size:14px}.dy-grown small{font-size:12px;color:var(--pm)}
+.dy-corner{position:absolute;right:26px;bottom:22px;width:78px;height:78px;transform:rotate(-8deg);opacity:.95}.dy-corner svg{width:100%;height:100%}
+.dy-no{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:11px;color:var(--pm)}
+.dy-tag{display:inline-block;background:var(--pi);color:#fffaf2;border-radius:999px;padding:3px 10px;font-size:11.5px;letter-spacing:.12em;margin-bottom:10px}
+.dy-tk{margin:8px auto 0;width:88%;background:#fff6ea;border:2px dashed #e2b77e;border-radius:14px;padding:18px;position:relative;transform:rotate(1.2deg);box-sizing:border-box}
+.dy-tk>b{display:block;font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:21px;margin:12px 0 4px;overflow-wrap:anywhere}.dy-tk small{color:var(--pm);font-size:12.5px}
+.dy-ph{display:block;width:100%;height:180px;border-radius:10px;background-size:cover;background-position:center;position:relative;border:0}
+.dy-ph.add{background:repeating-linear-gradient(45deg,#f6ecdc 0 10px,#fbf4e8 10px 20px);color:var(--pm)!important;font-size:13px!important;letter-spacing:.1em}
+.dy-phx{position:absolute;right:8px;bottom:8px;border:0;background:rgba(255,250,242,.9);border-radius:999px;padding:4px 10px;font-size:12px!important}
+.dy-stamp{position:absolute;right:-12px;top:-18px;width:74px;height:74px;border-radius:50%;border:3px solid #d36d5b;color:#d36d5b;display:grid;place-items:center;font-size:13px;font-weight:700;transform:rotate(14deg);background:rgba(255,246,234,.9);z-index:1;letter-spacing:.05em}
+.dy-fh{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:24px;margin:6px 0 2px}.dy-fp{margin:0 0 14px;color:var(--pm);font-size:13px}
+.dy-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}.dy-fg>div{background:#fff;border-radius:14px;padding:8px 6px;text-align:center;box-shadow:0 2px 0 var(--pl)}.dy-fg svg{width:78px;height:78px}.dy-fg b{display:block;font-size:13px}.dy-fg small{font-size:11px;color:var(--pm)}
+.dy-fg .nx{border:1.5px dashed #d8ccb9;box-shadow:none;background:none;display:grid;place-items:center;font-size:12px;color:var(--pm);min-height:120px}
+.dy-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:#fffaf2;box-shadow:0 2px 0 #e3d9c9;font-size:20px!important;z-index:2}.dy-nav:disabled{opacity:.35;cursor:default}
+.dy-nav.l{left:-56px}.dy-nav.r{right:-56px}
+.dy-pnav{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:520px;font-size:13px;color:var(--pm)}.dy-pnav button{border:0;background:#fffaf2;border-radius:999px;padding:8px 14px;box-shadow:0 2px 0 #e3d9c9}.dy-pnav button:disabled{opacity:.4}
+.dy-empty{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:380px;text-align:center}.dy-empty p{margin:0;color:var(--pm);font-size:14px;line-height:1.6}
+@media(max-width:1180px){.dy-nav{display:none}}
+@media(max-width:819px){.dy-bk.one{min-height:0}.dy-pg{padding:24px 22px 46px}.dy-nav{display:none}.dy-tabs{width:100%;order:3;justify-content:center}.dy-cv{width:min(300px,80vw)}}
+.rc-btns .rc-dy{flex:0 0 40px;width:40px;padding:0;display:inline-grid;place-items:center}
+.dy-jl{border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;padding:4px 6px}
+
 </style>
 </head>
 <body>
@@ -4189,6 +4261,118 @@ body:hover .dqp .bt,.dqp .bt.show{opacity:1}`;d.head.appendChild(st)}
   const key=[run,paused,Math.ceil((run?Math.abs(remain()):0)/6e4),t1,t2].join("|");if(!force&&d.body.dataset.k===key)return;d.body.dataset.k=key;
   d.body.innerHTML=`<div class="dqp">${dpPipTimer(fr,paused||!run)}<div class="t">${t1}${t2?`<small>${t2}</small>`:""}</div>${run?`<button class="bt${paused?" show":""}" data-pp="dpause" title="${paused?"Resume":"Pause"}">${paused?`<svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5l11 7-11 7z" fill="#3d63dd"/></svg>`:`<svg viewBox="0 0 24 24" width="14" height="14"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="#5b6d8f"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="#5b6d8f"/></svg>`}</button>`:""}</div>`}
 
+/* ---------- 日记本 diary: every day's notes, the moments worth remembering and the trees grown, as a book ---------- */
+let diary={},dyOpen=false,dyView="book",dyPage=0,dyOnlyMs=false,dySel=null,dyDrag=null,dyYear=null;
+const DY_COLORS=["#9cb8a2","#e9b8a8","#a9c2e0","#f1d48a","#c9b5dc","#3b3530"];
+const DY_PATS=["dots","stripes","grid","plain"];
+const DY_PAPERS=[["blank","空白","Blank"],["grid","网格","Grid"],["dot","点阵","Dots"],["line","横线","Lined"]];
+const dyCover=()=>({paper:"blank",title:L(`${userName||"我"}的日记本`,`${userName||"My"} diary`),sub:"",color:DY_COLORS[0],pat:"dots",stickers:[],...(diary.cover||{})});
+const dyTreeSVG=t=>spSVG(spOf(t),t.theme).replace(/<ellipse[^>]*opacity="\.12"\/>/,"");
+const dyTrees=()=>forest.filter(t=>t.grownAt).sort((a,b)=>a.grownAt-b.grownAt);
+const dyHasDay=d=>{const J=journal[d]||{};return !!((J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||msOn(d).length||dyTrees().some(t=>dayOf(t.grownAt)===d))};
+// the pages of the book, oldest first
+function dyPages(){const days=new Set();Object.keys(journal).forEach(d=>days.add(d));milestones.forEach(m=>m.date&&days.add(m.date));dyTrees().forEach(t=>days.add(dayOf(t.grownAt)));
+  const list=[...days].filter(d=>d<=todayStr()&&dyHasDay(d)).sort();const out=[];let lastM=null;
+  const forestAt=m=>{const ts=dyTrees().filter(t=>dayOf(t.grownAt).slice(0,7)<=m);return ts.length?{k:"forest",m,trees:ts}:null};
+  list.forEach(d=>{const m=d.slice(0,7);
+    if(lastM&&m!==lastM&&dyTrees().some(t=>dayOf(t.grownAt).slice(0,7)===lastM)){const f=forestAt(lastM);if(f&&!dyOnlyMs)out.push(f)}lastM=m;
+    const big=msOn(d).filter(x=>(x.stars||0)>=3);
+    if(!dyOnlyMs||msOn(d).length)out.push({k:"day",d});
+    big.forEach(x=>out.push({k:"ms",d,ms:x}))});
+  if(lastM&&!dyOnlyMs&&dyTrees().some(t=>dayOf(t.grownAt).slice(0,7)===lastM)){const f=forestAt(lastM);if(f)out.push(f)}
+  return out}
+const dyPageMonth=p=>p.k==="forest"?p.m:p.d.slice(0,7);
+function dyDayHTML(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,dd]=d.split("-").map(Number);
+  const mood=J.mood&&(MOODS.find(x=>x[0]===J.mood)||[])[2];const grat=(J.grat||[]).map(x=>(x||"").trim()).filter(Boolean);
+  const ms=msOn(d),grown=dyTrees().filter(t=>dayOf(t.grownAt)===d),all=dyTrees();
+  const corner=[...all].reverse().find(t=>dayOf(t.grownAt)<=d);
+  return `<div class="dy-dt"><b>${L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}</b><span>${L("周"+"日一二三四五六"[dt.getDay()],["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()])}${y!==+todayStr().slice(0,4)?` · ${y}`:""}</span></div>
+    ${mood?`<div class="dy-meta"><span>${L("心情","Mood")} · ${esc(mood)}</span></div>`:""}
+    ${(J.note||"").trim()?`<h5>${L("今日感想","Reflection")}</h5><p class="dy-txt">${esc(J.note.trim()).replace(/\n/g,"<br>")}</p>`:""}
+    ${grat.length?`<h5>${L("感恩的小事","Small thanks")}</h5><ol class="dy-gr">${grat.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
+    ${ms.length?`<h5>${L("值得记住","Worth remembering")}</h5><div class="dy-mm">${ms.map(x=>`<span>${x.stars?`<b>${"★".repeat(x.stars)}</b>`:""}${esc(x.title)}</span>`).join("")}</div>`:""}
+    ${grown.map(t=>`<div class="dy-grown"><span class="gt">${dyTreeSVG(t)}</span><div><b>${L(`这天种成了一棵${esc(treeName(t))}`,`Grew a ${esc(treeName(t))} today`)}</b><small>${L(`第 ${all.indexOf(t)+1} 棵 · 浇了 ${t.drops||MAXW} 滴水`,`Tree no. ${all.indexOf(t)+1} · ${t.drops||MAXW} drops`)}</small></div></div>`).join("")}
+    ${corner&&!grown.length?`<div class="dy-corner" aria-hidden="true">${dyTreeSVG(corner)}</div>`:""}
+    <span class="dy-no">— ${pad(m)}.${pad(dd)} —</span>`}
+function dyMsHTML(p){const x=p.ms,[,m,dd]=p.d.split("-").map(Number),ph=diary["ph-"+x.id];
+  return `<span class="dy-tag">${"★".repeat(x.stars||3)} ${L("值得记住","Worth remembering")}</span>
+    <div class="dy-tk"><div class="dy-stamp">${pad(m)}·${pad(dd)}</div>
+      ${ph&&ph.img?`<div class="dy-ph" style="background-image:url(${ph.img})"><button class="dy-phx" data-dy="phdel" data-id="${x.id}" aria-label="${L("换一张","Change photo")}">${L("换一张","Change")}</button></div>`:`<button class="dy-ph add" data-dy="photo" data-id="${x.id}">＋ ${L("加一张照片","Add a photo")}</button>`}
+      <b>${esc(x.title)}</b>${x.note?`<small>${esc(x.note)}</small>`:""}</div>
+    <span class="dy-no">— ${pad(m)}.${pad(dd)} —</span>`}
+function dyForestHTML(p){const ts=p.trees,[y,m]=p.m.split("-").map(Number),growing=forest.length?false:true;
+  return `<span class="dy-tag">${L("我的小森林","My little forest")}</span><h3 class="dy-fh">${L(`种了 ${ts.length} 棵树`,`${ts.length} ${ts.length>1?"trees":"tree"} grown`)}</h3>
+    <p class="dy-fp">${L(`到 ${m} 月底 · 一共浇了 ${ts.reduce((a,t)=>a+(+t.drops||MAXW),0)} 滴水`,`By the end of ${MON[m-1]} · ${ts.reduce((a,t)=>a+(+t.drops||MAXW),0)} drops in all`)}</p>
+    <div class="dy-fg">${ts.map((t,i)=>`<div>${dyTreeSVG(t)}<b>${esc(treeName(t))}</b><small>${md2(dayOf(t.grownAt))} · ${L(`第 ${i+1} 棵`,`No. ${i+1}`)}</small></div>`).join("")}${p.m===todayStr().slice(0,7)?`<div class="nx">${L("下一棵<br>还在长","Next one<br>still growing")}</div>`:""}</div>
+    <span class="dy-no">— ${L("森林","Forest")} —</span>`}
+const dyPageHTML=p=>!p?"":p.k==="day"?dyDayHTML(p.d):p.k==="ms"?dyMsHTML(p):dyForestHTML(p);
+function dyCoverHTML(c,edit){const pat=c.photo?"":c.pat;
+  return `<div class="dy-cv${edit?" ed":""} p-${pat}" style="--cv:${c.color}${c.photo?`;background-image:url(${c.photo})`:""}" id="dyCv"><div class="dy-band"></div>
+    ${(c.stickers||[]).map((s,i)=>{const t=forest.find(x=>x.id===s.id);return t?`<div class="dy-st${dySel===i?" sel":""}" data-sti="${i}" style="left:${s.x}%;top:${s.y}%;--r:${s.r||0}deg;--s:${s.s||1}">${dyTreeSVG(t)}</div>`:""}).join("")}
+    <div class="dy-lbl"><small>${dyYear||todayStr().slice(0,4)}</small><b>${esc(c.title)}</b>${c.sub?`<small>${esc(c.sub)}</small>`:""}</div></div>`}
+function renderDiary(){if(!dyOpen)return;let pg=document.getElementById("dyPage");
+  if(!pg){pg=document.createElement("div");pg.id="dyPage";pg.className="mbpage dy";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("日记本","Diary"));document.body.appendChild(pg);
+    pg.addEventListener("pointerdown",dyDown);}
+  const c=dyCover(),pages=dyPages(),wide=matchMedia("(min-width:820px)").matches,step=wide?2:1;
+  if(dyPage>=pages.length)dyPage=Math.max(0,pages.length-step);if(wide&&dyPage%2)dyPage--;
+  const keep={};pg.querySelectorAll("input[id]").forEach(i=>keep[i.id]=i.value);
+  const tabs=`<div class="dy-tabs" role="tablist">${[["cover",L("封面","Cover")],["book",L("翻一翻","Read")],["ms",L("只看值得记住的","Just the moments")]].map(([k,n])=>`<button role="tab" class="${(k==="ms"?dyView==="book"&&dyOnlyMs:k==="book"?dyView==="book"&&!dyOnlyMs:dyView===k)?"on":""}" data-dy="tab" data-v="${k}">${n}</button>`).join("")}</div>`;
+  let stage;
+  if(dyView==="cover"){const ts=dyTrees(),st=dySel!=null&&c.stickers[dySel];
+    stage=`<div class="dy-stage dy-cvw"><div class="dy-cvbox">${dyCoverHTML(c,true)}${st?`<div class="dy-stt" role="toolbar"><button data-dy="rot" data-v="-12" aria-label="${L("往左转","Rotate left")}">↺</button><button data-dy="rot" data-v="12" aria-label="${L("往右转","Rotate right")}">↻</button><button data-dy="sz" data-v="-0.15" aria-label="${L("小一点","Smaller")}">−</button><button data-dy="sz" data-v="0.15" aria-label="${L("大一点","Bigger")}">＋</button><button data-dy="strm" aria-label="${L("撕掉","Remove")}">✕</button></div>`:`<p class="dy-hint">${ts.length?L("点右边的树贴上去，拖着它换位置","Tap a tree to stick it on, then drag it around"):""}</p>`}</div>
+      <div class="dy-diy"><label><span>${L("书名","Title")}</span><input id="dyTitle" maxlength="20" value="${esc(c.title)}"></label>
+        <label><span>${L("小字 · 可以不写","Subtitle · optional")}</span><input id="dySub" maxlength="24" value="${esc(c.sub||"")}" placeholder="${L("比如：伦敦 · 第一年","e.g. London · year one")}"></label>
+        <div><span class="dy-k">${L("颜色","Colour")}</span><div class="dy-sw">${DY_COLORS.map(x=>`<button class="${c.color===x&&!c.photo?"on":""}" style="background:${x}" data-dy="color" data-v="${x}" aria-label="${x}"></button>`).join("")}</div></div>
+        <div><span class="dy-k">${L("花纹","Pattern")}</span><div class="dy-pt">${DY_PATS.map(x=>`<button class="p-${x}${c.pat===x&&!c.photo?" on":""}" style="--cv:${c.color}" data-dy="pat" data-v="${x}" aria-label="${x}"></button>`).join("")}</div></div>
+        <div><span class="dy-k">${L("贴纸 · 你种成的树","Stickers · trees you grew")}</span>${ts.length?`<div class="dy-sk">${ts.map(t=>`<button data-dy="stick" data-id="${t.id}">${dyTreeSVG(t)}<small>${esc(treeName(t))}<br>${md2(dayOf(t.grownAt))}</small></button>`).join("")}</div>`:`<p class="dy-hint">${L("种成第一棵树后，它就会变成贴纸出现在这里","Once your first tree grows, it shows up here as a sticker")}</p>`}</div>
+        <div><span class="dy-k">${L("内页的纸","Paper inside")}</span><div class="dy-pp">${DY_PAPERS.map(([k,z,en])=>`<button class="pp-${k}${c.paper===k?" on":""}" data-dy="paper" data-v="${k}" aria-pressed="${c.paper===k}"><i></i><span>${L(z,en)}</span></button>`).join("")}</div></div>
+        ${c.photo?`<button class="dy-up" data-dy="cvphdel">${L("去掉封面照片","Remove cover photo")}</button>`:`<button class="dy-up" data-dy="cvph">＋ ${L("用一张自己的照片当封面","Use your own photo as the cover")}</button>`}
+        <button class="dy-go" data-dy="tab" data-v="book">${L("好了，打开看看","Done, open it")}</button></div></div>`}
+  else if(!pages.length){stage=`<div class="dy-stage"><div class="dy-empty">${dyCoverHTML(c,false)}<p>${dyOnlyMs?L("还没有记下值得记住的事。在今日小记里写一件吧。","No moments yet. Add one in today's notes."):L("日记本还是空的。写一段今日感想、记一件值得记住的事，或者种成一棵树，这里就会有第一页。","The diary is empty. Write a reflection, note a moment or grow a tree and the first page appears.")}</p><button class="dy-go" data-dy="close">${L("去写今天的","Write today's")}</button></div></div>`}
+  else{const months=[...new Set(pages.map(dyPageMonth))],curM=dyPageMonth(pages[dyPage]),yNow=todayStr().slice(0,4);
+    stage=`<div class="dy-stage dy-read"><div class="dy-mon">${months.map(m=>`<button class="${m===curM?"on":""}" data-dy="mon" data-v="${m}">${m.slice(0,4)!==yNow?m.slice(0,4)+" · ":""}${L(+m.slice(5)+"月",MON[+m.slice(5)-1])}</button>`).join("")}</div>
+      <div class="dy-bk${wide?"":" one"}"><button class="dy-nav l" data-dy="prev" ${dyPage<=0?"disabled":""} aria-label="${L("上一页","Previous")}">‹</button><button class="dy-nav r" data-dy="next" ${dyPage+step>=pages.length?"disabled":""} aria-label="${L("下一页","Next")}">›</button>
+        <div class="dy-pg pp-${c.paper}">${dyPageHTML(pages[dyPage])}</div>${wide?`<div class="dy-pg pp-${c.paper}">${dyPageHTML(pages[dyPage+1])}</div>`:""}</div>
+      ${wide?"":`<div class="dy-pnav"><button data-dy="prev" ${dyPage<=0?"disabled":""}>‹ ${L("上一页","Previous")}</button><span>${dyPage+1} / ${pages.length}</span><button data-dy="next" ${dyPage+1>=pages.length?"disabled":""}>${L("下一页","Next")} ›</button></div>`}</div>`}
+  pg.innerHTML=`<div class="dy-top"><button class="dy-bk2" data-dy="close" aria-label="${L("返回","Back")}">‹</button><h2>${L("日记本","Diary")}</h2>${tabs}</div>${stage}<input type="file" accept="image/*" id="dyFile" hidden>`;
+  for(const k in keep){const el=pg.querySelector("#"+k);if(el)el.value=keep[k]}}
+function openDiary(d){dyOpen=true;dySel=null;document.body.classList.add("mb-on");const pages=dyPages();dyView=pages.length||forest.length?"book":"cover";
+  if(!pages.length&&!diary.cover)dyView="cover";
+  const i=d?pages.findIndex(p=>p.k!=="forest"&&p.d===d):-1;dyPage=i>=0?i:Math.max(0,pages.length-1);renderDiary()}
+function closeDiary(){dyOpen=false;document.body.classList.remove("mb-on");const pg=document.getElementById("dyPage");if(pg)pg.remove()}
+function dySaveCover(patch){const c={...dyCover(),...patch};diary.cover=c;const ref=db.doc("diary/cover");queued(ref.path,()=>ref.set(c));renderDiary()}
+// shrink a photo so it fits comfortably in one record
+function dyShrink(file,max){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL("image/jpeg",.72))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+let dyPick=null;
+function dyAskPhoto(cb){const f=document.getElementById("dyFile");if(!f)return;dyPick=cb;f.value="";f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;try{const url=await dyShrink(file,760);dyPick&&dyPick(url)}catch(_){cheer(L("这张照片打不开，换一张试试","Couldn't open that photo, try another"))}};f.click()}
+document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy]");if(!b){if(e.target.closest("#dyPage .dy-cv")&&!e.target.closest(".dy-st")&&dySel!=null){dySel=null;renderDiary()}return}
+  const a=b.dataset.dy,pages=dyPages(),step=matchMedia("(min-width:820px)").matches?2:1;
+  if(a==="close"){closeDiary();if(b.closest(".dy-empty")){tab="journal";jDate=todayStr();render()}return}
+  if(a==="tab"){const v=b.dataset.v;if(v==="cover"){dyView="cover"}else{const was=dyOnlyMs;dyView="book";dyOnlyMs=v==="ms";if(was!==dyOnlyMs)dyPage=0;const t=document.getElementById("dyTitle"),s2=document.getElementById("dySub");if(t&&(t.value.trim()!==dyCover().title||(s2&&s2.value.trim()!==(dyCover().sub||"")))){dySaveCover({title:t.value.trim()||dyCover().title,sub:s2?s2.value.trim():""});return}}dySel=null;renderDiary();return}
+  if(a==="prev"){dyPage=Math.max(0,dyPage-step);renderDiary();return}
+  if(a==="next"){dyPage=Math.min(pages.length-1,dyPage+step);renderDiary();return}
+  if(a==="mon"){const i=pages.findIndex(p=>dyPageMonth(p)===b.dataset.v);if(i>=0){dyPage=i;renderDiary()}return}
+  if(a==="color"){dySaveCover({color:b.dataset.v,photo:null});return}
+  if(a==="paper"){dySaveCover({paper:b.dataset.v});return}
+  if(a==="pat"){dySaveCover({pat:b.dataset.v,photo:null});return}
+  if(a==="stick"){const c=dyCover(),st=[...(c.stickers||[])];if(st.length>=12){cheer(L("封面上最多贴 12 张","12 stickers at most"));return}
+    st.push({id:b.dataset.id,x:18+Math.round(Math.random()*50),y:12+Math.round(Math.random()*60),r:Math.round(Math.random()*24-12),s:1});dySel=st.length-1;dySaveCover({stickers:st});return}
+  if(a==="rot"||a==="sz"){const c=dyCover(),st=(c.stickers||[]).map(x=>({...x})),s=st[dySel];if(!s)return;if(a==="rot")s.r=((s.r||0)+(+b.dataset.v))%360;else s.s=Math.min(1.8,Math.max(.5,(s.s||1)+(+b.dataset.v)));dySaveCover({stickers:st});return}
+  if(a==="strm"){const c=dyCover(),st=(c.stickers||[]).filter((_,i)=>i!==dySel);dySel=null;dySaveCover({stickers:st});return}
+  if(a==="cvph"){dyAskPhoto(url=>dySaveCover({photo:url}));return}
+  if(a==="cvphdel"){dySaveCover({photo:null});return}
+  if(a==="photo"||a==="phdel"){const id=b.dataset.id;dyAskPhoto(url=>{diary["ph-"+id]={img:url};const ref=db.doc("diary/ph-"+id);queued(ref.path,()=>ref.set({img:url}));renderDiary()});return}
+});
+document.addEventListener("change",e=>{if(e.target.id==="dyTitle"||e.target.id==="dySub"){const t=document.getElementById("dyTitle"),s2=document.getElementById("dySub");dySaveCover({title:(t&&t.value.trim())||dyCover().title,sub:s2?s2.value.trim():""})}});
+document.addEventListener("keydown",e=>{if(!dyOpen||dyView!=="book"||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowRight"){document.querySelector('#dyPage .dy-nav.r')?.click()}if(e.key==="ArrowLeft"){document.querySelector('#dyPage .dy-nav.l')?.click()}if(e.key==="Escape")closeDiary()});
+// drag a sticker around the cover
+function dyDown(e){const el=e.target.closest(".dy-cv.ed .dy-st");if(!el)return;e.preventDefault();const i=+el.dataset.sti,cv=document.getElementById("dyCv"),R=cv.getBoundingClientRect();
+  if(dySel!==i){dySel=i;renderDiary()}const node=document.querySelector(`#dyCv .dy-st[data-sti="${i}"]`);let moved=false,x0=e.clientX,y0=e.clientY;
+  const mv=ev=>{if(Math.abs(ev.clientX-x0)+Math.abs(ev.clientY-y0)>3)moved=true;const x=Math.min(92,Math.max(-4,(ev.clientX-R.left)/R.width*100-8)),y=Math.min(92,Math.max(-4,(ev.clientY-R.top)/R.height*100-8));if(node){node.style.left=x+"%";node.style.top=y+"%"}dyDrag={x,y}};
+  const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);if(moved&&dyDrag){const st=(dyCover().stickers||[]).map(x=>({...x}));if(st[i]){st[i].x=Math.round(dyDrag.x);st[i].y=Math.round(dyDrag.y);dySaveCover({stickers:st})}}dyDrag=null};
+  addEventListener("pointermove",mv);addEventListener("pointerup",up)}
+addEventListener("resize",()=>{if(dyOpen)renderDiary()});
+
 /* ---------- timeline ---------- */
 function timelineItems(d){
   const it=[];
@@ -5663,6 +5847,7 @@ function recapButtons(){
   const t=todayStr(), y=+t.slice(0,4), lw=addDays(weekStart(t),-7);
   const pastYears=[...new Set([...tasks.filter(x=>x.done&&x.doneAt).map(x=>+dayOf(x.doneAt).slice(0,4)),...Object.keys(checkins).map(d=>+d.slice(0,4))])].filter(v=>v&&v<y).sort((a,b)=>b-a);
   return `<div class="rc-btns">
+    <button class="btn rc-dy" data-act="diary" title="${L("日记本","Diary")}" aria-label="${L("日记本","Diary")}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="#9cb8a2"/><rect x="5" y="3" width="3" height="18" rx="1.2" fill="#7f9c86"/><rect x="10" y="7" width="7" height="4" rx="1" fill="#fffaf2"/><rect x="15.5" y="3" width="1.6" height="7" fill="#e9a6a0"/></svg></button>
     <button class="btn" data-act="recap" data-kind="week" data-v="${lw}">${L("上周小记","Last week")}</button>
     <button class="btn" data-act="recap" data-kind="week" data-v="${weekStart(t)}">${L("本周到现在","This week so far")}</button>
     <button class="btn" data-act="recap" data-kind="year" data-v="${y}">${L(`${y} 年到现在`,`${y} so far`)}</button>
@@ -6892,7 +7077,7 @@ function journalView(){
     <div class="reflect">
       <div class="dtabs" role="tablist">${[["g",L("感恩日记","Gratitude")],["n",L("今日感想","Reflection")]].map(([k,n])=>`<button class="${jMode===k?"on":""}" data-act="jmode" data-v="${k}" role="tab" aria-selected="${jMode===k}">${n}</button>`).join("")}</div>
       ${jMode==="g"?gratBlock(d,J):`<textarea id="jnote-${d}" data-jnote="${d}" placeholder="${L("今天印象最深的一件事？有什么想对明天的自己说的？","What stood out today? Anything to tell tomorrow's you?")}" maxlength="4000">${esc(J.note||"")}</textarea>`}
-      <div class="jfoot"><span class="saved" id="jsaved">${jSaved}</span><button class="btn primary jsave" data-act="jsave">${L("写好了","Done")}</button></div>
+      <div class="jfoot"><span class="saved" id="jsaved">${jSaved}${jSaved&&/✓/.test(jSaved)&&hasJ(J)?` · <button class="dy-jl" data-act="diary" data-v="${d}">${L("收进日记本了 · 去翻翻 ›","In your diary · have a look ›")}</button>`:""}</span><button class="btn primary jsave" data-act="jsave">${L("写好了","Done")}</button></div>
     </div>
   </div>`;
 }
@@ -7872,6 +8057,7 @@ document.addEventListener("click",async e=>{
   if(act.dataset.act==="fdex"){openDex(act.dataset.v);return}
   if(act.dataset.act==="fmode"){forestMode=act.dataset.v;try{localStorage.setItem("los-fmode",forestMode)}catch(_){};render();return}
   if(act.dataset.act==="ftree"){const v=act.dataset.v==="cur"?"cur":+act.dataset.v;forestSel=forestSel===v?null:v;render();return}
+  if(act.dataset.act==="diary"){openDiary(act.dataset.v||null);return}
   if(act.dataset.act==="recap"){openRecap(act.dataset.kind,act.dataset.kind==="year"?+act.dataset.v:act.dataset.v);return}
   if(act.dataset.act==="calprev"){shiftMonth(-1);return}
   if(act.dataset.act==="calnext"){shiftMonth(1);return}
@@ -8368,7 +8554,7 @@ const FIREBASE_CONFIG={
   appId:"1:1053547899054:web:49caab221ae4f4171c253f"
 };
 const FB_VER="10.12.2";
-const COLS=["deeps","joys","joylog","hgroups","gacha","tarot","lenorm","lennotes","stickies","letters","tasks","habits","checkins","shop","staples","trips","journal","forest","garden","milestones","weekly","yearly","wishes","wishfund","closet","moon","memos","yearlyDays","pomos","meals","rests","eats","fridge","tlog","courses","sleep"];
+const COLS=["diary","deeps","joys","joylog","hgroups","gacha","tarot","lenorm","lennotes","stickies","letters","tasks","habits","checkins","shop","staples","trips","journal","forest","garden","milestones","weekly","yearly","wishes","wishfund","closet","moon","memos","yearlyDays","pomos","meals","rests","eats","fridge","tlog","courses","sleep"];
 const CLOUD_KEY="lifeos-cloud-uid";
 let fb=null, cloudUser=null, cloudState=FIREBASE_CONFIG?"loading":"off"; // off | loading | unavailable | signedout | signedin
 let localDB=null, unsubs=[];
@@ -8439,6 +8625,7 @@ function startData(store){
   sub("lennotes",s=>{lnNotes={};s.docs.forEach(d=>lnNotes[d.id]=d.data());if(trOpen&&trDeck==="l"&&!document.activeElement?.closest?.("#tarotPage"))renderTarot()});
   sub("tarot",s=>{tarots=s.docs.map(d=>({id:d.id,...d.data()}));{const c=trCase();if(c)Object.assign(c,trPend)}if(trOpen&&!document.activeElement?.closest?.("#tarotPage"))renderTarot();if(tab==="ov")render()});
   sub("stickies",s=>{stickies=s.docs.map(d=>({id:d.id,...d.data()}));if(!(document.activeElement&&(document.activeElement.id==="stEd")))stRender()});
+  sub("diary",s=>{diary={};s.docs.forEach(d=>diary[d.id]=d.data());if(dyOpen)renderDiary()});
   sub("moon",s=>{const d=s.docs.find(x=>x.id==="cur");const v=d?d.data():{};const list=Array.isArray(v.list)?v.list:v.start?[{s:v.start,e:v.end||null}]:[];moonS={enabled:!!v.enabled,list};moonRefresh()});
   sub("wishfund",s=>{const d=s.docs.find(x=>x.id==="main");wfund=d?{pool:0,cur:"£",log:[],...d.data()}:{pool:0,cur:"£",log:[]};if(lifeSub==="wish")render()});
   sub("wishes",s=>{wishes=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.wi=true;render();wishMsMigrate();wishMsSync()});
