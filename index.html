@@ -2002,6 +2002,24 @@ body.jz-on{overflow:hidden}
 .dy-corner{bottom:19px;width:60px;height:60px;transform:none;right:24px}
 .dy-tk[data-dy="tk"]{cursor:pointer}
 .dy-ph.add.sm{height:auto;padding:9px 0;margin-top:12px;border:1.5px dashed #e2b77e;background:none;cursor:pointer}
+.dy-msb{display:flex;align-items:center;gap:6px;border:0;background:#fffaf2;border-radius:999px;padding:7px 14px 7px 11px;font:inherit;font-size:13px!important;font-weight:600;color:var(--pi)!important;box-shadow:0 1px 0 #e3d9c9;cursor:pointer}
+.dy-msb svg{width:15px;height:15px;color:#c98a12}
+.dy-closed{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+.dy-cvopen{cursor:pointer;border-radius:8px 18px 18px 8px;transition:transform .2s}.dy-cvopen:hover{transform:translateY(-3px) rotate(-.6deg)}
+.dy-cved{display:flex;align-items:center;gap:6px;border:1.5px solid #e3d9c9;background:#fffaf2;border-radius:999px;padding:8px 16px;font:inherit;font-size:13.5px!important;color:var(--pi)!important;cursor:pointer}
+.dy-cved span{display:inline-block;transform:scaleX(-1)}
+@media(max-width:819px){.dy-closed{flex-direction:column;gap:14px}}
+.dy-msl-bg{position:fixed;inset:0;z-index:5;background:rgba(60,45,30,.32);display:flex;align-items:center;justify-content:center;padding:20px max(16px,env(safe-area-inset-right)) 20px max(16px,env(safe-area-inset-left))}
+.dy-msl{background:#fffaf2;border-radius:20px;width:min(520px,100%);max-height:min(640px,86vh);display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(60,45,30,.3);overflow:hidden}
+.dy-mslh{display:flex;align-items:center;padding:16px 16px 10px 20px;border-bottom:1.5px dashed #e8dccb}.dy-mslh b{flex:1;font-family:"Noto Serif SC","Noto Serif CJK SC",serif;font-size:17px;color:var(--pi)}
+.dy-mslh button{border:0;background:none;font-size:24px!important;line-height:1;color:var(--pm)!important;cursor:pointer;padding:2px 8px}
+.dy-msl ol{list-style:none;margin:0;padding:8px 10px 14px;overflow:auto}
+.dy-msl li button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:left;padding:10px;border-radius:12px;font:inherit;color:var(--pi)!important;cursor:pointer}
+.dy-msl li button:hover{background:#f6ecdc}
+.dy-msd{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid #d4705a;color:#b8503c;display:grid;place-content:center;text-align:center;font-weight:700;font-size:13px!important;transform:rotate(-8deg);line-height:1.1}.dy-msd small{font-size:9.5px;font-weight:500}
+.dy-mst{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.dy-mst b{font-size:15px;overflow-wrap:anywhere}.dy-mst small{font-size:12.5px;color:var(--pm)}
+.dy-msl li i{flex:none;width:44px;height:44px;border-radius:8px;background-size:cover;background-position:center}
+.dy-msl li em{flex:none;font-style:normal;color:#8a5a00;font-size:12px}
 
 </style>
 </head>
@@ -4353,6 +4371,9 @@ function dyForestHTML(p){const ts=p.trees,all=p.all||ts,[y,m]=p.m.split("-").map
     <p class="dy-fp">${L(`到 ${m} 月底 · 一共浇了 ${all.reduce((a,t)=>a+(+t.drops||MAXW),0)} 滴水`,`By the end of ${MON[m-1]} · ${all.reduce((a,t)=>a+(+t.drops||MAXW),0)} drops in all`)}</p>`}
     <div class="dy-fg">${ts.map((t,i)=>`<div>${dyTreeSVG(t)}<b>${esc(treeName(t))}</b><small>${md2(dayOf(t.grownAt))} · ${L(`第 ${off+i+1} 棵`,`No. ${off+i+1}`)}</small></div>`).join("")}${p.last!==false&&p.m===todayStr().slice(0,7)?`<div class="nx">${L("下一棵<br>还在长","Next one<br>still growing")}</div>`:""}</div>
 `}
+function dyMsListHTML(){const ms=milestones.filter(m=>m.date&&m.date<=todayStr()).sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||0)-(b.createdAt||0));
+  return `<div class="dy-msl-bg"><div class="dy-msl" role="dialog" aria-label="${L("值得记住的事","Moments")}"><div class="dy-mslh"><b>${L(`值得记住的事 · ${ms.length} 件`,`Moments · ${ms.length}`)}</b><button data-dy="mslx" aria-label="${L("关上","Close")}">×</button></div>
+    <ol>${ms.map(m=>{const[y,mo,d]=m.date.split("-").map(Number),ph=diary["ph-"+m.id];return `<li><button data-dy="msgo" data-id="${m.id}" data-d="${m.date}"><span class="dy-msd">${mo}·${d}${y!==+todayStr().slice(0,4)?`<small>${y}</small>`:""}</span><span class="dy-mst"><b>${esc(m.title||"")}</b>${m.note?`<small>${esc(m.note)}</small>`:""}</span>${ph&&ph.img?`<i style="background-image:url(${ph.img})"></i>`:""}<em>${"★".repeat(m.stars||3)}</em></button></li>`}).join("")}</ol></div></div>`}
 const dyPageHTML=(p,i)=>!p?"":(p.k==="day"?p.h+(p.corner?`<div class="dy-corner" aria-hidden="true">${dyTreeSVG(p.corner)}</div>`:""):p.k==="ms"?dyMsHTML(p):dyForestHTML(p))+`<span class="dy-no">— ${i+1} —</span>`;
 // the pages as they're actually laid out (a long day takes two)
 let dyPhys=[];
@@ -4377,7 +4398,8 @@ function renderDiary(){if(!dyOpen)return;let pg=document.getElementById("dyPage"
     pg.addEventListener("pointerdown",dyDown);}
   const c=dyCover(),pages=dyPages(),wide=matchMedia("(min-width:820px)").matches,step=wide?2:1;
   const keep={};pg.querySelectorAll("input[id]").forEach(i=>keep[i.id]=i.value);
-  const tabs=`<div class="dy-tabs" role="tablist">${[["cover",L("封面","Cover")],["book",L("翻一翻","Read")],["ms",L("只看值得记住的","Just the moments")]].map(([k,n])=>`<button role="tab" class="${(k==="ms"?dyView==="book"&&dyOnlyMs:k==="book"?dyView==="book"&&!dyOnlyMs:dyView===k)?"on":""}" data-dy="tab" data-v="${k}">${n}</button>`).join("")}</div>`;
+  const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z" fill="currentColor"/></svg>';
+  const tabs=dyView==="book"&&milestones.some(m=>m.date)?`<button class="dy-msb" data-dy="mslist">${STAR}${L("值得记住的事","Moments")}</button>`:"";
   let stage;
   if(dyView==="cover"){const ts=dyTrees(),st=dySel!=null&&c.stickers[dySel];
     stage=`<div class="dy-stage dy-cvw"><div class="dy-cvbox">${dyCoverHTML(c,true)}${st?`<div class="dy-stt" role="toolbar"><button data-dy="rot" data-v="-12" aria-label="${L("往左转","Rotate left")}">↺</button><button data-dy="rot" data-v="12" aria-label="${L("往右转","Rotate right")}">↻</button><button data-dy="sz" data-v="-0.15" aria-label="${L("小一点","Smaller")}">−</button><button data-dy="sz" data-v="0.15" aria-label="${L("大一点","Bigger")}">＋</button><button data-dy="strm" aria-label="${L("撕掉","Remove")}">✕</button></div>`:`<p class="dy-hint">${ts.length?L("点右边的树贴上去，拖着它换位置","Tap a tree to stick it on, then drag it around"):""}</p>`}</div>
@@ -4388,14 +4410,17 @@ function renderDiary(){if(!dyOpen)return;let pg=document.getElementById("dyPage"
         <div><span class="dy-k">${L("贴纸 · 你种成的树","Stickers · trees you grew")}</span>${ts.length?`<div class="dy-sk">${ts.map(t=>`<button data-dy="stick" data-id="${t.id}">${dyTreeSVG(t)}<small>${esc(treeName(t))}<br>${md2(dayOf(t.grownAt))}</small></button>`).join("")}</div>`:`<p class="dy-hint">${L("种成第一棵树后，它就会变成贴纸出现在这里","Once your first tree grows, it shows up here as a sticker")}</p>`}</div>
         <div><span class="dy-k">${L("内页的纸","Paper inside")}</span><div class="dy-pp">${DY_PAPERS.map(([k,z,en])=>`<button class="pp-${k}${c.paper===k?" on":""}" data-dy="paper" data-v="${k}" aria-pressed="${c.paper===k}"><i></i><span>${L(z,en)}</span></button>`).join("")}</div></div>
         ${c.photo?`<button class="dy-up" data-dy="cvphdel">${L("去掉封面照片","Remove cover photo")}</button>`:`<button class="dy-up" data-dy="cvph">＋ ${L("用一张自己的照片当封面","Use your own photo as the cover")}</button>`}
-        <button class="dy-go" data-dy="tab" data-v="book">${L("好了，打开看看","Done, open it")}</button></div></div>`}
+        <button class="dy-go" data-dy="tab" data-v="book">${L("好了","Done")}</button></div></div>`}
   else if(!pages.length){stage=`<div class="dy-stage"><div class="dy-empty">${dyCoverHTML(c,false)}<p>${dyOnlyMs?L("还没有记下值得记住的事。在今日小记里写一件吧。","No moments yet. Add one in today's notes."):L("日记本还是空的。写一段今日感想、记一件值得记住的事，或者种成一棵树，这里就会有第一页。","The diary is empty. Write a reflection, note a moment or grow a tree and the first page appears.")}</p><button class="dy-go" data-dy="close">${L("去写今天的","Write today's")}</button></div></div>`}
+  else if(dyPage<0){stage=`<div class="dy-stage dy-read"><div class="dy-closed"><div class="dy-cvopen" data-dy="next" role="button" aria-label="${L("翻开","Open")}">${dyCoverHTML(c,false)}</div>
+      <button class="dy-cved" data-dy="cvedit"><span aria-hidden="true">✎</span>${L("改封面","Edit cover")}</button></div>
+      <div class="dy-pnav"><button data-dy="prev" disabled>‹ ${L("上一页","Previous")}</button><span class="dy-pn">${L("封面","Cover")}</span><button data-dy="next">${L("翻开","Open")} ›</button></div></div>`}
   else{
     stage=`<div class="dy-stage dy-read">
       <div class="dy-bk${wide?"":" one"}"><button class="dy-nav l" data-dy="prev" aria-label="${L("上一页","Previous")}">‹</button><button class="dy-nav r" data-dy="next" aria-label="${L("下一页","Next")}">›</button>
         <div class="dy-pg pp-${c.paper}" data-slot="0"></div>${wide?`<div class="dy-pg pp-${c.paper}" data-slot="1"></div>`:""}</div>
       <div class="dy-pnav"><button data-dy="prev">‹ ${L("上一页","Previous")}</button><span class="dy-pn"></span><button data-dy="next">${L("下一页","Next")} ›</button></div></div>`}
-  pg.innerHTML=`<div class="dy-top"><button class="dy-bk2" data-dy="close" aria-label="${L("返回","Back")}">‹</button><h2>${L("日记本","Diary")}</h2>${tabs}</div>${stage}<input type="file" accept="image/*" id="dyFile" hidden>`;
+  pg.innerHTML=`<div class="dy-top"><button class="dy-bk2" data-dy="close" aria-label="${L("返回","Back")}">‹</button><h2>${L("日记本","Diary")}</h2>${tabs}</div>${stage}${dyMsOpen?dyMsListHTML():""}<input type="file" accept="image/*" id="dyFile" hidden>`;
   for(const k in keep){const el=pg.querySelector("#"+k);if(el)el.value=keep[k]}
   const s0=pg.querySelector('.dy-pg[data-slot="0"]');if(s0)dyFill(pg,s0,wide)}
 let dyWant=null;
@@ -4404,9 +4429,9 @@ function dyFill(pg,s0,wide){const meas=s0.cloneNode(false);meas.removeAttribute(
   if(dyWant){const w=dyWant;dyWant=null;let i=dyPhys.findIndex(p=>p.k!=="forest"&&p.d>=w);if(i<0)i=n-1;dyPage=Math.max(0,i)}
   if(dyPage>=n)dyPage=Math.max(0,n-1);if(wide&&dyPage%2)dyPage--;
   s0.innerHTML=dyPageHTML(dyPhys[dyPage],dyPage);const s1=pg.querySelector('.dy-pg[data-slot="1"]');if(s1)s1.innerHTML=dyPageHTML(dyPhys[dyPage+1],dyPage+1);
-  pg.querySelectorAll('[data-dy="prev"]').forEach(b=>b.disabled=dyPage<=0);pg.querySelectorAll('[data-dy="next"]').forEach(b=>b.disabled=dyPage+step>=n);
+  pg.querySelectorAll('[data-dy="prev"]').forEach(b=>b.disabled=false);pg.querySelectorAll('[data-dy="next"]').forEach(b=>b.disabled=dyPage+step>=n);
   const pn=pg.querySelector(".dy-pn");if(pn)pn.textContent=`${wide&&dyPhys[dyPage+1]?`${dyPage+1}–${dyPage+2}`:dyPage+1} / ${n}`}
-function dyTurn(dir){const pages=dyPhys,step=matchMedia("(min-width:820px)").matches?2:1,n=dyPage+dir*step;if(n<0||n>=pages.length)return;dyPage=n;renderDiary();
+function dyTurn(dir){const pages=dyPhys,step=matchMedia("(min-width:820px)").matches?2:1;let n=dyPage<0?(dir>0?0:-2):dyPage+dir*step;if(n<0&&dyPage>=0)n=-1;if(n<-1||n>=pages.length)return;dyPage=n;renderDiary();
   const bk=document.querySelector("#dyPage .dy-bk");if(bk){bk.classList.remove("turn-n","turn-p");void bk.offsetWidth;bk.classList.add(dir>0?"turn-n":"turn-p")}}
 function openDiary(d){dyOpen=true;dySel=null;document.body.classList.add("mb-on");const pages=dyPages();dyView=pages.length||forest.length?"book":"cover";
   if(!pages.length&&!diary.cover)dyView="cover";
@@ -4415,15 +4440,20 @@ function closeDiary(){dyOpen=false;document.body.classList.remove("mb-on");const
 function dySaveCover(patch){const c={...dyCover(),...patch};diary.cover=c;const ref=db.doc("diary/cover");queued(ref.path,()=>ref.set(c));renderDiary()}
 // shrink a photo so it fits comfortably in one record
 function dyShrink(file,max){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL("image/jpeg",.72))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
-let dyPick=null,dyTkOn=null;
+let dyPick=null,dyTkOn=null,dyMsOpen=false;
 function dyAskPhoto(cb){const f=document.getElementById("dyFile");if(!f)return;dyPick=cb;f.value="";f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;try{const url=await dyShrink(file,760);dyPick&&dyPick(url)}catch(_){cheer(L("这张照片打不开，换一张试试","Couldn't open that photo, try another"))}};f.click()}
 document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy]");
   if(!b&&dyView==="book"){const pg=e.target.closest("#dyPage .dy-pg");if(pg&&!e.target.closest("button,a,input")){const all=[...document.querySelectorAll("#dyPage .dy-pg")];const r=pg.getBoundingClientRect();
       const fwd=all.length>1?all.indexOf(pg)===1:(e.clientX>r.left+r.width/2);dyTurn(fwd?1:-1);return}}
+  if(!b&&e.target.classList&&e.target.classList.contains("dy-msl-bg")){dyMsOpen=false;renderDiary();return}
   if(!b){if(e.target.closest("#dyPage .dy-cv")&&!e.target.closest(".dy-st")&&dySel!=null){dySel=null;renderDiary()}return}
   const a=b.dataset.dy,pages=dyPages(),step=matchMedia("(min-width:820px)").matches?2:1;
   if(a==="close"){closeDiary();if(b.closest(".dy-empty")){tab="journal";jDate=todayStr();render()}return}
-  if(a==="tab"){const v=b.dataset.v;if(v==="cover"){dyView="cover"}else{const was=dyOnlyMs,cur=dyPhys[dyPage],curD=cur&&(cur.d||cur.m+"-99");dyView="book";dyOnlyMs=v==="ms";
+  if(a==="cvedit"){dyView="cover";dySel=null;renderDiary();return}
+  if(a==="mslist"){dyMsOpen=true;renderDiary();return}
+  if(a==="mslx"){dyMsOpen=false;renderDiary();return}
+  if(a==="msgo"){dyMsOpen=false;const id=b.dataset.id;let i=dyPhys.findIndex(p=>p.k==="ms"&&p.ms&&p.ms.id===id);if(i<0){dyWant=b.dataset.d;dyPage=0}else{if(matchMedia("(min-width:820px)").matches&&i%2)i--;dyPage=i}dyView="book";renderDiary();return}
+  if(a==="tab"){const v=b.dataset.v;if(v==="book")dyPage=-1;if(v==="cover"){dyView="cover"}else{const was=dyOnlyMs,cur=dyPhys[dyPage],curD=cur&&(cur.d||cur.m+"-99");dyView="book";dyOnlyMs=v==="ms";
       if(was!==dyOnlyMs)dyWant=curD||"9999";const t=document.getElementById("dyTitle"),s2=document.getElementById("dySub");if(t&&(t.value.trim()!==dyCover().title||(s2&&s2.value.trim()!==(dyCover().sub||"")))){dySaveCover({title:t.value.trim()||dyCover().title,sub:s2?s2.value.trim():""});return}}dySel=null;renderDiary();return}
   if(a==="tk"){dyTkOn=dyTkOn===b.dataset.id?null:b.dataset.id;dyLayCache.clear();renderDiary();return}
   if(a==="prev"){dyTurn(-1);return}
@@ -8958,12 +8988,14 @@ function srMarkSeen(){const last=srChat.length?srChat[srChat.length-1].at:0;if(l
 const srUnread=()=>srChat.filter(m=>m.at>srSeen&&m.uid!==srMe()&&!m.sys).length;
 function srSend(text){text=String(text||"").trim();if(!text||!srCode)return;
   srRef().collection("chat").add({uid:srMe(),name:srMyName(),fit:{...(wear||{})},text:text.slice(0,300),at:Date.now()}).catch(e=>srSay(srErr(e),true))}
-function openRoom(code){if(!srOK())return;srOpen=true;setTimeout(vcSync,0);document.body.classList.add("mb-on");if(code&&code!==srCode)srJoinCode=code;srListen();renderRoom();
+function openRoom(code){if(!srOK())return;srOpen=true;setTimeout(vcSync,0);if(!srCode&&!code&&!srJoinCode)srFindMine();document.body.classList.add("mb-on");if(code&&code!==srCode)srJoinCode=code;srListen();renderRoom();
   clearInterval(srTick);srTick=setInterval(()=>{if(srOpen)renderRoom()},20e3);
   if(srJoinCode&&srMe()){const c=srJoinCode;srJoinCode=null;srJoin(c)}}
 function closeRoom(){srOpen=false;clearInterval(srTick);srStop();vcSync();document.body.classList.remove("mb-on");const pg=document.getElementById("srPage");if(pg)pg.remove()}
 // came in through an invite link: join once signed in
-function srAfterSignIn(){if(srCode){srPush(true)}if(srJoinCode){openRoom()}}
+function srAfterSignIn(){if(srCode){srPush(true)}else if(!srJoinCode)srFindMine();if(srJoinCode){openRoom()}}
+// the same account on another device: walk into the room it is already in
+async function srFindMine(){if(srCode||!fb||!srMe())return;try{const s=await fb.fs.collection("rooms").where("members","array-contains",srMe()).limit(1).get();if(!srCode&&s.docs.length){srEnter(s.docs[0].id);if(srOpen)srListen()}}catch(_){}}
 function srCard(x,me){const now=Date.now(),on=x.at>now-3*6e4,f=x.fit||{};
   let cls="o",txt=L("不在","Away"),p=0;
   if(on&&x.st==="focus"){cls="f";if(x.until){const left=Math.max(0,Math.ceil((x.until-now)/6e4));p=x.since?Math.min(100,Math.round((now-x.since)/(x.until-x.since)*100)):50;txt=left?L(`还剩 ${left}′`,`${left}′ left`):L("快结束啦","Almost done")}else{const m=Math.round((now-(x.since||now))/6e4);p=Math.min(100,m/60*100);txt=L(`专注中 · ${m}′`,`Focusing · ${m}′`)}}
@@ -9030,7 +9062,7 @@ const vcOthers=()=>Object.values(vcPeople).filter(x=>x.id!==srMe()&&vcFresh(x));
 const vcHushed=()=>vcOn&&vcQuiet&&srMyState().st==="focus";
 // keep the list of who's in voice while the room page is open or I'm in voice
 function vcSync(){const need=!!((srOpen||vcOn)&&srCode&&fb&&srMe());
-  if(need&&!vcVoiceUnsub){const code=srCode;vcVoiceUnsub=vcRef().onSnapshot(s=>{if(code!==srCode)return;const m={};s.docs.forEach(d=>m[d.id]={id:d.id,...d.data()});vcPeople=m;vcMesh();if(srOpen)renderRoom()},()=>{})}
+  if(need&&!vcVoiceUnsub){const code=srCode;vcVoiceUnsub=vcRef().onSnapshot(s=>{if(code!==srCode)return;const m={};s.docs.forEach(d=>m[d.id]={id:d.id,...d.data()});vcPeople=m;const mine=m[srMe()];if(vcOn&&mine&&mine.sess&&mine.sess!==vcSess){vcLeave(true);srSay(L("你在另一台设备上进了语音，这台先退出语音","You joined voice on another device, so this one left"))}vcMesh();if(srOpen)renderRoom()},()=>{})}
   if(!need&&vcVoiceUnsub){vcVoiceUnsub();vcVoiceUnsub=null;vcPeople={}}}
 function vcDoc(){return {name:srMyName(),mic:vcMic,sess:vcSess,at:Date.now()}}
 async function vcJoin(){if(vcOn||vcBusy||!vcOK()||!srCode||!srMe())return;vcBusy=true;
@@ -9061,8 +9093,8 @@ function vcMesh(){if(!vcOn)return;const want={};
     if(p&&p.rs!==x.sess){vcDrop(x.id)}
     if(!vcPeers[x.id]&&srMe()<x.id)vcCall(x.id,x.sess)});
   Object.keys(vcPeers).forEach(id=>{const p=vcPeers[id];if(want[id])p.seen=1;else if(p.seen||Date.now()-p.t0>15e3)vcDrop(id)})}
-function vcPC(id,rs){const pc=new RTCPeerConnection({iceServers:VC_ICE});const tx=pc.addTransceiver("audio",{direction:"sendrecv"});
-  const t=vcStream&&vcStream.getAudioTracks()[0];if(t)tx.sender.replaceTrack(t).catch(()=>{});
+function vcPC(id,rs,answer){const pc=new RTCPeerConnection({iceServers:VC_ICE});const tx=answer?null:pc.addTransceiver("audio",{direction:"sendrecv"});
+  const t=vcStream&&vcStream.getAudioTracks()[0];if(t&&tx)tx.sender.replaceTrack(t).catch(()=>{});
   const p={pc,tx,rs,q:[],el:null,state:"new",t0:Date.now()};vcPeers[id]=p;
   pc.onicecandidate=e=>{if(e.candidate)vcSend(id,rs,"ice",e.candidate.toJSON())};
   pc.ontrack=e=>{const ms=e.streams&&e.streams[0]||new MediaStream([e.track]);let el=p.el;
@@ -9076,7 +9108,9 @@ function vcSend(to,ts,t,d){srRef().collection("sig").add({from:srMe(),fs:vcSess,
 async function vcSignal(doc){const m=doc.data();doc.ref.delete().catch(()=>{});
   if(!vcOn||m.ts!==vcSess||Date.now()-(m.at||0)>12e4)return;let d;try{d=JSON.parse(m.d)}catch(_){return}
   let p=vcPeers[m.from];
-  try{if(m.t==="offer"){if(p)vcDrop(m.from);p=vcPC(m.from,m.fs);await p.pc.setRemoteDescription(d);const a=await p.pc.createAnswer();await p.pc.setLocalDescription(a);vcSend(m.from,m.fs,"answer",{type:a.type,sdp:a.sdp});vcFlush(p)}
+  try{if(m.t==="offer"){if(p)vcDrop(m.from);p=vcPC(m.from,m.fs,true);await p.pc.setRemoteDescription(d);
+      // answer on the audio line the caller opened, so my voice goes back the same way
+      p.tx=p.pc.getTransceivers()[0];if(p.tx){p.tx.direction="sendrecv";const t=vcStream&&vcStream.getAudioTracks()[0];if(t)await p.tx.sender.replaceTrack(t).catch(()=>{})}const a=await p.pc.createAnswer();await p.pc.setLocalDescription(a);vcSend(m.from,m.fs,"answer",{type:a.type,sdp:a.sdp});vcFlush(p)}
     else if(m.t==="answer"){if(p&&p.rs===m.fs&&p.pc.signalingState==="have-local-offer"){await p.pc.setRemoteDescription(d);vcFlush(p)}}
     else if(m.t==="ice"){if(p&&p.rs===m.fs){if(p.pc.remoteDescription)await p.pc.addIceCandidate(d);else p.q.push(d)}}}catch(_){}}
 function vcFlush(p){const q=p.q;p.q=[];q.forEach(c=>p.pc.addIceCandidate(c).catch(()=>{}))}
