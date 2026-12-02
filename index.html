@@ -2071,7 +2071,7 @@ body.jz-on{overflow:hidden}
 .dy-sec.g{margin-top:auto}
 
 .cl-open{display:inline-flex;align-items:center;gap:5px;border:0;font:inherit;cursor:pointer}.cl-open small{font-size:11.5px;margin-left:2px;text-decoration:underline}
-.cl-sheet{max-width:440px}.cl-sum{display:flex;gap:8px;margin:6px 0 10px}.cl-sum span{flex:1;background:var(--bg);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}.cl-sum small{font-size:11.5px;color:var(--muted)}.cl-sum b{font-size:18px}
+.cl-sheet{max-width:440px}.cl-hd{display:flex;align-items:center}.cl-hd h3{flex:1;margin:0}.cl-hd button{border:0;background:none;font-size:24px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 8px}.cl-sum{display:flex;gap:8px;margin:6px 0 10px}.cl-sum span{flex:1;background:var(--bg);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}.cl-sum small{font-size:11.5px;color:var(--muted)}.cl-sum b{font-size:18px}
 .cl-list{max-height:min(52vh,460px);overflow:auto;display:flex;flex-direction:column}.cl-day{font-size:12px;color:var(--muted);margin:10px 0 2px;font-weight:600}
 .cl-row{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.cl-row span{flex:1;min-width:0;overflow-wrap:anywhere}
 .cl-sum b.in,.cl-row b.in{color:color-mix(in srgb,#2f9a5f 62%,var(--fg))}.cl-sum b.out,.cl-row b.out{color:var(--danger-ink,#b3452f)}
@@ -6124,10 +6124,9 @@ function coinRows(){const R=[],m=coinDays();
   return R.sort((a,b)=>(b.d||"").localeCompare(a.d||"")||(b.at||0)-(a.at||0))}
 function openCoinLog(){const R=coinRows(),inn=R.filter(r=>r.v>0).reduce((a,r)=>a+r.v,0),out=-R.filter(r=>r.v<0).reduce((a,r)=>a+r.v,0);let last=null;
   const bg=document.createElement("div");bg.className="sheet-bg";
-  bg.innerHTML=`<div class="sheet cl-sheet" role="dialog" aria-label="${L("芽币记录","Coin record")}"><h3>${L("芽币记录","Coin record")}</h3>
-    <div class="cl-sum"><span><small>${L("一共得到","Earned")}</small><b class="in">+${inn}</b></span><span><small>${L("花掉","Spent")}</small><b class="out">−${out}</b></span><span><small>${L("现在有","Now")}</small><b>${coinStats().bal}</b></span></div>
-    <div class="cl-list">${R.map(r=>{const h=r.d!==last?`<div class="cl-day">${r.d?(r.d===todayStr()?L("今天","Today"):r.d===addDays(todayStr(),-1)?L("昨天","Yesterday"):md2(r.d)):L("早些时候","Earlier")}</div>`:"";last=r.d;return h+`<div class="cl-row"><span>${esc(r.t)}</span><b class="${r.v>0?"in":"out"}">${r.v>0?"+":"−"}${Math.abs(r.v)}</b></div>`}).join("")||`<p class="hint">${L("还没有记录","Nothing yet")}</p>`}</div>
-    <div class="sheet-actions"><button class="btn" data-cl="x">${L("关上","Close")}</button></div></div>`;
+  bg.innerHTML=`<div class="sheet cl-sheet" role="dialog" aria-label="${L("芽币记录","Coin record")}"><div class="cl-hd"><h3>${L("芽币记录","Coin record")}</h3><button data-cl="x" aria-label="${L("关上","Close")}">×</button></div>
+    <div class="cl-sum"><span><small>${L("一共得到","Earned")}</small><b class="in">${inn}</b></span><span><small>${L("花掉","Spent")}</small><b class="out">${out}</b></span><span><small>${L("现在有","Now")}</small><b>${coinStats().bal}</b></span></div>
+    <div class="cl-list">${R.map(r=>{const h=r.d!==last?`<div class="cl-day">${r.d?(r.d===todayStr()?L("今天","Today"):r.d===addDays(todayStr(),-1)?L("昨天","Yesterday"):md2(r.d)):L("早些时候","Earlier")}</div>`:"";last=r.d;return h+`<div class="cl-row"><span>${esc(r.t)}</span><b class="${r.v>0?"in":"out"}">${r.v>0?"+":"−"}${Math.abs(r.v)}</b></div>`}).join("")||`<p class="hint">${L("还没有记录","Nothing yet")}</p>`}</div></div>`;
   document.body.appendChild(bg);bg.addEventListener("click",e=>{e.stopPropagation();if(e.target===bg||e.target.closest('[data-cl="x"]'))bg.remove()})}
 function coinLogHTML(){const by={};
   for(const k in closet){if(k[0]==="_")continue;const x=closet[k],p=+x.p||0;if(!p)continue;const at=+x.at||0,key=String(at);
@@ -6359,7 +6358,7 @@ function renderShop(){
     ${fk.length||shBought?`<div class="facts">${fk.length?`<button class="btn" data-sh="clr">${L("全脱下","Clear")}</button>`:""}${shBought&&shHome?`<button class="btn" data-sh="home">${L("去家园摆一摆","Arrange in my home")}</button>`:""}<button class="btn primary" data-sh="buy" ${canBuy?"":"disabled"}>${btn}</button></div>`:""}</div></div>`;
   const sc=pg.scrollTop;
   pg.innerHTML=`<div class="sh-in">
-    <div class="sh-top"><button class="sh-back" data-sh="x">‹ ${L("返回","Back")}</button><h2>${L("小商店","Shop")}</h2><button class="sh-wb${shTab==="mine"?" on":""}" data-sh="tab" data-v="mine">${L("我的衣柜","My closet")}</button><button class="bal cl-open" data-sh="coinlog" title="${L("芽币记录","Coin record")}">${COIN_SVG}<b>${st.bal}</b><small>${L("记录","Record")}</small></button></div>
+    <div class="sh-top"><button class="sh-back" data-sh="x">‹ ${L("返回","Back")}</button><h2>${L("小商店","Shop")}</h2><button class="sh-wb${shTab==="mine"?" on":""}" data-sh="tab" data-v="mine">${L("我的衣柜","My closet")}</button><button class="bal cl-open" data-sh="coinlog" title="${L("芽币记录","Coin record")}">${COIN_SVG}<b>${st.bal}</b></button></div>
     <details class="sh-how"><summary>${L(`芽币怎么来、花在哪 · 今天已经拿了 ${st.today}/${COIN_CAP}`,`Coins in & out · ${st.today}/${COIN_CAP} today`)}</summary><p>${pet(L(`专注每 5 分钟 1 个，完成一个番茄再 +2，每天最多 ${COIN_CAP} 个；{pet}每升一级 +${COIN_LV}，种成一棵树 +${COIN_TREE}。`,`1 coin per 5 minutes of focus, +2 per finished tomato, up to ${COIN_CAP} a day. +${COIN_LV} each time {pet} levels up, +${COIN_TREE} for each tree you plant.`))}</p>${coinLogHTML()}</details>
     <div class="shnav" role="tablist">${SH_TABS().map(([k,n,ic])=>`<button role="tab" aria-selected="${shTab===k}" class="${shTab===k?"on":""}" data-sh="tab" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${n}</span></button>`).join("")}</div>
     <div class="sh-body">${fit}<div class="sh-main">${shTab==="mine"?`<h4>${L("我的衣柜","My closet")}</h4>`:""}${body}</div></div>
