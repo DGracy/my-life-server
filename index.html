@@ -1952,7 +1952,9 @@ body.jz-on{overflow:hidden}
 .dy-mood .dy-mf{width:42px;height:42px;flex:none;display:block}.dy-mood .dy-mf svg{width:100%;height:100%;display:block}
 .dy-mood .dy-mt{display:flex;flex-direction:column;line-height:1.25}.dy-mood small{font-size:11px;color:var(--pm);letter-spacing:.08em}.dy-mood b{font-size:15px;font-weight:600}
 .dy-mood.m-great{background:#ffe6a8}.dy-mood.m-good{background:#dff1d8}.dy-mood.m-meh{background:#ece6dc}.dy-mood.m-tired{background:#e4e3f6}.dy-mood.m-down{background:#dce9f6}
-.dy-pg h5{margin:12px 0 4px;font-size:14px;color:var(--pm);font-weight:500;letter-spacing:.15em}
+.dy-pg h5{display:table;position:relative;margin:14px 0 6px;padding:2px 12px 2px 10px;font-family:"Xiaolai SC","Noto Serif SC","Noto Serif CJK SC",serif;font-size:16px;color:#40362d;font-weight:400;letter-spacing:.1em;z-index:0;--tp:#f7dd8a}
+.dy-pg h5::before{content:"";position:absolute;inset:0 -4px 0 -6px;background:var(--tp);opacity:.8;z-index:-1;transform:rotate(-1.2deg);clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,1% 96%,0 50%)}
+.dy-pg h5.t-p{--tp:#f5c3c9}.dy-pg h5.t-o{--tp:#f6cf9f}.dy-pg h5.t-v{--tp:#d8cff3}
 .dy-txt{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:17px;line-height:1.9;margin:0 0 6px;overflow-wrap:anywhere}
 .dy-gr{margin:0;padding-left:22px;font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:16.5px;line-height:1.9;overflow-wrap:anywhere}
 .dy-mm{display:flex;flex-wrap:wrap;gap:8px}.dy-mm span{display:inline-flex;gap:6px;align-items:center;background:#fff3d6;border-radius:8px;padding:2px 10px;font-size:14px;line-height:28px;transform:rotate(-1deg)}.dy-mm span:nth-child(2n){transform:rotate(1.2deg)}.dy-mm b{color:#8a5a00;font-weight:400}
@@ -3387,11 +3389,13 @@ const mySign=()=>{const b=bdParts();if(!b)return null;const v=b.m*100+b.d;return
 const bdParts=()=>{const m=/^(\d{4}|-)?-?(\d{2})-(\d{2})$/.exec(birthday||"");return m?{y:m[1]&&m[1]!=="-"?+m[1]:null,m:+m[2],d:+m[3]}:null};
 function nextBday(from){const b=bdParts();if(!b)return null;const y0=+from.slice(0,4);for(let y=y0;y<=y0+1;y++){const dim=new Date(y,b.m,0).getDate();const d=`${y}-${pad(b.m)}-${pad(Math.min(b.d,dim))}`;if(d>from)return d}return null}
 const LPAPERS=()=>[["kraft",L("牛皮纸","Kraft")],["cream",L("米色横线","Cream")],["xuan",L("宣纸","Rice paper")],["red",L("红格信笺","Red-ruled")],["sky",L("天蓝点点","Sky dots")]];
-const LFONTS=()=>[["brush",L("毛笔","Brush"),"'Kaushan Script','Ma Shan Zheng',serif"],["hand",L("手写","Handwritten"),"'Caveat','Long Cang',cursive"],["wenkai",L("文楷","WenKai"),"'Nunito','LXGW WenKai TC',serif"],["round",L("粉圆","Round"),"'Nunito','Huninn',sans-serif"],["xiaowei",L("小薇","XiaoWei"),"'Lora','ZCOOL XiaoWei',serif"],["cute",L("可爱","Cute"),"'ZCOOL KuaiLe',sans-serif"],["serif",L("宋体","Serif"),"'Noto Serif SC','Songti SC','STSong',serif"],["sans",L("默认","Plain"),"inherit"]];
+const LFONTS=()=>[["brush",L("毛笔","Brush"),"'Kaushan Script','Ma Shan Zheng',serif"],["wenkai",L("文楷","WenKai"),"'Nunito','LXGW WenKai','LXGW WenKai TC',serif"],["xiaolai",L("小赖","Xiaolai"),"'Xiaolai SC','Nunito',sans-serif"],["tangyuan",L("糖圆","TangYuan"),"'Nunito','MaoKenTangYuan (beta)',sans-serif"],["yozai",L("悠哉","Yozai"),"'Nunito','Yozai',sans-serif"],["serif",L("宋体","Serif"),"'Noto Serif SC','Songti SC','STSong',serif"],["sans",L("默认","Plain"),"inherit"]];
 const LSTICK=()=>[["great",L("开心","Happy")],["love",L("爱你","Love")],["wink",L("眨眼","Wink")],["shy",L("害羞","Shy")],["touched",L("感动","Touched")],["letter",L("抱着信","With a letter")]];
 let mbOpen=false, fontsIn=false;
-function loadLetterFonts(){if(fontsIn)return;fontsIn=true;const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Long+Cang&family=ZCOOL+KuaiLe&family=LXGW+WenKai+TC&family=Huninn&family=ZCOOL+XiaoWei&family=Kaushan+Script&family=Caveat:wght@500&family=Nunito:wght@500&family=Lora&display=swap";document.head.appendChild(l)}
-const lfont=k=>(LFONTS().find(x=>x[0]===k)||LFONTS()[0])[2];
+function loadLetterFonts(){if(fontsIn)return;fontsIn=true;const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=LXGW+WenKai+TC&family=Kaushan+Script&family=Nunito:wght@500&display=swap";document.head.appendChild(l);
+  ["lxgwwenkai@3.0.0/dist/LXGWWenKai-Regular","xiaolai@3.0.0/dist/Xiaolai","mkwtyt@3.0.0/dist/MaoKenTangYuan","yozai@3.0.0/dist/Yozai-Regular"].forEach(p=>{const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdn.jsdelivr.net/npm/@chinese-fonts/"+p+"/result.css";document.head.appendChild(c)})}
+const LFONT_OLD={hand:"xiaolai",round:"tangyuan",xiaowei:"wenkai",cute:"yozai"};
+const lfont=k=>(LFONTS().find(x=>x[0]===(LFONT_OLD[k]||k))||LFONTS()[0])[2];
 function letterTo(x){if(x.toText)return x.toText;if(x.kind==="custom")return L("未来的我","future me");if(x.kind==="send")return L("你","you");if(x.kind==="bday")return x.age?L(`${x.age} 岁的我`,`me at ${x.age}`):L("下一岁的我","next-year-older me");return L(`${x.toYear} 年的我`,`me in ${x.toYear}`)}
 const lReady=x=>x.kind!=="send"&&x.sealed&&!x.opened&&x.openOn&&x.openOn<=todayStr();
 /* ---- letters sent to friends: public meta + date-locked body in Firestore ---- */
@@ -3652,7 +3656,7 @@ function openLetter(id,importMode,preset){
         ${st.kind==="bday"&&(!b||bdEdit)?`<div class="bdask"><span>${L("你的生日是哪天？","When's your birthday? (year optional)")}</span><div class="drow"><select id="lbm"><option value="">${L("月","Month")}</option>${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${b&&b.m===i+1?"selected":""}>${L(`${i+1} 月`,MON[i])}</option>`).join("")}</select><select id="lbd"><option value="">${L("日","Day")}</option>${[...Array(31)].map((_,i)=>`<option value="${i+1}" ${b&&b.d===i+1?"selected":""}>${L(`${i+1} 日`,String(i+1))}</option>`).join("")}</select><input id="lby" inputmode="numeric" maxlength="4" placeholder="${L("年","Year")}" value="${b&&b.y?b.y:""}"><button class="btn" data-lt="bdsave">${L("好了","OK")}</button></div></div>`
         :st.kind==="bday"?`<span class="hint">${L(`${lYmdS(st.openOn)}拆`,`Opens ${lYmdS(st.openOn)}`)} · <button class="link" data-lt="bdedit">${L("改生日","Change birthday")}</button></span>`:""}`}
       <div class="lsec"><span>${L("信纸","Paper")}</span><div class="pps">${sw}</div></div>
-      <div class="lsec"><span>${L("字体","Font")}</span><div class="fts">${LFONTS().map(([k,n,f])=>`<button class="${st.font===k?"on":""}" data-lt="font" data-v="${k}" style="font-family:${f}">${n}</button>`).join("")}</div></div>
+      <div class="lsec"><span>${L("字体","Font")}</span><div class="fts">${LFONTS().map(([k,n,f])=>`<button class="${(LFONT_OLD[st.font]||st.font)===k?"on":""}" data-lt="font" data-v="${k}" style="font-family:${f}">${n}</button>`).join("")}</div></div>
       <div class="lsec"><span>${L("字的样子","Text style")}<small class="lsthint">${L(" · 选中几行，或把光标放在那一行，只改这几行"," · select lines or put the cursor on one; only those change")}</small></span><div class="lsty">
         <div class="alrow"><div class="seg3">${[["left",L("靠左","Left")],["center",L("居中","Centre")],["right",L("靠右","Right")]].map(([k,n])=>`<button type="button" data-lt="align" data-v="${k}" aria-pressed="false">${n}</button>`).join("")}</div></div>
         <div class="seg3">${[["s",L("小","S")],["m",L("中","M")],["l",L("大","L")]].map(([k,n])=>`<button type="button" data-lt="fsz" data-v="${k}" aria-pressed="false">${n}</button>`).join("")}</div>
@@ -4341,9 +4345,9 @@ function dyDayBlocks(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,d
   const ms=msOn(d),grown=dyTrees().filter(t=>dayOf(t.grownAt)===d),all=dyTrees();
   const B=[{g:"head",h:`<div class="dy-head"><div class="dy-dt"><b>${L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}</b><span>${L("周"+"日一二三四五六"[dt.getDay()],["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()])}${y!==+todayStr().slice(0,4)?` · ${y}`:""}</span></div>${mood?`<div class="dy-meta"><span class="dy-mood m-${J.mood}" role="img" aria-label="${L("今天的心情","Today's mood")}：${esc(mood)}" title="${esc(mood)}"><i class="tape" aria-hidden="true"></i><span class="dy-mf">${moodFace(J.mood)}</span></span></div>`:""}</div>`}];
   const note=(J.note||"").trim();
-  if(note){const parts=note.split(/(?<=[。！？!?；;…\n])/).filter(x=>x.length);parts.forEach((t,i)=>B.push({g:"note",pre:i?"":`<h5>${L("今日感想","Reflection")}</h5>`,h:esc(t).replace(/\n/g,"<br>")}))}
-  grat.forEach((t,i)=>B.push({g:"grat",n:i+1,pre:i?"":`<h5>${L("感恩的小事","Small thanks")}</h5>`,h:esc(t)}));
-  ms.forEach((x,i)=>B.push({g:"ms",pre:i?"":`<h5>${L("值得记住","Worth remembering")}</h5>`,h:`<span>${x.stars?`<b aria-label="${x.stars} 星">${"★".repeat(x.stars)}</b>`:""}${esc(x.title)}</span>`}));
+  if(note){const parts=note.split(/(?<=[。！？!?；;…\n])/).filter(x=>x.length);parts.forEach((t,i)=>B.push({g:"note",pre:i?"":`<h5 class="t-y">${L("今日感想","Reflection")}</h5>`,h:esc(t).replace(/\n/g,"<br>")}))}
+  grat.forEach((t,i)=>B.push({g:"grat",n:i+1,pre:i?"":`<h5 class="t-p">${L("感恩的小事","Small thanks")}</h5>`,h:esc(t)}));
+  ms.forEach((x,i)=>B.push({g:"ms",pre:i?"":`<h5 class="t-o">${L("值得记住","Worth remembering")}</h5>`,h:`<span>${x.stars?`<b aria-label="${x.stars} 星">${"★".repeat(x.stars)}</b>`:""}${esc(x.title)}</span>`}));
   if(grown.length)B.push({g:"grown",h:`<div class="dy-gsp" aria-hidden="true"></div><div class="dy-ground">${grown.map(t=>`<figure>${dyTreeSVG(t)}<figcaption>${L(`种成了${esc(treeName(t))} · 第 ${all.indexOf(t)+1} 棵`,`${esc(treeName(t))} grown · no. ${all.indexOf(t)+1}`)}</figcaption></figure>`).join("")}</div>`});
   const corner=grown.length?null:[...all].reverse().find(t=>dayOf(t.grownAt)<=d);
   return {B,corner,label:L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}}
@@ -4433,9 +4437,11 @@ function dyFill(pg,s0,wide){const meas=s0.cloneNode(false);meas.removeAttribute(
   const pn=pg.querySelector(".dy-pn");if(pn)pn.textContent=`${wide&&dyPhys[dyPage+1]?`${dyPage+1}–${dyPage+2}`:dyPage+1} / ${n}`}
 function dyTurn(dir){const pages=dyPhys,step=matchMedia("(min-width:820px)").matches?2:1;let n=dyPage<0?(dir>0?0:-2):dyPage+dir*step;if(n<0&&dyPage>=0)n=-1;if(n<-1||n>=pages.length)return;dyPage=n;renderDiary();
   const bk=document.querySelector("#dyPage .dy-bk");if(bk){bk.classList.remove("turn-n","turn-p");void bk.offsetWidth;bk.classList.add(dir>0?"turn-n":"turn-p")}}
-function openDiary(d){dyOpen=true;dySel=null;document.body.classList.add("mb-on");const pages=dyPages();dyView=pages.length||forest.length?"book":"cover";
+function openDiary(d){dyOpen=true;dyFonts();dySel=null;document.body.classList.add("mb-on");const pages=dyPages();dyView=pages.length||forest.length?"book":"cover";
   if(!pages.length&&!diary.cover)dyView="cover";
   dyWant=d||"9999";dyPage=0;renderDiary()}
+let dyFontIn=false;
+function dyFonts(){if(dyFontIn)return;dyFontIn=true;try{const l=document.createElement("link");l.rel="stylesheet";l.href="https://cdn.jsdelivr.net/npm/@chinese-fonts/xiaolai@3.0.0/dist/Xiaolai/result.css";l.onload=()=>{dyLayCache.clear();setTimeout(()=>{if(dyOpen)renderDiary()},300)};document.head.appendChild(l)}catch(_){}}
 function closeDiary(){dyOpen=false;document.body.classList.remove("mb-on");const pg=document.getElementById("dyPage");if(pg)pg.remove()}
 function dySaveCover(patch){const c={...dyCover(),...patch};diary.cover=c;const ref=db.doc("diary/cover");queued(ref.path,()=>ref.set(c));renderDiary()}
 // shrink a photo so it fits comfortably in one record
