@@ -2063,6 +2063,12 @@ body.jz-on{overflow:hidden}
 .dy-pg .dy-tk{margin:4px 0 12px 2px}
 .dy-tks{grid-column:2;font-style:normal;color:#8a5a00;font-size:12px;letter-spacing:.1em;margin-bottom:2px}
 .dy-pg .dy-tk{max-width:min(100%,460px)}
+/* a page that isn't full spreads its sections out evenly instead of bunching them at the top */
+.dy-pg:has(.dy-body){display:flex;flex-direction:column}
+.dy-body{flex:1;display:flex;flex-direction:column;min-height:0}
+.dy-body:has(.dy-sec:not(.g)+.dy-sec:not(.g)){justify-content:space-evenly}
+.dy-sec{min-width:0}.dy-sec>h5:first-child{margin-top:4px}
+.dy-sec.g{margin-top:auto}
 
 </style>
 </head>
@@ -4399,10 +4405,15 @@ function dyDayBlocks(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,d
   if(grown.length)B.push({g:"grown",h:`<div class="dy-gsp" aria-hidden="true"></div><div class="dy-ground">${grown.map(t=>`<figure>${dyTreeSVG(t)}<figcaption>${L(`种成了${esc(treeName(t))} · 第 ${all.indexOf(t)+1} 棵`,`${esc(treeName(t))} grown · no. ${all.indexOf(t)+1}`)}</figcaption></figure>`).join("")}</div>`});
   const corner=grown.length?null:[...all].reverse().find(t=>dayOf(t.grownAt)<=d);
   return {B,corner,label:L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}}
-function dyAsm(list,cont){let h="",open=null;
+// each part of the day (reflection, thanks, moments, cards…) is its own section so a short page can spread them out evenly
+function dyAsm(list,cont){let h="",open=null,sec=false,body=false;
   const close=()=>{if(open)h+=open==="note"||open==="trr"?"</p>":open==="grat"?"</ol>":open==="ms"?"</div>":"";open=null};
-  list.forEach(x=>{if(x.g!==open||x.pre){close();h+=x.pre||"";if(x.g==="note"){h+=`<p class="dy-txt">`;open="note"}else if(x.g==="trr"){h+=`<p class="dy-txt dy-trr">`;open="trr"}else if(x.g==="grat"){h+=`<ol class="dy-gr" start="${x.n}">`;open="grat"}else if(x.g==="ms"){h+=`<div class="dy-mm">`;open="ms"}}
-    h+=x.g==="grat"?`<li>${x.h}</li>`:x.h});close();return h}
+  const endSec=()=>{close();if(sec){h+="</div>";sec=false}};
+  list.forEach(x=>{if(x.g==="head"){h+=x.h;return}
+    if(!body){h+=`<div class="dy-body">`;body=true}
+    if(x.pre||x.g==="grown"||!sec){endSec();h+=`<div class="dy-sec${x.g==="grown"?" g":""}">`;sec=true}
+    if(x.g!==open||x.pre){close();h+=x.pre||"";if(x.g==="note"){h+=`<p class="dy-txt">`;open="note"}else if(x.g==="trr"){h+=`<p class="dy-txt dy-trr">`;open="trr"}else if(x.g==="grat"){h+=`<ol class="dy-gr" start="${x.n}">`;open="grat"}else if(x.g==="ms"){h+=`<div class="dy-mm">`;open="ms"}}
+    h+=x.g==="grat"?`<li>${x.h}</li>`:x.h});endSec();if(body)h+="</div>";return h}
 // split a day across pages using a hidden page of the same size
 const dyLayCache=new Map();
 function dySplitDay(d,meas){const {B,corner,label}=dyDayBlocks(d),key=d+"|"+meas.clientWidth+"x"+meas.clientHeight+"|"+B.map(b=>b.h).join("").length+"|"+B.length+"|"+(corner?corner.id:"");
