@@ -1943,10 +1943,15 @@ body.jz-on{overflow:hidden}
 .dy-pp .pp-line i{background-image:repeating-linear-gradient(transparent 0 7px,#e7dccb 7px 8px)}
 .dy-pp button.on i{box-shadow:0 0 0 2px #fffaf2,0 0 0 4px var(--pi)}.dy-pp button.on{color:var(--pi)!important;font-weight:600}
 .dy-dt{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}.dy-dt b{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:30px}.dy-dt span{color:var(--pm);font-size:13px}
-.dy-meta{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.dy-meta span{background:var(--pa);border-radius:999px;padding:3px 10px;font-size:12px}
-.dy-pg h5{margin:10px 0 4px;font-size:12px;color:var(--pm);font-weight:500;letter-spacing:.15em}
-.dy-txt{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:15.5px;line-height:1.9;margin:0 0 6px;overflow-wrap:anywhere}
-.dy-gr{margin:0;padding-left:22px;font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:15px;line-height:1.9;overflow-wrap:anywhere}
+.dy-meta{display:flex;gap:8px;margin:2px 0 14px;flex-wrap:wrap}
+.dy-mood{position:relative;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:16px;background:#fde9c9;transform:rotate(-1.5deg);box-shadow:0 2px 0 rgba(120,90,50,.12)}
+.dy-mood .tape{position:absolute;left:50%;top:-8px;width:46px;height:14px;transform:translateX(-50%) rotate(3deg);background:rgba(233,166,160,.55);border-radius:2px}
+.dy-mood .dy-mf{width:38px;height:38px;flex:none;display:block}.dy-mood .dy-mf svg{width:100%;height:100%;display:block}
+.dy-mood .dy-mt{display:flex;flex-direction:column;line-height:1.25}.dy-mood small{font-size:11px;color:var(--pm);letter-spacing:.08em}.dy-mood b{font-size:15px;font-weight:600}
+.dy-mood.m-great{background:#ffe6a8}.dy-mood.m-good{background:#dff1d8}.dy-mood.m-meh{background:#ece6dc}.dy-mood.m-tired{background:#e4e3f6}.dy-mood.m-down{background:#dce9f6}
+.dy-pg h5{margin:12px 0 4px;font-size:14px;color:var(--pm);font-weight:500;letter-spacing:.15em}
+.dy-txt{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:17px;line-height:1.9;margin:0 0 6px;overflow-wrap:anywhere}
+.dy-gr{margin:0;padding-left:22px;font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:16.5px;line-height:1.9;overflow-wrap:anywhere}
 .dy-mm{display:flex;flex-wrap:wrap;gap:8px}.dy-mm span{display:inline-flex;gap:6px;align-items:center;background:#fff3d6;border-radius:8px;padding:2px 10px;font-size:14px;line-height:28px;transform:rotate(-1deg)}.dy-mm span:nth-child(2n){transform:rotate(1.2deg)}.dy-mm b{color:#8a5a00;font-weight:400}
 .dy-grown{display:flex;gap:12px;align-items:center;margin-top:14px;background:#eef5ec;border-radius:14px;padding:8px 14px 8px 8px;width:fit-content;max-width:100%;box-sizing:border-box}.dy-grown .gt{width:52px;height:52px;flex:none}.dy-grown .gt svg{width:100%;height:100%}.dy-grown b{display:block;font-size:14px}.dy-grown small{font-size:12px;color:var(--pm)}
 .dy-corner{position:absolute;right:26px;bottom:22px;width:78px;height:78px;transform:rotate(-8deg);opacity:.95}.dy-corner svg{width:100%;height:100%}
@@ -4297,7 +4302,7 @@ const dyPageMonth=p=>p.k==="forest"?p.m:p.d.slice(0,7);
 function dyDayBlocks(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,dd]=d.split("-").map(Number);
   const mood=J.mood&&(MOODS.find(x=>x[0]===J.mood)||[])[2];const grat=(J.grat||[]).map(x=>(x||"").trim()).filter(Boolean);
   const ms=msOn(d),grown=dyTrees().filter(t=>dayOf(t.grownAt)===d),all=dyTrees();
-  const B=[{g:"head",h:`<div class="dy-dt"><b>${L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}</b><span>${L("周"+"日一二三四五六"[dt.getDay()],["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()])}${y!==+todayStr().slice(0,4)?` · ${y}`:""}</span></div>${mood?`<div class="dy-meta"><span>${L("心情","Mood")} · ${esc(mood)}</span></div>`:""}`}];
+  const B=[{g:"head",h:`<div class="dy-dt"><b>${L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}</b><span>${L("周"+"日一二三四五六"[dt.getDay()],["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()])}${y!==+todayStr().slice(0,4)?` · ${y}`:""}</span></div>${mood?`<div class="dy-meta"><span class="dy-mood m-${J.mood}"><i class="tape" aria-hidden="true"></i><span class="dy-mf">${moodFace(J.mood)}</span><span class="dy-mt"><small>${L("今天的心情","Today's mood")}</small><b>${esc(mood)}</b></span></span></div>`:""}`}];
   const note=(J.note||"").trim();
   if(note){const parts=note.split(/(?<=[。！？!?；;…\n])/).filter(x=>x.length);parts.forEach((t,i)=>B.push({g:"note",pre:i?"":`<h5>${L("今日感想","Reflection")}</h5>`,h:esc(t).replace(/\n/g,"<br>")}))}
   grat.forEach((t,i)=>B.push({g:"grat",n:i+1,pre:i?"":`<h5>${L("感恩的小事","Small thanks")}</h5>`,h:esc(t)}));
@@ -4305,7 +4310,7 @@ function dyDayBlocks(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,d
   grown.forEach(t=>B.push({g:"grown",h:`<div class="dy-grown"><span class="gt">${dyTreeSVG(t)}</span><div><b>${L(`这天种成了一棵${esc(treeName(t))}`,`Grew a ${esc(treeName(t))} today`)}</b><small>${L(`第 ${all.indexOf(t)+1} 棵 · 浇了 ${t.drops||MAXW} 滴水`,`Tree no. ${all.indexOf(t)+1} · ${t.drops||MAXW} drops`)}</small></div></div>`}));
   const corner=grown.length?null:[...all].reverse().find(t=>dayOf(t.grownAt)<=d);
   return {B,corner,label:L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}}
-function dyAsm(list,cont){let h=cont?`<div class="dy-dt cont"><b>${cont}</b><span>${L("接上页","continued")}</span></div>`:"",open=null;
+function dyAsm(list,cont){let h="",open=null;
   const close=()=>{if(open)h+=open==="note"?"</p>":open==="grat"?"</ol>":open==="ms"?"</div>":"";open=null};
   list.forEach(x=>{if(x.g!==open||x.pre){close();h+=x.pre||"";if(x.g==="note"){h+=`<p class="dy-txt">`;open="note"}else if(x.g==="grat"){h+=`<ol class="dy-gr" start="${x.n}">`;open="grat"}else if(x.g==="ms"){h+=`<div class="dy-mm">`;open="ms"}}
     h+=x.g==="grat"?`<li>${x.h}</li>`:x.h});close();return h}
