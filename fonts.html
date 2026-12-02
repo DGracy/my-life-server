@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap"><style>
+/* one look on purpose: a paper notebook, same in light and dark */
+:root{--desk:#efe7da;--paper:#fffcf5;--grid:#f0e4d2;--ink:#3e352d;--mute:#7a6b5c;--yel:#f7dd8a;--pink:#f5c3c9;--lav:#d8cff3;--pick:#3f7d5c;
+  --body:"Noto Serif SC","Songti SC",serif;color-scheme:light}
+body{background:var(--desk);color:var(--ink);font-family:system-ui,sans-serif;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--body);font-weight:600;font-size:22px;margin:0 auto 4px;max-width:1080px}
+.sub{color:var(--mute);margin:0 auto 22px;max-width:1080px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;max-width:1080px;margin:0 auto}
+.pg{background:var(--paper) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px,var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border-radius:14px;padding:18px 22px 22px;box-shadow:0 2px 0 #e3d6c3,0 10px 24px rgba(80,60,40,.08);display:flex;flex-direction:column;gap:6px;min-width:0}
+.lb{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.lb b{font-size:15px}.lb span{font-size:12.5px;color:var(--mute)}
+.lb.now b::after{content:"现在用的";margin-left:8px;font-size:11px;font-weight:500;color:#fff;background:var(--mute);border-radius:999px;padding:2px 8px;vertical-align:2px}
+h5{display:inline-block;position:relative;font-weight:400;font-size:var(--hs,17px);letter-spacing:.08em;color:#40362d;padding:2px 12px 2px 10px;margin:10px 0 2px;z-index:0;align-self:flex-start}
+h5::before{content:"";position:absolute;inset:0 -4px 0 -6px;background:var(--tp);opacity:.8;z-index:-1;transform:rotate(-1.2deg);clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,1% 96%,0 50%)}
+p{margin:0;font-family:var(--body);font-size:15.5px;line-height:1.85}
+.pg h5{font-family:var(--hf,var(--body));--hs:17px}
+.f0 h5{font-family:var(--body);--hs:14.5px;letter-spacing:.16em}
+.f1 h5{font-family:"ZCOOL KuaiLe",var(--body)}
+.f2 h5{font-family:"Long Cang",var(--body);--hs:21px;letter-spacing:.04em}
+.f3 h5{font-family:"Ma Shan Zheng",var(--body);--hs:20px;letter-spacing:.04em}
+.f4 h5{font-family:"Zhi Mang Xing",var(--body);--hs:21px;letter-spacing:.04em}
+.f5 h5{font-family:"Liu Jian Mao Cao",var(--body);--hs:22px;letter-spacing:.02em}
+.f6 h5{font-family:"LXGW WenKai TC",var(--body);--hs:17px}
+</style>
+<style>.lb em{font-style:normal;font-size:11.5px;color:#a0522d}</style></head><body>
+<h1>日记本小标题，端正一点的手写字</h1><p class="sub">①③是你喜欢的，⑥起是新找的手写字体（第一次打开要等几秒加载）。</p>
+<div class="grid">
+ <section class="pg" style="--hf:"ZCOOL KuaiLe""><div class="lb"><b>① 站酷快乐体</b><span>圆圆胖胖</span><em></em></div>
+  <h5 style="--tp:var(--yel)">今日感想</h5><p>今天把自习室的语音做好了，第一次和朋友一边学习一边说话。</p>
+  <h5 style="--tp:var(--pink)">感恩的小事</h5><p>1. 朋友陪我测试了一晚上</p>
+  <h5 style="--tp:var(--lav)">给自己抽的牌</h5><p>星星说方向是对的。</p></section>
+ <section class="pg" style="--hf:"Ma Shan Zheng""><div class="lb"><b>③ 马善政毛笔楷</b><span>毛笔楷书</span><em></em></div>
+  <h5 style="--tp:var(--yel)">今日感想</h5><p>今天把自习室的语音做好了，第一次和朋友一边学习一边说话。</p>
+  <h5 style="--tp:var(--pink)">感恩的小事</h5><p>1. 朋友陪我测试了一晚上</p>
+  <h5 style="--tp:var(--lav)">给自己抽的牌</h5><p>星星说方向是对的。</p></section>
+ <section class="pg" data-pkg="lxgwwenkai"><div class="lb"><b>⑥ 霞鹜文楷</b><span>温柔的手写楷书</span><em></em></div>
+  <h5 style="--tp:var(--yel)">今日感想</h5><p>今天把自习室的语音做好了，第一次和朋友一边学习一边说话。</p>
+  <h5 style="--tp:var(--pink)">感恩的小事</h5><p>1. 朋友陪我测试了一晚上</p>
+  <h5 style="--tp:var(--lav)">给自己抽的牌</h5><p>星星说方向是对的。</p></section>
+ <section class="pg" data-pkg="xiaolai"><div class="lb"><b>⑦ 小赖字体</b><span>圆润可爱的手写字，简洁清楚</span><em></em></div>
+  <h5 style="--tp:var(--yel)">今日感想</h5><p>今天把自习室的语音做好了，第一次和朋友一边学习一边说话。</p>
+  <h5 style="--tp:var(--pink)">感恩的小事</h5><p>1. 朋友陪我测试了一晚上</p>
+  <h5 style="--tp:var(--lav)">给自己抽的牌</h5><p>星星说方向是对的。</p></section>
+ <section class="pg" data-pkg="jiangxizhuokai"><div class="lb"><b>⑧ 江西拙楷</b><span>有点笨笨的手写楷书</span><em></em></div>
+  <h5 style="--tp:var(--yel)">今日感想</h5><p>今天把自习室的语音做好了，第一次和朋友一边学习一边说话。</p>
+  <h5 style="--tp:var(--pink)">感恩的小事</h5><p>1. 朋友陪我测试了一晚上</p>
+  <h5 style="--tp:var(--lav)">给自己抽的牌</h5><p>星星说方向是对的。</p></section>
+ <section class="pg" data-pkg="mkwtyt"><div class="lb"><b>⑨ 猫啃网糖圆体</b><span>圆圆的，像糖果</span><em></em></div>
+  <h5 style="--tp:var(--yel)">今日感想</h5><p>今天把自习室的语音做好了，第一次和朋友一边学习一边说话。</p>
+  <h5 style="--tp:var(--pink)">感恩的小事</h5><p>1. 朋友陪我测试了一晚上</p>
+  <h5 style="--tp:var(--lav)">给自己抽的牌</h5><p>星星说方向是对的。</p></section>
+ <section class="pg" data-pkg="hcszt"><div class="lb"><b>⑩ 寒蝉手拙体</b><span>孩子气的手写字</span><em></em></div>
+  <h5 style="--tp:var(--yel)">今日感想</h5><p>今天把自习室的语音做好了，第一次和朋友一边学习一边说话。</p>
+  <h5 style="--tp:var(--pink)">感恩的小事</h5><p>1. 朋友陪我测试了一晚上</p>
+  <h5 style="--tp:var(--lav)">给自己抽的牌</h5><p>星星说方向是对的。</p></section>
+ <section class="pg" data-pkg="yozai"><div class="lb"><b>⑪ 悠哉字体</b><span>可爱的手写圆体</span><em></em></div>
+  <h5 style="--tp:var(--yel)">今日感想</h5><p>今天把自习室的语音做好了，第一次和朋友一边学习一边说话。</p>
+  <h5 style="--tp:var(--pink)">感恩的小事</h5><p>1. 朋友陪我测试了一晚上</p>
+  <h5 style="--tp:var(--lav)">给自己抽的牌</h5><p>星星说方向是对的。</p></section>
+</div>
+<script>
+// find each font's stylesheet on the CDN, load it, then use the family it declares
+document.querySelectorAll('[data-pkg]').forEach(async sec=>{const pkg=sec.dataset.pkg,em=sec.querySelector('.lb em');em.textContent='加载中…';
+  try{const r=await fetch('https://data.jsdelivr.com/v1/packages/npm/@chinese-fonts/'+pkg+'/resolved');const v=(await r.json()).version;
+    const f=await (await fetch(`https://data.jsdelivr.com/v1/packages/npm/@chinese-fonts/${pkg}@${v}?structure=flat`)).json();
+    const css=f.files.map(x=>x.name).filter(n=>/results?\.css$/.test(n));const pick=css.find(n=>/Regular|regular|Medium/.test(n)&&!/Mono|Bold|Light|TC|HK/.test(n))||css.find(n=>!/Mono|Bold|Light|TC|HK/.test(n))||css[0];
+    if(!pick)throw 0;const url=`https://cdn.jsdelivr.net/npm/@chinese-fonts/${pkg}@${v}${pick}`;const t=await (await fetch(url)).text();
+    const fam=(t.match(/font-family:\s*["']?([^"';}]+)/)||[])[1];const l=document.createElement('link');l.rel='stylesheet';l.href=url;document.head.appendChild(l);
+    sec.style.setProperty('--hf',`"${fam}"`);em.textContent='';}
+  catch(e){em.textContent='这个没加载出来';sec.style.opacity=.5}});
+</script></body></html>
