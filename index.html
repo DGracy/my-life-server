@@ -2060,6 +2060,9 @@ body.jz-on{overflow:hidden}
 /* the whole inside of the book in Xiaolai */
 .dy-txt,.dy-gr,.dy-mm span,.dy-trq,.dy-tt,.dy-pc p,.dy-ground figcaption,.dy-fh,.dy-fg b{font-family:"Xiaolai SC","Noto Serif SC","Noto Serif CJK SC",serif}
 .dy-tk .dy-stamp b{font-size:26px;line-height:1;font-weight:400;text-align:center}.dy-tk .dy-stamp span{font-size:12px;text-align:center;margin-top:3px}
+.dy-pg .dy-tk{margin:4px 0 12px 2px}
+.dy-tks{grid-column:2;font-style:normal;color:#8a5a00;font-size:12px;letter-spacing:.1em;margin-bottom:2px}
+.dy-pg .dy-tk{max-width:min(100%,460px)}
 
 </style>
 </head>
@@ -4374,9 +4377,8 @@ function dyPages(){const days=new Set();Object.keys(journal).forEach(d=>days.add
   const forestAt=m=>{const ts=dyTrees().filter(t=>dayOf(t.grownAt).slice(0,7)<=m);return ts.length?{k:"forest",m,trees:ts}:null};
   list.forEach(d=>{const m=d.slice(0,7);
     if(lastM&&m!==lastM&&dyTrees().some(t=>dayOf(t.grownAt).slice(0,7)===lastM)){const f=forestAt(lastM);if(f&&!dyOnlyMs)out.push(f)}lastM=m;
-    const big=msOn(d).filter(x=>(x.stars||0)>=3);
+    
     if(!dyOnlyMs||msOn(d).length)out.push({k:"day",d});
-    big.forEach(x=>out.push({k:"ms",d,ms:x}));
     dyTrips().filter(w=>dayOf(w.doneAt)===d).forEach(w=>out.push({k:"trip",d,w}))});
   if(lastM&&!dyOnlyMs&&dyTrees().some(t=>dayOf(t.grownAt).slice(0,7)===lastM)){const f=forestAt(lastM);if(f)out.push(f)}
   return out}
@@ -4389,7 +4391,7 @@ function dyDayBlocks(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,d
   const note=(J.note||"").trim();
   if(note){const parts=note.split(/(?<=[。！？!?；;…\n])/).filter(x=>x.length);parts.forEach((t,i)=>B.push({g:"note",pre:i?"":`<h5 class="t-y">${L("今日感想","Reflection")}</h5>`,h:esc(t).replace(/\n/g,"<br>")}))}
   grat.forEach((t,i)=>B.push({g:"grat",n:i+1,pre:i?"":`<h5 class="t-p">${L("感恩的小事","Small thanks")}</h5>`,h:esc(t)}));
-  ms.forEach((x,i)=>B.push({g:"ms",pre:i?"":`<h5 class="t-o">${L("值得记住","Worth remembering")}</h5>`,h:`<span>${x.stars?`<b aria-label="${x.stars} 星">${"★".repeat(x.stars)}</b>`:""}${esc(x.title)}</span>`}));
+  ms.forEach((x,i)=>B.push({g:"tk",pre:i?"":`<h5 class="t-o">${L("值得记住","Worth remembering")}</h5>`,h:dyTicket(x,d)}));
   dyTarots(d).forEach((t,i)=>{const cs=(t.cards||[]).filter(c=>!c.of);
     B.push({g:"tarot",pre:i?"":`<h5 class="t-v">${L("给自己抽的牌","My own reading")}</h5>`,h:`<div class="dy-tr">${t.q?`<p class="dy-trq"><span>${L("问","Q")}</span>${esc(t.q)}</p>`:""}<div class="dy-trc">${cs.map(c=>`<figure><span class="dy-trim${c.rv?" rv":""}">${trImg(c,58)}</span><figcaption>${esc(trName(c.k))}${c.rv?`<em>${L("逆位","Reversed")}</em>`:""}</figcaption></figure>`).join("")}</div></div>`});
     const rd=[t.read,t.advice].filter(x=>(x||"").trim()).join("\n").trim();
@@ -4411,11 +4413,11 @@ function dySplitDay(d,meas){const {B,corner,label}=dyDayBlocks(d),key=d+"|"+meas
     B.forEach(b=>{const t=[...cur,b];if(!cur.length||fits(dyAsm(t,cont)))cur=t;else{out.push({k:"day",d,h:dyAsm(cur,cont)});cont=label;cur=[{...b,pre:b.pre||(b.g!=="head"&&b.g!=="grown"&&b.g!==cur[cur.length-1].g?"":b.pre)}];if(b.g==="note"&&!b.pre)cur[0].pre="";}});
     if(cur.length)out.push({k:"day",d,h:dyAsm(cur,cont),corner})}
   dyLayCache.set(key,out);return out}
-function dyMsHTML(p){const x=p.ms,[,m,dd]=p.d.split("-").map(Number),ph=diary["ph-"+x.id];
-  return `<span class="dy-tag">${"★".repeat(x.stars||3)} ${L("值得记住","Worth remembering")}</span>
-    <div class="dy-tk"${ph&&ph.img?"":` data-dy="tk" data-id="${x.id}"`}><div class="dy-stamp"><b>${dd}</b><span>${L(`${m} 月`,MON[m-1])}</span></div>
+function dyMsHTML(p){return `<span class="dy-tag">${"★".repeat(p.ms.stars||3)} ${L("值得记住","Worth remembering")}</span>`+dyTicket(p.ms,p.d)}
+function dyTicket(x,d){const [,m,dd]=d.split("-").map(Number),ph=diary["ph-"+x.id];
+  return `<div class="dy-tk"${ph&&ph.img?"":` data-dy="tk" data-id="${x.id}"`}><div class="dy-stamp"><b>${dd}</b><span>${L(`${m} 月`,MON[m-1])}</span></div>
       ${ph&&ph.img?`<div class="dy-ph" style="background-image:url(${ph.img})"><button class="dy-phx" data-dy="phdel" data-id="${x.id}" aria-label="${L("换一张","Change photo")}">${L("换一张","Change")}</button></div>`:""}
-      <b>${esc(x.title)}</b>${x.note?`<small>${esc(x.note)}</small>`:""}${!(ph&&ph.img)&&dyTkOn===x.id?`<button class="dy-ph add sm" data-dy="photo" data-id="${x.id}">＋ ${L("加一张照片","Add a photo")}</button>`:""}</div>
+      ${x.stars?`<i class="dy-tks" aria-label="${x.stars} 星">${"★".repeat(x.stars)}</i>`:""}<b>${esc(x.title)}</b>${x.note?`<small>${esc(x.note)}</small>`:""}${!(ph&&ph.img)&&dyTkOn===x.id?`<button class="dy-ph add sm" data-dy="photo" data-id="${x.id}">＋ ${L("加一张照片","Add a photo")}</button>`:""}</div>
 `}
 function dyForestHTML(p){const ts=p.trees,all=p.all||ts,[y,m]=p.m.split("-").map(Number),off=p.off||0;
   return `<span class="dy-tag">${L("我的小森林","My little forest")}</span>${p.cont?"":`<h3 class="dy-fh">${L(`种了 ${all.length} 棵树`,`${all.length} ${all.length>1?"trees":"tree"} grown`)}</h3>
@@ -4530,7 +4532,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy
   if(a==="stysave"){const w=wishes.find(x=>x.id===dyStoryId),v=(document.getElementById("dyStory")?.value||"").trim().slice(0,3000);dyStoryId=null;
     if(w){w.story=v||null;const r=db.doc("wishes/"+w.id);queued(r.path,()=>r.update({story:v||null}));dyLayCache.clear()}renderDiary();return}
   if(a==="mslx"){dyMsOpen=false;renderDiary();return}
-  if(a==="msgo"){dyMsOpen=false;const id=b.dataset.id;let i=dyPhys.findIndex(p=>p.k==="ms"&&p.ms&&p.ms.id===id);if(i<0){dyWant=b.dataset.d;dyPage=0}else{if(matchMedia("(min-width:820px)").matches&&i%2)i--;dyPage=i}dyView="book";renderDiary();return}
+  if(a==="msgo"){dyMsOpen=false;const id=b.dataset.id;let i=dyPhys.findIndex(p=>p.k==="day"&&p.d===b.dataset.d&&(p.h||"").includes(`data-id="${id}"`));if(i<0)i=dyPhys.findIndex(p=>p.k==="day"&&p.d===b.dataset.d);if(i<0){dyWant=b.dataset.d;dyPage=0}else{if(matchMedia("(min-width:820px)").matches&&i%2)i--;dyPage=i}dyView="book";renderDiary();return}
   if(a==="tab"){const v=b.dataset.v;if(v==="book")dyPage=-1;if(v==="cover"){dyView="cover"}else{const was=dyOnlyMs,cur=dyPhys[dyPage],curD=cur&&(cur.d||cur.m+"-99");dyView="book";dyOnlyMs=v==="ms";
       if(was!==dyOnlyMs)dyWant=curD||"9999";const t=document.getElementById("dyTitle"),s2=document.getElementById("dySub");if(t&&(t.value.trim()!==dyCover().title||(s2&&s2.value.trim()!==(dyCover().sub||"")))){dySaveCover({title:t.value.trim()||dyCover().title,sub:s2?s2.value.trim():""});return}}dySel=null;renderDiary();return}
   if(a==="tk"){dyTkOn=dyTkOn===b.dataset.id?null:b.dataset.id;dyLayCache.clear();renderDiary();return}
