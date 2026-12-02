@@ -1944,9 +1944,9 @@ body.jz-on{overflow:hidden}
 .dy-pp button.on i{box-shadow:0 0 0 2px #fffaf2,0 0 0 4px var(--pi)}.dy-pp button.on{color:var(--pi)!important;font-weight:600}
 .dy-dt{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}.dy-dt b{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:30px}.dy-dt span{color:var(--pm);font-size:13px}
 .dy-meta{display:flex;gap:8px;margin:2px 0 14px;flex-wrap:wrap}
-.dy-mood{position:relative;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:16px;background:#fde9c9;transform:rotate(-1.5deg);box-shadow:0 2px 0 rgba(120,90,50,.12)}
-.dy-mood .tape{position:absolute;left:50%;top:-8px;width:46px;height:14px;transform:translateX(-50%) rotate(3deg);background:rgba(233,166,160,.55);border-radius:2px}
-.dy-mood .dy-mf{width:38px;height:38px;flex:none;display:block}.dy-mood .dy-mf svg{width:100%;height:100%;display:block}
+.dy-mood{position:relative;display:inline-flex;align-items:center;padding:9px;border-radius:16px;background:#fde9c9;transform:rotate(-1.5deg);box-shadow:0 2px 0 rgba(120,90,50,.12)}
+.dy-mood .tape{position:absolute;left:50%;top:-8px;width:34px;height:14px;transform:translateX(-50%) rotate(3deg);background:rgba(233,166,160,.55);border-radius:2px}
+.dy-mood .dy-mf{width:42px;height:42px;flex:none;display:block}.dy-mood .dy-mf svg{width:100%;height:100%;display:block}
 .dy-mood .dy-mt{display:flex;flex-direction:column;line-height:1.25}.dy-mood small{font-size:11px;color:var(--pm);letter-spacing:.08em}.dy-mood b{font-size:15px;font-weight:600}
 .dy-mood.m-great{background:#ffe6a8}.dy-mood.m-good{background:#dff1d8}.dy-mood.m-meh{background:#ece6dc}.dy-mood.m-tired{background:#e4e3f6}.dy-mood.m-down{background:#dce9f6}
 .dy-pg h5{margin:12px 0 4px;font-size:14px;color:var(--pm);font-weight:500;letter-spacing:.15em}
@@ -1985,8 +1985,7 @@ body.jz-on{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.dy-bk .dy-pg{animation:none!important}}
 .dy-pnav{margin:0 auto}
 
-.dy-head{display:flex;flex-direction:column}
-@media(min-width:820px){.dy-head{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}.dy-head .dy-dt{margin-bottom:0}.dy-head .dy-meta{margin:0}}
+.dy-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.dy-head .dy-dt{margin-bottom:0;min-width:0}.dy-head .dy-meta{margin:0;flex:none}
 .dy-gsp{height:58px}
 /* every page stands on a strip of grass; a tree grown that day is planted on it */
 .dy-pg{padding-bottom:56px}
@@ -4317,7 +4316,7 @@ const dyPageMonth=p=>p.k==="forest"?p.m:p.d.slice(0,7);
 function dyDayBlocks(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,dd]=d.split("-").map(Number);
   const mood=J.mood&&(MOODS.find(x=>x[0]===J.mood)||[])[2];const grat=(J.grat||[]).map(x=>(x||"").trim()).filter(Boolean);
   const ms=msOn(d),grown=dyTrees().filter(t=>dayOf(t.grownAt)===d),all=dyTrees();
-  const B=[{g:"head",h:`<div class="dy-head"><div class="dy-dt"><b>${L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}</b><span>${L("周"+"日一二三四五六"[dt.getDay()],["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()])}${y!==+todayStr().slice(0,4)?` · ${y}`:""}</span></div>${mood?`<div class="dy-meta"><span class="dy-mood m-${J.mood}"><i class="tape" aria-hidden="true"></i><span class="dy-mf">${moodFace(J.mood)}</span><span class="dy-mt"><small>${L("今天的心情","Today's mood")}</small><b>${esc(mood)}</b></span></span></div>`:""}</div>`}];
+  const B=[{g:"head",h:`<div class="dy-head"><div class="dy-dt"><b>${L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}</b><span>${L("周"+"日一二三四五六"[dt.getDay()],["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()])}${y!==+todayStr().slice(0,4)?` · ${y}`:""}</span></div>${mood?`<div class="dy-meta"><span class="dy-mood m-${J.mood}" role="img" aria-label="${L("今天的心情","Today's mood")}：${esc(mood)}" title="${esc(mood)}"><i class="tape" aria-hidden="true"></i><span class="dy-mf">${moodFace(J.mood)}</span></span></div>`:""}</div>`}];
   const note=(J.note||"").trim();
   if(note){const parts=note.split(/(?<=[。！？!?；;…\n])/).filter(x=>x.length);parts.forEach((t,i)=>B.push({g:"note",pre:i?"":`<h5>${L("今日感想","Reflection")}</h5>`,h:esc(t).replace(/\n/g,"<br>")}))}
   grat.forEach((t,i)=>B.push({g:"grat",n:i+1,pre:i?"":`<h5>${L("感恩的小事","Small thanks")}</h5>`,h:esc(t)}));
