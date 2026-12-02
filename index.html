@@ -1808,7 +1808,7 @@ body.jz-on{overflow:hidden}
 .field > span{font-size:12.5px;color:var(--muted)}
 .field input,.field textarea{border:2px solid var(--line);border-radius:14px;background:var(--bg-2);padding:8px 12px;width:100%}
 .field textarea{min-height:76px;resize:vertical}
-.sheet-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.tl-acts{align-items:center}.pe-row{display:flex;align-items:center;gap:8px;margin:12px 0 8px}.pe-row input{width:110px;font-size:22px;font-weight:600;text-align:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg)}.pe-q{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pv-subs{margin:6px 0 2px;padding:0 0 0 4px;list-style:none;display:flex;flex-direction:column;gap:3px}.pv-subs li{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:baseline}.pv-subs li::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid var(--line);border-radius:3px;transform:translateY(1px)}.pv-subs li.d{text-decoration:line-through}.pv-subs li.d::before{background:var(--line)}.tl-hbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.tl-rest{color:var(--muted)}.tl-sp{flex:1}.tl-del{color:var(--danger-ink)}.tl-del.sure{background:var(--danger-ink);color:#fff;border-color:var(--danger-ink)}
+.sheet-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.tl-acts{align-items:center}.sh-log{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.sh-log h4{margin:0;font-size:13px;font-weight:600}.sh-log ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}.sh-log li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;font-size:13px}.cl-w{color:var(--muted);font-size:12px;white-space:nowrap}.cl-n{min-width:0;overflow-wrap:anywhere}.cl-p{color:var(--danger-ink);font-variant-numeric:tabular-nums}.id-msg{margin:0;padding:8px 12px;border-radius:10px;background:var(--habit-soft,#eaf6ee);color:var(--habit-ink,#2b6b45);font-size:13px}.id-msg.bad{background:var(--danger-soft,#fdecec);color:var(--danger-ink)}.pe-row{display:flex;align-items:center;gap:8px;margin:12px 0 8px}.pe-row input{width:110px;font-size:22px;font-weight:600;text-align:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg)}.pe-q{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pv-subs{margin:6px 0 2px;padding:0 0 0 4px;list-style:none;display:flex;flex-direction:column;gap:3px}.pv-subs li{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:baseline}.pv-subs li::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid var(--line);border-radius:3px;transform:translateY(1px)}.pv-subs li.d{text-decoration:line-through}.pv-subs li.d::before{background:var(--line)}.tl-hbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.tl-rest{color:var(--muted)}.tl-sp{flex:1}.tl-del{color:var(--danger-ink)}.tl-del.sure{background:var(--danger-ink);color:#fff;border-color:var(--danger-ink)}
 .btn.danger{color:var(--danger-ink)}
 
 /* confetti */
@@ -5114,7 +5114,10 @@ function odAct(a,id){const t=tasks.find(x=>x.id===id);const td=todayStr();
 function nudgeCard(k){
   let off=[];try{off=JSON.parse(localStorage.getItem(NUDGE_KEY)||"[]")}catch(_){}
   const wk=Date.now()-7*864e5;
-  const c=tasks.filter(t=>t.space===k&&!t.done&&!t.deleted&&!t.letGo&&!t.repeat&&t.horizon!=="long"&&!(t.subs&&t.subs.length)&&(t.createdAt||0)<wk&&(t.createdAt||0)>0&&!off.includes(t.id)).sort((a,b)=>a.createdAt-b.createdAt)[0];
+  const td=todayStr();
+  // plans with a date ahead (a trip with friends, a meet-up) are waiting for their day, not stuck: don't offer to break them down
+  const booked=t=>t.tmode==="at"||t.tmode==="win"||[t.plan,t.due,t.start].some(d=>d&&d>=td)||/(和|跟|与|约).{0,8}(一起|出去|出行|见面|吃饭|聚|玩|逛|旅|看)|约饭|聚会|聚餐|旅行|出游|出行|见面|生日|婚礼|trip|hang ?out|meet ?up/i.test(t.title||"");
+  const c=tasks.filter(t=>t.space===k&&!t.done&&!t.deleted&&!t.letGo&&!t.repeat&&t.horizon!=="long"&&!(t.subs&&t.subs.length)&&(t.createdAt||0)<wk&&(t.createdAt||0)>0&&!off.includes(t.id)&&!booked(t)).sort((a,b)=>a.createdAt-b.createdAt)[0];
   if(!c)return "";
   const d=Math.floor((Date.now()-c.createdAt)/864e5);
   return `<div class="nudge">${IDEA_FACE}<span class="nt2"><b>${L(`「${esc(c.title)}」放了 ${d} 天啦，是不是有点难开始？`,`“${esc(c.title)}” has been waiting ${d} days. Hard to get started?`)}</b><em>${L("我帮你拆成几小步吧，第一步只要 2 分钟。","Let me break it into small steps. Step one takes just 2 minutes.")}</em></span><button class="split" data-act="split" data-id="${c.id}">${L("拆一下","Break it down")}</button><button class="nx-x" data-act="nudgeoff" data-id="${c.id}" aria-label="${L("关掉","Dismiss")}">×</button></div>`;
@@ -5588,6 +5591,14 @@ function coinStats(){
   return {bal:Math.max(0,f+grow-spent),today,full:today>=COIN_CAP};
 }
 const owns=k=>!!closet[k];
+// where the coins went: every purchase, newest first (things bought together share one line)
+function coinLogHTML(){const by={};
+  for(const k in closet){if(k[0]==="_")continue;const x=closet[k],p=+x.p||0;if(!p)continue;const at=+x.at||0,key=String(at);
+    const nm=SHOPI[k]?L(SHOPI[k].n,SHOPI[k].en||SHOPI[k].n):k.startsWith("seed_")?L("灵魂画手种子袋","Doodle seed bag"):k;(by[key]=by[key]||{at,p:0,n:[]}).p+=p;by[key].n.push(nm)}
+  const rows=Object.values(by).sort((a,b)=>b.at-a.at),tot=rows.reduce((a,r)=>a+r.p,0);
+  if(!rows.length)return "";
+  const when=at=>{if(!at)return L("早些时候","Earlier");const d=dayOf(at),t=todayStr();return (d===t?L("今天","Today"):d===addDays(t,-1)?L("昨天","Yesterday"):md2(d))+" "+hhmm(at)};
+  return `<div class="sh-log"><h4>${L(`花在哪了 · 一共 ${tot}`,`Spent · ${tot} in total`)}</h4><ul>${rows.map(r=>`<li><span class="cl-w">${when(r.at)}</span><span class="cl-n">${esc(r.n.join("、"))}</span><b class="cl-p">−${r.p}</b></li>`).join("")}</ul></div>`}
 const MULTI={garden:3,desk:2};
 const HOODS=["frog","dino","bear","toast","penguin","ginger"];
 const DRESS=["hat","face","body","neck","phones","expr","outfit"];
@@ -5812,7 +5823,7 @@ function renderShop(){
   const sc=pg.scrollTop;
   pg.innerHTML=`<div class="sh-in">
     <div class="sh-top"><button class="sh-back" data-sh="x">‹ ${L("返回","Back")}</button><h2>${L("小商店","Shop")}</h2><button class="sh-wb${shTab==="mine"?" on":""}" data-sh="tab" data-v="mine">${L("我的衣柜","My closet")}</button><span class="bal" title="${L("芽币","Sprout coins")}">${COIN_SVG}<b>${st.bal}</b></span></div>
-    <details class="sh-how"><summary>${L(`芽币怎么来 · 今天已经拿了 ${st.today}/${COIN_CAP}`,`How to earn coins · ${st.today}/${COIN_CAP} today`)}</summary><p>${pet(L(`专注每 5 分钟 1 个，完成一个番茄再 +2，每天最多 ${COIN_CAP} 个；{pet}每升一级 +${COIN_LV}，种成一棵树 +${COIN_TREE}。`,`1 coin per 5 minutes of focus, +2 per finished tomato, up to ${COIN_CAP} a day. +${COIN_LV} each time {pet} levels up, +${COIN_TREE} for each tree you plant.`))}</p></details>
+    <details class="sh-how"><summary>${L(`芽币怎么来、花在哪 · 今天已经拿了 ${st.today}/${COIN_CAP}`,`Coins in & out · ${st.today}/${COIN_CAP} today`)}</summary><p>${pet(L(`专注每 5 分钟 1 个，完成一个番茄再 +2，每天最多 ${COIN_CAP} 个；{pet}每升一级 +${COIN_LV}，种成一棵树 +${COIN_TREE}。`,`1 coin per 5 minutes of focus, +2 per finished tomato, up to ${COIN_CAP} a day. +${COIN_LV} each time {pet} levels up, +${COIN_TREE} for each tree you plant.`))}</p>${coinLogHTML()}</details>
     <div class="shnav" role="tablist">${SH_TABS().map(([k,n,ic])=>`<button role="tab" aria-selected="${shTab===k}" class="${shTab===k?"on":""}" data-sh="tab" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${n}</span></button>`).join("")}</div>
     <div class="sh-body">${fit}<div class="sh-main">${shTab==="mine"?`<h4>${L("我的衣柜","My closet")}</h4>`:""}${body}</div></div>
   </div>`;
@@ -8423,6 +8434,7 @@ function renderIdeas(){
   pg.innerHTML=`<div class="mbin"><div class="mbtop idtop"><button data-id-a="close" aria-label="${L("返回","Back")}">‹</button><h2>${L("想法箱","Idea box")}</h2></div>
     <p class="hint" style="margin:0">${L("想要的功能、吐槽、好玩的点子都可以放进来。公开的想法大家都能看到、点赞和评论。","Feature wishes, gripes, fun ideas, all welcome. Public ideas can be seen, liked and commented on by everyone.")}</p>
     <div class="idbar"><div class="seg3">${[["all",L("大家的","Everyone")],["mine",L("我的","Mine")]].map(([k,n])=>`<button class="${idTab===k?"on":""}" data-id-a="tab" data-v="${k}">${n}</button>`).join("")}</div>${idTab==="all"?`<div class="seg3 sm">${[["new",L("最新","New")],["top",L("最多赞","Top")]].map(([k,n])=>`<button class="${idSort===k?"on":""}" data-id-a="sort" data-v="${k}">${n}</button>`).join("")}</div>`:""}</div>
+    ${idMsg?`<p class="id-msg${idMsg.bad?" bad":""}" role="status">${esc(idMsg.t)}</p>`:""}
     ${me?`<div class="idcomp"><textarea id="idText" maxlength="1000" rows="2" placeholder="${L("有什么想法？功能、吐槽、好玩的点子都可以…","Got an idea? Features, gripes, anything…")}"></textarea>
       ${idAsk?`<div class="idask">${moodFace("great")}<div>${L("第一次放想法：要公开给大家看吗？","Your first idea: share it with everyone?")}<small>${L("公开的想法别人可以点赞和评论，之后随时可以改回只自己看。","Public ideas can be liked and commented on. You can make it private any time.")}</small><div class="idaskb"><button class="btn primary" data-id-a="askpub">${L("公开","Public")}</button><button class="btn" data-id-a="askpriv">${L("只自己看","Only me")}</button></div></div></div>`
       :`<div class="idcb">${first?"":`<span class="idtog"><button class="${pub?"on":""}" data-id-a="pub" data-v="1">${L("公开","Public")}</button><button class="${pub?"":"on"}" data-id-a="pub" data-v="0">${L("只自己看","Only me")}</button></span>`}<span class="idtog"><button class="${idDraft.anon?"":"on"}" data-id-a="anon" data-v="0">${L("署名","Named")}</button><button class="${idDraft.anon?"on":""}" data-id-a="anon" data-v="1">${L("匿名","Anon")}</button></span><button class="btn primary idpost" data-id-a="post" ${idBusy?"disabled":""}>${L("放进去","Post")}</button></div>`}</div>`
@@ -8433,13 +8445,22 @@ function renderIdeas(){
   if(foc){const el=pg.querySelector("#"+CSS.escape(foc));if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(_){}}}
   pg.scrollTop=st;
 }
+let idMsg=null,idMsgT=null;
+function idSay(t,bad){idMsg={t,bad:!!bad};clearTimeout(idMsgT);idMsgT=setTimeout(()=>{idMsg=null;if(idOpen)renderIdeas()},bad?12000:5000);if(idOpen)renderIdeas()}
 async function idPost(pub){
   const t=document.getElementById("idText"),text=(t?t.value:idDraft.text).trim();if(!text){t&&t.focus();return}
-  idBusy=true;renderIdeas();
-  try{const fs=await idFs();const name=(userName||(cloudUser&&cloudUser.displayName)||"").slice(0,30);
-    await fs.collection("ideas").add({uid:idMe(),name:idDraft.anon?"":name,anon:!!idDraft.anon,text:text.slice(0,1000),public:!!pub,status:"",likes:{},commentCount:0,createdAt:Date.now()});
-    idDraft.text="";const el=document.getElementById("idText");if(el)el.value="";if(!pub)idTab="mine";cheer(pub?L("放进想法箱啦，大家都能看到～","Posted. Everyone can see it～"):L("放好啦，只有你自己能看到","Saved. Only you can see it"),"happy")}
-  catch(e){cheer(L("没放进去，检查一下网络再试试","Couldn't post. Check your connection"))}
+  if(idBusy)return;idBusy=true;renderIdeas();
+  try{const fs=await Promise.race([idFs(),new Promise((_,j)=>setTimeout(()=>j({code:"load-timeout"}),15000))]);const name=(userName||(cloudUser&&cloudUser.displayName)||"").slice(0,30);
+    const ref=fs.collection("ideas").doc(),doc={uid:idMe(),name:idDraft.anon?"":name,anon:!!idDraft.anon,text:text.slice(0,1000),public:!!pub,status:"",likes:{},commentCount:0,createdAt:Date.now()};
+    const w=ref.set(doc);
+    // show it straight away; the write finishes in the background
+    if(!idMine.some(x=>x.id===ref.id))idMine=[{id:ref.id,...doc},...idMine];if(pub&&!idAll.some(x=>x.id===ref.id))idAll=[{id:ref.id,...doc},...idAll];
+    idDraft.text="";const el=document.getElementById("idText");if(el)el.value="";if(!pub)idTab="mine";
+    const r=await Promise.race([w.then(()=>"ok"),new Promise(res=>setTimeout(()=>res("slow"),8000))]);
+    if(r==="ok")idSay(pub?L("放进想法箱啦，大家都能看到～","Posted. Everyone can see it～"):L("放好啦，只有你自己能看到","Saved. Only you can see it"));
+    else{idSay(L("网有点慢，想法先存在这台设备上，连上网会自动发出去","Slow connection: it's saved here and will send once you're online"));w.catch(e=>{idMine=idMine.filter(x=>x.id!==ref.id);idAll=idAll.filter(x=>x.id!==ref.id);idSay(L(`没放进去（${e&&e.code||"error"}），把这句告诉我`,`Couldn't post (${e&&e.code||"error"})`),true)})}}
+  catch(e){const c=e&&e.code||"";idSay(c==="permission-denied"?L("想法箱现在不让放（没有权限），把这句截图给我","The idea box refused it (no permission)"):c==="load-timeout"?L("连不上想法箱，检查一下网络再试","Can't reach the idea box. Check your connection"):L(`没放进去（${c||"error"}），再试一次`,`Couldn't post (${c||"error"}). Try again`),true);
+    const el=document.getElementById("idText");if(el&&!el.value)el.value=text;idDraft.text=text}
   idBusy=false;renderIdeas()}
 document.addEventListener("input",e=>{if(e.target.id==="idText")idDraft.text=e.target.value});
 document.addEventListener("keydown",e=>{const m=e.target.id&&e.target.id.startsWith("idc-");if(m&&e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();document.querySelector(`[data-id-a="csend"][data-id="${e.target.id.slice(4)}"]`)?.click()}});
