@@ -1928,9 +1928,10 @@ body.jz-on{overflow:hidden}
 .dy-up{border:1.5px dashed #cfc3b1;border-radius:12px;padding:10px;background:none;font-size:13px!important;color:var(--pm)!important}
 .dy-go{border:0;background:var(--pi);color:#fffaf2!important;border-radius:999px;padding:11px 18px;font-weight:600}
 .dy-mon{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}.dy-mon button{border:0;background:none;font-size:12.5px!important;color:var(--pm)!important;padding:4px 10px;border-radius:999px}.dy-mon button.on{background:var(--pi);color:#fffaf2!important}
-.dy-bk{display:flex;width:min(1040px,100%);min-height:min(600px,72vh);background:var(--pp);border-radius:14px;box-shadow:0 20px 50px rgba(80,60,40,.22);position:relative}
+.dy-bk{display:flex;width:min(1040px,100%);height:min(600px,72vh);background:var(--pp);border-radius:14px;box-shadow:0 20px 50px rgba(80,60,40,.22);position:relative}
 .dy-bk:not(.one)::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(120,90,60,.10),transparent);pointer-events:none}
-.dy-pg{flex:1;min-width:0;padding:34px 40px 46px;position:relative;box-sizing:border-box}
+.dy-pg{flex:1;min-width:0;padding:34px 40px 46px;position:relative;box-sizing:border-box;overflow:hidden}.dy-pg:has(.dy-fg){overflow:auto}
+.dy-dt.cont b{font-size:18px}.dy-dt.cont span{font-size:12px}
 .pp-grid{background-image:linear-gradient(var(--pl) 1px,transparent 1px),linear-gradient(90deg,var(--pl) 1px,transparent 1px);background-size:24px 24px}
 .pp-dot{background-image:radial-gradient(#e4d8c5 1.3px,transparent 1.6px);background-size:22px 22px}
 .dy-pg.pp-line{background-image:repeating-linear-gradient(transparent 0 31px,var(--pl) 31px 32px);background-position:0 26px}
@@ -1965,7 +1966,7 @@ body.jz-on{overflow:hidden}
 .dy-pnav{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:520px;font-size:13px;color:var(--pm)}.dy-pnav button{border:0;background:#fffaf2;border-radius:999px;padding:8px 14px;box-shadow:0 2px 0 #e3d9c9}.dy-pnav button:disabled{opacity:.4}
 .dy-empty{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:380px;text-align:center}.dy-empty p{margin:0;color:var(--pm);font-size:14px;line-height:1.6}
 @media(max-width:1180px){.dy-nav{display:none}}
-@media(max-width:819px){.dy-bk.one{min-height:0}.dy-bk.one .dy-pg{min-height:min(560px,62vh)}.dy-pg{padding:24px 22px 46px}.dy-nav{display:none}.dy-tabs{width:100%;order:3;justify-content:center}.dy-cv{width:min(300px,80vw)}}
+@media(max-width:819px){.dy-bk.one{height:auto}.dy-bk.one .dy-pg{height:min(560px,62vh)}.dy-pg{padding:24px 22px 46px}.dy-nav{display:none}.dy-tabs{width:100%;order:3;justify-content:center}.dy-cv{width:min(300px,80vw)}}
 .rc-btns .rc-dy{flex:0 0 40px;width:40px;padding:0;display:inline-grid;place-items:center}
 .dy-jl{border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;padding:4px 6px}
 
@@ -4292,30 +4293,47 @@ function dyPages(){const days=new Set();Object.keys(journal).forEach(d=>days.add
   if(lastM&&!dyOnlyMs&&dyTrees().some(t=>dayOf(t.grownAt).slice(0,7)===lastM)){const f=forestAt(lastM);if(f)out.push(f)}
   return out}
 const dyPageMonth=p=>p.k==="forest"?p.m:p.d.slice(0,7);
-function dyDayHTML(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,dd]=d.split("-").map(Number);
+// a day is built from small blocks so a long day can carry on to the next page
+function dyDayBlocks(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,dd]=d.split("-").map(Number);
   const mood=J.mood&&(MOODS.find(x=>x[0]===J.mood)||[])[2];const grat=(J.grat||[]).map(x=>(x||"").trim()).filter(Boolean);
   const ms=msOn(d),grown=dyTrees().filter(t=>dayOf(t.grownAt)===d),all=dyTrees();
-  const corner=[...all].reverse().find(t=>dayOf(t.grownAt)<=d);
-  return `<div class="dy-dt"><b>${L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}</b><span>${L("周"+"日一二三四五六"[dt.getDay()],["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()])}${y!==+todayStr().slice(0,4)?` · ${y}`:""}</span></div>
-    ${mood?`<div class="dy-meta"><span>${L("心情","Mood")} · ${esc(mood)}</span></div>`:""}
-    ${(J.note||"").trim()?`<h5>${L("今日感想","Reflection")}</h5><p class="dy-txt">${esc(J.note.trim()).replace(/\n/g,"<br>")}</p>`:""}
-    ${grat.length?`<h5>${L("感恩的小事","Small thanks")}</h5><ol class="dy-gr">${grat.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
-    ${ms.length?`<h5>${L("值得记住","Worth remembering")}</h5><div class="dy-mm">${ms.map(x=>`<span>${x.stars?`<b aria-label="${x.stars} 星">${"★".repeat(x.stars)}</b>`:""}${esc(x.title)}</span>`).join("")}</div>`:""}
-    ${grown.map(t=>`<div class="dy-grown"><span class="gt">${dyTreeSVG(t)}</span><div><b>${L(`这天种成了一棵${esc(treeName(t))}`,`Grew a ${esc(treeName(t))} today`)}</b><small>${L(`第 ${all.indexOf(t)+1} 棵 · 浇了 ${t.drops||MAXW} 滴水`,`Tree no. ${all.indexOf(t)+1} · ${t.drops||MAXW} drops`)}</small></div></div>`).join("")}
-    ${corner&&!grown.length?`<div class="dy-corner" aria-hidden="true">${dyTreeSVG(corner)}</div>`:""}
-    <span class="dy-no">— ${pad(m)}.${pad(dd)} —</span>`}
+  const B=[{g:"head",h:`<div class="dy-dt"><b>${L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}</b><span>${L("周"+"日一二三四五六"[dt.getDay()],["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()])}${y!==+todayStr().slice(0,4)?` · ${y}`:""}</span></div>${mood?`<div class="dy-meta"><span>${L("心情","Mood")} · ${esc(mood)}</span></div>`:""}`}];
+  const note=(J.note||"").trim();
+  if(note){const parts=note.split(/(?<=[。！？!?；;…\n])/).filter(x=>x.length);parts.forEach((t,i)=>B.push({g:"note",pre:i?"":`<h5>${L("今日感想","Reflection")}</h5>`,h:esc(t).replace(/\n/g,"<br>")}))}
+  grat.forEach((t,i)=>B.push({g:"grat",n:i+1,pre:i?"":`<h5>${L("感恩的小事","Small thanks")}</h5>`,h:esc(t)}));
+  ms.forEach((x,i)=>B.push({g:"ms",pre:i?"":`<h5>${L("值得记住","Worth remembering")}</h5>`,h:`<span>${x.stars?`<b aria-label="${x.stars} 星">${"★".repeat(x.stars)}</b>`:""}${esc(x.title)}</span>`}));
+  grown.forEach(t=>B.push({g:"grown",h:`<div class="dy-grown"><span class="gt">${dyTreeSVG(t)}</span><div><b>${L(`这天种成了一棵${esc(treeName(t))}`,`Grew a ${esc(treeName(t))} today`)}</b><small>${L(`第 ${all.indexOf(t)+1} 棵 · 浇了 ${t.drops||MAXW} 滴水`,`Tree no. ${all.indexOf(t)+1} · ${t.drops||MAXW} drops`)}</small></div></div>`}));
+  const corner=grown.length?null:[...all].reverse().find(t=>dayOf(t.grownAt)<=d);
+  return {B,corner,label:L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}}
+function dyAsm(list,cont){let h=cont?`<div class="dy-dt cont"><b>${cont}</b><span>${L("接上页","continued")}</span></div>`:"",open=null;
+  const close=()=>{if(open)h+=open==="note"?"</p>":open==="grat"?"</ol>":open==="ms"?"</div>":"";open=null};
+  list.forEach(x=>{if(x.g!==open||x.pre){close();h+=x.pre||"";if(x.g==="note"){h+=`<p class="dy-txt">`;open="note"}else if(x.g==="grat"){h+=`<ol class="dy-gr" start="${x.n}">`;open="grat"}else if(x.g==="ms"){h+=`<div class="dy-mm">`;open="ms"}}
+    h+=x.g==="grat"?`<li>${x.h}</li>`:x.h});close();return h}
+// split a day across pages using a hidden page of the same size
+const dyLayCache=new Map();
+function dySplitDay(d,meas){const {B,corner,label}=dyDayBlocks(d),key=d+"|"+meas.clientWidth+"x"+meas.clientHeight+"|"+B.map(b=>b.h).join("").length+"|"+B.length+"|"+(corner?corner.id:"");
+  if(dyLayCache.has(key))return dyLayCache.get(key);
+  const fits=html=>{meas.innerHTML=html;return meas.scrollHeight<=meas.clientHeight+1};
+  const out=[];if(fits(dyAsm(B,null))){out.push({k:"day",d,h:dyAsm(B,null),corner})}
+  else{let cur=[],cont=null;
+    B.forEach(b=>{const t=[...cur,b];if(!cur.length||fits(dyAsm(t,cont)))cur=t;else{out.push({k:"day",d,h:dyAsm(cur,cont)});cont=label;cur=[{...b,pre:b.pre||(b.g!=="head"&&b.g!=="grown"&&b.g!==cur[cur.length-1].g?"":b.pre)}];if(b.g==="note"&&!b.pre)cur[0].pre="";}});
+    if(cur.length)out.push({k:"day",d,h:dyAsm(cur,cont),corner})}
+  dyLayCache.set(key,out);return out}
 function dyMsHTML(p){const x=p.ms,[,m,dd]=p.d.split("-").map(Number),ph=diary["ph-"+x.id];
   return `<span class="dy-tag">${"★".repeat(x.stars||3)} ${L("值得记住","Worth remembering")}</span>
     <div class="dy-tk"><div class="dy-stamp">${pad(m)}·${pad(dd)}</div>
       ${ph&&ph.img?`<div class="dy-ph" style="background-image:url(${ph.img})"><button class="dy-phx" data-dy="phdel" data-id="${x.id}" aria-label="${L("换一张","Change photo")}">${L("换一张","Change")}</button></div>`:`<button class="dy-ph add" data-dy="photo" data-id="${x.id}">＋ ${L("加一张照片","Add a photo")}</button>`}
       <b>${esc(x.title)}</b>${x.note?`<small>${esc(x.note)}</small>`:""}</div>
-    <span class="dy-no">— ${pad(m)}.${pad(dd)} —</span>`}
+`}
 function dyForestHTML(p){const ts=p.trees,[y,m]=p.m.split("-").map(Number),growing=forest.length?false:true;
   return `<span class="dy-tag">${L("我的小森林","My little forest")}</span><h3 class="dy-fh">${L(`种了 ${ts.length} 棵树`,`${ts.length} ${ts.length>1?"trees":"tree"} grown`)}</h3>
     <p class="dy-fp">${L(`到 ${m} 月底 · 一共浇了 ${ts.reduce((a,t)=>a+(+t.drops||MAXW),0)} 滴水`,`By the end of ${MON[m-1]} · ${ts.reduce((a,t)=>a+(+t.drops||MAXW),0)} drops in all`)}</p>
     <div class="dy-fg">${ts.map((t,i)=>`<div>${dyTreeSVG(t)}<b>${esc(treeName(t))}</b><small>${md2(dayOf(t.grownAt))} · ${L(`第 ${i+1} 棵`,`No. ${i+1}`)}</small></div>`).join("")}${p.m===todayStr().slice(0,7)?`<div class="nx">${L("下一棵<br>还在长","Next one<br>still growing")}</div>`:""}</div>
-    <span class="dy-no">— ${L("森林","Forest")} —</span>`}
-const dyPageHTML=p=>!p?"":p.k==="day"?dyDayHTML(p.d):p.k==="ms"?dyMsHTML(p):dyForestHTML(p);
+`}
+const dyPageHTML=(p,i)=>!p?"":(p.k==="day"?p.h+(p.corner?`<div class="dy-corner" aria-hidden="true">${dyTreeSVG(p.corner)}</div>`:""):p.k==="ms"?dyMsHTML(p):dyForestHTML(p))+`<span class="dy-no">— ${i+1} —</span>`;
+// the pages as they're actually laid out (a long day takes two)
+let dyPhys=[];
+function dyLayout(meas){const out=[];dyPages().forEach(p=>{if(p.k==="day")out.push(...dySplitDay(p.d,meas));else out.push(p)});return out}
 function dyCoverHTML(c,edit){const pat=c.photo?"":c.pat;
   return `<div class="dy-cv${edit?" ed":""} p-${pat}" style="--cv:${c.color}${c.photo?`;background-image:url(${c.photo})`:""}" id="dyCv"><div class="dy-band"></div>
     ${(c.stickers||[]).map((s,i)=>{const t=forest.find(x=>x.id===s.id);return t?`<div class="dy-st${dySel===i?" sel":""}" data-sti="${i}" style="left:${s.x}%;top:${s.y}%;--r:${s.r||0}deg;--s:${s.s||1}">${dyTreeSVG(t)}</div>`:""}).join("")}
@@ -4324,7 +4342,6 @@ function renderDiary(){if(!dyOpen)return;let pg=document.getElementById("dyPage"
   if(!pg){pg=document.createElement("div");pg.id="dyPage";pg.className="mbpage dy";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("日记本","Diary"));document.body.appendChild(pg);
     pg.addEventListener("pointerdown",dyDown);}
   const c=dyCover(),pages=dyPages(),wide=matchMedia("(min-width:820px)").matches,step=wide?2:1;
-  if(dyPage>=pages.length)dyPage=Math.max(0,pages.length-step);if(wide&&dyPage%2)dyPage--;
   const keep={};pg.querySelectorAll("input[id]").forEach(i=>keep[i.id]=i.value);
   const tabs=`<div class="dy-tabs" role="tablist">${[["cover",L("封面","Cover")],["book",L("翻一翻","Read")],["ms",L("只看值得记住的","Just the moments")]].map(([k,n])=>`<button role="tab" class="${(k==="ms"?dyView==="book"&&dyOnlyMs:k==="book"?dyView==="book"&&!dyOnlyMs:dyView===k)?"on":""}" data-dy="tab" data-v="${k}">${n}</button>`).join("")}</div>`;
   let stage;
@@ -4341,16 +4358,25 @@ function renderDiary(){if(!dyOpen)return;let pg=document.getElementById("dyPage"
   else if(!pages.length){stage=`<div class="dy-stage"><div class="dy-empty">${dyCoverHTML(c,false)}<p>${dyOnlyMs?L("还没有记下值得记住的事。在今日小记里写一件吧。","No moments yet. Add one in today's notes."):L("日记本还是空的。写一段今日感想、记一件值得记住的事，或者种成一棵树，这里就会有第一页。","The diary is empty. Write a reflection, note a moment or grow a tree and the first page appears.")}</p><button class="dy-go" data-dy="close">${L("去写今天的","Write today's")}</button></div></div>`}
   else{
     stage=`<div class="dy-stage dy-read">
-      <div class="dy-bk${wide?"":" one"}"><button class="dy-nav l" data-dy="prev" ${dyPage<=0?"disabled":""} aria-label="${L("上一页","Previous")}">‹</button><button class="dy-nav r" data-dy="next" ${dyPage+step>=pages.length?"disabled":""} aria-label="${L("下一页","Next")}">›</button>
-        <div class="dy-pg pp-${c.paper}">${dyPageHTML(pages[dyPage])}</div>${wide?`<div class="dy-pg pp-${c.paper}">${dyPageHTML(pages[dyPage+1])}</div>`:""}</div>
-      <div class="dy-pnav"><button data-dy="prev" ${dyPage<=0?"disabled":""}>‹ ${L("上一页","Previous")}</button><span>${wide&&pages[dyPage+1]?`${dyPage+1}–${dyPage+2}`:dyPage+1} / ${pages.length}</span><button data-dy="next" ${dyPage+step>=pages.length?"disabled":""}>${L("下一页","Next")} ›</button></div></div>`}
+      <div class="dy-bk${wide?"":" one"}"><button class="dy-nav l" data-dy="prev" aria-label="${L("上一页","Previous")}">‹</button><button class="dy-nav r" data-dy="next" aria-label="${L("下一页","Next")}">›</button>
+        <div class="dy-pg pp-${c.paper}" data-slot="0"></div>${wide?`<div class="dy-pg pp-${c.paper}" data-slot="1"></div>`:""}</div>
+      <div class="dy-pnav"><button data-dy="prev">‹ ${L("上一页","Previous")}</button><span class="dy-pn"></span><button data-dy="next">${L("下一页","Next")} ›</button></div></div>`}
   pg.innerHTML=`<div class="dy-top"><button class="dy-bk2" data-dy="close" aria-label="${L("返回","Back")}">‹</button><h2>${L("日记本","Diary")}</h2>${tabs}</div>${stage}<input type="file" accept="image/*" id="dyFile" hidden>`;
-  for(const k in keep){const el=pg.querySelector("#"+k);if(el)el.value=keep[k]}}
-function dyTurn(dir){const pages=dyPages(),step=matchMedia("(min-width:820px)").matches?2:1,n=dyPage+dir*step;if(n<0||n>=pages.length)return;dyPage=n;renderDiary();
+  for(const k in keep){const el=pg.querySelector("#"+k);if(el)el.value=keep[k]}
+  const s0=pg.querySelector('.dy-pg[data-slot="0"]');if(s0)dyFill(pg,s0,wide)}
+let dyWant=null;
+function dyFill(pg,s0,wide){const meas=s0.cloneNode(false);meas.removeAttribute("data-slot");meas.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;width:${s0.offsetWidth}px;height:${s0.offsetHeight}px;overflow:hidden`;s0.parentElement.appendChild(meas);
+  dyPhys=dyLayout(meas);meas.remove();const n=dyPhys.length,step=wide?2:1;
+  if(dyWant){const w=dyWant;dyWant=null;let i=dyPhys.findIndex(p=>p.k!=="forest"&&p.d>=w);if(i<0)i=n-1;dyPage=Math.max(0,i)}
+  if(dyPage>=n)dyPage=Math.max(0,n-1);if(wide&&dyPage%2)dyPage--;
+  s0.innerHTML=dyPageHTML(dyPhys[dyPage],dyPage);const s1=pg.querySelector('.dy-pg[data-slot="1"]');if(s1)s1.innerHTML=dyPageHTML(dyPhys[dyPage+1],dyPage+1);
+  pg.querySelectorAll('[data-dy="prev"]').forEach(b=>b.disabled=dyPage<=0);pg.querySelectorAll('[data-dy="next"]').forEach(b=>b.disabled=dyPage+step>=n);
+  const pn=pg.querySelector(".dy-pn");if(pn)pn.textContent=`${wide&&dyPhys[dyPage+1]?`${dyPage+1}–${dyPage+2}`:dyPage+1} / ${n}`}
+function dyTurn(dir){const pages=dyPhys,step=matchMedia("(min-width:820px)").matches?2:1,n=dyPage+dir*step;if(n<0||n>=pages.length)return;dyPage=n;renderDiary();
   const bk=document.querySelector("#dyPage .dy-bk");if(bk){bk.classList.remove("turn-n","turn-p");void bk.offsetWidth;bk.classList.add(dir>0?"turn-n":"turn-p")}}
 function openDiary(d){dyOpen=true;dySel=null;document.body.classList.add("mb-on");const pages=dyPages();dyView=pages.length||forest.length?"book":"cover";
   if(!pages.length&&!diary.cover)dyView="cover";
-  const i=d?pages.findIndex(p=>p.k!=="forest"&&p.d===d):-1;dyPage=i>=0?i:Math.max(0,pages.length-1);renderDiary()}
+  dyWant=d||"9999";dyPage=0;renderDiary()}
 function closeDiary(){dyOpen=false;document.body.classList.remove("mb-on");const pg=document.getElementById("dyPage");if(pg)pg.remove()}
 function dySaveCover(patch){const c={...dyCover(),...patch};diary.cover=c;const ref=db.doc("diary/cover");queued(ref.path,()=>ref.set(c));renderDiary()}
 // shrink a photo so it fits comfortably in one record
@@ -4363,8 +4389,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy
   if(!b){if(e.target.closest("#dyPage .dy-cv")&&!e.target.closest(".dy-st")&&dySel!=null){dySel=null;renderDiary()}return}
   const a=b.dataset.dy,pages=dyPages(),step=matchMedia("(min-width:820px)").matches?2:1;
   if(a==="close"){closeDiary();if(b.closest(".dy-empty")){tab="journal";jDate=todayStr();render()}return}
-  if(a==="tab"){const v=b.dataset.v;if(v==="cover"){dyView="cover"}else{const was=dyOnlyMs,cur=pages[dyPage],curD=cur&&(cur.d||cur.m);dyView="book";dyOnlyMs=v==="ms";
-      if(was!==dyOnlyMs){const np=dyPages();let i=curD?np.findIndex(p=>(p.d||p.m+"-99")>=curD):-1;if(i<0)i=np.length-1;dyPage=Math.max(0,i)}const t=document.getElementById("dyTitle"),s2=document.getElementById("dySub");if(t&&(t.value.trim()!==dyCover().title||(s2&&s2.value.trim()!==(dyCover().sub||"")))){dySaveCover({title:t.value.trim()||dyCover().title,sub:s2?s2.value.trim():""});return}}dySel=null;renderDiary();return}
+  if(a==="tab"){const v=b.dataset.v;if(v==="cover"){dyView="cover"}else{const was=dyOnlyMs,cur=dyPhys[dyPage],curD=cur&&(cur.d||cur.m+"-99");dyView="book";dyOnlyMs=v==="ms";
+      if(was!==dyOnlyMs)dyWant=curD||"9999";const t=document.getElementById("dyTitle"),s2=document.getElementById("dySub");if(t&&(t.value.trim()!==dyCover().title||(s2&&s2.value.trim()!==(dyCover().sub||"")))){dySaveCover({title:t.value.trim()||dyCover().title,sub:s2?s2.value.trim():""});return}}dySel=null;renderDiary();return}
   if(a==="prev"){dyTurn(-1);return}
   if(a==="next"){dyTurn(1);return}
   if(a==="mon"){const i=pages.findIndex(p=>dyPageMonth(p)===b.dataset.v);if(i>=0){dyPage=i;renderDiary()}return}
