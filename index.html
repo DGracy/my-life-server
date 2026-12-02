@@ -1985,6 +1985,21 @@ body.jz-on{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.dy-bk .dy-pg{animation:none!important}}
 .dy-pnav{margin:0 auto}
 
+.dy-head{display:flex;flex-direction:column}
+@media(min-width:820px){.dy-head{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}.dy-head .dy-dt{margin-bottom:0}.dy-head .dy-meta{margin:0}}
+.dy-gsp{height:58px}
+/* every page stands on a strip of grass; a tree grown that day is planted on it */
+.dy-pg{padding-bottom:56px}
+.dy-pg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 100%,#bfdcae 0 62%,transparent 63%) 0 0/26px 10px repeat-x,linear-gradient(#bfdcae,#bfdcae) 0 8px/100% 30px no-repeat}
+.dy-bk:not(.one) .dy-pg:first-child::after{border-bottom-left-radius:14px}.dy-bk .dy-pg:last-child::after{border-bottom-right-radius:14px}.dy-bk.one .dy-pg::after{border-radius:0 0 14px 14px}
+.dy-no{bottom:9px;color:#4c6a40;z-index:2}
+.dy-ground{position:absolute;left:24px;right:24px;bottom:30px;height:66px;display:flex;justify-content:flex-end;align-items:flex-end;gap:10px;pointer-events:none;z-index:1}
+.dy-ground figure{margin:0;display:flex;align-items:flex-end;gap:6px}
+.dy-ground svg{width:64px;height:64px;display:block;margin-bottom:-2px}
+.dy-ground figcaption{order:-1;font-size:11.5px;color:#4c6a40;white-space:nowrap;margin-bottom:6px;font-family:"Noto Serif SC","Noto Serif CJK SC",serif}
+.dy-corner{bottom:30px;width:60px;height:60px;transform:none;right:24px}
+
 </style>
 </head>
 <body>
@@ -4302,12 +4317,12 @@ const dyPageMonth=p=>p.k==="forest"?p.m:p.d.slice(0,7);
 function dyDayBlocks(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,dd]=d.split("-").map(Number);
   const mood=J.mood&&(MOODS.find(x=>x[0]===J.mood)||[])[2];const grat=(J.grat||[]).map(x=>(x||"").trim()).filter(Boolean);
   const ms=msOn(d),grown=dyTrees().filter(t=>dayOf(t.grownAt)===d),all=dyTrees();
-  const B=[{g:"head",h:`<div class="dy-dt"><b>${L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}</b><span>${L("周"+"日一二三四五六"[dt.getDay()],["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()])}${y!==+todayStr().slice(0,4)?` · ${y}`:""}</span></div>${mood?`<div class="dy-meta"><span class="dy-mood m-${J.mood}"><i class="tape" aria-hidden="true"></i><span class="dy-mf">${moodFace(J.mood)}</span><span class="dy-mt"><small>${L("今天的心情","Today's mood")}</small><b>${esc(mood)}</b></span></span></div>`:""}`}];
+  const B=[{g:"head",h:`<div class="dy-head"><div class="dy-dt"><b>${L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}</b><span>${L("周"+"日一二三四五六"[dt.getDay()],["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()])}${y!==+todayStr().slice(0,4)?` · ${y}`:""}</span></div>${mood?`<div class="dy-meta"><span class="dy-mood m-${J.mood}"><i class="tape" aria-hidden="true"></i><span class="dy-mf">${moodFace(J.mood)}</span><span class="dy-mt"><small>${L("今天的心情","Today's mood")}</small><b>${esc(mood)}</b></span></span></div>`:""}</div>`}];
   const note=(J.note||"").trim();
   if(note){const parts=note.split(/(?<=[。！？!?；;…\n])/).filter(x=>x.length);parts.forEach((t,i)=>B.push({g:"note",pre:i?"":`<h5>${L("今日感想","Reflection")}</h5>`,h:esc(t).replace(/\n/g,"<br>")}))}
   grat.forEach((t,i)=>B.push({g:"grat",n:i+1,pre:i?"":`<h5>${L("感恩的小事","Small thanks")}</h5>`,h:esc(t)}));
   ms.forEach((x,i)=>B.push({g:"ms",pre:i?"":`<h5>${L("值得记住","Worth remembering")}</h5>`,h:`<span>${x.stars?`<b aria-label="${x.stars} 星">${"★".repeat(x.stars)}</b>`:""}${esc(x.title)}</span>`}));
-  grown.forEach(t=>B.push({g:"grown",h:`<div class="dy-grown"><span class="gt">${dyTreeSVG(t)}</span><div><b>${L(`这天种成了一棵${esc(treeName(t))}`,`Grew a ${esc(treeName(t))} today`)}</b><small>${L(`第 ${all.indexOf(t)+1} 棵 · 浇了 ${t.drops||MAXW} 滴水`,`Tree no. ${all.indexOf(t)+1} · ${t.drops||MAXW} drops`)}</small></div></div>`}));
+  if(grown.length)B.push({g:"grown",h:`<div class="dy-gsp" aria-hidden="true"></div><div class="dy-ground">${grown.map(t=>`<figure>${dyTreeSVG(t)}<figcaption>${L(`种成了${esc(treeName(t))} · 第 ${all.indexOf(t)+1} 棵`,`${esc(treeName(t))} grown · no. ${all.indexOf(t)+1}`)}</figcaption></figure>`).join("")}</div>`});
   const corner=grown.length?null:[...all].reverse().find(t=>dayOf(t.grownAt)<=d);
   return {B,corner,label:L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}}
 function dyAsm(list,cont){let h="",open=null;
