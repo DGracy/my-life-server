@@ -4202,9 +4202,9 @@ function deepOverCard(){if(!P.over||remain()>0)return "";const room=deepEvtRoom(
   return `<div class="dp-over"><h4>${L(`${segMin} 分钟到啦，正做得顺吗？`,`${segMin} minutes are up. On a roll?`)}</h4><p>${L("不点也没关系，计时会一直接着走，不会自己结束，等你回来点「做完了」才停","No need to tap: the clock keeps going and won't end by itself until you tap Done")}</p>
     ${cap!=null?`<div class="dp-ovw">${L(`${esc(room.e.from)} 有${esc(room.e.name)}，最多还能再做 ${Math.max(0,cap)} 分钟`,`${esc(room.e.name)} at ${esc(room.e.from)}: ${Math.max(0,cap)} more minutes at most`)}</div>`:""}
     <div class="dp-ovb">${opts.map((k,j)=>`<button class="${j?"":"pri"}" data-dp="more" data-v="${k}">${L(`再给 ${k} 分钟`,`${k} more minutes`)}</button>`).join("")}<button data-dp="stopnow">${L("到这里先停","Stop here")}</button></div></div>`}
-function deepBigDone(i,v){const b=DS.bigs[i];if(!b)return;b.done=v;if(v&&b.taskId){const t=tasks.find(x=>x.id===b.taskId);if(t&&!t.done)completeTask(t,null)}saveDS()}
+function deepBigDone(i,v){const b=DS.bigs[i];if(!b)return;b.done=v;b.at=v?Date.now():null;if(v&&b.taskId){const t=tasks.find(x=>x.id===b.taskId);if(t&&!t.done)completeTask(t,null)}saveDS()}
 function deepFinish(){if(deepRunning())deepStopSeg("hold");DS.step="done";DS.ended=Date.now();saveDS();renderDeep();render()}
-function deepSave(){const bigs=DS.bigs.filter(b=>b.t);const doc={day:DS.day,mins:Math.round((DS.focusMs||0)/6e4),bigs:bigs.map(b=>({t:b.t,done:!!b.done})),smalls:DS.smalls.length,smallsDone:DS.smalls.filter(x=>x.done).length,at:DS.ended||Date.now(),began:DS.began||null};
+function deepSave(){const bigs=DS.bigs.filter(b=>b.t);const doc={day:DS.day,mins:Math.round((DS.focusMs||0)/6e4),bigs:bigs.map(b=>b.taskId?{t:b.t,done:!!b.done}:{t:b.t,done:!!b.done,at:b.at||null,loc:true,subs:(b.subs||[]).map(x=>({t:x.t,done:!!x.done,at:x.at||null}))}),smalls:DS.smalls.length,smallsDone:DS.smalls.filter(x=>x.done).length,at:DS.ended||Date.now(),began:DS.began||null};
   const r=DS.id?db.doc("deeps/dp-"+DS.id):db.collection("deeps").doc();if(deeps.some(x=>x.id===r.id))return;deeps.push({id:r.id,...doc});queued(r.path,()=>r.set(doc))}
 // don't carry over something that's already a task (open, or finished in the last two weeks)
 const deepHas=title=>{const k=String(title||"").trim();return !!k&&tasks.some(t=>!t.deleted&&String(t.title||"").trim()===k&&(!t.done||(Date.now()-(+t.doneAt||0))<14*864e5))};
@@ -4332,7 +4332,7 @@ function deepClick(e){const b=e.target.closest("[data-dp]");if(!b)return;const a
   if(a==="biged"){deepEdI=i;renderDeep();const n=document.querySelector(`#deepRoot [data-dp-in="bigname"]`);if(n){n.focus();n.select()}return}
   if(a==="bigsave"){const n=document.querySelector(`#deepRoot [data-dp-in="bigname"]`);dpRename(i,n?n.value:"");return}
   if(a==="keepy"||a==="keepn"){const bg=DS.bigs[i];if(!bg)return;if(a==="keepn"){bg.keep=false;saveDS()}else{bg.keep=true;const loc=bg.subs||[];const t=dpEnsureTask(bg);if(t&&loc.length){setSubs(t,[...(t.subs||[]),...loc]);delete bg.subs}saveDS()}renderDeep();render();return}
-  if(a==="subck"){const bg=DS.bigs[i],t=bg&&dpBigTask(bg),j=+b.dataset.j;if(!t){const x=bg&&(bg.subs||[])[j];if(!x)return;x.done=!x.done;x.at=x.done?Date.now():null;if(bg.subs.every(y=>y.done)&&!bg.done)bg.done=true;saveDS();renderDeep();return}toggleSub(t,j,null);if(t.done&&!bg.done){bg.done=true;saveDS()}renderDeep();return}
+  if(a==="subck"){const bg=DS.bigs[i],t=bg&&dpBigTask(bg),j=+b.dataset.j;if(!t){const x=bg&&(bg.subs||[])[j];if(!x)return;x.done=!x.done;x.at=x.done?Date.now():null;if(bg.subs.every(y=>y.done)&&!bg.done){bg.done=true;bg.at=Date.now()}saveDS();renderDeep();render();return}toggleSub(t,j,null);if(t.done&&!bg.done){bg.done=true;saveDS()}renderDeep();return}
   if(a==="more"&&deepRunning()){P.focusMin=elapsed()/6e4+(+b.dataset.v);P.over=0;saveP();renderDeep();return}
   if(a==="stopnow"&&deepRunning()){deepStopSeg("time");return}
   if(a==="lst"){const r=document.getElementById("deepRoot");if(r)r.classList.toggle("lst-on");return}
@@ -4615,7 +4615,11 @@ function timelineItems(d){
   tasks.filter(t=>!t.deleted&&t.subs&&t.subs.length).forEach(t=>t.subs.forEach(x=>{if(x.done&&x.at&&dayOf(x.at)===d)it.push({t:x.at,k:t.space,txt:L(`做完一步「${esc(x.t)}」`,`Step done: “${esc(x.t)}”`),sub:esc(t.title)})}));
   pomos.filter(p=>p.day===d&&(+p.mins||0)>=1).forEach(p=>{const t=p.taskId&&tasks.find(x=>x.id===p.taskId);const st=p.end?p.end-(+p.mins)*6e4:p.start;
     it.push({t:st,mins:+p.mins,k:"pomo",ed:`pomo|${p.id}`,txt:`${TOM_ICON}${L(`专注 ${Math.round(p.mins)} 分钟`,`Focused ${Math.round(p.mins)} min`)}${p.space?` <span class="tag ${p.space}">${BOARD_NAME(p.space)}</span>`:""}`,sub:t?esc(t.title):""})});
-  // the half-day itself stays off the timeline: its focus sessions and finished tasks are already there
+  // the half-day itself stays off the timeline: its focus sessions and finished tasks are already there.
+  // big things kept inside it: the whole thing once it's done, otherwise the steps I ticked
+  (DS&&DS.day===d?DS.bigs.filter(b=>b.t&&!b.taskId):((deeps.find(x=>x.day===d)||{}).bigs||[]).filter(b=>b.loc)).forEach(b=>{
+    if(b.done&&b.at)it.push({t:b.at,k:(DS&&DS.space)||"study",txt:L(`完成「${esc(b.t)}」`,`Done: “${esc(b.t)}”`)});
+    else(b.subs||[]).forEach(x=>{if(x.done&&x.at&&dayOf(x.at)===d)it.push({t:x.at,k:(DS&&DS.space)||"study",txt:L(`做完一步「${esc(x.t)}」`,`Step done: “${esc(x.t)}”`),sub:esc(b.t)})})});
   joylog.filter(x=>x.day===d).forEach(x=>it.push({t:x.at,k:"life",txt:L(`开心罐 · ${esc(x.text)}`,`Joy jar · ${esc(x.text)}`)}));
   trips.filter(x=>x.date===d&&(x.at||x.createdAt)).forEach(x=>{const nm=(x.names||[]).filter(Boolean);
     it.push({t:x.at||x.createdAt,k:"life",ed:`trip|${x.id}`,txt:L(`去超市 · 买了 ${x.items||nm.length} 样`,`Shopping · ${x.items||nm.length} ${n_(x.items||nm.length,"item","items")}`),sub:esc(nm.slice(0,6).join("、")+(nm.length>6?L(` 等 ${nm.length} 样`,` +${nm.length-6} more`):""))})});
