@@ -2088,6 +2088,7 @@ body.jz-on{overflow:hidden}
 .dy-lb figcaption{display:flex;flex-direction:column;gap:2px;text-align:center;font-family:"Xiaolai SC","Noto Serif SC",serif;color:#40362d}.dy-lb figcaption b{font-weight:400;font-size:17px}.dy-lb figcaption span{font-size:14px;color:#6b5d4f}
 .dy-tbs{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 
+.dp-keep{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 4px 34px;font-size:13px;color:var(--muted)}.dp-keep button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;color:var(--fg);cursor:pointer}.dp-keep button:first-of-type{border-color:var(--study);color:var(--study-ink,var(--study))}
 </style>
 </head>
 <body>
@@ -4209,7 +4210,7 @@ function deepSave(){const bigs=DS.bigs.filter(b=>b.t);const doc={day:DS.day,mins
 const deepHas=title=>{const k=String(title||"").trim();return !!k&&tasks.some(t=>!t.deleted&&String(t.title||"").trim()===k&&(!t.done||(Date.now()-(+t.doneAt||0))<14*864e5))};
 const deepTid=(k,i)=>"dp-"+(DS.id||"x")+"-"+k+i;
 function deepLater(){const tmr=addDays(todayStr(),1);let n=0;
-  DS.bigs.forEach((b,i)=>{if(!b.t||b.done)return;n++;const t=b.taskId&&tasks.find(x=>x.id===b.taskId);if(t){const p={plan:tmr};Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p))}else{const r=db.doc("tasks/"+deepTid("b",i));if(tasks.some(x=>x.id===r.id)||deepHas(b.t))return;const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:tmr,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))}});
+  DS.bigs.forEach((b,i)=>{if(!b.t||b.done||(b.keep===false&&!b.taskId))return;n++;const t=b.taskId&&tasks.find(x=>x.id===b.taskId);if(t){const p={plan:tmr};Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p))}else{const r=db.doc("tasks/"+deepTid("b",i));if(tasks.some(x=>x.id===r.id)||deepHas(b.t))return;const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:tmr,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))}});
   DS.smalls.forEach((x,i)=>{if(x.done||!x.t||x.taskId)return;n++;const r=db.doc("tasks/"+deepTid("s",i));if(tasks.some(y=>y.id===r.id)||deepHas(x.t))return;const row={title:x.t,space:DS.space,horizon:"inbox",due:null,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});return n}
 let deeps=[];
 // a half-day left over from an earlier day: keep what was done as a record, carry unfinished typed items into today's tasks, start fresh
@@ -4217,7 +4218,7 @@ function deepRoll(){if(!DS||!db||!loaded.t||DS.day===todayStr()||deepRunning())r
   const any=(DS.focusMs||0)>0||DS.bigs.some(b=>b.done)||DS.smalls.some(x=>x.done);
   if(any&&DS.step!=="done"){if(!DS.ended)DS.ended=Date.now();deepSave()}
   const td=todayStr();
-  DS.bigs.forEach((b,i)=>{if(!b.t||b.done||b.taskId)return;const r=db.doc("tasks/"+deepTid("b",i));if(tasks.some(x=>x.id===r.id)||deepHas(b.t))return;const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:td,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});
+  DS.bigs.forEach((b,i)=>{if(!b.t||b.done||b.taskId||b.keep===false)return;const r=db.doc("tasks/"+deepTid("b",i));if(tasks.some(x=>x.id===r.id)||deepHas(b.t))return;const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:td,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});
   DS.smalls.forEach((x,i)=>{if(x.done||!x.t||x.taskId)return;const r=db.doc("tasks/"+deepTid("s",i));if(tasks.some(y=>y.id===r.id)||deepHas(x.t))return;const row={title:x.t,space:DS.space,horizon:"inbox",due:null,note:"",done:false,createdAt:Date.now()};tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row))});
   DS=null;saveDS();if(deepOpen)closeDeep();document.title=BASE_TITLE();return true}
 function deepTick(){if(!DS)return;
@@ -4245,10 +4246,10 @@ const dpSegTxt=()=>P&&remain()<0?"+"+mmss(-remain()):mmss(remain());
 function dpSegsBar(){return `<div class="dp-bar"><div class="dp-segs">${DS.segs.map((s,i)=>`<div style="flex:${s.min}"><i data-i="${i}" style="width:${s.done?100:Math.min(100,(s.used||0)/(s.min*6e4)*100)}%"></i></div>`).join("")}</div><div class="dp-lab"><span>${L(`第 ${Math.min(DS.cur+1,DS.segs.length)} / ${DS.segs.length} 段`,`Block ${Math.min(DS.cur+1,DS.segs.length)} of ${DS.segs.length}`)}</span><span data-dp-tm="tot">${deepLeftTxt()}</span></div></div>`}
 // a big thing on the right: tick box, name (pencil to rename), and its little steps with the time each was done
 const dpBigTask=b=>b.taskId?tasks.find(x=>x.id===b.taskId&&!x.deleted):null;
-function dpBigHTML(b,i){const t=dpBigTask(b),subs=t&&t.subs||[],dn=subs.filter(x=>x.done).length,ed=deepEdI===i;
+function dpBigHTML(b,i){const t=dpBigTask(b),subs=t?(t.subs||[]):(b.subs||[]),dn=subs.filter(x=>x.done).length,ed=deepEdI===i;
   const row=ed?`<div class="dp-bed"><input data-dp-in="bigname" data-i="${i}" maxlength="60" value="${esc(b.t)}" aria-label="${L("改名字","Rename")}"><button data-dp="bigsave" data-i="${i}">${L("好","OK")}</button></div>`
     :`<div class="dp-r${b.done?" d":""}${deepRunning()&&DS.segs[DS.cur].big===i?" now":""}"><button class="dp-ck" data-dp="bigck" data-i="${i}" aria-label="${b.done?L("标成没做完","Mark not done"):L("做完了","Done")}" aria-pressed="${!!b.done}"><i></i></button><span>${esc(b.t)}${subs.length?`<small class="dp-cnt">${dn}/${subs.length}</small>`:""}</span>${i>0?`<button class="dp-mv" data-dp="bigup" data-i="${i}" aria-label="${L("往上挪","Move up")}" title="${L("往上挪","Move up")}">↑</button>`:""}<button class="dp-pen" data-dp="biged" data-i="${i}" aria-label="${L("改名字","Rename")}" title="${L("改名字","Rename")}">✎</button></div>`;
-  return `<div class="dp-bg">${row}<div class="dp-subs">${subs.map((x,j)=>`<div class="dp-s${x.done?" d":""}"><button class="dp-ck" data-dp="subck" data-i="${i}" data-j="${j}" aria-pressed="${!!x.done}" aria-label="${esc(x.t)}"><i></i></button><span>${esc(x.t)}</span>${x.done&&x.at?`<em>✓ ${hhmm(x.at)}</em>`:""}</div>`).join("")}<input class="dp-subin" data-dp-in="sub" data-i="${i}" maxlength="60" placeholder="${L("＋ 加一小步","＋ Add a step")}" aria-label="${L("加一小步","Add a step")}"></div></div>`}
+  return `<div class="dp-bg">${row}<div class="dp-subs">${subs.map((x,j)=>`<div class="dp-s${x.done?" d":""}"><button class="dp-ck" data-dp="subck" data-i="${i}" data-j="${j}" aria-pressed="${!!x.done}" aria-label="${esc(x.t)}"><i></i></button><span>${esc(x.t)}</span>${x.done&&x.at?`<em>✓ ${hhmm(x.at)}</em>`:""}</div>`).join("")}<input class="dp-subin" data-dp-in="sub" data-i="${i}" maxlength="60" placeholder="${L("＋ 加一小步","＋ Add a step")}" aria-label="${L("加一小步","Add a step")}"></div>${b.t&&!b.taskId&&b.keep===undefined?`<div class="dp-keep"><span>${L("也放进外面的任务列表吗？","Also put it in your task list?")}</span><button data-dp="keepy" data-i="${i}">${L("放进去","Yes")}</button><button data-dp="keepn" data-i="${i}">${L("不用","No")}</button></div>`:""}</div>`}
 let deepEdI=-1;
 function dpMoveBig(from,to){const n=DS.bigs.length;if(to<0||to>=n||from===to)return;
   const order=[...Array(n).keys()];const [x]=order.splice(from,1);order.splice(to,0,x);
@@ -4261,7 +4262,7 @@ function dpMoveBig(from,to){const n=DS.bigs.length;if(to<0||to>=n||from===to)ret
 // a big thing that's only typed here becomes a real task the first time it gets steps, so the steps live in one place
 function dpEnsureTask(b){let t=dpBigTask(b);if(t)return t;const r=db.collection("tasks").doc();const row={title:b.t,space:DS.space,horizon:"week",due:null,plan:todayStr(),note:"",done:!!b.done,subs:[],createdAt:Date.now()};
   tasks.push({id:r.id,...row});queued(r.path,()=>r.set(row));b.taskId=r.id;saveDS();return tasks.find(x=>x.id===r.id)}
-function dpAddSub(i,v){const b=DS.bigs[i];v=String(v||"").trim();if(!b||!v)return;const t=dpEnsureTask(b);setSubs(t,[...(t.subs||[]),{t:v.slice(0,60),done:false}]);renderDeep();
+function dpAddSub(i,v){const b=DS.bigs[i];v=String(v||"").trim();if(!b||!v)return;const t=dpBigTask(b);if(t)setSubs(t,[...(t.subs||[]),{t:v.slice(0,60),done:false}]);else{b.subs=[...(b.subs||[]),{t:v.slice(0,60),done:false}];saveDS()}renderDeep();
   const n=document.querySelector(`#deepRoot [data-dp-in="sub"][data-i="${i}"]`);if(n)n.focus()}
 function dpRename(i,v){const b=DS.bigs[i];v=String(v||"").trim();deepEdI=-1;if(b&&v&&v!==b.t){b.t=v.slice(0,60);const t=dpBigTask(b);if(t){t.title=b.t;const ref=db.doc("tasks/"+t.id);queued(ref.path,()=>ref.update({title:b.t}))}saveDS()}renderDeep()}
 function dpLists(){return `<div class="dp-side"><div class="dp-lst"><h4><span>${L("三件大事","Big things")}</span><span>${DS.bigs.filter(b=>b.t&&b.done).length}/${DS.bigs.filter(b=>b.t).length}</span></h4>${DS.bigs.map((b,i)=>b.t?dpBigHTML(b,i):"").join("")}</div>
@@ -4330,7 +4331,8 @@ function deepClick(e){const b=e.target.closest("[data-dp]");if(!b)return;const a
   if(a==="bigup"){dpMoveBig(i,i-1);return}
   if(a==="biged"){deepEdI=i;renderDeep();const n=document.querySelector(`#deepRoot [data-dp-in="bigname"]`);if(n){n.focus();n.select()}return}
   if(a==="bigsave"){const n=document.querySelector(`#deepRoot [data-dp-in="bigname"]`);dpRename(i,n?n.value:"");return}
-  if(a==="subck"){const bg=DS.bigs[i],t=bg&&dpBigTask(bg),j=+b.dataset.j;if(!t)return;toggleSub(t,j,null);if(t.done&&!bg.done){bg.done=true;saveDS()}renderDeep();return}
+  if(a==="keepy"||a==="keepn"){const bg=DS.bigs[i];if(!bg)return;if(a==="keepn"){bg.keep=false;saveDS()}else{bg.keep=true;const loc=bg.subs||[];const t=dpEnsureTask(bg);if(t&&loc.length){setSubs(t,[...(t.subs||[]),...loc]);delete bg.subs}saveDS()}renderDeep();render();return}
+  if(a==="subck"){const bg=DS.bigs[i],t=bg&&dpBigTask(bg),j=+b.dataset.j;if(!t){const x=bg&&(bg.subs||[])[j];if(!x)return;x.done=!x.done;x.at=x.done?Date.now():null;if(bg.subs.every(y=>y.done)&&!bg.done)bg.done=true;saveDS();renderDeep();return}toggleSub(t,j,null);if(t.done&&!bg.done){bg.done=true;saveDS()}renderDeep();return}
   if(a==="more"&&deepRunning()){P.focusMin=elapsed()/6e4+(+b.dataset.v);P.over=0;saveP();renderDeep();return}
   if(a==="stopnow"&&deepRunning()){deepStopSeg("time");return}
   if(a==="lst"){const r=document.getElementById("deepRoot");if(r)r.classList.toggle("lst-on");return}
