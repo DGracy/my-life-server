@@ -2089,6 +2089,27 @@ body.jz-on{overflow:hidden}
 .dy-tbs{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 
 .dp-keep{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 4px 34px;font-size:13px;color:var(--muted)}.dp-keep button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;color:var(--fg);cursor:pointer}.dp-keep button:first-of-type{border-color:var(--study);color:var(--study-ink,var(--study))}
+.fx-bg{position:fixed;inset:0;z-index:60;background:rgba(30,40,70,.32);display:flex;align-items:center;justify-content:center;padding:16px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))}
+.fx{background:var(--surface);border-radius:22px;width:min(440px,100%);max-height:88vh;overflow:auto;padding:18px 20px;box-shadow:0 20px 50px rgba(30,40,70,.25);display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+.fx-hd{display:flex;align-items:center}.fx-hd h3{margin:0;font-size:18px;flex:1}.fx-hd button{border:0;background:none;font-size:24px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 6px}
+.fx-lbl{font-size:12.5px;color:var(--muted);margin-bottom:-6px}
+.fx-list{display:flex;flex-direction:column;gap:8px}
+.fx-t{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;background:var(--surface);font:inherit;font-size:15px;text-align:left;color:var(--fg);cursor:pointer}
+.fx-t span{flex:1;min-width:0;overflow-wrap:anywhere}.fx-t i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none;box-sizing:border-box}
+.fx-t.on{border-color:var(--study);background:color-mix(in srgb,var(--study) 9%,var(--surface))}.fx-t.on i{border:5px solid var(--study)}
+.fx-t small{font-size:12px;color:var(--muted)}
+.fx-chips{display:flex;gap:8px;flex-wrap:wrap}.fx-chips button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;color:var(--fg);cursor:pointer}.fx-chips .on{border-color:#e85d6c;background:#fde4e7;color:#a3202f}
+.fx-go{border:0;background:var(--study);color:#fff;border-radius:999px;padding:13px;font:inherit;font-size:16px;font-weight:700;box-shadow:0 3px 0 color-mix(in srgb,var(--study) 70%,#000);cursor:pointer}
+.rs{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:95;background:var(--surface);border-radius:999px;box-shadow:0 2px 0 var(--line),0 10px 30px rgba(40,50,90,.14);display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;width:max-content;max-width:calc(100% - 32px);box-sizing:border-box}
+.rs b{font-size:13.5px;white-space:nowrap;max-width:12em;overflow:hidden;text-overflow:ellipsis}
+.rs-ppl{display:flex;gap:10px;align-items:center;min-width:0;overflow:hidden}
+.rs-p{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.rs-p .av{width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--study) 12%,var(--surface));display:grid;place-items:center;overflow:hidden;flex:none;transition:box-shadow .15s}
+.rs-p .av svg{width:30px;height:30px}.rs-p .av.talk{box-shadow:0 0 0 3px color-mix(in srgb,#3fae74 45%,transparent)}
+.rs-mic{width:36px;height:36px;border-radius:50%;border:0;background:#3a9d69;color:#fff;display:grid;place-items:center;flex:none;cursor:pointer}.rs-mic svg{width:18px;height:18px}.rs-mic.off{background:var(--bg);color:var(--muted)}
+.rs-go{border:0;background:var(--study);color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.rs.dp{bottom:auto;top:max(12px,env(safe-area-inset-top))}
+@media(max-width:600px){.rs{top:166px;bottom:auto;padding:5px 6px 5px 10px;gap:8px}.rs.dp{top:auto;bottom:max(12px,env(safe-area-inset-bottom))}.rs b{display:none}.rs-ppl{gap:8px}.rs-p{font-size:12px;gap:4px}.rs-p .nm{display:none}.rs-mic{width:32px;height:32px}.rs-go{padding:7px 11px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -4177,7 +4198,7 @@ function deepCard(k){if(k!=="study"&&k!=="work")return "";const on_=deepLive();
   const sub=st==="dump"||st==="ready"?L("还没开始 · 接着准备","Not started yet · carry on"):run?(P.pausedAt?L(`第 ${n} / ${DS.segs.length} 段 · 暂停中`,`Block ${n} of ${DS.segs.length} · paused`):L(`第 ${n} / ${DS.segs.length} 段 · 还剩 ${Math.ceil(remain()/6e4)} 分`,`Block ${n} of ${DS.segs.length} · ${Math.ceil(remain()/6e4)} mins left`)):st==="break"?L("休息中","On a break"):L(`停在第 ${n} 段，回来接着做`,`Stopped at block ${n}`);
   return `<button class="dpent on" data-act="deepopen" data-space="${k}">${bars}<span><b>${L("专注半天","Deep half-day")}</b><small>${sub}</small></span><em>${run?L("回到专注 ›","Back ›"):L("继续 ›","Continue ›")}</em></button>`}
 function openDeep(space){if(!db)return;deepRoll();if(!DS)deepNew(space);else if(DS.step==="done"){deepNew(space)}deepOpen=true;document.body.classList.add("dp-on");renderDeep()}
-function closeDeep(){deepOpen=false;deepPickOpen=false;deepEvtOpen=false;document.body.classList.remove("dp-on");const r=document.getElementById("deepRoot");if(r)r.remove();render()}
+function closeDeep(){deepOpen=false;deepPickOpen=false;deepEvtOpen=false;document.body.classList.remove("dp-on");const r=document.getElementById("deepRoot");if(r)r.remove();render();if(srFromRoom&&srCode&&srOK()&&!srOpen){srFromRoom=false;openRoom()}}
 function deepQuit(){if(deepRunning()){recordSession();P=null;saveP();wakeOff()}DS=null;saveDS();closeDeep();document.title=BASE_TITLE()}
 function deepStartSeg(){const i=DS.segs.findIndex(s=>!s.done);if(i<0){deepFinish();return}DS.cur=i;
   if(P&&!P.deep){if(P.phase==="focus")recordSession();P=null}
@@ -5050,7 +5071,7 @@ function renderPomo(){
   pg.className=brk?"brk":up?"up":"";
   const fxk=wear.fx&&owns(wear.fx)?wear.fx:"";
   pg.innerHTML=`${fxLayer(fxk,28)}<div class="pp-in">
-    <div class="pp-top"><button class="coinchip" data-pm="shop" aria-label="${L("芽币和小商店","Coins & shop")}">${COIN_SVG}<b>${coinStats().bal}</b></button><button class="pp-back" data-pm="hide">‹ ${L("收起","Hide")}<span class="wide">${L("，回到板块（计时不停）",", back to boards (timer keeps going)")}</span></button><div class="pst">${status}</div>${chips}${pomoMenu?`<div class="pmenu" role="menu"><small>${L("自定义","Custom")}</small><button data-pm="custom" class="${P.mode==="custom"?"hl":""}">${pset.custom.f}+${pset.custom.b} · ${L("上次用的","last used")}</button><button data-pm="customset">${L("专注 ＋ 休息 自己设…","Set focus + break…")}</button><small>${L("长休息","Long break")}</small><button data-pm="long">${L("每 4 个番茄休息 15 分钟","15-min break every 4 tomatoes")} ${pset.longOn?"✓":""}</button></div>`:""}</div>
+    <div class="pp-top"><button class="coinchip" data-pm="shop" aria-label="${L("芽币和小商店","Coins & shop")}">${COIN_SVG}<b>${coinStats().bal}</b></button><button class="pp-back" data-pm="hide">‹ ${L("收起","Hide")}<span class="wide">${P.fromRoom&&srCode?L("，回到自习室（计时不停）",", back to the room (timer keeps going)"):L("，回到板块（计时不停）",", back to boards (timer keeps going)")}</span></button><div class="pst">${status}</div>${chips}${pomoMenu?`<div class="pmenu" role="menu"><small>${L("自定义","Custom")}</small><button data-pm="custom" class="${P.mode==="custom"?"hl":""}">${pset.custom.f}+${pset.custom.b} · ${L("上次用的","last used")}</button><button data-pm="customset">${L("专注 ＋ 休息 自己设…","Set focus + break…")}</button><small>${L("长休息","Long break")}</small><button data-pm="long">${L("每 4 个番茄休息 15 分钟","15-min break every 4 tomatoes")} ${pset.longOn?"✓":""}</button></div>`:""}</div>
     <div class="ringwrap">${ring}${brk?PET_YOGA:petFocus()}<div class="time${up?" up":""}${brk?" brk":""}">${tm}</div></div>
     <div class="pp-right"><div class="say">${brk?SF.happy:SF.focus}<span>${say}</span></div>${what}<div class="ctrls">${ctrls}</div></div>
 
@@ -5079,7 +5100,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("#pomoPage [data-pm]"); if(!b){if(pomoMenu&&e.target.closest("#pomoPage")&&!e.target.closest(".pmenu")){pomoMenu=false;renderPomo()}return}
   const a=b.dataset.pm; if(!P)return;
   if(a!=="menu"&&a!=="long"&&a!=="custom"&&a!=="customset")pomoMenu=false;
-  if(a==="hide"){P.open=false;saveP();renderPomo();return}
+  if(a==="hide"){P.open=false;saveP();renderPomo();if(P.fromRoom&&srCode&&srOK())openRoom();return}
   if(a==="shop"){openShop();return}
   if(a==="pip"){if(pipWin){pipBig=false;pipFit();pipWin.close()}else openPip();return}
   if(a==="mode"){setMode(b.dataset.v);return}
@@ -9125,7 +9146,7 @@ async function srLeave(){if(!srCode)return;await vcLeave(true);const c=srCode;sr
 function srStop(){srUnsub.forEach(f=>{try{f()}catch(_){}});srUnsub=[]}
 function srListen(){srStop();if(!srCode||!fb||!srMe())return;const r=srRef();vcSync();
   srUnsub.push(r.onSnapshot(s=>{if(!s.exists||!(s.data().members||[]).includes(srMe())){srStop();srCode=null;srRoom=null;try{localStorage.removeItem(SR_KEY)}catch(_){}srSay(L("这个自习室已经不在了","That room is gone"),true);renderRoom();return}srRoom={id:s.id,...s.data()};renderRoom()},e=>srSay(srErr(e),true)));
-  srUnsub.push(r.collection("people").onSnapshot(s=>{srPeople=s.docs.map(d=>({id:d.id,...d.data()}));renderRoom()},()=>{}));
+  srUnsub.push(r.collection("people").onSnapshot(s=>{srPeople=s.docs.map(d=>({id:d.id,...d.data()}));renderRoom();srStripKey="";srStripUpdate()},()=>{}));
   srUnsub.push(r.collection("chat").orderBy("at","desc").limit(80).onSnapshot(s=>{srChat=s.docs.map(d=>({id:d.id,...d.data()})).reverse();if(srChatVisible())srMarkSeen();renderRoom()},()=>{}))}
 const srChatVisible=()=>srOpen&&srChatOn;
 function srMarkSeen(){const last=srChat.length?srChat[srChat.length-1].at:0;if(last>srSeen){srSeen=last;try{localStorage.setItem(SR_SEEN,String(last))}catch(_){}}}
@@ -9135,7 +9156,7 @@ function srSend(text){text=String(text||"").trim();if(!text||!srCode)return;
 function openRoom(code){if(!srOK())return;srOpen=true;setTimeout(vcSync,0);if(!srCode&&!code&&!srJoinCode)srFindMine();document.body.classList.add("mb-on");if(code&&code!==srCode)srJoinCode=code;srListen();renderRoom();
   clearInterval(srTick);srTick=setInterval(()=>{if(srOpen)renderRoom()},20e3);
   if(srJoinCode&&srMe()){const c=srJoinCode;srJoinCode=null;srJoin(c)}}
-function closeRoom(){srOpen=false;clearInterval(srTick);srStop();vcSync();document.body.classList.remove("mb-on");const pg=document.getElementById("srPage");if(pg)pg.remove()}
+function closeRoom(){srOpen=false;srPick=null;clearInterval(srTick);vcSync();document.body.classList.remove("mb-on");const pg=document.getElementById("srPage");if(pg)pg.remove()}
 // came in through an invite link: join once signed in
 function srAfterSignIn(){if(srCode){srPush(true)}else if(!srJoinCode)srFindMine();if(srJoinCode){openRoom()}}
 // the same account on another device: walk into the room it is already in
@@ -9167,7 +9188,7 @@ function renderRoom(){if(!srOpen)return;let pg=document.getElementById("srPage")
       <div class="sr-in"><input id="sr-text" maxlength="300" placeholder="${L("说点什么…","Say something…")}" enterkeyhint="send"><button data-sr="send">${L("发送","Send")}</button></div></aside>`;
     html=`${top(esc(srRoom&&srRoom.name||L("自习室","Study room")),L(`${ppl.length||1} 个人 · ${online} 个在线`,`${ppl.length||1} people · ${online} here`),`<div class="sr-code"><b>${srCode}</b><button data-sr="copy">${L("复制邀请链接","Copy invite link")}</button></div>`)}
       <div class="sr-body"><div class="sr-main">${msg}<div class="sr-grid">${srCard({...mine,id:me},true)}${others.map(x=>srCard(x,false)).join("")}</div>
-        ${tot?`<p class="sr-sum">${ppl.filter(x=>x.day===td&&+x.today>0&&x.id!==me).length?L(`今天大家一共专注了 ${fmtHM(tot)}`,`${fmtHM(tot)} of focus together today`):L(`今天你专注了 ${fmtHM(tot)}`,`You focused ${fmtHM(tot)} today`)}</p>`:""}${vcDockHTML()}<p class="sr-leave"><button data-sr="leave">${L("退出这个自习室","Leave this room")}</button></p></div>
+        ${tot?`<p class="sr-sum">${ppl.filter(x=>x.day===td&&+x.today>0&&x.id!==me).length?L(`今天大家一共专注了 ${fmtHM(tot)}`,`${fmtHM(tot)} of focus together today`):L(`今天你专注了 ${fmtHM(tot)}`,`You focused ${fmtHM(tot)} today`)}</p>`:""}${vcDockHTML()}${srPickHTML()}<p class="sr-leave"><button data-sr="leave">${L("退出这个自习室","Leave this room")}</button></p></div>
       ${srChatOn?chatHTML:""}</div>${srChatOn?"":`<button class="sr-tab" data-sr="chat1">${L("聊天","Chat")}${unread?`<i>${unread}</i>`:""}</button>`}`}
   pg.innerHTML=`<div class="sr-wrap">${html}</div>`;
   for(const k in keep){const el=pg.querySelector("#"+CSS.escape(k));if(el)el.value=keep[k]}
@@ -9188,8 +9209,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("#srPage [data-sr
   if(a==="chat0"||a==="chat1"){srChatOn=a==="chat1";try{localStorage.setItem(SR_CHAT,srChatOn?"1":"0")}catch(_){}renderRoom();if(srChatOn)setTimeout(()=>document.getElementById("sr-text")?.focus(),50);return}
   if(a==="q"){srSend(b.dataset.v);return}
   if(a==="send"){const i=pg.querySelector("#sr-text"),v=i.value;i.value="";srSend(v);document.getElementById("sr-text")?.focus();return}
-  if(a==="focus"){startFocus(null);srPushSoon();setTimeout(renderRoom,300);return}
-  if(a==="pomo"){if(P){P.open=true;saveP();renderPomo()}return}
+  if(a==="focus"){const ts=srPickTasks();srPick={t:ts.length?ts[0].id:"",m:["15","25","50","up"].includes(pset.mode)?pset.mode:"25"};renderRoom();return}
+  if(a==="pk"){if(srPick){srPick.t=b.dataset.v;renderRoom()}return}
+  if(a==="pkm"){if(srPick){srPick.m=b.dataset.v;renderRoom()}return}
+  if(a==="pkx"){if(e.target!==b&&b.classList.contains("fx-bg"))return;srPick=null;renderRoom();return}
+  if(a==="pkgo"){srPickGo();return}
+  if(a==="pomo"){if(P&&P.deep){srFromRoom=true;closeRoom();openDeep(DS&&DS.space||"study");return}if(P){P.open=true;saveP();renderPomo()}return}
   if(a==="leave"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认退出","Tap again to leave");return}srLeave();return}
 });
 document.addEventListener("keydown",e=>{if(e.target.id==="sr-text"&&e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();const v=e.target.value;e.target.value="";srSend(v)}
@@ -9280,6 +9305,40 @@ function vcDockHTML(){if(!vcOK())return "";const o=vcOthers(),names=o.map(x=>esc
   return `<div class="vc-dock on"><button class="vc-mic${vcMic?"":" off"}" data-sr="vcmic" aria-pressed="${vcMic}" aria-label="${vcMic?L("关麦","Mute"):L("开麦","Unmute")}">${MIC}</button><div class="vc-t"><b>${vcMic?L("你在语音里 · 麦克风开着","In voice · mic on"):L("你在语音里 · 只听不说","In voice · listening")}</b><small>${sub}</small><small class="vc-hush" ${vcHushed()?"":"hidden"}>${L("你在专注，先帮你静音了大家","You're focusing, so everyone's muted for now")}</small></div>
     <div class="vc-row"><button class="vc-sw${vcQuiet?" on":""}" data-sr="vcquiet" aria-pressed="${vcQuiet}"><i></i>${L("专注时先静音大家","Mute everyone while I focus")}</button><button class="vc-out" data-sr="vcout">${L("离开语音","Leave voice")}</button></div></div>`}
 window.addEventListener("pagehide",()=>{if(vcOn)vcLeave(true)});
+
+
+/* ---------- 自习室：先选做什么；专注时的小条 ---------- */
+let srPick=null,srFromRoom=false,srStripKey="";
+function srPickTasks(){const td=todayStr(),open=tasks.filter(t=>!t.done&&!t.deleted&&!t.repeat);
+  let l=open.filter(t=>t.plan===td||(t.due&&t.due<=td));if(!l.length)l=open.filter(t=>t.space==="study"||t.space==="work");
+  return l.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).slice(0,6)}
+function srStatusTxt(x){const now=Date.now(),on=x.at>now-3*6e4;
+  if(on&&x.st==="focus"){if(x.until){const left=Math.max(0,Math.ceil((x.until-now)/6e4));return left?L(`还剩 ${left}′`,`${left}′ left`):L("快结束啦","Almost done")}return L(`专注中 · ${Math.round((now-(x.since||now))/6e4)}′`,`Focusing · ${Math.round((now-(x.since||now))/6e4)}′`)}
+  if(on&&x.st==="break")return L("休息中","On a break");return on?L("在","Here"):L("不在","Away")}
+function srPickHTML(){if(!srPick)return "";const ts=srPickTasks(),deepOn=typeof DS!=="undefined"&&DS&&DS.step!=="done";
+  const row=(v,title,sub)=>`<button class="fx-t${srPick.t===v?" on":""}" data-sr="pk" data-v="${esc(v)}" aria-pressed="${srPick.t===v}"><i></i><span>${title}</span>${sub?`<small>${sub}</small>`:""}</button>`;
+  return `<div class="fx-bg" data-sr="pkx"><div class="fx" role="dialog" aria-label="${L("这次专注做什么","What to focus on")}"><div class="fx-hd"><h3>${L("这次专注做什么","What to focus on")}</h3><button data-sr="pkx" aria-label="${L("关上","Close")}">×</button></div>
+    <div class="fx-list">${ts.map(t=>row(t.id,esc(t.title),BOARD_NAME(t.space)||"")).join("")}${row("",L("单纯专注","Just focus"),"")}${row("deep",deepOn?L("回到专注半天","Back to the half-day"):L("专注半天","Deep half-day"),L("几件大事一起","a few big things"))}</div>
+    ${srPick.t==="deep"?"":`<div class="fx-lbl">${L("时长","Length")}</div><div class="fx-chips">${[["15","15+3"],["25","25+5"],["50","50+10"],["up",L("不计时","No timer")]].map(([k,n])=>`<button class="${srPick.m===k?"on":""}" data-sr="pkm" data-v="${k}" aria-pressed="${srPick.m===k}">${n}</button>`).join("")}</div>`}
+    <button class="fx-go" data-sr="pkgo">${srPick.t==="deep"?(deepOn?L("回去","Go back"):L("开始安排","Plan it")):L("开始","Start")}</button></div></div>`}
+function srPickGo(){const p=srPick;srPick=null;if(!p)return;
+  if(p.t==="deep"){srFromRoom=true;closeRoom();openDeep((typeof DS!=="undefined"&&DS&&DS.space)||"study");return}
+  setMode(p.m||"25");srFromRoom=true;closeRoom();startFocus(p.t||null);if(P){P.fromRoom=true;P.open=true;saveP();renderPomo()}srPushSoon()}
+// the strip on the timer and the half-day
+function srStripUpdate(){let el=document.getElementById("srStrip");
+  const pomoUp=!!(P&&P.open&&!P.deep&&(P.phase==="focus"||P.phase==="break")),show=!!(srCode&&srOK()&&srMe()&&!srOpen&&(pomoUp||deepOpen));
+  if(!show){if(el)el.remove();srStripKey="";return}
+  if(!srUnsub.length)srListen();
+  const now=Date.now(),others=srPeople.filter(x=>x.id!==srMe()&&x.at>now-3*6e4);
+  const key=[srRoom&&srRoom.name,others.map(x=>x.id+srStatusTxt(x)).join(),typeof vcOn!=="undefined"&&vcOn,typeof vcMic!=="undefined"&&vcMic,deepOpen].join("|");
+  if(!el){el=document.createElement("div");el.id="srStrip";el.className="rs";document.body.appendChild(el);el.addEventListener("click",srStripClick)}
+  el.classList.toggle("dp",!!deepOpen);
+  if(key===srStripKey)return;srStripKey=key;
+  el.innerHTML=`<b>${esc((srRoom&&srRoom.name)||L("自习室","Study room"))}</b><div class="rs-ppl">${others.length?others.slice(0,4).map(x=>`<span class="rs-p"><span class="av" data-vcb="${esc(x.id)}">${dressSVG(null,30,x.fit||{})}</span><span class="nm">${esc(x.name||L("同学","Friend"))} · </span>${srStatusTxt(x)}</span>`).join(""):`<span class="rs-p">${L("朋友还没来","No one else yet")}</span>`}</div>${typeof vcOn!=="undefined"&&vcOn?`<button class="rs-mic${vcMic?"":" off"}" data-ss="mic" aria-pressed="${vcMic}" aria-label="${vcMic?L("关麦","Mute"):L("开麦","Unmute")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>`:""}<button class="rs-go" data-ss="room">${L("自习室 ›","Room ›")}</button>`}
+function srStripClick(e){const b=e.target.closest("[data-ss]");if(!b)return;const a=b.dataset.ss;
+  if(a==="mic"){vcSetMic(!vcMic);srStripKey="";setTimeout(srStripUpdate,200);return}
+  if(a==="room"){if(P&&P.open){P.open=false;saveP();renderPomo()}if(deepOpen)closeDeep();openRoom()}}
+setInterval(()=>{try{srStripUpdate()}catch(_){}},1500);
 
 function openSignIn(){
   if(!fb)return;
