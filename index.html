@@ -2191,6 +2191,8 @@ body.jz-on{overflow:hidden}
 .dy-wact{display:flex;justify-content:space-between;gap:10px}
 .dy-wact button{border:0;border-radius:999px;font:inherit;font-size:14px;padding:8px 16px;cursor:pointer;background:#f3ede3;color:#6b5d4f}
 .dy-wact .go{background:#2f5d73;color:#fff}
+/* wide screen: a tall or square photo stands side by side with its stamp */
+@media(min-width:820px){#dyPage .dy-pola.s-port,#dyPage .dy-pola.s-sq{margin-left:4%}#dyPage .dy-pola.s-port .dy-pst,#dyPage .dy-pola.s-sq .dy-pst{left:calc(100% + 26px);right:auto;top:auto;bottom:4px;transform:rotate(5deg) scale(.68);transform-origin:bottom left}}
 
 </style>
 </head>
@@ -4679,8 +4681,9 @@ let dyWant=null;
 // size the trip photo to the room left on its page, keeping its shape
 function dyFitPola(pg){pg.querySelectorAll(".dy-pola").forEach(f=>{const page=f.closest(".dy-pg"),ph=f.querySelector(".ph");if(!page||!ph)return;
   const r=f.classList.contains("s-port")?3/4:f.classList.contains("s-sq")?1:4/3,cs=getComputedStyle(page);
-  const top=ph.getBoundingClientRect().top-page.getBoundingClientRect().top,avail=page.clientHeight-parseFloat(cs.paddingBottom)-top-104;
-  const maxW=page.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-60;
+  const side=r<=1&&!!f.closest("#dyPage")&&matchMedia("(min-width:820px)").matches;// a tall or square photo has its stamp beside it on a wide screen
+  const top=ph.getBoundingClientRect().top-page.getBoundingClientRect().top,avail=page.clientHeight-parseFloat(cs.paddingBottom)-top-(side?70:104);
+  const maxW=page.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-(side?190:60);
   const h=Math.max(120,Math.min(avail,maxW/r));ph.style.height=h+"px";ph.style.width=Math.round(h*r)+"px"})}
 // the whole book as a PDF the size of its pages: cover, then every page, one per sheet
 let dyExporting=false;
