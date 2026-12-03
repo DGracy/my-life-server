@@ -2196,11 +2196,22 @@ body.jz-on{overflow:hidden}
 /* photo wall: the day each was taken */
 .dy-wp .dt{position:absolute;right:7px;bottom:5px;font-style:normal;font-family:"Courier New",ui-monospace,monospace;font-weight:700;font-size:10.5px;color:#c4553a;letter-spacing:.02em}
 .dy-wp:has(.dt) small{right:40px}
-.dy-wdl{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#6b5d4f}
-.dy-wdl input,.dy-dts input{font:inherit;font-size:14px;color:#40362d;border:1.5px solid #e6dccb;border-radius:8px;padding:4px 8px;background:#fffdf8;width:auto;text-align:left}
-.dy-dts ul{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow:auto}
-.dy-dts li{display:flex;align-items:center;gap:12px}.dy-dts li i{flex:none;width:54px;height:54px;border-radius:6px;background-size:cover;background-position:center;box-shadow:0 2px 6px rgba(80,60,40,.15)}
-.dy-dts ul{padding:14px 18px 0}.dy-dts .dy-wact{padding:0 18px 16px}
+/* asking for the day a photo was taken */
+.dy-dts{background:#fffaf2;border-radius:22px;width:min(360px,100%);max-height:86vh;overflow:auto;box-shadow:0 20px 50px rgba(60,45,30,.3);padding:24px 22px 18px;box-sizing:border-box;color:#40362d;text-align:center}
+.dy-dts h4{margin:0 0 18px;font-family:"Xiaolai SC","Noto Serif SC",serif;font-weight:400;font-size:19px}
+.dy-dts ul{list-style:none;margin:0;padding:6px 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:20px 12px;justify-items:center}
+.dy-dts ul.one{grid-template-columns:1fr}
+.dy-dts li{display:flex;flex-direction:column;align-items:center;gap:12px}
+.dy-dts li i{display:block;width:84px;height:84px;background-size:cover;background-position:center;border:5px solid #fff;border-bottom-width:14px;box-shadow:0 4px 10px rgba(80,60,40,.18);transform:rotate(var(--r,0deg))}
+.dy-dts ul.one li i{width:120px;height:120px;border-width:7px;border-bottom-width:20px}
+.dy-dchip{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:92px;padding:7px 14px;border:1.5px dashed #e2b77e;border-radius:999px;background:#fff6ea;color:#b07a3a;font-family:"Xiaolai SC","Noto Serif SC",serif;font-size:14px;cursor:pointer;white-space:nowrap}
+.dy-dchip.set{border-style:solid;border-color:#e6cfa8;color:#40362d}
+.dy-dchip input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+.dy-dtsb{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:22px}
+.dy-dtsb button{border:0;font:inherit;font-size:14px;cursor:pointer;border-radius:999px}
+.dy-dtsb .sk{background:none;color:#756555;padding:9px 6px}
+.dy-dtsb .go{background:#2f5d73;color:#fff;padding:9px 26px;box-shadow:0 2px 0 #1f4252}
+.dy-wdl{display:flex;justify-content:center}
 
 </style>
 </head>
@@ -4641,7 +4652,7 @@ function dySplitWall(p,meas){const ph=dyWallPh().filter(x=>x.m===p.m),seq=[...ph
   while(i<seq.length){let n=1;const base={...p,few,cont:i>0,off:i};while(i+n<seq.length&&fits({...base,its:seq.slice(i,i+n+1)}))n++;out.push({...base,its:seq.slice(i,i+n)});i+=n}
   dyLayCache.set(key,out);return out}
 function dyWallSheet(){const x=diary["pw-"+dyWallId];if(!x)return "";
-  return `<div class="dy-lb dy-wlb" role="dialog" aria-label="${L("照片","Photo")}"><figure><img src="${x.img}" alt="${esc(x.cap||"")}"><input id="dyWcap" maxlength="30" value="${esc(x.cap||"")}" placeholder="${L("写一句 · 可以不写","A few words · optional")}" aria-label="${L("写一句","A few words")}"><label class="dy-wdl">${L("拍摄日期","Taken on")}<input type="date" id="dyWd" max="${todayStr()}" value="${x.d||""}"></label><div class="dy-wact"><button data-dy="wdel">${dyWDel?L("确定删掉？","Delete it?"):L("删掉","Delete")}</button><button class="go" data-dy="wok">${L("好了","Done")}</button></div></figure></div>`}
+  return `<div class="dy-lb dy-wlb" role="dialog" aria-label="${L("照片","Photo")}"><figure><img src="${x.img}" alt="${esc(x.cap||"")}"><input id="dyWcap" maxlength="30" value="${esc(x.cap||"")}" placeholder="${L("写一句 · 可以不写","A few words · optional")}" aria-label="${L("写一句","A few words")}"><div class="dy-wdl">${dyDayChip("dyWd",x.d||"",L("拍摄日期","Taken on"))}</div><div class="dy-wact"><button data-dy="wdel">${dyWDel?L("确定删掉？","Delete it?"):L("删掉","Delete")}</button><button class="go" data-dy="wok">${L("好了","Done")}</button></div></figure></div>`}
 // writing about a trip gets a whole page of its own, saved as you go
 let dyWrT=null;
 function dyWriteOpen(id){const w=wishes.find(x=>x.id===id);if(!w)return;document.getElementById("dyWr")?.remove();const [y,m,d]=dayOf(w.doneAt).split("-").map(Number),tx=dyTripText(w);
@@ -4734,9 +4745,12 @@ let dyPick=null,dyTkOn=null,dyMsOpen=false,dyStoryId=null,dyPhotoId=null,dyWallI
 function dyAskPhoto(cb){const f=document.getElementById("dyFile");if(!f)return;dyPick=cb;f.value="";f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;try{const url=await dyShrink(file,760);dyPick&&dyPick(url)}catch(_){cheer(L("这张照片打不开，换一张试试","Couldn't open that photo, try another"))}};f.click()}
 function dyAskPhotos(cb,done){const f=document.getElementById("dyFile");if(!f)return;f.value="";f.multiple=true;f.onchange=async()=>{const fs=[...(f.files||[])].slice(0,12);for(const file of fs){try{const d=await dyExifDate(file);cb(await dyShrink(file,900),d)}catch(_){cheer(L("有一张照片打不开，换一张试试","Couldn't open a photo, try another"))}}done&&done()};f.click()}
 let dyAskDates=null;
+// a soft date chip: shows the day picked, opens the system picker
+const dyDayChip=(id,v,lbl)=>`<label class="dy-dchip${v?" set":""}"><span>${v?L(`${+v.slice(5,7)} 月 ${+v.slice(8)} 日`,`${MON[+v.slice(5,7)-1]} ${+v.slice(8)}`):L("选一天","Pick a day")}</span><input type="date" id="${id}" max="${todayStr()}" value="${v||""}" aria-label="${lbl}"></label>`;
 function dyDatesSheet(){const xs=(dyAskDates||[]).map(id=>({id,...(diary["pw-"+id]||{})})).filter(x=>x.img);if(!xs.length)return "";
-  return `<div class="dy-msl-bg"><div class="dy-msl dy-dts" role="dialog" aria-label="${L("拍摄日期","When were these taken")}"><div class="dy-mslh"><b>${L(xs.length>1?"这几张是哪天拍的？":"这张是哪天拍的？",xs.length>1?"When were these taken?":"When was this taken?")}</b><button data-dy="dtsx" aria-label="${L("先不填","Skip")}">×</button></div>
-    <ul>${xs.map(x=>`<li><i style="background-image:url(${x.img})"></i><input type="date" id="dyD${x.id}" max="${todayStr()}" aria-label="${L("拍摄日期","Taken on")}"></li>`).join("")}</ul><div class="dy-wact"><button data-dy="dtsx">${L("先不填","Skip")}</button><button class="go" data-dy="dtsok">${L("好了","Done")}</button></div></div></div>`}
+  return `<div class="dy-msl-bg"><div class="dy-dts" role="dialog" aria-label="${L("拍摄日期","When were these taken")}"><h4>${L(xs.length>1?"这几张是哪天拍的？":"这张是哪天拍的？",xs.length>1?"When were these taken?":"When was this taken?")}</h4>
+    <ul class="${xs.length===1?"one":""}">${xs.map((x,i)=>`<li><i style="background-image:url(${x.img});--r:${DY_TILT[i%8]}deg"></i>${dyDayChip("dyD"+x.id,"",L("拍摄日期","Taken on"))}</li>`).join("")}</ul>
+    <div class="dy-dtsb"><button class="sk" data-dy="dtsx">${L("先不填","Skip")}</button><button class="go" data-dy="dtsok">${L("好了","Done")}</button></div></div></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy]");
   if(!b&&dyView==="book"){const pg=e.target.closest("#dyPage .dy-pg");if(pg&&!e.target.closest("button,a,input")){const all=[...document.querySelectorAll("#dyPage .dy-pg")];const r=pg.getBoundingClientRect();
       const fwd=all.length>1?all.indexOf(pg)===1:(e.clientX>r.left+r.width/2);dyTurn(fwd?1:-1);return}}
@@ -4780,6 +4794,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy
   if(a==="cvphdel"){dySaveCover({photo:null});return}
   if(a==="photo"||a==="phdel"){const id=b.dataset.id;dyAskPhoto(url=>{diary["ph-"+id]={img:url};const ref=db.doc("diary/ph-"+id);queued(ref.path,()=>ref.set({img:url}));renderDiary()});return}
 });
+document.addEventListener("click",e=>{const c=e.target.closest(".dy-dchip");if(!c)return;const i=c.querySelector("input");if(e.target!==i)e.preventDefault();try{i.showPicker()}catch(_){i.focus()}});
+document.addEventListener("change",e=>{const c=e.target.closest&&e.target.closest(".dy-dchip");if(c){const v=e.target.value;c.classList.toggle("set",!!v);c.querySelector("span").textContent=v?L(`${+v.slice(5,7)} 月 ${+v.slice(8)} 日`,`${MON[+v.slice(5,7)-1]} ${+v.slice(8)}`):L("选一天","Pick a day")}});
 document.addEventListener("change",e=>{if(e.target.id==="dyTitle"||e.target.id==="dySub"){const t=document.getElementById("dyTitle"),s2=document.getElementById("dySub");dySaveCover({title:(t&&t.value.trim())||dyCover().title,sub:s2?s2.value.trim():""})}});
 document.addEventListener("keydown",e=>{if(!dyOpen||dyView!=="book"||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowRight"){document.querySelector('#dyPage .dy-nav.r')?.click()}if(e.key==="ArrowLeft"){document.querySelector('#dyPage .dy-nav.l')?.click()}if(e.key==="Escape")closeDiary()});
 // drag a sticker around the cover
