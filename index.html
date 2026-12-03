@@ -2193,6 +2193,14 @@ body.jz-on{overflow:hidden}
 .dy-wact .go{background:#2f5d73;color:#fff}
 /* wide screen: a tall or square photo stands side by side with its stamp */
 @media(min-width:820px){#dyPage .dy-pola.s-port,#dyPage .dy-pola.s-sq{margin-left:4%}#dyPage .dy-pola.s-port .dy-pst,#dyPage .dy-pola.s-sq .dy-pst{left:calc(100% + 26px);right:auto;top:auto;bottom:4px;transform:rotate(5deg) scale(.68);transform-origin:bottom left}}
+/* photo wall: the day each was taken */
+.dy-wp .dt{position:absolute;right:7px;bottom:5px;font-style:normal;font-family:"Courier New",ui-monospace,monospace;font-weight:700;font-size:10.5px;color:#c4553a;letter-spacing:.02em}
+.dy-wp:has(.dt) small{right:40px}
+.dy-wdl{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#6b5d4f}
+.dy-wdl input,.dy-dts input{font:inherit;font-size:14px;color:#40362d;border:1.5px solid #e6dccb;border-radius:8px;padding:4px 8px;background:#fffdf8;width:auto;text-align:left}
+.dy-dts ul{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow:auto}
+.dy-dts li{display:flex;align-items:center;gap:12px}.dy-dts li i{flex:none;width:54px;height:54px;border-radius:6px;background-size:cover;background-position:center;box-shadow:0 2px 6px rgba(80,60,40,.15)}
+.dy-dts ul{padding:14px 18px 0}.dy-dts .dy-wact{padding:0 18px 16px}
 
 </style>
 </head>
@@ -4504,7 +4512,10 @@ const dyTrips=()=>(typeof wishes!=="undefined"?wishes:[]).filter(w=>w.kind==="go
 const dyTripMs=w=>{const h=typeof wishMsFind==="function"?wishMsFind(w):[];return h&&h[0]||null};
 const dyTripMsIds=()=>{const s=new Set();dyTrips().forEach(w=>{const m=dyTripMs(w);if(m)s.add(m.id)});return s};
 const dyMsOn=d=>{const s=dyTripMsIds();return msOn(d).filter(m=>!s.has(m.id))};
-const dyWallPh=()=>Object.entries(diary).filter(([k,v])=>k.startsWith("pw-")&&v&&v.img&&v.m).map(([k,v])=>({...v,id:k.slice(3)})).sort((a,b)=>(a.at||0)-(b.at||0));
+const dyWallPh=()=>Object.entries(diary).filter(([k,v])=>k.startsWith("pw-")&&v&&v.img&&v.m).map(([k,v])=>({...v,id:k.slice(3)})).sort((a,b)=>(a.d||dayOf(a.at||0)).localeCompare(b.d||dayOf(b.at||0))||(a.at||0)-(b.at||0));
+// the day a photo was taken, read from the camera's notes inside the file
+async function dyExifDate(file){try{const buf=await file.slice(0,262144).arrayBuffer(),s=new TextDecoder("latin1").decode(buf);let best=null;
+  for(const m of s.matchAll(/(\d{4}):(\d{2}):(\d{2}) \d{2}:\d{2}:\d{2}/g)){const d=`${m[1]}-${m[2]}-${m[3]}`;if(+m[1]>1990&&+m[2]>=1&&+m[2]<=12&&+m[3]>=1&&+m[3]<=31&&d<=todayStr()&&(!best||d<best))best=d}return best}catch(_){return null}}
 const dyHasDay=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||dyTrips().some(w=>dayOf(w.doneAt)===d)||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||dyMsOn(d).length||dyTrees().some(t=>dayOf(t.grownAt)===d))};
 const dyDayWritten=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||dyMsOn(d).length)};
 // the pages of the book, oldest first
@@ -4622,7 +4633,7 @@ function dySplitTrip(p,meas){const w=p.w,solo=!(w.photo||w.img),tx=dyTripText(w)
 const DY_MZH=["一","二","三","四","五","六","七","八","九","十","十一","十二"];
 const DY_TAPES=["rgba(169,194,224,.65)","rgba(247,221,138,.75)","rgba(245,195,201,.75)","rgba(216,207,243,.75)"],DY_TILT=[-3,2.5,-1.5,3,-2,1.5,2,-2.5];
 function dyWallHTML(p){const [y,m]=p.m.split("-").map(Number),its=p.its||[],ph=its.filter(x=>!x.add),off=p.off||0;
-  return `${p.cont?"":`<div class="dy-mh${L("","en")?" en":""}"><b>${L(DY_MZH[m-1]+"月",new Date(2000,m-1,1).toLocaleString("en",{month:"long"}))}</b><span>${y}</span></div>`}<div class="dy-wg${p.few?" few":""}${ph.length?"":" none"}">${its.map((x,i)=>x.add?`<button class="dy-wadd" data-dy="wadd" data-v="${p.m}">＋ ${L("放一张照片","Add a photo")}</button>`:`<button class="dy-wp" data-dy="wp" data-id="${x.id}" style="--r:${DY_TILT[(off+i)%8]}deg;--t:${DY_TAPES[(off+i)%4]}" aria-label="${esc(x.cap||L("照片","Photo"))}"><i style="background-image:url(${x.img})"></i>${x.cap?`<small>${esc(x.cap)}</small>`:""}</button>`).join("")}</div>`}
+  return `${p.cont?"":`<div class="dy-mh${L("","en")?" en":""}"><b>${L(DY_MZH[m-1]+"月",new Date(2000,m-1,1).toLocaleString("en",{month:"long"}))}</b><span>${y}</span></div>`}<div class="dy-wg${p.few?" few":""}${ph.length?"":" none"}">${its.map((x,i)=>x.add?`<button class="dy-wadd" data-dy="wadd" data-v="${p.m}">＋ ${L("放一张照片","Add a photo")}</button>`:`<button class="dy-wp" data-dy="wp" data-id="${x.id}" style="--r:${DY_TILT[(off+i)%8]}deg;--t:${DY_TAPES[(off+i)%4]}" aria-label="${esc(x.cap||L("照片","Photo"))}"><i style="background-image:url(${x.img})"></i>${x.cap?`<small>${esc(x.cap)}</small>`:""}${x.d?`<em class="dt">${+x.d.slice(5,7)}.${+x.d.slice(8)}</em>`:""}</button>`).join("")}</div>`}
 function dySplitWall(p,meas){const ph=dyWallPh().filter(x=>x.m===p.m),seq=[...ph,...(dyExporting?[]:[{add:1}])];if(!ph.length&&dyExporting)return [];
   const few=ph.length<=2,key="w|"+p.m+"|"+meas.clientWidth+"x"+meas.clientHeight+"|"+seq.map(x=>x.add?"+":x.id+(x.cap||"").length).join(",");
   if(dyLayCache.has(key))return dyLayCache.get(key);
@@ -4630,7 +4641,7 @@ function dySplitWall(p,meas){const ph=dyWallPh().filter(x=>x.m===p.m),seq=[...ph
   while(i<seq.length){let n=1;const base={...p,few,cont:i>0,off:i};while(i+n<seq.length&&fits({...base,its:seq.slice(i,i+n+1)}))n++;out.push({...base,its:seq.slice(i,i+n)});i+=n}
   dyLayCache.set(key,out);return out}
 function dyWallSheet(){const x=diary["pw-"+dyWallId];if(!x)return "";
-  return `<div class="dy-lb dy-wlb" role="dialog" aria-label="${L("照片","Photo")}"><figure><img src="${x.img}" alt="${esc(x.cap||"")}"><input id="dyWcap" maxlength="30" value="${esc(x.cap||"")}" placeholder="${L("写一句 · 可以不写","A few words · optional")}" aria-label="${L("写一句","A few words")}"><div class="dy-wact"><button data-dy="wdel">${dyWDel?L("确定删掉？","Delete it?"):L("删掉","Delete")}</button><button class="go" data-dy="wok">${L("好了","Done")}</button></div></figure></div>`}
+  return `<div class="dy-lb dy-wlb" role="dialog" aria-label="${L("照片","Photo")}"><figure><img src="${x.img}" alt="${esc(x.cap||"")}"><input id="dyWcap" maxlength="30" value="${esc(x.cap||"")}" placeholder="${L("写一句 · 可以不写","A few words · optional")}" aria-label="${L("写一句","A few words")}"><label class="dy-wdl">${L("拍摄日期","Taken on")}<input type="date" id="dyWd" max="${todayStr()}" value="${x.d||""}"></label><div class="dy-wact"><button data-dy="wdel">${dyWDel?L("确定删掉？","Delete it?"):L("删掉","Delete")}</button><button class="go" data-dy="wok">${L("好了","Done")}</button></div></figure></div>`}
 // writing about a trip gets a whole page of its own, saved as you go
 let dyWrT=null;
 function dyWriteOpen(id){const w=wishes.find(x=>x.id===id);if(!w)return;document.getElementById("dyWr")?.remove();const [y,m,d]=dayOf(w.doneAt).split("-").map(Number),tx=dyTripText(w);
@@ -4674,7 +4685,7 @@ function renderDiary(){if(!dyOpen)return;let pg=document.getElementById("dyPage"
       <div class="dy-bk${wide?"":" one"}"><button class="dy-nav l" data-dy="prev" aria-label="${L("上一页","Previous")}">‹</button><button class="dy-nav r" data-dy="next" aria-label="${L("下一页","Next")}">›</button>
         <div class="dy-pg pp-${c.paper}" data-slot="0"></div>${wide?`<div class="dy-pg pp-${c.paper}" data-slot="1"></div>`:""}</div>
       <div class="dy-pnav"><button data-dy="prev">‹ ${L("上一页","Previous")}</button><span class="dy-pn"></span><button data-dy="next">${L("下一页","Next")} ›</button></div></div>`}
-  pg.innerHTML=`<div class="dy-top"><button class="dy-bk2" data-dy="close" aria-label="${L("返回","Back")}">‹</button><h2>${L("日记本","Diary")}</h2>${tabs}</div>${stage}${dyMsOpen?dyMsListHTML():""}${dyPhotoId?dyPhotoHTML():""}${dyWallId?dyWallSheet():""}<input type="file" accept="image/*" id="dyFile" hidden>`;
+  pg.innerHTML=`<div class="dy-top"><button class="dy-bk2" data-dy="close" aria-label="${L("返回","Back")}">‹</button><h2>${L("日记本","Diary")}</h2>${tabs}</div>${stage}${dyMsOpen?dyMsListHTML():""}${dyPhotoId?dyPhotoHTML():""}${dyWallId?dyWallSheet():""}${dyAskDates?dyDatesSheet():""}<input type="file" accept="image/*" id="dyFile" hidden>`;
   for(const k in keep){const el=pg.querySelector("#"+k);if(el)el.value=keep[k]}
   const s0=pg.querySelector('.dy-pg[data-slot="0"]');if(s0)dyFill(pg,s0,wide)}
 let dyWant=null;
@@ -4721,11 +4732,15 @@ function dySaveCover(patch){const c={...dyCover(),...patch};diary.cover=c;const 
 function dyShrink(file,max){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL("image/jpeg",.72))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
 let dyPick=null,dyTkOn=null,dyMsOpen=false,dyStoryId=null,dyPhotoId=null,dyWallId=null,dyWDel=false;
 function dyAskPhoto(cb){const f=document.getElementById("dyFile");if(!f)return;dyPick=cb;f.value="";f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;try{const url=await dyShrink(file,760);dyPick&&dyPick(url)}catch(_){cheer(L("这张照片打不开，换一张试试","Couldn't open that photo, try another"))}};f.click()}
-function dyAskPhotos(cb){const f=document.getElementById("dyFile");if(!f)return;f.value="";f.multiple=true;f.onchange=async()=>{const fs=[...(f.files||[])].slice(0,12);for(const file of fs){try{cb(await dyShrink(file,900))}catch(_){cheer(L("有一张照片打不开，换一张试试","Couldn't open a photo, try another"))}}};f.click()}
+function dyAskPhotos(cb,done){const f=document.getElementById("dyFile");if(!f)return;f.value="";f.multiple=true;f.onchange=async()=>{const fs=[...(f.files||[])].slice(0,12);for(const file of fs){try{const d=await dyExifDate(file);cb(await dyShrink(file,900),d)}catch(_){cheer(L("有一张照片打不开，换一张试试","Couldn't open a photo, try another"))}}done&&done()};f.click()}
+let dyAskDates=null;
+function dyDatesSheet(){const xs=(dyAskDates||[]).map(id=>({id,...(diary["pw-"+id]||{})})).filter(x=>x.img);if(!xs.length)return "";
+  return `<div class="dy-msl-bg"><div class="dy-msl dy-dts" role="dialog" aria-label="${L("拍摄日期","When were these taken")}"><div class="dy-mslh"><b>${L(xs.length>1?"这几张是哪天拍的？":"这张是哪天拍的？",xs.length>1?"When were these taken?":"When was this taken?")}</b><button data-dy="dtsx" aria-label="${L("先不填","Skip")}">×</button></div>
+    <ul>${xs.map(x=>`<li><i style="background-image:url(${x.img})"></i><input type="date" id="dyD${x.id}" max="${todayStr()}" aria-label="${L("拍摄日期","Taken on")}"></li>`).join("")}</ul><div class="dy-wact"><button data-dy="dtsx">${L("先不填","Skip")}</button><button class="go" data-dy="dtsok">${L("好了","Done")}</button></div></div></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy]");
   if(!b&&dyView==="book"){const pg=e.target.closest("#dyPage .dy-pg");if(pg&&!e.target.closest("button,a,input")){const all=[...document.querySelectorAll("#dyPage .dy-pg")];const r=pg.getBoundingClientRect();
       const fwd=all.length>1?all.indexOf(pg)===1:(e.clientX>r.left+r.width/2);dyTurn(fwd?1:-1);return}}
-  if(!b&&e.target.classList&&e.target.classList.contains("dy-msl-bg")){dyMsOpen=false;renderDiary();return}
+  if(!b&&e.target.classList&&e.target.classList.contains("dy-msl-bg")){dyMsOpen=false;dyAskDates=null;renderDiary();return}
   if(!b&&e.target.classList&&e.target.classList.contains("dy-wlb")){dyWallId=null;dyWDel=false;renderDiary();return}
   if(!b){if(e.target.closest("#dyPage .dy-cv")&&!e.target.closest(".dy-st")&&dySel!=null){dySel=null;renderDiary()}return}
   const a=b.dataset.dy,pages=dyPages(),step=matchMedia("(min-width:820px)").matches?2:1;
@@ -4737,9 +4752,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy
   if(a==="tripph"){dyPhotoId=b.dataset.id;renderDiary();return}
   if(a==="phx"){dyPhotoId=null;renderDiary();return}
   if(a==="story"){dyWriteOpen(b.dataset.id);return}
-  if(a==="wadd"){const m=b.dataset.v;dyAskPhotos(img=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),x={m,img,cap:"",at:Date.now()};diary["pw-"+id]=x;const ref=db.doc("diary/pw-"+id);queued(ref.path,()=>ref.set(x));dyLayCache.clear();renderDiary()});return}
+  if(a==="wadd"){const m=b.dataset.v,miss=[];dyAskPhotos((img,d)=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),x={m,img,cap:"",at:Date.now(),d:d||null};if(!d)miss.push(id);diary["pw-"+id]=x;const ref=db.doc("diary/pw-"+id);queued(ref.path,()=>ref.set(x));dyLayCache.clear();renderDiary()},()=>{if(miss.length){dyAskDates=miss;renderDiary()}});return}
+  if(a==="dtsx"){dyAskDates=null;renderDiary();return}
+  if(a==="dtsok"){(dyAskDates||[]).forEach(id=>{const v=document.getElementById("dyD"+id)?.value,x=diary["pw-"+id];if(v&&x){x.d=v;const ref=db.doc("diary/pw-"+id);queued(ref.path,()=>ref.update({d:v}))}});dyAskDates=null;dyLayCache.clear();renderDiary();return}
   if(a==="wp"){dyWallId=b.dataset.id;dyWDel=false;renderDiary();return}
-  if(a==="wok"){const x=diary["pw-"+dyWallId],v=(document.getElementById("dyWcap")?.value||"").trim().slice(0,30);if(x&&v!==(x.cap||"")){x.cap=v;const ref=db.doc("diary/pw-"+dyWallId);queued(ref.path,()=>ref.update({cap:v}));dyLayCache.clear()}dyWallId=null;dyWDel=false;renderDiary();return}
+  if(a==="wok"){const x=diary["pw-"+dyWallId],v=(document.getElementById("dyWcap")?.value||"").trim().slice(0,30),dv=document.getElementById("dyWd")?.value||"";if(x&&(v!==(x.cap||"")||(dv||null)!==(x.d||null))){x.cap=v;x.d=dv||null;const ref=db.doc("diary/pw-"+dyWallId);queued(ref.path,()=>ref.update({cap:v,d:dv||null}));dyLayCache.clear()}dyWallId=null;dyWDel=false;renderDiary();return}
   if(a==="wdel"){if(!dyWDel){dyWDel=true;b.textContent=L("确定删掉？","Delete it?");return}const id=dyWallId;delete diary["pw-"+id];const ref=db.doc("diary/pw-"+id);queued(ref.path,()=>ref.delete());dyWallId=null;dyWDel=false;dyLayCache.clear();renderDiary();return}
   if(a==="styx"){dyStoryId=null;renderDiary();return}
   if(a==="stysave"){const w=wishes.find(x=>x.id===dyStoryId),v=(document.getElementById("dyStory")?.value||"").trim().slice(0,3000);dyStoryId=null;
