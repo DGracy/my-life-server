@@ -2110,6 +2110,7 @@ body.jz-on{overflow:hidden}
 .rs-go{border:0;background:var(--study);color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
 .rs.dp{bottom:auto;top:max(12px,env(safe-area-inset-top))}
 @media(max-width:600px){.rs{top:166px;bottom:auto;padding:5px 6px 5px 10px;gap:8px}.rs.dp{top:auto;bottom:max(12px,env(safe-area-inset-bottom))}.rs b{display:none}.rs-ppl{gap:8px}.rs-p{font-size:12px;gap:4px}.rs-p .nm{display:none}.rs-mic{width:32px;height:32px}.rs-go{padding:7px 11px;font-size:12.5px}}
+.btn.danger.sure{box-shadow:0 0 0 3px color-mix(in srgb,var(--danger,#d9534f) 30%,transparent)}
 </style>
 </head>
 <body>
@@ -7988,7 +7989,7 @@ function openWish(id){
     if(a==="memo"){bg.remove();wishMemo(w);return}
     if(a==="close"){bg.remove();return}
     const ref=db.doc("wishes/"+id);
-    if(a==="del"){if(!confirmDel){confirmDel=true;draw();return}bg.remove();queued(ref.path,()=>ref.delete());return}
+    if(a==="del"){if(!confirmDel){confirmDel=true;b.textContent=L("再点一次确认删除","Tap again to delete");b.classList.add("sure");return}bg.remove();queued(ref.path,()=>ref.delete());return}
     if(a==="undo"){bg.remove();wishMsDrop(w);queued(ref.path,()=>ref.update({done:false,doneAt:null,pre:false,paidAt:null}));return}
     if(a==="save"){if(draft.kind==="go"&&draft.done&&draft.endDay!==undefined){const st=draft.doneDay||dayOf(w.doneAt||Date.now());const et=draft.endDay&&draft.endDay>st?new Date(draft.endDay+"T12:00:00").getTime():null;if(et!==(w.endAt||null))queued(ref.path,()=>ref.update({endAt:et}))}
       if(draft.pre&&w.paidAt&&draft.paidDay&&draft.paidDay!==dayOf(w.paidAt)){const pt=new Date(draft.paidDay+"T12:00:00").getTime();queued(ref.path,()=>ref.update({paidAt:pt}));wishMsSet(w,draft.paidDay)}
@@ -8179,7 +8180,7 @@ function openMemo(id){
   bg.addEventListener("click",e=>{e.stopPropagation();if(e.target===bg){bg.remove();return}
     const b=e.target.closest("[data-me]"); if(!b)return; const a=b.dataset.me;
     if(a==="close"){bg.remove();return}
-    if(a==="del"){if(!confirmDel){confirmDel=true;draw();return}bg.remove();const ref=db.doc("memos/"+id);queued(ref.path,()=>ref.delete());return}
+    if(a==="del"){if(!confirmDel){confirmDel=true;b.textContent=L("再点一次确认删除","Tap again to delete");b.classList.add("sure");return}bg.remove();const ref=db.doc("memos/"+id);queued(ref.path,()=>ref.delete());return}
     if(a==="save"){const title=bg.querySelector("#me-title").value.trim().slice(0,60), note=bg.querySelector("#me-note").value.slice(0,2000);bg.remove();memoUpdate(id,m.kind==="text"?{title}:{title,note})}});
   bg.addEventListener("keydown",e=>{if(e.key==="Escape")bg.remove();if(e.key==="Enter"&&e.target.id==="me-title"){e.preventDefault();bg.querySelector('[data-me="save"]').click()}});
   bg.querySelector("#me-title").focus();
@@ -8256,7 +8257,7 @@ function openEditor(id,preset){
     if(a==="letgo"){bg.remove();odLetGo(t);cheer(odLetMsg(t),"happy");render();return}
     if(a==="del"){
       if(t.repeat&&!t.done){bg.remove();askChoice(L("删掉这个重复任务？","Delete this repeating task?"),"",[[L("只删这一次（跳过）","Just this one (skip)"),L("下一次照常出现","The next one still shows up")],[L("以后都不要了","All future ones"),L("整个重复都删掉","Stops the whole series")]]).then(c=>{if(c===0)skipTask(t);else if(c===1){const ref=db.doc("tasks/"+id);queued(ref.path,()=>ref.delete())}});return}
-      if(!confirmDel){confirmDel=true;draw();return}
+      if(!confirmDel){confirmDel=true;b.textContent=L("再点一次确认删除","Tap again to delete");b.classList.add("sure");return}
       bg.remove(); const ref=db.doc("tasks/"+id); queued(ref.path,()=>t.done?ref.update({deleted:true}):ref.delete()); return}
     if(a==="save"){
       const rp=draft.repeat?normRepeat(draft.repeat,draft.due||null):null;
