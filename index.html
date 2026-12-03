@@ -2104,7 +2104,7 @@ body.jz-on{overflow:hidden}
 /* the trip photo always fits on its page, whatever its shape */
 .dy-pola{width:fit-content;max-width:88%;margin:18px auto 0}
 .dy-pst{bottom:-16px;right:-22px}.dy-pst .cstamp{transform:scale(.8);transform-origin:bottom right}
-.dy-pst{transform:rotate(8deg) scale(.68);transform-origin:bottom right;right:-30px;bottom:-12px}.dy-pst .cstamp{transform:none}
+.dy-pola{margin:18px auto 0 6%}.dy-pst{transform:rotate(8deg) scale(.62);transform-origin:top right;left:auto;bottom:auto;right:-26px;top:calc(100% - 14px)}.dy-pst .cstamp{transform:none}
 .dy-pola figcaption{text-align:left;padding:0 40% 0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dy-pola .ph{max-height:none;aspect-ratio:auto;width:280px;height:210px}.dy-pola{cursor:zoom-in}
 .dy-pc .sc{border:0;padding:0;cursor:zoom-in}
@@ -4586,7 +4586,7 @@ let dyWant=null;
 // size the trip photo to the room left on its page, keeping its shape
 function dyFitPola(pg){pg.querySelectorAll(".dy-pola").forEach(f=>{const page=f.closest(".dy-pg"),ph=f.querySelector(".ph");if(!page||!ph)return;
   const r=f.classList.contains("s-port")?3/4:f.classList.contains("s-sq")?1:4/3,cs=getComputedStyle(page);
-  const top=ph.getBoundingClientRect().top-page.getBoundingClientRect().top,avail=page.clientHeight-parseFloat(cs.paddingBottom)-top-64;
+  const top=ph.getBoundingClientRect().top-page.getBoundingClientRect().top,avail=page.clientHeight-parseFloat(cs.paddingBottom)-top-104;
   const maxW=page.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-60;
   const h=Math.max(120,Math.min(avail,maxW/r));ph.style.height=h+"px";ph.style.width=Math.round(h*r)+"px"})}
 // the whole book as a PDF the size of its pages: cover, then every page, one per sheet
