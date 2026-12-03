@@ -1932,6 +1932,7 @@ body.jz-on{overflow:hidden}
 .tl-ur{display:inline-flex;gap:6px;align-items:center}
 .tl-ur button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--brand);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 0 var(--line)}
 .tl-ur button:disabled{color:var(--muted);box-shadow:none;opacity:.45;cursor:default}.tl-ur svg{width:17px;height:17px}
+.wmemo .wm-story{margin-top:8px}
 #dyPage{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;background:#f3eee6;color:#3b3530;z-index:50;display:flex;flex-direction:column;color-scheme:light}
 #dyPage button{font:inherit;color:inherit;cursor:pointer}
 .dy-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));flex-wrap:wrap}
@@ -2138,6 +2139,58 @@ body.jz-on{overflow:hidden}
   #dyPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 .dy-pola,.dy-pola.s-port,.dy-pola.s-sq{width:fit-content;max-width:none}
+/* trip: a bigger tag, the wish ticket stuck at the top right */
+.dy-tag.dy-tripg{font-size:13.5px;padding:5px 14px}
+.dy-wtk{position:absolute;top:44px;right:26px;transform:rotate(7deg);background:#fff6ea;border:2px dashed #e2b77e;border-radius:10px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 0;font-family:"Xiaolai SC","Noto Serif SC",serif;z-index:2;box-shadow:0 3px 8px rgba(80,60,40,.08);pointer-events:none}
+.dy-wtk .d{border-right:2px dashed #e2b77e;padding:0 10px 0 12px;color:#b5553f;text-align:center;line-height:1}.dy-wtk .d b{display:block;font-size:20px;font-weight:400}.dy-wtk .d span{font-size:10px}
+.dy-wtk em{font-style:normal;font-size:15px;color:#40362d;white-space:nowrap}
+@media(max-width:819px){#dyPage .dy-wtk{top:38px;right:14px;transform:rotate(6deg) scale(.82);transform-origin:top right}#dyPage .dy-pg:has(.dy-wtk) .dy-tt{margin-top:40px}}
+/* trip: the back of the postcard */
+.dy-pg:has(.dy-pcw){display:flex;flex-direction:column}
+.dy-pcw{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.dy-pcb{position:relative;margin:6px 2px 0;background:#fffdf6;border:1.5px solid #e6dccb;border-radius:10px;box-shadow:0 6px 16px rgba(80,60,40,.12);transform:rotate(1.2deg);display:grid;grid-template-columns:1.15fr 1fr;min-height:260px;padding:18px 16px 16px;color:#3e352d;cursor:default}
+.dy-pcb .pl{padding:6px 14px 6px 4px;border-right:1.5px dashed #d8ccb9;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.dy-pcb .pl p{margin:0;font-family:"Xiaolai SC","Noto Serif SC",serif;font-size:22px;line-height:1.6;overflow-wrap:anywhere}
+.dy-pcb .pl small{font-size:12px;color:#756555}
+.dy-pcb .pr{position:relative;padding:118px 4px 4px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-width:0}
+.dy-pcb .pst{position:absolute;top:-4px;right:-2px;transform:rotate(6deg) scale(.62);transform-origin:top right}
+.dy-pcb .ppm{position:absolute;top:30px;right:70px;width:76px;height:76px;border:2px solid rgba(181,85,63,.55);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(181,85,63,.75);font-size:10.5px;line-height:1.35;transform:rotate(-14deg);font-weight:700;letter-spacing:.05em}
+.dy-pcb .pln{border-bottom:1.5px solid #e3d8c6;padding-bottom:4px;font-size:13px;color:#6b5d4f;font-family:"Xiaolai SC","Noto Serif SC",serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dy-pcb .pln b{font-weight:400;font-size:15px;color:#3e352d}
+.dy-pcb .ped{position:absolute;right:8px;bottom:6px;border:0;background:none;color:#a0907d;font-size:17px;cursor:pointer;padding:6px}
+@media(max-width:600px){#dyPage .dy-pcb{grid-template-columns:1fr;min-height:0}#dyPage .dy-pcb .pl{border-right:0;border-bottom:1.5px dashed #d8ccb9;padding:4px 4px 14px}#dyPage .dy-pcb .pr{padding:132px 4px 4px}#dyPage .dy-pcb .pst{top:10px;right:0}#dyPage .dy-pcb .ppm{top:34px;right:96px;width:66px;height:66px}}
+.dy-tsrc{display:block;font-size:12px;color:var(--pm);margin-top:2px}
+/* writing about a trip: a whole page */
+.dy-wr{position:fixed;inset:0;z-index:70;background:#f3ede3;display:flex;flex-direction:column;align-items:center;overflow:auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));color:#3e352d;color-scheme:light}
+.dy-wr .wrb{flex:none;width:100%;max-width:760px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(18px,env(safe-area-inset-top)) 0 14px;box-sizing:border-box}
+.dy-wr .wrb button{border:0;background:#fffdf8;border-radius:999px;font:inherit;font-size:14px;color:#3e352d;box-shadow:0 2px 0 #e3d6c3;cursor:pointer}
+.dy-wr .wrb .bk{width:40px;height:40px;font-size:22px;line-height:1;display:grid;place-items:center;padding:0}
+.dy-wr .wrb .sv{background:#2f5d73;color:#fff;padding:10px 18px;font-weight:600;box-shadow:0 2px 0 #1f4252}
+.dy-wr .wrp{flex:1 0 auto;width:100%;max-width:760px;background:#fffdf6;border-radius:16px 16px 0 0;box-shadow:0 -2px 18px rgba(80,60,40,.08);padding:26px 28px max(26px,env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;gap:6px}
+.dy-wr .tt{font-family:"Xiaolai SC","Noto Serif SC",serif;font-size:22px}
+.dy-wr .dt{font-size:12.5px;color:#756555;margin-bottom:8px}.dy-wr .dt span{color:#807060}
+.dy-wr textarea{flex:1;min-height:60vh;width:100%;border:0;background:none;resize:none;outline:none;padding:0;font-family:"Xiaolai SC","Noto Serif SC",serif;font-size:17px;line-height:34px;color:#3e352d}
+.dy-wr textarea::placeholder{color:#b8ab9a}
+/* the month's photo wall */
+.dy-mh{display:flex;align-items:baseline;gap:10px;margin:2px 0 0 4px}
+.dy-mh b{font-family:"Xiaolai SC","Noto Serif SC",serif;font-weight:400;font-size:38px;color:#40362d;letter-spacing:.06em;line-height:1.1;position:relative;z-index:0}
+.dy-mh.en b{font-family:var(--f-display,inherit);letter-spacing:.02em}
+.dy-mh b::after{content:"";position:absolute;left:-4px;right:-6px;bottom:2px;height:12px;background:rgba(245,195,201,.7);z-index:-1;transform:rotate(-1deg)}
+.dy-mh span{font-size:14px;color:#756555;letter-spacing:.2em}
+.dy-wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;margin-top:22px;padding:0 4px}
+.dy-wg.few{grid-template-columns:repeat(2,minmax(0,190px));justify-content:center;gap:22px 30px}
+.dy-wp{display:block;border:0;font:inherit;background:#fff;padding:6px 6px 24px;box-shadow:0 4px 12px rgba(80,60,40,.16);position:relative;transform:rotate(var(--r,0deg));cursor:zoom-in;min-width:0}
+.dy-wp i{display:block;aspect-ratio:1;background-size:cover;background-position:center}
+.dy-wp small{position:absolute;left:8px;right:8px;bottom:5px;font-family:"Xiaolai SC","Noto Serif SC",serif;font-size:11px;color:#6b5d4f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.dy-wp::before{content:"";position:absolute;top:-7px;left:50%;width:38px;height:13px;transform:translateX(-50%) rotate(-3deg);background:var(--t)}
+.dy-wadd{border:2px dashed #e2b77e;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#b07a3a;font-size:14px;aspect-ratio:1/1.18;font-family:"Xiaolai SC","Noto Serif SC",serif;background:#fff6ea;cursor:pointer;padding:0 6px}
+.dy-wg.none .dy-wadd{grid-column:1/-1;aspect-ratio:auto;height:50px;width:180px;justify-self:center;border-radius:999px;margin-top:30px}
+@media(max-width:819px){#dyPage .dy-wg{grid-template-columns:repeat(2,minmax(0,118px));justify-content:center;gap:22px 26px}#dyPage .dy-wg.few{grid-template-columns:repeat(2,minmax(0,130px))}#dyPage .dy-wp small{font-size:10.5px}#dyPage .dy-wadd{aspect-ratio:auto;height:50px;grid-column:1/-1;width:180px;justify-self:center;border-radius:999px}}
+.dy-wlb{cursor:default}.dy-wlb figure{cursor:default}
+.dy-wlb input{border:0;border-bottom:1.5px dashed #d8ccb9;background:none;font-family:"Xiaolai SC","Noto Serif SC",serif;font-size:16px;color:#40362d;text-align:center;padding:4px 2px;outline:none;width:100%;box-sizing:border-box}
+.dy-wact{display:flex;justify-content:space-between;gap:10px}
+.dy-wact button{border:0;border-radius:999px;font:inherit;font-size:14px;padding:8px 16px;cursor:pointer;background:#f3ede3;color:#6b5d4f}
+.dy-wact .go{background:#2f5d73;color:#fff}
 
 </style>
 </head>
@@ -4446,8 +4499,12 @@ const dyMeWho=w=>{const x=String(w||"").trim().toLowerCase();return !x||["我","
 const dyTarotDay=t=>t.date||dayOf(t.createdAt||t.updatedAt||0);
 const dyTarots=d=>typeof tarotOn!=="undefined"&&tarotOn&&typeof tarots!=="undefined"?tarots.filter(t=>dyMeWho(t.who)&&(t.cards||[]).some(c=>!c.of)&&dyTarotDay(t)===d).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)):[];
 const dyTrips=()=>(typeof wishes!=="undefined"?wishes:[]).filter(w=>w.kind==="go"&&w.done&&w.doneAt).sort((a,b)=>a.doneAt-b.doneAt);
-const dyHasDay=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||dyTrips().some(w=>dayOf(w.doneAt)===d)||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||msOn(d).length||dyTrees().some(t=>dayOf(t.grownAt)===d))};
-const dyDayWritten=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||msOn(d).length)};
+const dyTripMs=w=>{const h=typeof wishMsFind==="function"?wishMsFind(w):[];return h&&h[0]||null};
+const dyTripMsIds=()=>{const s=new Set();dyTrips().forEach(w=>{const m=dyTripMs(w);if(m)s.add(m.id)});return s};
+const dyMsOn=d=>{const s=dyTripMsIds();return msOn(d).filter(m=>!s.has(m.id))};
+const dyWallPh=()=>Object.entries(diary).filter(([k,v])=>k.startsWith("pw-")&&v&&v.img&&v.m).map(([k,v])=>({...v,id:k.slice(3)})).sort((a,b)=>(a.at||0)-(b.at||0));
+const dyHasDay=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||dyTrips().some(w=>dayOf(w.doneAt)===d)||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||dyMsOn(d).length||dyTrees().some(t=>dayOf(t.grownAt)===d))};
+const dyDayWritten=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||dyMsOn(d).length)};
 // the pages of the book, oldest first
 function dyPages(){const days=new Set();Object.keys(journal).forEach(d=>days.add(d));milestones.forEach(m=>m.date&&days.add(m.date));dyTrees().forEach(t=>days.add(dayOf(t.grownAt)));dyTrips().forEach(w=>days.add(dayOf(w.doneAt)));if(typeof tarots!=="undefined")tarots.forEach(t=>days.add(dyTarotDay(t)));
   const list=[...days].filter(d=>d<=todayStr()&&dyHasDay(d)).sort();const out=[];let lastM=null;
@@ -4456,15 +4513,18 @@ function dyPages(){const days=new Set();Object.keys(journal).forEach(d=>days.add
     if(lastM&&m!==lastM&&dyTrees().some(t=>dayOf(t.grownAt).slice(0,7)===lastM)){const f=forestAt(lastM);if(f&&!dyOnlyMs)out.push(f)}lastM=m;
     
     // a day gets its own page only when something was written for it; a tree alone lives on the forest page, a trip on its own pages
-    if(dyDayWritten(d)&&(!dyOnlyMs||msOn(d).length))out.push({k:"day",d});
+    if(dyDayWritten(d)&&(!dyOnlyMs||dyMsOn(d).length))out.push({k:"day",d});
     dyTrips().filter(w=>dayOf(w.doneAt)===d).forEach(w=>out.push({k:"trip",d,w}))});
   if(lastM&&!dyOnlyMs&&dyTrees().some(t=>dayOf(t.grownAt).slice(0,7)===lastM)){const f=forestAt(lastM);if(f)out.push(f)}
+  // each month opens with its photo wall
+  if(!dyOnlyMs&&out.length){const now=todayStr().slice(0,7),Ms=new Set(out.filter(p=>p.k!=="forest").map(p=>p.d.slice(0,7)));dyWallPh().forEach(x=>{if(x.m<=now)Ms.add(x.m)});Ms.add(now);
+    [...Ms].sort().forEach(m=>{let i=out.findIndex(p=>p.k!=="forest"&&p.k!=="wall"&&p.d.slice(0,7)>=m);if(i<0)i=out.length;out.splice(i,0,{k:"wall",m})})}
   return out}
-const dyPageMonth=p=>p.k==="forest"?p.m:p.d.slice(0,7);
+const dyPageMonth=p=>p.k==="forest"||p.k==="wall"?p.m:p.d.slice(0,7);
 // a day is built from small blocks so a long day can carry on to the next page
 function dyDayBlocks(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,dd]=d.split("-").map(Number);
   const mood=J.mood&&(MOODS.find(x=>x[0]===J.mood)||[])[2];const grat=(J.grat||[]).map(x=>(x||"").trim()).filter(Boolean);
-  const ms=msOn(d),grown=dyTrees().filter(t=>dayOf(t.grownAt)===d),all=dyTrees();
+  const ms=dyMsOn(d),grown=dyTrees().filter(t=>dayOf(t.grownAt)===d),all=dyTrees();
   const B=[{g:"head",h:`<div class="dy-head"><div class="dy-dt"><b>${L(`${m} 月 ${dd} 日`,`${MON[m-1]} ${dd}`)}</b><span>${L("周"+"日一二三四五六"[dt.getDay()],["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()])}${y!==+todayStr().slice(0,4)?` · ${y}`:""}</span></div>${mood?`<div class="dy-meta"><span class="dy-mood m-${J.mood}" role="img" aria-label="${L("今天的心情","Today's mood")}：${esc(mood)}" title="${esc(mood)}"><i class="tape" aria-hidden="true"></i><span class="dy-mf">${moodFace(J.mood)}</span></span></div>`:""}</div>`}];
   const note=(J.note||"").trim();
   if(note){const parts=note.split(/(?<=[。！？!?；;…\n])/).filter(x=>x.length);parts.forEach((t,i)=>B.push({g:"note",pre:i?"":`<h5 class="t-y">${L("今日感想","Reflection")}</h5>`,h:esc(t).replace(/\n/g,"<br>")}))}
@@ -4515,7 +4575,7 @@ function dyStoryHTML(){const w=(typeof wishes!=="undefined"?wishes:[]).find(x=>x
 function dyMsListHTML(){const ms=milestones.filter(m=>m.date&&m.date<=todayStr()).sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||0)-(b.createdAt||0));
   return `<div class="dy-msl-bg"><div class="dy-msl" role="dialog" aria-label="${L("值得记住的事","Moments")}"><div class="dy-mslh"><b>${L(`值得记住的事 · ${ms.length} 件`,`Moments · ${ms.length}`)}</b><button data-dy="mslx" aria-label="${L("关上","Close")}">×</button></div>
     <ol>${ms.map(m=>{const[y,mo,d]=m.date.split("-").map(Number),ph=diary["ph-"+m.id];return `<li><button data-dy="msgo" data-id="${m.id}" data-d="${m.date}"><span class="dy-msd">${mo}·${d}${y!==+todayStr().slice(0,4)?`<small>${y}</small>`:""}</span><span class="dy-mst"><b>${esc(m.title||"")}</b>${m.note?`<small>${esc(m.note)}</small>`:""}</span>${ph&&ph.img?`<i style="background-image:url(${ph.img})"></i>`:""}<em>${"★".repeat(m.stars||3)}</em></button></li>`}).join("")}</ol></div></div>`}
-const dyPageHTML=(p,i)=>!p?"":(p.k==="tripA"?dyTripA(p.w):p.k==="tripB"?dyTripB(p):p.k==="day"?p.h+(p.corner?`<div class="dy-corner" aria-hidden="true">${dyTreeSVG(p.corner)}</div>`:""):p.k==="ms"?dyMsHTML(p):dyForestHTML(p))+`<span class="dy-no">— ${i+1} —</span>`;
+const dyPageHTML=(p,i)=>!p?"":(p.k==="tripA"?dyTripA(p.w):p.k==="tripB"?dyTripB(p):p.k==="tripC"?dyTripC(p):p.k==="wall"?dyWallHTML(p):p.k==="day"?p.h+(p.corner?`<div class="dy-corner" aria-hidden="true">${dyTreeSVG(p.corner)}</div>`:""):p.k==="ms"?dyMsHTML(p):dyForestHTML(p))+`<span class="dy-no">— ${i+1} —</span>`;
 // the pages as they're actually laid out (a long day takes two)
 let dyPhys=[];
 // a big forest spreads over as many pages as it needs
@@ -4532,23 +4592,56 @@ function dySplitForest(p,meas){const key="f|"+p.m+"|"+meas.clientWidth+"x"+meas.
 const dyTripDays=w=>w.endAt&&dayOf(w.endAt)>dayOf(w.doneAt)?Math.round((new Date(dayOf(w.endAt)+"T12:00:00")-new Date(dayOf(w.doneAt)+"T12:00:00"))/864e5)+1:1;
 function dyTripHead(w){const a=dayOf(w.doneAt),[,m1,d1]=a.split("-").map(Number),n=dyTripDays(w);let r=L(`${m1} 月 ${d1} 日`,`${MON[m1-1]} ${d1}`);
   if(n>1){const [,m2,d2]=dayOf(w.endAt).split("-").map(Number);r+=" – "+L(`${m2} 月 ${d2} 日`,`${MON[m2-1]} ${d2}`)+L(` · ${n} 天`,` · ${n} days`)}
-  return `<span class="dy-tag dy-tripg">${L("旅行手账","Travel journal")}</span><h3 class="dy-tt">${esc(w.title||"")}</h3><div class="dy-tdt">${r}</div>`}
+  const m=dyTripMs(w);let tk="";if(m&&m.date){const [,mo,dd]=m.date.split("-").map(Number);tk=`<div class="dy-wtk"><div class="d"><b>${dd}</b><span>${L(`${mo} 月`,MON[mo-1])}</span></div><em>${L("实现愿望","Wish come true")}</em></div>`}
+  return `${tk}<span class="dy-tag dy-tripg">${L("旅行手账","Travel journal")}</span><h3 class="dy-tt">${esc(w.title||"")}</h3><div class="dy-tdt">${r}</div>`}
 function dyTripA(w){const ph=w.photo||w.img,sh=w.shape||"land";
   return dyTripHead(w)+`<figure class="dy-pola s-${sh}" data-dy="tripph" data-id="${w.id}" role="button" aria-label="${L("看大图","View photo")}"><i class="tape" aria-hidden="true"></i><div class="ph" style="background-image:url(${ph})"></div><figcaption>${esc(w.title||"")}</figcaption><div class="dy-pst">${crayonStamp(w,true)}</div></figure>`}
-function dyTripB(p){const w=p.w,st=(w.story||"").trim();
-  return (p.solo?dyTripHead(w):"")+(p.cont?"":`<h5 class="t-b">${L("旅行感想","Thoughts on the trip")}</h5>`)+(p.txt?`<p class="dy-txt">${p.txt}</p>`:"")
-    +(p.last?`${st?"":`<button class="dy-sty0" data-dy="story" data-id="${w.id}">＋ ${L("写写这次旅行","Write about this trip")}</button>`}${w.line?`<div class="dy-pc">${w.photo||w.img?`<button class="sc" data-dy="tripph" data-id="${w.id}" aria-label="${L("看大图","View photo")}" style="background-image:url(${w.photo||w.img})"></button>`:""}<div><small>${L("明信片上的那句话","The line on the postcard")}</small><p>${esc(w.line)}</p></div></div>`:""}${st?`<button class="dy-sted" data-dy="story" data-id="${w.id}"><span class="pen" aria-hidden="true">✎</span>${L("改一改","Edit")}</button>`:""}`:"")}
-function dySplitTrip(p,meas){const w=p.w,solo=!(w.photo||w.img),st=(w.story||"").trim(),key="t|"+w.id+"|"+meas.clientWidth+"x"+meas.clientHeight+"|"+st.length+"|"+(w.line||"").length+"|"+solo;
+// the back of the postcard: the line written on it, the crayon stamp and a postmark
+function dyTripC(p){const w=p.w,a=dayOf(w.doneAt),[y,m,d]=a.split("-").map(Number),ph=w.photo||w.img;
+  return (p.solo?dyTripHead(w):"")+`<div class="dy-pcw"><div class="dy-pcb"><div class="pl">${w.line?`<p>${esc(w.line).replace(/\n/g,"<br>")}</p>`:""}<small>${L(`${m} 月 ${d} 日`,`${MON[m-1]} ${d}`)}${y!==+todayStr().slice(0,4)?` · ${y}`:""}</small></div>
+    <div class="pr">${ph?`<div class="pst">${crayonStamp(w,true)}</div>`:""}<div class="ppm" aria-hidden="true"><span>${d} ${MON[m-1].toUpperCase()}</span><span>${y}</span></div>
+      <div class="pln">${L("寄给：","To: ")}<b>${L(`未来的 ${esc(userName||"我")}`,`Future ${esc(userName||"me")}`)}</b></div><div class="pln">${L("从：","From: ")}<b>${esc(w.title||"")}</b></div><div class="pln">&nbsp;</div></div>
+    <button class="ped" data-dy="story" data-id="${w.id}" aria-label="${L("写写这次旅行","Write about this trip")}"><span class="pen" aria-hidden="true">✎</span></button></div></div>`}
+const dyTripText=w=>{const st=(w.story||"").trim();if(st)return {src:"story",t:st};const n=((journal[dayOf(w.doneAt)]||{}).note||"").trim();return n?{src:"note",t:n}:null};
+function dyTripB(p){const w=p.w,[,m,d]=dayOf(w.doneAt).split("-").map(Number);
+  return (p.cont?"":`<h5 class="t-b">${L("旅行感想","Thoughts on the trip")}</h5>`)+(p.txt?`<p class="dy-txt">${p.txt}</p>`:"")
+    +(p.last?`${p.src==="note"?`<small class="dy-tsrc">— ${L(`${m} 月 ${d} 日的今日感想`,`From the reflection on ${MON[m-1]} ${d}`)}</small>`:""}<button class="dy-sted" data-dy="story" data-id="${w.id}"><span class="pen" aria-hidden="true">✎</span>${p.src==="note"?L("写长一点","Write more"):L("改一改","Edit")}</button>`:"")}
+function dySplitTrip(p,meas){const w=p.w,solo=!(w.photo||w.img),tx=dyTripText(w),key="t|"+w.id+"|"+meas.clientWidth+"x"+meas.clientHeight+"|"+(tx?tx.src+tx.t.length:"")+"|"+(w.line||"").length+"|"+solo+"|"+!!dyTripMs(w);
   if(dyLayCache.has(key))return dyLayCache.get(key);
-  const parts=st?st.split(/(?<=[。！？!?；;…\n])/).filter(x=>x.length).map(x=>esc(x).replace(/\n/g,"<br>")):[];
-  const fits=q=>{meas.innerHTML=dyTripB(q);return meas.scrollHeight<=meas.clientHeight+1};
-  const out=solo?[]:[{k:"tripA",d:p.d,w}];let i=0,first=true;
-  do{let n=parts.length?1:0;const base={k:"tripB",d:p.d,w,solo:solo&&first,cont:!first};
-    while(i+n<parts.length&&fits({...base,txt:parts.slice(i,i+n+1).join(""),last:false}))n++;
-    let last=i+n>=parts.length;if(last&&n>1&&!fits({...base,txt:parts.slice(i,i+n).join(""),last:true})){n--;last=false}
-    out.push({...base,txt:parts.slice(i,i+n).join(""),last});i+=n;first=false}while(i<parts.length);
+  const out=solo?[]:[{k:"tripA",d:p.d,w}];out.push({k:"tripC",d:p.d,w,solo});
+  if(tx){const parts=tx.t.split(/(?<=[。！？!?；;…\n])/).filter(x=>x.length).map(x=>esc(x).replace(/\n/g,"<br>"));
+    const fits=q=>{meas.innerHTML=dyTripB(q);return meas.scrollHeight<=meas.clientHeight+1};let i=0,first=true;
+    do{let n=1;const base={k:"tripB",d:p.d,w,src:tx.src,cont:!first};
+      while(i+n<parts.length&&fits({...base,txt:parts.slice(i,i+n+1).join(""),last:false}))n++;
+      let last=i+n>=parts.length;if(last&&n>1&&!fits({...base,txt:parts.slice(i,i+n).join(""),last:true})){n--;last=false}
+      out.push({...base,txt:parts.slice(i,i+n).join(""),last});i+=n;first=false}while(i<parts.length)}
   dyLayCache.set(key,out);return out}
-function dyLayout(meas){const out=[];dyPages().forEach(p=>{if(p.k==="trip"){out.push(...dySplitTrip(p,meas));return}if(p.k==="day")out.push(...dySplitDay(p.d,meas));else if(p.k==="forest")out.push(...dySplitForest(p,meas));else out.push(p)});return out}
+// the month's photo wall: big month name, then the photos pinned up with tape
+const DY_MZH=["一","二","三","四","五","六","七","八","九","十","十一","十二"];
+const DY_TAPES=["rgba(169,194,224,.65)","rgba(247,221,138,.75)","rgba(245,195,201,.75)","rgba(216,207,243,.75)"],DY_TILT=[-3,2.5,-1.5,3,-2,1.5,2,-2.5];
+function dyWallHTML(p){const [y,m]=p.m.split("-").map(Number),its=p.its||[],ph=its.filter(x=>!x.add),off=p.off||0;
+  return `${p.cont?"":`<div class="dy-mh${L("","en")?" en":""}"><b>${L(DY_MZH[m-1]+"月",new Date(2000,m-1,1).toLocaleString("en",{month:"long"}))}</b><span>${y}</span></div>`}<div class="dy-wg${p.few?" few":""}${ph.length?"":" none"}">${its.map((x,i)=>x.add?`<button class="dy-wadd" data-dy="wadd" data-v="${p.m}">＋ ${L("放一张照片","Add a photo")}</button>`:`<button class="dy-wp" data-dy="wp" data-id="${x.id}" style="--r:${DY_TILT[(off+i)%8]}deg;--t:${DY_TAPES[(off+i)%4]}" aria-label="${esc(x.cap||L("照片","Photo"))}"><i style="background-image:url(${x.img})"></i>${x.cap?`<small>${esc(x.cap)}</small>`:""}</button>`).join("")}</div>`}
+function dySplitWall(p,meas){const ph=dyWallPh().filter(x=>x.m===p.m),seq=[...ph,...(dyExporting?[]:[{add:1}])];if(!ph.length&&dyExporting)return [];
+  const few=ph.length<=2,key="w|"+p.m+"|"+meas.clientWidth+"x"+meas.clientHeight+"|"+seq.map(x=>x.add?"+":x.id+(x.cap||"").length).join(",");
+  if(dyLayCache.has(key))return dyLayCache.get(key);
+  const fits=q=>{meas.innerHTML=dyWallHTML(q);return meas.scrollHeight<=meas.clientHeight+1};const out=[];let i=0;
+  while(i<seq.length){let n=1;const base={...p,few,cont:i>0,off:i};while(i+n<seq.length&&fits({...base,its:seq.slice(i,i+n+1)}))n++;out.push({...base,its:seq.slice(i,i+n)});i+=n}
+  dyLayCache.set(key,out);return out}
+function dyWallSheet(){const x=diary["pw-"+dyWallId];if(!x)return "";
+  return `<div class="dy-lb dy-wlb" role="dialog" aria-label="${L("照片","Photo")}"><figure><img src="${x.img}" alt="${esc(x.cap||"")}"><input id="dyWcap" maxlength="30" value="${esc(x.cap||"")}" placeholder="${L("写一句 · 可以不写","A few words · optional")}" aria-label="${L("写一句","A few words")}"><div class="dy-wact"><button data-dy="wdel">${dyWDel?L("确定删掉？","Delete it?"):L("删掉","Delete")}</button><button class="go" data-dy="wok">${L("好了","Done")}</button></div></figure></div>`}
+// writing about a trip gets a whole page of its own, saved as you go
+let dyWrT=null;
+function dyWriteOpen(id){const w=wishes.find(x=>x.id===id);if(!w)return;document.getElementById("dyWr")?.remove();const [y,m,d]=dayOf(w.doneAt).split("-").map(Number),tx=dyTripText(w);
+  const el=document.createElement("div");el.className="dy-wr";el.id="dyWr";el.setAttribute("role","dialog");el.setAttribute("aria-label",L("旅行感想","Thoughts on the trip"));
+  el.innerHTML=`<div class="wrb"><button class="bk" data-wr="x" aria-label="${L("返回","Back")}">‹</button><button class="sv" data-wr="ok">${L("收进日记本","Save to diary")}</button></div><div class="wrp"><div class="tt">${esc(w.title||"")}</div><div class="dt">${L(`${m} 月 ${d} 日`,`${MON[m-1]} ${d}`)}${y!==+todayStr().slice(0,4)?` · ${y}`:""}<span id="dyWrSv"></span></div><textarea id="dyWrTx" maxlength="6000" aria-label="${L("旅行感想","Thoughts on the trip")}" placeholder="${L("写写这次旅行","Write about this trip")}">${esc(tx?tx.t:"")}</textarea></div>`;
+  document.body.appendChild(el);const ta=el.querySelector("#dyWrTx");
+  const save=()=>{clearTimeout(dyWrT);const v=ta.value.trim().slice(0,6000),was=(w.story||"").trim();if(v===was||(!was&&tx&&tx.src==="note"&&v===tx.t))return false;w.story=v||null;const r=db.doc("wishes/"+w.id);queued(r.path,()=>r.update({story:v||null}));dyLayCache.clear();return true};
+  const close=()=>{save();el.remove();if(dyOpen)renderDiary()};
+  ta.addEventListener("input",()=>{clearTimeout(dyWrT);dyWrT=setTimeout(()=>{if(save()){const s=el.querySelector("#dyWrSv");if(s)s.textContent=L(" · 已自动保存"," · Saved")}},900)});
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-wr]");if(b)close()});
+  el.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();close()}});
+  setTimeout(()=>{ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)},60)}
+function dyLayout(meas){const out=[];dyPages().forEach(p=>{if(p.k==="trip"){out.push(...dySplitTrip(p,meas));return}if(p.k==="wall"){out.push(...dySplitWall(p,meas));return}if(p.k==="day")out.push(...dySplitDay(p.d,meas));else if(p.k==="forest")out.push(...dySplitForest(p,meas));else out.push(p)});return out}
 function dyCoverHTML(c,edit){const pat=c.photo?"":c.pat;
   return `<div class="dy-cv${edit?" ed":""} p-${pat}" style="--cv:${c.color}${c.photo?`;background-image:url(${c.photo})`:""}" id="dyCv"><div class="dy-band"></div>
     ${(c.stickers||[]).map((s,i)=>{const t=forest.find(x=>x.id===s.id);return t?`<div class="dy-st${dySel===i?" sel":""}" data-sti="${i}" style="left:${s.x}%;top:${s.y}%;--r:${s.r||0}deg;--s:${s.s||1}">${dyTreeSVG(t)}</div>`:""}).join("")}
@@ -4579,7 +4672,7 @@ function renderDiary(){if(!dyOpen)return;let pg=document.getElementById("dyPage"
       <div class="dy-bk${wide?"":" one"}"><button class="dy-nav l" data-dy="prev" aria-label="${L("上一页","Previous")}">‹</button><button class="dy-nav r" data-dy="next" aria-label="${L("下一页","Next")}">›</button>
         <div class="dy-pg pp-${c.paper}" data-slot="0"></div>${wide?`<div class="dy-pg pp-${c.paper}" data-slot="1"></div>`:""}</div>
       <div class="dy-pnav"><button data-dy="prev">‹ ${L("上一页","Previous")}</button><span class="dy-pn"></span><button data-dy="next">${L("下一页","Next")} ›</button></div></div>`}
-  pg.innerHTML=`<div class="dy-top"><button class="dy-bk2" data-dy="close" aria-label="${L("返回","Back")}">‹</button><h2>${L("日记本","Diary")}</h2>${tabs}</div>${stage}${dyMsOpen?dyMsListHTML():""}${dyStoryId?dyStoryHTML():""}${dyPhotoId?dyPhotoHTML():""}<input type="file" accept="image/*" id="dyFile" hidden>`;
+  pg.innerHTML=`<div class="dy-top"><button class="dy-bk2" data-dy="close" aria-label="${L("返回","Back")}">‹</button><h2>${L("日记本","Diary")}</h2>${tabs}</div>${stage}${dyMsOpen?dyMsListHTML():""}${dyPhotoId?dyPhotoHTML():""}${dyWallId?dyWallSheet():""}<input type="file" accept="image/*" id="dyFile" hidden>`;
   for(const k in keep){const el=pg.querySelector("#"+k);if(el)el.value=keep[k]}
   const s0=pg.querySelector('.dy-pg[data-slot="0"]');if(s0)dyFill(pg,s0,wide)}
 let dyWant=null;
@@ -4623,12 +4716,14 @@ function closeDiary(){dyOpen=false;document.body.classList.remove("mb-on");const
 function dySaveCover(patch){const c={...dyCover(),...patch};diary.cover=c;const ref=db.doc("diary/cover");queued(ref.path,()=>ref.set(c));renderDiary()}
 // shrink a photo so it fits comfortably in one record
 function dyShrink(file,max){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL("image/jpeg",.72))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
-let dyPick=null,dyTkOn=null,dyMsOpen=false,dyStoryId=null,dyPhotoId=null;
+let dyPick=null,dyTkOn=null,dyMsOpen=false,dyStoryId=null,dyPhotoId=null,dyWallId=null,dyWDel=false;
 function dyAskPhoto(cb){const f=document.getElementById("dyFile");if(!f)return;dyPick=cb;f.value="";f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;try{const url=await dyShrink(file,760);dyPick&&dyPick(url)}catch(_){cheer(L("这张照片打不开，换一张试试","Couldn't open that photo, try another"))}};f.click()}
+function dyAskPhotos(cb){const f=document.getElementById("dyFile");if(!f)return;f.value="";f.multiple=true;f.onchange=async()=>{const fs=[...(f.files||[])].slice(0,12);for(const file of fs){try{cb(await dyShrink(file,900))}catch(_){cheer(L("有一张照片打不开，换一张试试","Couldn't open a photo, try another"))}}};f.click()}
 document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy]");
   if(!b&&dyView==="book"){const pg=e.target.closest("#dyPage .dy-pg");if(pg&&!e.target.closest("button,a,input")){const all=[...document.querySelectorAll("#dyPage .dy-pg")];const r=pg.getBoundingClientRect();
       const fwd=all.length>1?all.indexOf(pg)===1:(e.clientX>r.left+r.width/2);dyTurn(fwd?1:-1);return}}
   if(!b&&e.target.classList&&e.target.classList.contains("dy-msl-bg")){dyMsOpen=false;renderDiary();return}
+  if(!b&&e.target.classList&&e.target.classList.contains("dy-wlb")){dyWallId=null;dyWDel=false;renderDiary();return}
   if(!b){if(e.target.closest("#dyPage .dy-cv")&&!e.target.closest(".dy-st")&&dySel!=null){dySel=null;renderDiary()}return}
   const a=b.dataset.dy,pages=dyPages(),step=matchMedia("(min-width:820px)").matches?2:1;
   if(a==="close"){closeDiary();if(b.closest(".dy-empty")){tab="journal";jDate=todayStr();render()}return}
@@ -4638,12 +4733,16 @@ document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy
   if(a==="mslist"){dyMsOpen=true;renderDiary();return}
   if(a==="tripph"){dyPhotoId=b.dataset.id;renderDiary();return}
   if(a==="phx"){dyPhotoId=null;renderDiary();return}
-  if(a==="story"){dyStoryId=b.dataset.id;renderDiary();setTimeout(()=>document.getElementById("dyStory")?.focus(),50);return}
+  if(a==="story"){dyWriteOpen(b.dataset.id);return}
+  if(a==="wadd"){const m=b.dataset.v;dyAskPhotos(img=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),x={m,img,cap:"",at:Date.now()};diary["pw-"+id]=x;const ref=db.doc("diary/pw-"+id);queued(ref.path,()=>ref.set(x));dyLayCache.clear();renderDiary()});return}
+  if(a==="wp"){dyWallId=b.dataset.id;dyWDel=false;renderDiary();return}
+  if(a==="wok"){const x=diary["pw-"+dyWallId],v=(document.getElementById("dyWcap")?.value||"").trim().slice(0,30);if(x&&v!==(x.cap||"")){x.cap=v;const ref=db.doc("diary/pw-"+dyWallId);queued(ref.path,()=>ref.update({cap:v}));dyLayCache.clear()}dyWallId=null;dyWDel=false;renderDiary();return}
+  if(a==="wdel"){if(!dyWDel){dyWDel=true;b.textContent=L("确定删掉？","Delete it?");return}const id=dyWallId;delete diary["pw-"+id];const ref=db.doc("diary/pw-"+id);queued(ref.path,()=>ref.delete());dyWallId=null;dyWDel=false;dyLayCache.clear();renderDiary();return}
   if(a==="styx"){dyStoryId=null;renderDiary();return}
   if(a==="stysave"){const w=wishes.find(x=>x.id===dyStoryId),v=(document.getElementById("dyStory")?.value||"").trim().slice(0,3000);dyStoryId=null;
     if(w){w.story=v||null;const r=db.doc("wishes/"+w.id);queued(r.path,()=>r.update({story:v||null}));dyLayCache.clear()}renderDiary();return}
   if(a==="mslx"){dyMsOpen=false;renderDiary();return}
-  if(a==="msgo"){dyMsOpen=false;const id=b.dataset.id;let i=dyPhys.findIndex(p=>p.k==="day"&&p.d===b.dataset.d&&(p.h||"").includes(`data-id="${id}"`));if(i<0)i=dyPhys.findIndex(p=>p.k==="day"&&p.d===b.dataset.d);if(i<0){dyWant=b.dataset.d;dyPage=0}else{if(matchMedia("(min-width:820px)").matches&&i%2)i--;dyPage=i}dyView="book";renderDiary();return}
+  if(a==="msgo"){dyMsOpen=false;const id=b.dataset.id,tw=dyTrips().find(w=>{const m=dyTripMs(w);return m&&m.id===id});if(tw){let k=dyPhys.findIndex(p=>(p.k==="tripA"||p.k==="tripC")&&p.w.id===tw.id);if(k>=0){if(matchMedia("(min-width:820px)").matches&&k%2)k--;dyPage=k;dyView="book";renderDiary();return}}let i=dyPhys.findIndex(p=>p.k==="day"&&p.d===b.dataset.d&&(p.h||"").includes(`data-id="${id}"`));if(i<0)i=dyPhys.findIndex(p=>p.k==="day"&&p.d===b.dataset.d);if(i<0){dyWant=b.dataset.d;dyPage=0}else{if(matchMedia("(min-width:820px)").matches&&i%2)i--;dyPage=i}dyView="book";renderDiary();return}
   if(a==="tab"){const v=b.dataset.v;if(v==="book")dyPage=-1;if(v==="cover"){dyView="cover"}else{const was=dyOnlyMs,cur=dyPhys[dyPage],curD=cur&&(cur.d||cur.m+"-99");dyView="book";dyOnlyMs=v==="ms";
       if(was!==dyOnlyMs)dyWant=curD||"9999";const t=document.getElementById("dyTitle"),s2=document.getElementById("dySub");if(t&&(t.value.trim()!==dyCover().title||(s2&&s2.value.trim()!==(dyCover().sub||"")))){dySaveCover({title:t.value.trim()||dyCover().title,sub:s2?s2.value.trim():""});return}}dySel=null;renderDiary();return}
   if(a==="tk"){dyTkOn=dyTkOn===b.dataset.id?null:b.dataset.id;dyLayCache.clear();renderDiary();return}
@@ -7974,23 +8073,23 @@ function wishDeposit(id){
 }
 // when a wish comes true: a photo and a line (a place gets a postcard with a crayon stamp)
 function wishMemo(w){
-  const bg=document.createElement("div");bg.className="sheet-bg";let photo=w.photo||w.img||"",line=w.line||"",shape=w.shape||(w.photo?"land":"sq"),style=w.stampStyle||"crayon",skImg=w.stampImg||"";
+  const bg=document.createElement("div");bg.className="sheet-bg";let photo=w.photo||w.img||"",line=w.line||"",story=w.story||"",shape=w.shape||(w.photo?"land":"sq"),style=w.stampStyle||"crayon",skImg=w.stampImg||"";
   const go=w.kind==="go";let dFrom=dayOf(w.doneAt||Date.now()),dTo=w.endAt?dayOf(w.endAt):"";
   const keepDates=()=>{const f=bg.querySelector("#wmFrom"),t=bg.querySelector("#wmTo");if(f&&f.value)dFrom=f.value;if(t)dTo=t.value};
-  const mkSketch=async()=>{if(style==="sketch"&&photo&&!skImg){skImg=await sketchify(photo)||"";line=bg.querySelector("#wmLine")?.value??line;draw()}};
+  const mkSketch=async()=>{if(style==="sketch"&&photo&&!skImg){skImg=await sketchify(photo)||"";line=bg.querySelector("#wmLine")?.value??line;story=bg.querySelector("#wmStory")?.value??story;draw()}};
   const draw=()=>{bg.innerHTML=`<div class="sheet wmemo" role="dialog" aria-label="${L("实现愿望","Wish come true")}">
     <h3>${SF.happy||""}${go?L(`去过「${esc(w.title)}」啦！感觉怎么样？`,`You went to “${esc(w.title)}”! How was it?`):L(`「${esc(w.title)}」实现啦！感觉怎么样？`,`“${esc(w.title)}” came true! How does it feel?`)}</h3>
     <div class="wm-up"><label class="wm-slot${photo&&go?" "+shape:""}">${photo?`<img src="${photo}" alt="">`:`<span>${L("选一张照片","Pick a photo")}</span>`}<input type="file" accept="image/*" id="wmFile" hidden></label>
       <div class="wm-side">${go&&photo?`<div class="crop-seg sm">${[["crayon",L("蜡笔邮票","Crayon stamp")],["sketch",L("线稿邮票","Line-drawing stamp")]].map(([k,n])=>`<button data-wm="style" data-v="${k}" class="${k===style?"on":""}">${n}</button>`).join("")}</div>`:""}${!w.photo&&w.img&&photo===w.img?`<span class="hint wm-pre">${L("先用了你许愿时放的那张图，可以点左边换一张，或者调整位置。","Using the picture you added with the wish. Tap it to pick another, or adjust it.")}</span>`:""}${photo?`<button class="link wm-adj" data-wm="adj">${L("调整照片位置","Adjust photo")}</button>`:""}${photo&&go?crayonStamp({...w,photo,stampStyle:style,stampImg:skImg,doneAt:w.doneAt||Date.now()},true):photo?"":`<span class="hint">${go?L("选一张最喜欢的照片，它会变成明信片的正面，还会画成一枚蜡笔邮票贴在角上。","Pick your favourite photo. It becomes the front of the postcard and a crayon stamp in the corner."):L("可以放一张照片留作纪念。","Add a photo to remember it by.")}</span>`}</div></div>
     ${go?`<div class="wa-row wm-dates"><label class="field"><span>${L("哪天去的","From")}</span><input id="wmFrom" type="date" max="${todayStr()}" value="${dFrom}"></label><label class="field"><span>${L("玩到哪天（一天就不用填）","Until (optional)")}</span><input id="wmTo" type="date" value="${dTo}"></label></div>`:""}
-    <textarea id="wmLine" rows="2" maxlength="140" placeholder="${L("写一句话，比如：海风好大，薯条被海鸥抢了","One line, e.g. So windy, a seagull stole my chips")}">${esc(line)}</textarea>
+    <textarea id="wmLine" rows="2" maxlength="140" placeholder="${L("写一句话，比如：海风好大，薯条被海鸥抢了","One line, e.g. So windy, a seagull stole my chips")}">${esc(line)}</textarea>${go?`<textarea id="wmStory" class="wm-story" rows="3" maxlength="6000" placeholder="${L("想多写几句吗 · 可以不写","Want to write more? · optional")}" aria-label="${L("旅行感想","Thoughts on the trip")}">${esc(story)}</textarea>`:""}
     <div class="sheet-actions"><button class="btn" data-wm="skip">${L("先不写","Skip")}</button><button class="btn primary" data-wm="ok">${go?L("挂到明信片墙上","Pin it to the wall"):L("记下来","Save")}</button></div></div>`};
   draw();document.body.appendChild(bg);
-  bg.addEventListener("change",async e=>{if(e.target.id!=="wmFile")return;const f=e.target.files&&e.target.files[0];if(!f)return;line=bg.querySelector("#wmLine").value;keepDates();try{const raw=await shrinkImg(f,1400,.85);const c=await cropImg(raw,null,{shapes:true});if(c){photo=c;shape=cropImg.shape;skImg="";draw();mkSketch()}}catch(_){}});
+  bg.addEventListener("change",async e=>{if(e.target.id!=="wmFile")return;const f=e.target.files&&e.target.files[0];if(!f)return;line=bg.querySelector("#wmLine").value;story=bg.querySelector("#wmStory")?.value??story;keepDates();try{const raw=await shrinkImg(f,1400,.85);const c=await cropImg(raw,null,{shapes:true});if(c){photo=c;shape=cropImg.shape;skImg="";draw();mkSketch()}}catch(_){}});
   bg.addEventListener("click",async e=>{e.stopPropagation();if(e.target===bg){bg.remove();return}const b=e.target.closest("[data-wm]");if(!b)return;
-    if(b.dataset.wm==="adj"){line=bg.querySelector("#wmLine").value;keepDates();const c=await cropImg(photo,null,{shapes:true,shape});if(c){photo=c;shape=cropImg.shape;skImg="";draw();mkSketch()}return}
-    if(b.dataset.wm==="style"){line=bg.querySelector("#wmLine").value;keepDates();style=b.dataset.v;draw();mkSketch();return}
-    if(b.dataset.wm==="ok"){line=bg.querySelector("#wmLine").value.replace(/\s+$/,"").replace(/^\s+/,"").slice(0,140);const r=db.doc("wishes/"+w.id);if(go&&photo&&style==="sketch"&&!skImg)skImg=await sketchify(photo)||"";const patch={photo:photo||null,line:line||null,shape:photo?shape:null,stampStyle:style,stampImg:style==="sketch"?skImg||null:null};
+    if(b.dataset.wm==="adj"){line=bg.querySelector("#wmLine").value;story=bg.querySelector("#wmStory")?.value??story;keepDates();const c=await cropImg(photo,null,{shapes:true,shape});if(c){photo=c;shape=cropImg.shape;skImg="";draw();mkSketch()}return}
+    if(b.dataset.wm==="style"){line=bg.querySelector("#wmLine").value;story=bg.querySelector("#wmStory")?.value??story;keepDates();style=b.dataset.v;draw();mkSketch();return}
+    if(b.dataset.wm==="ok"){line=bg.querySelector("#wmLine").value.replace(/\s+$/,"").replace(/^\s+/,"").slice(0,140);const r=db.doc("wishes/"+w.id);if(go&&photo&&style==="sketch"&&!skImg)skImg=await sketchify(photo)||"";if(go)story=(bg.querySelector("#wmStory")?.value??story).trim().slice(0,6000);const patch={photo:photo||null,line:line||null,...(go?{story:story||null}:{}),shape:photo?shape:null,stampStyle:style,stampImg:style==="sketch"?skImg||null:null};
       if(go){keepDates();const st=new Date(dFrom+"T12:00:00").getTime();patch.doneAt=st;patch.endAt=dTo&&dTo>dFrom?new Date(dTo+"T12:00:00").getTime():null;wishMsSet(w,dFrom)}queued(r.path,()=>r.update(patch));Object.assign(w,patch);render()}
     bg.remove()});
 }
