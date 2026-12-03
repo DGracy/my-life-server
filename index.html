@@ -2111,6 +2111,9 @@ body.jz-on{overflow:hidden}
 .rs.dp{bottom:auto;top:max(12px,env(safe-area-inset-top))}
 @media(max-width:600px){.rs{top:166px;bottom:auto;padding:5px 6px 5px 10px;gap:8px}.rs.dp{top:auto;bottom:max(12px,env(safe-area-inset-bottom))}.rs b{display:none}.rs-ppl{gap:8px}.rs-p{font-size:12px;gap:4px}.rs-p .nm{display:none}.rs-mic{width:32px;height:32px}.rs-go{padding:7px 11px;font-size:12.5px}}
 .btn.danger.sure{box-shadow:0 0 0 3px color-mix(in srgb,var(--danger,#d9534f) 30%,transparent)}
+.tl-ur{display:inline-flex;gap:6px;align-items:center}
+.tl-ur button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--brand);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 0 var(--line)}
+.tl-ur button:disabled{color:var(--muted);box-shadow:none;opacity:.45;cursor:default}.tl-ur svg{width:17px;height:17px}
 </style>
 </head>
 <body>
@@ -4657,7 +4660,7 @@ function timelineItems(d){
 function timelineCard(d){
   const it=timelineItems(d);
   const col=k=>({sleep:"#b9a4ff",habit:"var(--habit)",life:"var(--life)",study:"var(--study)",work:"var(--work)",pomo:"#ef5d6e",grey:"#aab6cf"})[k]||"#aab6cf";
-  return `<div class="tline card"><div class="fhd"><h3>${d===todayStr()?L("今天的时间轴","Today's timeline"):L("这天的时间轴","Timeline")}</h3><span class="tl-hbtns">${tlHist.length?`<button class="cbtn2 tl-rest" data-tlrest="1" title="${esc(tlHist[tlHist.length-1].title||"")}">↶ ${L("返回上一步","Step back")}<small>${tlHist.length}</small></button>`:""}<button class="cbtn2" data-tl="new" data-d="${d}">＋ ${L("补一条","Add")}</button></span></div>
+  return `<div class="tline card"><div class="fhd"><h3>${d===todayStr()?L("今天的时间轴","Today's timeline"):L("这天的时间轴","Timeline")}</h3><span class="tl-hbtns">${tlHist.length||tlRedo.length?`<span class="tl-ur"><button data-tlrest="1" ${tlHist.length?"":"disabled"} title="${tlHist.length?esc(L("返回上一步：","Step back: ")+(tlHist[tlHist.length-1].title||"")):""}" aria-label="${L("返回上一步","Step back")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 13.5L4 9l4.5-4.5"/><path d="M4 9h9.5a5.5 5.5 0 0 1 0 11H10"/></svg></button><button data-tlredo="1" ${tlRedo.length?"":"disabled"} title="${tlRedo.length?esc(L("返回下一步：","Step forward: ")+(tlRedo[tlRedo.length-1].title||"")):""}" aria-label="${L("返回下一步","Step forward")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 13.5L20 9l-4.5-4.5"/><path d="M20 9h-9.5a5.5 5.5 0 0 0 0 11H14"/></svg></button></span>`:""}<button class="cbtn2" data-tl="new" data-d="${d}">＋ ${L("补一条","Add")}</button></span></div>
     ${it.length?`<div class="tlist">${it.map(x=>{const blk=x.mins>=10;const h=blk?Math.min(120,Math.max(34,Math.round(x.mins*.9))):0;
       return `<div class="tli${blk?" blk":""}${x.ed||x.tl?" tled":""}"${x.tl?` data-tl="edit" data-id="${x.tl}" role="button" tabindex="0"`:x.ed?` data-tle="${x.ed}" data-t="${x.t}" role="button" tabindex="0" title="${L("点一下改时间","Tap to change the time")}"`:""}><span class="tt">${hhmm(x.t)}</span><span class="tm2"><i style="background:${col(x.k)};${blk?`height:${h}px`:""}"></i></span><span class="tx"><span>${x.txt}</span>${x.sub?`<small>${x.sub}</small>`:""}</span></div>`}).join("")}</div>`
       :`<p class="hint" style="margin:0">${L("这天还没有带时间的记录。打卡、完成任务、番茄专注、吃饭都会自动出现在这里。","Nothing timed yet. Check-ins, finished tasks, focus sessions and meals show up here by themselves.")}</p>`}</div>`;
@@ -4687,7 +4690,19 @@ const TLH_KEY="lifeos-tlhist",TLH_MAX=5;
 let tlHist=[];try{tlHist=JSON.parse(localStorage.getItem(TLH_KEY)||"[]");if(!Array.isArray(tlHist))tlHist=[]}catch(_){}
 try{const old=JSON.parse(localStorage.getItem("lifeos-tltrash")||"null");if(old&&!tlHist.length){tlHist=[{k:old.kind==="task"?"deltask":"deldoc",id:old.id,col:old.col,data:old.data,title:old.title,at:old.at}]}localStorage.removeItem("lifeos-tltrash")}catch(_){}
 const tlHSave=()=>{try{localStorage.setItem(TLH_KEY,JSON.stringify(tlHist))}catch(_){}};
-function tlPush(e){tlHist.push({...e,at:Date.now()});tlHist=tlHist.slice(-TLH_MAX);tlHSave()}
+let tlRedo=[];
+function tlPush(e){tlHist.push({...e,at:Date.now()});tlHist=tlHist.slice(-TLH_MAX);tlRedo=[];tlHSave()}
+function tlGetTime(kind,a,b){if(kind==="habit")return (checkins[a]||{})[b];if(kind==="task"){const t=tasks.find(x=>x.id===a);return t&&t.doneAt}
+  if(kind==="trip"||kind==="eat"){const x=(kind==="trip"?trips:eats).find(y=>y.id===a);return x&&x.at}if(kind==="sleep")return (sleeps[a]||{})[b];
+  if(kind==="slot"){const t=tasks.find(x=>x.id===a);return t&&(t.slotDone||{})[b]}return null}
+// apply one remembered change and hand back the change that would undo it
+function tlApply(e){
+  if(e.k==="time"){const cur=tlGetTime(e.kind,e.a,e.b);tlSetTime(e.kind,e.a,e.b,e.prev);return {...e,prev:cur}}
+  if(e.k==="pomo"){const p=pomos.find(x=>x.id===e.id),cur={};for(const k in e.prev)cur[k]=p?p[k]:null;if(p)Object.assign(p,e.prev);const ref=db.doc("pomos/"+e.id);queued(ref.path,()=>ref.update(e.prev));return {...e,prev:cur}}
+  if(e.k==="deltask"||e.k==="redeltask"){const del=e.k==="redeltask",t=tasks.find(x=>x.id===e.id);if(t)t.deleted=del;const ref=db.doc("tasks/"+e.id);queued(ref.path,()=>ref.update({deleted:del}));return {...e,k:del?"deltask":"redeltask"}}
+  if(e.k==="deldoc"&&e.col&&e.data){const arr=e.col==="eats"?eats:e.col==="trips"?trips:e.col==="pomos"?pomos:null;if(arr&&!arr.some(x=>x.id===e.id))arr.push({id:e.id,...e.data});const ref=db.doc(e.col+"/"+e.id);queued(ref.path,()=>ref.set(e.data));return {...e,k:"redeldoc"}}
+  if(e.k==="redeldoc"){const arr=e.col==="eats"?eats:e.col==="trips"?trips:e.col==="pomos"?pomos:null;if(arr){const i=arr.findIndex(x=>x.id===e.id);if(i>=0)arr.splice(i,1)}const ref=db.doc(e.col+"/"+e.id);queued(ref.path,()=>ref.delete());return {...e,k:"deldoc"}}
+  return null}
 function tlTrashPut(o){tlPush(o.kind==="task"?{k:"deltask",id:o.id,title:o.title}:{k:"deldoc",col:o.col,id:o.id,data:o.data,title:o.title})}
 // put a timeline time back to what it was
 function tlSetTime(kind,a,b,ts){
@@ -4696,12 +4711,10 @@ function tlSetTime(kind,a,b,ts){
   if(kind==="trip"||kind==="eat"){const x=(kind==="trip"?trips:eats).find(y=>y.id===a);if(x){x.at=ts;const ref=db.doc((kind==="trip"?"trips/":"eats/")+a);queued(ref.path,()=>ref.update({at:ts}))}}
   if(kind==="sleep")saveSleep(a,{[b]:ts});
   if(kind==="slot"){const t=tasks.find(x=>x.id===a);if(t){const sd={...t.slotDone,[b]:ts};t.slotDone=sd;const ref=db.doc("tasks/"+a);queued(ref.path,()=>ref.update({slotDone:sd}))}}}
-function tlUndo(){const e=tlHist.pop();tlHSave();if(!e||!db){render();return}
-  if(e.k==="time")tlSetTime(e.kind,e.a,e.b,e.prev);
-  else if(e.k==="pomo"){const p=pomos.find(x=>x.id===e.id);if(p)Object.assign(p,e.prev);const ref=db.doc("pomos/"+e.id);queued(ref.path,()=>ref.update(e.prev))}
-  else if(e.k==="deltask"){const t=tasks.find(x=>x.id===e.id);if(t)t.deleted=false;const ref=db.doc("tasks/"+e.id);queued(ref.path,()=>ref.update({deleted:false}))}
-  else if(e.k==="deldoc"&&e.col&&e.data){const arr=e.col==="eats"?eats:e.col==="trips"?trips:e.col==="pomos"?pomos:null;if(arr&&!arr.some(x=>x.id===e.id))arr.push({id:e.id,...e.data});const ref=db.doc(e.col+"/"+e.id);queued(ref.path,()=>ref.set(e.data))}
+function tlUndo(){const e=tlHist.pop();if(!e||!db){tlHSave();render();return}const inv=tlApply(e);if(inv)tlRedo.push(inv);tlHSave();
   render();cheer(L(`回到上一步了：${e.title||""}`,`Stepped back: ${e.title||""}`),"happy")}
+function tlRedoOne(){const e=tlRedo.pop();if(!e||!db){render();return}const inv=tlApply(e);if(inv){tlHist.push(inv);tlHist=tlHist.slice(-TLH_MAX)}tlHSave();
+  render();cheer(L(`又做回来了：${e.title||""}`,`Redone: ${e.title||""}`),"happy")}
 const tlRestore=tlUndo;
 // take a line back out of the day's notes
 function tlDelete(kind,a,b){
@@ -4776,7 +4789,8 @@ function openTlTime(ed,ts,label){
     bg.remove();render();cheer(L(`改好啦，记成 ${hhmm(nts)}`,`Done. Now ${hhmm(nts)}`),"happy")});
 }
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tle]");if(!t||!db)return;if(t.dataset.tle.startsWith("pomo|")){openPomoEdit(t.dataset.tle.slice(5));return}const lab=t.querySelector(".tx>span");openTlTime(t.dataset.tle,t.dataset.t,lab?lab.innerHTML:"")});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-tlrest]");if(!b||!db)return;tlRestore()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tlrest]");if(!b||!db||b.disabled)return;tlRestore()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tlredo]");if(!b||!db||b.disabled)return;tlRedoOne()});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tl]");if(!b||!db)return;openTl(b.dataset.d||jDate||todayStr(),b.dataset.tl==="edit"?b.dataset.id:null)});
 /* ---------- weather (web only) ---------- */
 const IS_WEB=true;
