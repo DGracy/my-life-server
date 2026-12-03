@@ -2113,6 +2113,16 @@ body.jz-on{overflow:hidden}
 .dy-lb img{display:block;max-width:100%;max-height:74vh;object-fit:contain;margin:0 auto}
 .dy-lb figcaption{display:flex;flex-direction:column;gap:2px;text-align:center;font-family:"Xiaolai SC","Noto Serif SC",serif;color:#40362d}.dy-lb figcaption b{font-weight:400;font-size:17px}.dy-lb figcaption span{font-size:14px;color:#6b5d4f}
 .dy-tbs{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+/* forest page: title higher, smaller cards, six to a page */
+.dy-pg:has(.dy-fg) .dy-tag{margin-bottom:4px}
+.dy-fh{font-size:21px;margin:2px 0 0}
+.dy-fp{margin:2px 0 10px;font-size:12.5px}
+.dy-fg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dy-fg>div{padding:6px 4px 7px;border-radius:12px}
+.dy-fg svg{width:50px;height:50px}
+.dy-fg b{font-size:13px;line-height:1.3}
+.dy-fg small{font-size:10.5px}
+.dy-fg .nx{min-height:84px;font-size:11.5px}
 
 </style>
 </head>
@@ -4422,6 +4432,7 @@ const dyTarotDay=t=>t.date||dayOf(t.createdAt||t.updatedAt||0);
 const dyTarots=d=>typeof tarotOn!=="undefined"&&tarotOn&&typeof tarots!=="undefined"?tarots.filter(t=>dyMeWho(t.who)&&(t.cards||[]).some(c=>!c.of)&&dyTarotDay(t)===d).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)):[];
 const dyTrips=()=>(typeof wishes!=="undefined"?wishes:[]).filter(w=>w.kind==="go"&&w.done&&w.doneAt).sort((a,b)=>a.doneAt-b.doneAt);
 const dyHasDay=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||dyTrips().some(w=>dayOf(w.doneAt)===d)||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||msOn(d).length||dyTrees().some(t=>dayOf(t.grownAt)===d))};
+const dyDayWritten=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||msOn(d).length)};
 // the pages of the book, oldest first
 function dyPages(){const days=new Set();Object.keys(journal).forEach(d=>days.add(d));milestones.forEach(m=>m.date&&days.add(m.date));dyTrees().forEach(t=>days.add(dayOf(t.grownAt)));dyTrips().forEach(w=>days.add(dayOf(w.doneAt)));if(typeof tarots!=="undefined")tarots.forEach(t=>days.add(dyTarotDay(t)));
   const list=[...days].filter(d=>d<=todayStr()&&dyHasDay(d)).sort();const out=[];let lastM=null;
@@ -4429,7 +4440,8 @@ function dyPages(){const days=new Set();Object.keys(journal).forEach(d=>days.add
   list.forEach(d=>{const m=d.slice(0,7);
     if(lastM&&m!==lastM&&dyTrees().some(t=>dayOf(t.grownAt).slice(0,7)===lastM)){const f=forestAt(lastM);if(f&&!dyOnlyMs)out.push(f)}lastM=m;
     
-    if(!dyOnlyMs||msOn(d).length)out.push({k:"day",d});
+    // a day gets its own page only when something was written for it; a tree alone lives on the forest page, a trip on its own pages
+    if(dyDayWritten(d)&&(!dyOnlyMs||msOn(d).length))out.push({k:"day",d});
     dyTrips().filter(w=>dayOf(w.doneAt)===d).forEach(w=>out.push({k:"trip",d,w}))});
   if(lastM&&!dyOnlyMs&&dyTrees().some(t=>dayOf(t.grownAt).slice(0,7)===lastM)){const f=forestAt(lastM);if(f)out.push(f)}
   return out}
