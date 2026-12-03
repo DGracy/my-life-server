@@ -2173,11 +2173,11 @@ body.jz-on{overflow:hidden}
 .dy-wr textarea::placeholder{color:#b8ab9a}
 /* the month's photo wall */
 .dy-mh{display:flex;align-items:baseline;gap:10px;margin:2px 0 0 4px}
-.dy-mh b{font-family:"Xiaolai SC","Noto Serif SC",serif;font-weight:400;font-size:38px;color:#40362d;letter-spacing:.06em;line-height:1.1;position:relative;z-index:0}
+.dy-mh b{font-family:"Xiaolai SC","Noto Serif SC",serif;font-weight:400;font-size:30px;color:#40362d;letter-spacing:.02em;line-height:1.15;position:relative;z-index:0}
 .dy-mh.en b{font-family:var(--f-display,inherit);letter-spacing:.02em}
-.dy-mh b::after{content:"";position:absolute;left:-4px;right:-6px;bottom:2px;height:12px;background:rgba(245,195,201,.7);z-index:-1;transform:rotate(-1deg)}
-.dy-mh span{font-size:14px;color:#756555;letter-spacing:.2em}
-.dy-wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;margin-top:22px;padding:0 4px}
+.dy-mh b::after{content:"";position:absolute;left:-2px;right:-4px;bottom:3px;height:10px;background:rgba(245,195,201,.7);z-index:-1;transform:rotate(-1deg)}
+.dy-mh span{font-size:13px;color:#756555;letter-spacing:.2em}
+.dy-wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;justify-content:center;margin-top:22px;padding:0 4px}
 .dy-wg.few{grid-template-columns:repeat(2,minmax(0,190px));justify-content:center;gap:22px 30px}
 .dy-wp{display:block;border:0;font:inherit;background:#fff;padding:6px 6px 24px;box-shadow:0 4px 12px rgba(80,60,40,.16);position:relative;transform:rotate(var(--r,0deg));cursor:zoom-in;min-width:0}
 .dy-wp i{display:block;aspect-ratio:1;background-size:cover;background-position:center}
@@ -4644,12 +4644,15 @@ function dySplitTrip(p,meas){const w=p.w,solo=!(w.photo||w.img),tx=dyTripText(w)
 const DY_MZH=["一","二","三","四","五","六","七","八","九","十","十一","十二"];
 const DY_TAPES=["rgba(169,194,224,.65)","rgba(247,221,138,.75)","rgba(245,195,201,.75)","rgba(216,207,243,.75)"],DY_TILT=[-3,2.5,-1.5,3,-2,1.5,2,-2.5];
 function dyWallHTML(p){const [y,m]=p.m.split("-").map(Number),its=p.its||[],ph=its.filter(x=>!x.add),off=p.off||0;
-  return `${p.cont?"":`<div class="dy-mh${L("","en")?" en":""}"><b>${L(DY_MZH[m-1]+"月",new Date(2000,m-1,1).toLocaleString("en",{month:"long"}))}</b><span>${y}</span></div>`}<div class="dy-wg${p.few?" few":""}${ph.length?"":" none"}">${its.map((x,i)=>x.add?`<button class="dy-wadd" data-dy="wadd" data-v="${p.m}">＋ ${L("放一张照片","Add a photo")}</button>`:`<button class="dy-wp" data-dy="wp" data-id="${x.id}" style="--r:${DY_TILT[(off+i)%8]}deg;--t:${DY_TAPES[(off+i)%4]}" aria-label="${esc(x.cap||L("照片","Photo"))}"><i style="background-image:url(${x.img})"></i>${x.cap?`<small>${esc(x.cap)}</small>`:""}${x.d?`<em class="dt">${+x.d.slice(5,7)}.${+x.d.slice(8)}</em>`:""}</button>`).join("")}</div>`}
+  return `${p.cont?"":`<div class="dy-mh${L("","en")?" en":""}"><b>${L(DY_MZH[m-1]+"月",new Date(2000,m-1,1).toLocaleString("en",{month:"long"}))}</b><span>${y}</span></div>`}<div class="dy-wg${p.few?" few":""}${ph.length?"":" none"}"${p.cw?` style="grid-template-columns:repeat(${p.few?Math.min(2,p.cols):p.cols},${p.cw}px)"`:""}>${its.map((x,i)=>x.add?`<button class="dy-wadd" data-dy="wadd" data-v="${p.m}">＋ ${L("放一张照片","Add a photo")}</button>`:`<button class="dy-wp" data-dy="wp" data-id="${x.id}" style="--r:${DY_TILT[(off+i)%8]}deg;--t:${DY_TAPES[(off+i)%4]}" aria-label="${esc(x.cap||L("照片","Photo"))}"><i style="background-image:url(${x.img})"></i>${x.cap?`<small>${esc(x.cap)}</small>`:""}${x.d?`<em class="dt">${+x.d.slice(5,7)}.${+x.d.slice(8)}</em>`:""}</button>`).join("")}</div>`}
 function dySplitWall(p,meas){const ph=dyWallPh().filter(x=>x.m===p.m),seq=[...ph,...(dyExporting?[]:[{add:1}])];if(!ph.length&&dyExporting)return [];
   const few=ph.length<=2,key="w|"+p.m+"|"+meas.clientWidth+"x"+meas.clientHeight+"|"+seq.map(x=>x.add?"+":x.id+(x.cap||"").length).join(",");
   if(dyLayCache.has(key))return dyLayCache.get(key);
+  // size the photos so a page holds two rows: three across on a wide page, two on a narrow one
+  const cs=getComputedStyle(meas),W=meas.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),H=meas.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const cols=W>=400?3:2,gx=cols>2?18:26,cw=Math.max(80,Math.floor(Math.min((W-8-(cols-1)*gx)/cols,(H-62-22-12)/2-30)*(few&&ph.length?1.2:1)));
   const fits=q=>{meas.innerHTML=dyWallHTML(q);return meas.scrollHeight<=meas.clientHeight+1};const out=[];let i=0;
-  while(i<seq.length){let n=1;const base={...p,few,cont:i>0,off:i};while(i+n<seq.length&&fits({...base,its:seq.slice(i,i+n+1)}))n++;out.push({...base,its:seq.slice(i,i+n)});i+=n}
+  while(i<seq.length){let n=1;const base={...p,few,cont:i>0,off:i,cols,cw};while(i+n<seq.length&&fits({...base,its:seq.slice(i,i+n+1)}))n++;out.push({...base,its:seq.slice(i,i+n)});i+=n}
   dyLayCache.set(key,out);return out}
 function dyWallSheet(){const x=diary["pw-"+dyWallId];if(!x)return "";
   return `<div class="dy-lb dy-wlb" role="dialog" aria-label="${L("照片","Photo")}"><figure><img src="${x.img}" alt="${esc(x.cap||"")}"><input id="dyWcap" maxlength="30" value="${esc(x.cap||"")}" placeholder="${L("写一句 · 可以不写","A few words · optional")}" aria-label="${L("写一句","A few words")}"><div class="dy-wdl">${dyDayChip("dyWd",x.d||"",L("拍摄日期","Taken on"))}</div><div class="dy-wact"><button data-dy="wdel">${dyWDel?L("确定删掉？","Delete it?"):L("删掉","Delete")}</button><button class="go" data-dy="wok">${L("好了","Done")}</button></div></figure></div>`}
