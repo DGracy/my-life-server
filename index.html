@@ -2123,6 +2123,21 @@ body.jz-on{overflow:hidden}
 .dy-fg b{font-size:13px;line-height:1.3}
 .dy-fg small{font-size:10.5px}
 .dy-fg .nx{min-height:84px;font-size:11.5px}
+/* export: the book, page by page, for printing or saving as PDF */
+#dyPrint{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;position:absolute;left:-20000px;top:0;color:#3b3530;color-scheme:light}
+#dyPrint .dy-pg{width:559px;height:794px;flex:none;animation:none!important;padding:34px 40px 46px;background-color:var(--pp);border-radius:0}
+#dyPrint .dy-pcv{display:flex;align-items:center;justify-content:center;background:#f3eee6;padding:0}#dyPrint .dy-pcv::after{display:none}
+#dyPrint .dy-pcv .dy-cv{width:420px;box-shadow:inset 14px 0 0 rgba(0,0,0,.08),inset 16px 0 0 rgba(255,255,255,.25),0 12px 30px rgba(80,60,40,.2)}
+@media print{
+  @page{size:148mm 210mm;margin:0}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  body.dy-printing>*:not(#dyPrint){display:none!important}
+  body.dy-printing #dyPrint{position:static;left:auto}
+  #dyPrint .dy-pg{width:148mm;height:210mm;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none}
+  #dyPrint .dy-pg:last-child{break-after:auto;page-break-after:auto}
+  #dyPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.dy-pola,.dy-pola.s-port,.dy-pola.s-sq{width:fit-content;max-width:none}
 
 </style>
 </head>
@@ -4544,7 +4559,7 @@ function renderDiary(){if(!dyOpen)return;let pg=document.getElementById("dyPage"
   const c=dyCover(),pages=dyPages(),wide=matchMedia("(min-width:820px)").matches,step=wide?2:1;
   const keep={};pg.querySelectorAll("input[id]").forEach(i=>keep[i.id]=i.value);
   const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z" fill="currentColor"/></svg>';
-  const tabs=dyView==="book"&&dyPages().length?`<div class="dy-tbs"><button class="dy-msb" data-dy="today">${L("回到今天","Today")}</button>${milestones.some(m=>m.date)?`<button class="dy-msb" data-dy="mslist">${STAR}${L("值得记住的事","Moments")}</button>`:""}</div>`:"";
+  const tabs=dyView==="book"&&dyPages().length?`<div class="dy-tbs">${IS_WEB?`<button class="dy-msb" data-dy="export">${L("导出 PDF","Export PDF")}</button>`:""}<button class="dy-msb" data-dy="today">${L("回到今天","Today")}</button>${milestones.some(m=>m.date)?`<button class="dy-msb" data-dy="mslist">${STAR}${L("值得记住的事","Moments")}</button>`:""}</div>`:"";
   let stage;
   if(dyView==="cover"){const ts=dyTrees(),st=dySel!=null&&c.stickers[dySel];
     stage=`<div class="dy-stage dy-cvw"><div class="dy-cvbox">${dyCoverHTML(c,true)}${st?`<div class="dy-stt" role="toolbar"><button data-dy="rot" data-v="-12" aria-label="${L("往左转","Rotate left")}">↺</button><button data-dy="rot" data-v="12" aria-label="${L("往右转","Rotate right")}">↻</button><button data-dy="sz" data-v="-0.15" aria-label="${L("小一点","Smaller")}">−</button><button data-dy="sz" data-v="0.15" aria-label="${L("大一点","Bigger")}">＋</button><button data-dy="strm" aria-label="${L("撕掉","Remove")}">✕</button></div>`:`<p class="dy-hint">${ts.length?L("点右边的树贴上去，拖着它换位置","Tap a tree to stick it on, then drag it around"):""}</p>`}</div>
@@ -4571,9 +4586,24 @@ let dyWant=null;
 // size the trip photo to the room left on its page, keeping its shape
 function dyFitPola(pg){pg.querySelectorAll(".dy-pola").forEach(f=>{const page=f.closest(".dy-pg"),ph=f.querySelector(".ph");if(!page||!ph)return;
   const r=f.classList.contains("s-port")?3/4:f.classList.contains("s-sq")?1:4/3,cs=getComputedStyle(page);
-  const top=ph.getBoundingClientRect().top-page.getBoundingClientRect().top,avail=page.clientHeight-parseFloat(cs.paddingBottom)-top-48;
+  const top=ph.getBoundingClientRect().top-page.getBoundingClientRect().top,avail=page.clientHeight-parseFloat(cs.paddingBottom)-top-64;
   const maxW=page.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-60;
   const h=Math.max(120,Math.min(avail,maxW/r));ph.style.height=h+"px";ph.style.width=Math.round(h*r)+"px"})}
+// the whole book as a PDF the size of its pages: cover, then every page, one per sheet
+let dyExporting=false;
+async function dyExport(btn){if(dyExporting)return;dyExporting=true;const was=btn&&btn.textContent;if(btn)btn.textContent=L("正在排版…","Laying out…");
+  try{dyFonts();try{await document.fonts.ready}catch(_){}
+    const c=dyCover(),root=document.createElement("div");root.id="dyPrint";document.body.appendChild(root);
+    const meas=document.createElement("div");meas.className=`dy-pg pp-${c.paper}`;meas.style.cssText="position:absolute;visibility:hidden;left:0;top:0;width:559px;height:794px;overflow:hidden";root.appendChild(meas);
+    dyLayCache.clear();const pages=dyLayout(meas);meas.remove();dyLayCache.clear();
+    root.innerHTML=`<div class="dy-pg dy-pcv">${dyCoverHTML(c,false)}</div>`+pages.map((p,i)=>`<div class="dy-pg pp-${c.paper}">${dyPageHTML(p,i)}</div>`).join("");
+    await Promise.all([...root.querySelectorAll("img")].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,4000)})));
+    dyFitPola(root);
+    const done=()=>{document.body.classList.remove("dy-printing");root.remove();window.removeEventListener("afterprint",done)};
+    window.addEventListener("afterprint",done);document.body.classList.add("dy-printing");
+    const t=document.title;document.title=`${c.title||L("日记本","Diary")} ${todayStr()}`;window.print();document.title=t;setTimeout(()=>{if(document.body.classList.contains("dy-printing")&&!matchMedia("print").matches)done()},1500)}
+  catch(e){console.error(e)}
+  finally{dyExporting=false;if(btn)btn.textContent=was}}
 function dyFill(pg,s0,wide){const meas=s0.cloneNode(false);meas.removeAttribute("data-slot");meas.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;width:${s0.offsetWidth}px;height:${s0.offsetHeight}px;overflow:hidden`;s0.parentElement.appendChild(meas);
   dyPhys=dyLayout(meas);meas.remove();const n=dyPhys.length,step=wide?2:1;
   if(dyWant){const w=dyWant;dyWant=null;let i=dyPhys.findIndex(p=>p.k!=="forest"&&p.d>=w);if(i<0)i=n-1;dyPage=Math.max(0,i)}
@@ -4603,6 +4633,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy
   const a=b.dataset.dy,pages=dyPages(),step=matchMedia("(min-width:820px)").matches?2:1;
   if(a==="close"){closeDiary();if(b.closest(".dy-empty")){tab="journal";jDate=todayStr();render()}return}
   if(a==="cvedit"){dyView="cover";dySel=null;renderDiary();return}
+  if(a==="export"){dyExport(b);return}
   if(a==="today"){dyMsOpen=false;dyWant=todayStr();dyPage=0;renderDiary();return}
   if(a==="mslist"){dyMsOpen=true;renderDiary();return}
   if(a==="tripph"){dyPhotoId=b.dataset.id;renderDiary();return}
