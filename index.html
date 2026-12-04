@@ -2213,6 +2213,9 @@ body.jz-on{overflow:hidden}
 .dy-dtsb .go{background:#2f5d73;color:#fff;padding:9px 26px;box-shadow:0 2px 0 #1f4252}
 .dy-wdl{display:flex;justify-content:center}
 
+.jz-epq{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.jz-epq button{border:1.5px solid #e2c6d4;background:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;color:var(--fg);cursor:pointer}
+.jz-epadd{align-self:flex-start;border:0;background:none;padding:2px 0;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}.jz-epadd b{font-weight:400;color:#b07a3a}
 </style>
 </head>
 <body>
@@ -4196,13 +4199,19 @@ function joyAccept(){const j=joys.find(x=>x.id===joyPick);if(!j)return;const at=
 function joyStartList(){return [[L("给自己抽一张塔罗","Draw myself a tarot card"),5,"lie","solo","tarot"],[L("看一集克拉克森的农场","Watch an episode of Clarkson's Farm"),60,"lie","solo",""],[L("追正在看的剧","Catch up on my show"),60,"lie","solo",""],[L("看会儿书","Read for a bit"),30,"sit","solo","pomo"],[L("出门走一圈","Go for a walk"),30,"out","solo",""],[L("泡个热水澡","Have a warm bath"),30,"sit","solo",""],[L("整理房间里的一个小角落","Tidy one little corner"),30,"sit","solo",""],[L("在小结里写两句今天","Write a few lines in the recap"),5,"sit","talk","journal"],[L("给未来的自己写封信","Write to future me"),30,"sit","talk","letter"]].filter(x=>x[4]!=="tarot"||tarotOn)}
 function joyStarters(){const S=joyStartList();
   S.forEach(([text,mins,en,kind,link],i)=>{const r=db.collection("joys").doc();const row={text,mins,en,kind,link,c:i%JOY_COLS.length,createdAt:Date.now()+i};joys.push({id:r.id,...row});queued(r.path,()=>r.set(row))});renderJoy()}
+const JOY_SHOW=/剧|集|番|综艺|追|episode|season|series|show|anime/i,JOY_MAYBE=/看|watch/i;
+function joyEpSync(){const r=document.getElementById("joyRoot"),j=joyEdit;if(!r||!j)return;const box=r.querySelector("#jzEpBox");if(!box)return;const t=r.querySelector("#jzText")?.value||"";
+  const mode=j.ep||j.epOn?"show":j.noEp?"add":JOY_SHOW.test(t)?"show":JOY_MAYBE.test(t)?"ask":"add";
+  box.style.display=mode==="show"?"":"none";r.querySelector("#jzEpQ").style.display=mode==="ask"?"":"none";r.querySelector("#jzEpAdd").style.display=mode==="add"?"":"none";return mode}
 function joyEditorHTML(){const j=joyEdit;const ch=(k,opts,v)=>`<div class="jz-ch">${opts.map(([val,t])=>`<button type="button" class="${String(v)===String(val)?"on":""}" data-je="${k}" data-v="${val}">${t}</button>`).join("")}</div>`;
   return `<div class="jz-sheet-bg" data-j="edclose"><div class="jz-sheet" role="dialog" aria-label="${j.id?L("改一张纸卷","Edit a roll"):L("写一张新纸卷","Write a new roll")}"><h3>${j.id?L("改一张纸卷","Edit a roll"):L("写一张新纸卷","Write a new roll")}</h3>
   <label class="jz-f"><span>${L("会让你开心的一件小事","A little thing that makes you happy")}</span><input id="jzText" maxlength="30" value="${esc(j.text||"")}" placeholder="${L("比如：看一集克拉克森的农场","e.g. watch an episode of my show")}"></label>
   <div class="jz-f"><span>${L("大概多久","How long")}</span>${ch("mins",JOY_MINS,j.mins)}<label class="jz-own">${L("或者自己填","or type it")} <input id="jzMin" type="number" min="1" max="600" inputmode="numeric" value="${JOY_MINS.some(x=>x[0]===+j.mins)?"":(+j.mins||"")}" placeholder="40"> ${L("分钟","min")}</label></div>
   <div class="jz-f"><span>${L("要多少力气","How much energy")}</span>${ch("en",JOY_EN,j.en)}</div>
   <button type="button" class="jz-talk${j.kind==="talk"?" on":""}" data-je="kind" data-v="${j.kind==="talk"?"solo":"talk"}" aria-pressed="${j.kind==="talk"}"><i></i><span><b>${L("想找人说话的时候，也可以抽到它","Good for when I want to talk")}</b><small>${L("比如写信、跟小芽说说今天","e.g. writing a letter, telling {pet} about today")}</small></span></button>
-  <div class="jz-f"><span>${L("追剧进度 · optional","Show progress · optional")}</span><div class="jz-ep">${L("第","Season")} <input id="jzS" type="number" min="1" max="99" value="${j.ep?j.ep.s:""}" placeholder="1"> ${L("季，看到第","· watched up to episode")} <input id="jzE" type="number" min="0" max="999" value="${j.ep?joyW(j.ep):""}" placeholder="–"> ${L("集","")}</div></div>
+  <div class="jz-epq" id="jzEpQ" style="display:none">${L("是在追剧吗？","Is this a show you're watching?")}<button type="button" data-j="epyes">${L("是","Yes")}</button><button type="button" data-j="epno">${L("不是","No")}</button></div>
+  <div class="jz-f" id="jzEpBox" style="display:none"><span>${L("追剧进度 · 可以不写","Show progress · optional")}</span><div class="jz-ep">${L("第","Season")} <input id="jzS" type="number" min="1" max="99" value="${j.ep?j.ep.s:""}" placeholder="1"> ${L("季，看到第","· watched up to episode")} <input id="jzE" type="number" min="0" max="999" value="${j.ep?joyW(j.ep):""}" placeholder="–"> ${L("集","")}</div></div>
+  <button type="button" class="jz-epadd" id="jzEpAdd" data-j="epyes" style="display:none"><b>＋</b> ${L("记追剧进度","Track show progress")}</button>
   <div class="jz-act">${j.id?`<button class="btn jz-del" data-j="eddel">${L("拿出来","Remove")}</button>`:""}<span style="flex:1"></span><button class="btn" data-j="edclose">${L("取消","Cancel")}</button><button class="btn primary" data-j="edsave">${j.id?L("保存","Save"):L("放进罐子","Into the jar")}</button></div></div></div>`}
 function joyWallHTML(){const tabs=[["all",L(`全部 ${joys.length}`,`All ${joys.length}`)],["solo",L("一个人","On my own")],["talk",L("想找人说话","Want to talk")],["out",L("出门","Going out")]];
   const f={solo:j=>j.kind!=="talk",talk:j=>j.kind==="talk",out:j=>j.en==="out"}[joyTab];const xs=(f?joys.filter(f):joys).slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
@@ -4225,9 +4234,9 @@ function joyDrawHTML(){const j=joys.find(x=>x.id===joyPick);if(!j){joyView="jar"
   <div class="jz-meta"><span>${joyMinTxt(+j.mins)}</span><span>${joyEnTxt(j.en)}</span></div>${eps}</div><div class="jz-roll"></div></div></div>
   <div class="jz-bot"><button class="jz-go" data-j="accept">${go}</button><div class="jz-again">${joyTok>0&&joys.length>1?`${L("不太想？","Not feeling it?")}<b data-j="again" role="button" tabindex="0">${L("放回去，再摇一次","Put it back, shake again")}</b>`:`<span>${L("今天就它啦～","This one it is～")}</span>`}<span class="tk">${[0,1,2].map(i=>`<i class="${i<joyTok?"":"u"}"></i>`).join("")}</span></div></div>`}
 function renderJoy(){if(!joyOpen)return;let r=document.getElementById("joyRoot");
-  if(!r){r=document.createElement("div");r.id="joyRoot";r.className="jz";r.setAttribute("role","dialog");r.setAttribute("aria-label",L("开心罐","Joy jar"));document.body.appendChild(r);r.addEventListener("click",joyClick);r.addEventListener("input",e=>{if(e.target.id==="jzMin"&&e.target.value)e.target.closest(".jz-f").querySelectorAll("[data-je=mins]").forEach(x=>x.classList.remove("on"))});r.addEventListener("keydown",e=>{if(e.key==="Escape"){if(joyEdit){joyEdit=null;renderJoy()}else closeJoy()}else if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-j][role=button]")){e.preventDefault();e.target.click()}})}
+  if(!r){r=document.createElement("div");r.id="joyRoot";r.className="jz";r.setAttribute("role","dialog");r.setAttribute("aria-label",L("开心罐","Joy jar"));document.body.appendChild(r);r.addEventListener("click",joyClick);r.addEventListener("input",e=>{if(e.target.id==="jzText")joyEpSync();if(e.target.id==="jzMin"&&e.target.value)e.target.closest(".jz-f").querySelectorAll("[data-je=mins]").forEach(x=>x.classList.remove("on"))});r.addEventListener("keydown",e=>{if(e.key==="Escape"){if(joyEdit){joyEdit=null;renderJoy()}else closeJoy()}else if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-j][role=button]")){e.preventDefault();e.target.click()}})}
   r.dataset.view=joyView;r.innerHTML=joyView==="wall"?joyWallHTML():joyView==="draw"?joyDrawHTML():joyJarHTML();
-  if(joyEdit){const i=r.querySelector("#jzText");if(i&&!i.value)setTimeout(()=>i.focus(),30)}}
+  if(joyEdit){joyEpSync();const i=r.querySelector("#jzText");if(i&&!i.value)setTimeout(()=>i.focus(),30)}}
 function joyClick(e){const b=e.target.closest("[data-j],[data-je]");if(!b)return;
   if(b.dataset.je==="kind"){const on=!b.classList.contains("on");joyEdit.kind=on?"talk":"solo";b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);return}
   if(b.dataset.je){const k=b.dataset.je,v=b.dataset.v;joyEdit[k]=k==="mins"?+v:v;b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));if(k==="mins"){const m=document.getElementById("jzMin");if(m)m.value=""}return}
@@ -4245,12 +4254,14 @@ function joyClick(e){const b=e.target.closest("[data-j],[data-je]");if(!b)return
   if(a==="new"){joyEdit={text:"",mins:30,en:"lie",kind:joyTab==="talk"?"talk":"solo",link:"",ep:null};renderJoy();return}
   if(a==="edit"){const j=joys.find(x=>x.id===b.dataset.id);if(j){joyEdit={...j,ep:j.ep?{...j.ep}:null};renderJoy()}return}
   if(a==="edclose"){joyEdit=null;renderJoy();return}
+  if(a==="epyes"){joyEdit.epOn=true;joyEdit.noEp=false;joyEpSync();setTimeout(()=>document.getElementById("jzE")?.focus(),30);return}
+  if(a==="epno"){joyEdit.noEp=true;joyEpSync();return}
   if(a==="eddel"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}
     const id=joyEdit.id;joys=joys.filter(x=>x.id!==id);const r=db.doc("joys/"+id);queued(r.path,()=>r.delete());joyEdit=null;renderJoy();return}
   if(a==="edsave"){const root=document.getElementById("joyRoot");const text=(root.querySelector("#jzText").value||"").trim().slice(0,30);if(!text){root.querySelector("#jzText").focus();return}
     const s=+root.querySelector("#jzS").value||0,ep_=root.querySelector("#jzE").value;const ep=ep_!==""?{s:s||1,w:Math.max(0,+ep_||0)}:null;
     const own=+root.querySelector("#jzMin").value||0;if(own>0)joyEdit.mins=Math.min(600,Math.round(own));
-    const row={text,mins:+joyEdit.mins||30,en:joyEdit.en||"lie",kind:joyEdit.kind||"solo",link:joyLinkGuess(text),ep};
+    const row={text,mins:+joyEdit.mins||30,en:joyEdit.en||"lie",kind:joyEdit.kind||"solo",link:joyLinkGuess(text),ep,noEp:!ep&&!!joyEdit.noEp};
     if(joyEdit.id){const j=joys.find(x=>x.id===joyEdit.id);Object.assign(j,row);const r=db.doc("joys/"+j.id);queued(r.path,()=>r.update(row))}
     else{const r=db.collection("joys").doc();row.c=joys.length%JOY_COLS.length;row.createdAt=Date.now();joys.push({id:r.id,...row});queued(r.path,()=>r.set(row))}
     joyEdit=null;if(joyView==="jar"&&joys.length===1)joyView="jar";renderJoy();return}
