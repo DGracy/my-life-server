@@ -6692,7 +6692,7 @@ function trCaseHTML(){const t=trCase();if(!t)return "";const cards=t.cards||[],m
     <label class="field"><span>${L("我的解读","My reading")}</span><textarea data-trf="read" maxlength="5000">${esc(t.read||"")}</textarea></label>
     <label class="field"><span>${L("给的建议 · optional","Advice · optional")}</span><textarea data-trf="advice" maxlength="3000">${esc(t.advice||"")}</textarea></label>
     <div class="field"><span>${L("后来怎么样 · optional","What happened after · optional")}</span><div class="tr-row2"><input data-trf="after" value="${esc(t.after||"")}" placeholder="${L("她后来说…","They told me…")}" maxlength="500" aria-label="${L("后来怎么样","What happened after")}"><input type="date" data-trf="revisit" value="${esc(t.revisit||"")}" aria-label="${L("哪天问问后来怎么样","Check-in date")}"></div></div>
-    <div class="tr-foot"><span id="trSaved"></span><button class="btn danger" data-tr="del">${trDel?L("再点一次确认删除","Tap again to delete"):L("删掉这个案例","Delete reading")}</button></div>
+    <div class="tr-foot"><button class="btn danger" data-tr="del">${trDel?L("再点一次确认删除","Tap again to delete"):L("删掉这个案例","Delete reading")}</button><button class="btn primary" data-tr="done">${L("保存","Save")}</button></div>
   </div>`}
 function trSheetHTML(){if(!trSheet)return "";const t=trCase(),s=trSheet,main=(t.cards||[]).filter(c=>!c.of&&c.u!==s.u);const ids=s.suit==="m"?TR_MAJ.map((_,i)=>"m"+String(i).padStart(2,"0")):TR_RANK.map((_,i)=>s.suit+String(i+1).padStart(2,"0"));
   return `<div class="tr-sheetbg" data-tr="sheetx"><div class="tr-sheet" role="dialog" aria-label="${L("抽到了哪张","Which card?")}">
@@ -6720,6 +6720,7 @@ function trClick(e){const b=e.target.closest("[data-tr]");if(!b)return;const a=b
   if(a==="zoomx"){if(b.classList.contains("tr-zoom")&&e.target!==b)return;trZoom=null;renderTarot();return}
   if(a==="x"){closeTarot();return}
   if(a==="deck"){if(trDeck!==b.dataset.v){trCleanup();lnCleanup();trDeck=b.dataset.v;try{localStorage.setItem("lifeos-deck",trDeck)}catch(_){}trQ="";trView="list";lnView=lnView==="book"?"book":"list";renderTarot()}return}
+  if(a==="done"){clearTimeout(trTimer);trSave({});trDel=false;trCleanup();trView="list";trZoom=null;trSheet=null;renderTarot();return}
   if(a==="list"){if(Object.keys(trPend).length)trSave({});trCleanup();trView="list";trZoom=null;trSheet=null;renderTarot();return}
   if(a==="open"){trId=b.dataset.id;trView="case";trDel=false;renderTarot();document.getElementById("tarotPage").scrollTop=0;return}
   if(a==="new"){trNew();return}
@@ -6807,7 +6808,7 @@ function lnCaseHTML(){const c=lnCase();if(!c)return "";const free=lnFree(c),sp=f
     ${sample&&LEN_BOOK?`<button class="ln-rvbtn" data-ln="review" ${lnBusy||!used||!(c.read||"").trim()?"disabled":""} id="lnRvBtn">${lnBusy?L("正在复盘…","Reviewing…"):"✦ "+(rv?L("再复盘一次","Review again"):L("帮我复盘","Review my reading"))}</button>`:""}
     ${lnErr?`<p class="ln-err">${esc(lnErr)}</p>`:""}
     ${rv?`<div class="ln-rv"><div class="ln-rvh">✦ ${L("复盘","Review")}</div>${rv.good?`<p><b>${L("读得好","What worked")}</b>${esc(rv.good)}</p>`:""}${rv.look?`<p><b>${L("可以再看看","Worth another look")}</b>${esc(rv.look)}</p>`:""}${rv.next?`<p><b>${L("下次试试","Try next time")}</b>${esc(rv.next)}</p>`:""}</div>`:""}
-    <div class="tr-foot"><span id="lnSaved"></span><button class="btn danger" data-ln="del">${lnDel?L("再点一次确认删除","Tap again to delete"):L("删掉这条","Delete")}</button></div>
+    <div class="tr-foot"><button class="btn danger" data-ln="del">${lnDel?L("再点一次确认删除","Tap again to delete"):L("删掉这条","Delete")}</button><button class="btn primary" data-ln="done">${L("保存","Save")}</button></div>
   </div>`}
 function lnSheetHTML(){if(!lnSheet)return "";const c=lnCase();if(!c)return "";const cs=lnCards(c);
   return `<div class="tr-sheetbg" data-ln="sheetx"><div class="tr-sheet" role="dialog" aria-label="${L("抽到了哪张","Which card?")}"><div class="tr-shd"><b>${L(`第 ${lnSheet.i+1} 张是？`,`Card ${lnSheet.i+1}?`)}</b><button class="tr-back dk" data-ln="sheetx">${L("好了","Done")}</button></div>
@@ -6855,6 +6856,7 @@ function lnClick(e){const b=e.target.closest("[data-ln]");if(!b)return;const a=b
   if(a==="new"){lnNew(false);return}
   if(a==="prac"){lnNew(true);return}
   if(a==="open"){lnId=b.dataset.id;lnView="case";lnDel=false;lnErr="";lnPairPick=null;renderTarot();document.getElementById("tarotPage").scrollTop=0;return}
+  if(a==="done"){clearTimeout(lnTimer);lnSave({});lnDel=false;lnCleanup();lnView="list";lnZoom=null;lnSheet=null;lnPairPick=null;renderTarot();return}
   if(a==="list"){lnCleanup();lnView="list";lnZoom=null;lnSheet=null;lnPairPick=null;renderTarot();return}
   if(a==="card"){lnCardN=+b.dataset.v;lnTab=LEN_BOOK?"book":"me";renderTarot();return}
   if(a==="ctab"){lnTab=b.dataset.v;renderTarot();return}
