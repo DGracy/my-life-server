@@ -2216,6 +2216,14 @@ body.jz-on{overflow:hidden}
 .jz-epq{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
 .jz-epq button{border:1.5px solid #e2c6d4;background:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;color:var(--fg);cursor:pointer}
 .jz-epadd{align-self:flex-start;border:0;background:none;padding:2px 0;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}.jz-epadd b{font-weight:400;color:#b07a3a}
+.st-it:has(.st-ops){flex-wrap:wrap}
+.st-ops{flex-basis:100%;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 0 2px 28px;font-size:12.5px;color:#7a6c3e}
+.st-ops button{border:1px solid #e6d59a;background:#fffbea;color:#5a4a1a;border-radius:999px;padding:3px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.st-ops .st-sp{display:none}.st-ops .st-del{margin-left:auto}
+.st-ops .st-del{border-color:#f0c4c4;background:#fff5f5;color:#b4443f}
+.st-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#3a3350;color:#fff;border-radius:12px;padding:8px 8px 8px 12px;font-size:13px;margin-bottom:8px}
+.st-undo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-undo button{flex:none;border:0;background:#fff;color:#3a3350;border-radius:999px;padding:4px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2619,7 +2627,8 @@ function setStatus(t){const el=$("#status");el.textContent=t||"";el.hidden=!t}
 
 /* ---------- rendering ---------- */
 /* ---------- sticky notes: a small tab on the right edge of every page ---------- */
-let stickies=[],stOpen=false,stEditing=null;
+let stickies=[],stOpen=false,stEditing=null,stDelSure=null,stUndo=null;
+function stUndoSet(msg,fn){clearTimeout(stUndo&&stUndo.t);stUndo={msg,fn,t:setTimeout(()=>{stUndo=null;stRender()},7000)}}
 const ST_WD_ZH="日一二三四五六",ST_WD_EN=["sun","mon","tue","wed","thu","fri","sat"];
 function stParse(raw){
   let s=raw,date=null,time=null,before=false;const td=todayStr(),now=new Date(td+"T12:00:00"),dow=now.getDay();
@@ -2646,15 +2655,16 @@ function stSorted(){return stVisible().sort((a,b)=>(a.done-b.done)||((a.date||"9
 function stBadge(){const td=todayStr(),lim=addDays(td,2);return stickies.filter(x=>!x.done&&x.date&&x.date<=lim).length}
 function stRender(){
   let el=document.getElementById("stk");if(!el){el=document.createElement("div");el.id="stk";document.body.appendChild(el);
-    el.addEventListener("click",stClick);el.addEventListener("keydown",stKey);el.addEventListener("input",e=>{if(e.target.id==="stIn")stPreview(e.target.value)})}
+    el.addEventListener("click",stClick);el.addEventListener("keydown",stKey);el.addEventListener("mousedown",e=>{if(e.target.closest(".st-ops"))e.preventDefault()});el.addEventListener("input",e=>{if(e.target.id==="stIn")stPreview(e.target.value)})}
   const n=stBadge(),list=stSorted();
-  const row=x=>{const c=stChip(x);return `<li class="st-it${x.done?" done":""}"><button class="st-ck" data-st="done" data-id="${x.id}" aria-label="${x.done?L("取消完成","Undo"):L("完成","Done")}"></button>${stEditing===x.id?`<input class="st-ed" id="stEd" value="${esc(x.raw||x.text)}" maxlength="120">`:`<span class="st-tx" data-st="edit" data-id="${x.id}">${esc(x.text)}</span>`}${c?`<span class="st-ch ${c.cls}">${c.lab}</span>`:""}<span class="st-acts"><button data-st="task" data-id="${x.id}" title="${L("变成任务","Make it a task")}" aria-label="${L("变成任务","Make it a task")}">↗</button><button data-st="del" data-id="${x.id}" title="${L("删掉","Delete")}" aria-label="${L("删掉","Delete")}">×</button></span></li>`};
+  const row=x=>{const c=stChip(x);return `<li class="st-it${x.done?" done":""}"><button class="st-ck" data-st="done" data-id="${x.id}" aria-label="${x.done?L("取消完成","Undo"):L("完成","Done")}"></button>${stEditing===x.id?`<input class="st-ed" id="stEd" value="${esc(x.raw||x.text)}" maxlength="120">`:`<span class="st-tx" data-st="edit" data-id="${x.id}">${esc(x.text)}</span>`}${c?`<span class="st-ch ${c.cls}">${c.lab}</span>`:""}${stEditing===x.id?`<div class="st-ops"><span>${L("变成任务：","Make a task:")}</span>${[["study",L("学习","Study")],["work",L("工作","Work")],["life",L("生活","Life")]].map(([k,t])=>`<button data-st="task" data-v="${k}" data-id="${x.id}">${t}</button>`).join("")}<span class="st-sp"></span><button class="st-del" data-st="del" data-id="${x.id}">${stDelSure===x.id?L("再点一次确认","Tap again"):L("删掉","Delete")}</button></div>`:""}</li>`};
   const keep=document.activeElement&&document.activeElement.id==="stIn"?document.activeElement.value:null;
   el.className="stkw"+(stOpen?" open":"");
   el.innerHTML=`<button class="st-tab" data-st="toggle" aria-expanded="${stOpen}" aria-label="${L("便签","Notes")}${n?" · "+n:""}" title="${L("便签","Notes")}"><svg class="st-bud" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 13c-2-6-8-8-12-6 3 4 7 6 12 6z" fill="#5cc98f"/><path d="M32 13c2-6 8-8 12-6-3 4-7 6-12 6z" fill="#4db37e"/><path d="M32 16v-5" stroke="#3faa74" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="32" cy="33" rx="19" ry="17" fill="var(--buddy,#f5d77a)"/><circle cx="25.5" cy="30" r="2.3" fill="#3a3350"/><circle cx="38.5" cy="30" r="2.3" fill="#3a3350"/><circle cx="26.3" cy="29.2" r=".8" fill="#fff"/><circle cx="39.3" cy="29.2" r=".8" fill="#fff"/><ellipse cx="20" cy="35" rx="3" ry="2" fill="#ff8fb1" opacity=".6"/><ellipse cx="44" cy="35" rx="3" ry="2" fill="#ff8fb1" opacity=".6"/><path d="M29.5 35q2.5 2 5 0" stroke="#3a3350" stroke-width="1.6" fill="none" stroke-linecap="round"/><g transform="rotate(-8 32 48)"><rect x="19" y="38" width="26" height="20" rx="3" fill="#7fb2ff"/><rect x="21.5" y="40" width="21" height="16" rx="2" fill="#fffaf0"/><path d="M24.5 44.5h15M24.5 48h15M24.5 51.5h10" stroke="#c9d6ee" stroke-width="1.4" stroke-linecap="round"/><path d="M19 42h-1.5M19 46h-1.5M19 50h-1.5M19 54h-1.5" stroke="#5a8ee0" stroke-width="1.6" stroke-linecap="round"/></g><ellipse cx="17" cy="46" rx="4" ry="3.4" fill="var(--buddy,#f5d77a)" stroke="#e8c45a" stroke-width="1"/><ellipse cx="47" cy="47" rx="4" ry="3.4" fill="var(--buddy,#f5d77a)" stroke="#e8c45a" stroke-width="1"/></svg>${n?`<i>${n}</i>`:""}</button>
     <div class="st-panel" role="region" aria-label="${L("便签","Notes")}"><div class="st-in">
       <span class="st-tape" aria-hidden="true"></span><div class="st-h"><svg class="st-bud sm" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 13c-2-6-8-8-12-6 3 4 7 6 12 6z" fill="#5cc98f"/><path d="M32 13c2-6 8-8 12-6-3 4-7 6-12 6z" fill="#4db37e"/><path d="M32 16v-5" stroke="#3faa74" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="32" cy="33" rx="19" ry="17" fill="var(--buddy,#f5d77a)"/><circle cx="25.5" cy="30" r="2.3" fill="#3a3350"/><circle cx="38.5" cy="30" r="2.3" fill="#3a3350"/><circle cx="26.3" cy="29.2" r=".8" fill="#fff"/><circle cx="39.3" cy="29.2" r=".8" fill="#fff"/><ellipse cx="20" cy="35" rx="3" ry="2" fill="#ff8fb1" opacity=".6"/><ellipse cx="44" cy="35" rx="3" ry="2" fill="#ff8fb1" opacity=".6"/><path d="M29.5 35q2.5 2 5 0" stroke="#3a3350" stroke-width="1.6" fill="none" stroke-linecap="round"/><g transform="rotate(-8 32 48)"><rect x="19" y="38" width="26" height="20" rx="3" fill="#7fb2ff"/><rect x="21.5" y="40" width="21" height="16" rx="2" fill="#fffaf0"/><path d="M24.5 44.5h15M24.5 48h15M24.5 51.5h10" stroke="#c9d6ee" stroke-width="1.4" stroke-linecap="round"/><path d="M19 42h-1.5M19 46h-1.5M19 50h-1.5M19 54h-1.5" stroke="#5a8ee0" stroke-width="1.6" stroke-linecap="round"/></g><ellipse cx="17" cy="46" rx="4" ry="3.4" fill="var(--buddy,#f5d77a)" stroke="#e8c45a" stroke-width="1"/><ellipse cx="47" cy="47" rx="4" ry="3.4" fill="var(--buddy,#f5d77a)" stroke="#e8c45a" stroke-width="1"/></svg><b>${L("便签","Notes")}</b><button data-st="toggle" aria-label="${L("收起","Close")}">›</button></div>
       <div class="st-add"><input id="stIn" maxlength="120" placeholder="${L("写一句，比如 周五前看完 recording","e.g. watch the recording by Fri")}" autocomplete="off"><span class="st-ch" id="stPv" hidden></span></div>
+      ${stUndo?`<div class="st-undo" role="status"><span>${esc(stUndo.msg)}</span><button data-st="undo">${L("撤销","Undo")}</button></div>`:""}
       ${list.length?`<ul class="st-list">${list.map(row).join("")}</ul>`:`<p class="st-empty">${L("还没有便签","No notes yet")}</p>`}
     </div></div>`;
   if(keep!==null){const i=document.getElementById("stIn");i.value=keep;i.focus();stPreview(keep)}
@@ -2665,7 +2675,7 @@ function stText(raw){const p=stParse(raw);let t=raw;
   t=t.replace(/(昨天|大后天|后天|明天|明早|明晚|今天|今晚|今早|(下下|下)?(?:周|星期|礼拜)[一二三四五六日天]|\d{1,2}\s*[\/月.]\s*\d{1,2}\s*[日号]?|\d{1,2}[:：]\d{2}|(上午|早上|中午|下午|晚上|傍晚)?\s*(\d{1,2}|[一二三四五六七八九十]{1,3})\s*点\s*(半|\d{1,2}\s*分?)?)/g," ").replace(/^\s*(之前|以前|前|截止)\s*/,"").replace(/\s+(之前|以前|前)\s+/," ").replace(/\s{2,}/g," ").trim();
   return {...p,text:t||raw.trim()}}
 function stAdd(raw){raw=(raw||"").trim();if(!raw||!db)return;const p=stText(raw);const ref=db.collection("stickies").doc();const doc={raw,text:p.text,date:p.date||null,time:p.time||null,before:!!p.before,done:false,createdAt:Date.now()};stickies.push({id:ref.id,...doc});queued(ref.path,()=>ref.set(doc));stRender()}
-function stSaveEdit(i){const id=stEditing;stEditing=null;const x=stickies.find(s=>s.id===id);const raw=i.value.trim();if(x&&raw&&raw!==(x.raw||x.text)){const p=stText(raw);Object.assign(x,{raw,text:p.text,date:p.date||null,time:p.time||null,before:!!p.before});const r=db.doc("stickies/"+id);queued(r.path,()=>r.update({raw,text:p.text,date:p.date||null,time:p.time||null,before:!!p.before}))}stRender()}
+function stSaveEdit(i){const id=stEditing;stEditing=null;stDelSure=null;const x=stickies.find(s=>s.id===id);const raw=i.value.trim();if(x&&raw&&raw!==(x.raw||x.text)){const p=stText(raw);Object.assign(x,{raw,text:p.text,date:p.date||null,time:p.time||null,before:!!p.before});const r=db.doc("stickies/"+id);queued(r.path,()=>r.update({raw,text:p.text,date:p.date||null,time:p.time||null,before:!!p.before}))}stRender()}
 function stKey(e){if(e.target.id==="stIn"&&e.key==="Enter"){if(e.isComposing||e.keyCode===229)return;e.preventDefault();const v=e.target.value;e.target.value="";stPreview("");stAdd(v);setTimeout(()=>document.getElementById("stIn")?.focus(),0)}
   if(e.target.id==="stEd"){if(e.key==="Enter"&&!(e.isComposing||e.keyCode===229)){e.preventDefault();e.target.blur()}if(e.key==="Escape"){stEditing=null;stRender()}}
   if(e.key==="Escape"&&stOpen&&e.target.id!=="stEd"){stOpen=false;stRender()}}
@@ -2673,11 +2683,14 @@ function stClick(e){const b=e.target.closest("[data-st]");if(!b)return;const a=b
   if(a==="toggle"){stOpen=!stOpen;stRender();if(stOpen)setTimeout(()=>document.getElementById("stIn")?.focus(),50);return}
   if(!db)return;
   if(a==="done"&&x){x.done=!x.done;x.doneAt=x.done?Date.now():null;const r=db.doc("stickies/"+id);queued(r.path,()=>r.update({done:x.done,doneAt:x.doneAt}));stRender();return}
-  if(a==="del"&&x){stickies=stickies.filter(s=>s.id!==id);const r=db.doc("stickies/"+id);queued(r.path,()=>r.delete());stRender();return}
-  if(a==="edit"&&x){stEditing=id;stRender();return}
-  if(a==="task"&&x){const sp=tab==="work"||tab==="study"||tab==="life"?tab:"study";const ref=db.collection("tasks").doc();const t={title:x.text,space:sp,horizon:"week",pri:0,done:false,note:"",createdAt:Date.now(),...(x.date?(x.before?{due:x.date}:{plan:x.date}):{}),...(x.time?{dueTime:x.time}:{})};
-    queued(ref.path,()=>ref.set(t));stickies=stickies.filter(s=>s.id!==id);const r=db.doc("stickies/"+id);queued(r.path,()=>r.delete());stRender();
-    cheer(L(`「${x.text}」放进${sp==="work"?"工作":sp==="life"?"生活":"学习"}的任务里了`,`Added “${x.text}” to your ${sp} tasks`),"happy");return}
+  if(a==="undo"&&stUndo){const f=stUndo.fn;clearTimeout(stUndo.t);stUndo=null;f();stRender();return}
+  if(a==="del"&&x){if(stDelSure!==id){stDelSure=id;b.textContent=L("再点一次确认","Tap again");return}
+    stEditing=null;stDelSure=null;const {id:_i,...keep}=x;stickies=stickies.filter(s=>s.id!==id);const r=db.doc("stickies/"+id);queued(r.path,()=>r.delete());
+    stUndoSet(L(`删掉了「${x.text}」`,`Deleted “${x.text}”`),()=>{stickies.push(x);queued(r.path,()=>r.set(keep))});stRender();return}
+  if(a==="edit"&&x){stEditing=id;stDelSure=null;stRender();return}
+  if(a==="task"&&x){const sp=b.dataset.v||"study";stEditing=null;stDelSure=null;const ref=db.collection("tasks").doc();const t={title:x.text,space:sp,horizon:"week",pri:0,done:false,note:"",createdAt:Date.now(),...(x.date?(x.before?{due:x.date}:{plan:x.date}):{}),...(x.time?{dueTime:x.time}:{})};
+    queued(ref.path,()=>ref.set(t));const {id:_i,...keep}=x;stickies=stickies.filter(s=>s.id!==id);const r=db.doc("stickies/"+id);queued(r.path,()=>r.delete());
+    stUndoSet(L(`放进${sp==="work"?"工作":sp==="life"?"生活":"学习"}的任务里了`,`Moved to your ${sp} tasks`),()=>{stickies.push(x);queued(r.path,()=>r.set(keep));queued(ref.path,()=>ref.delete())});stRender();return}
 }
 document.addEventListener("click",e=>{if(stOpen&&!e.target.closest("#stk")&&!e.target.closest(".sheet-bg")){stOpen=false;stRender()}},true);
 
@@ -9609,6 +9622,9 @@ let cloudRetrying=false,cloudRetryT=null;
 function cloudRetryLater(){clearTimeout(cloudRetryT);cloudRetryT=setTimeout(()=>{if(cloudState==="unavailable")startCloud()},20000)}
 window.addEventListener("online",()=>{if(cloudState==="unavailable")startCloud()});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&cloudState==="unavailable")startCloud()});
+let fbHiddenAt=0;const fbNudge=()=>{try{if(fb&&fb.fs&&cloudState==="signedin")fb.fs.disableNetwork().then(()=>fb.fs.enableNetwork()).catch(()=>{})}catch(_){}};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")fbHiddenAt=Date.now();else if(fbHiddenAt&&Date.now()-fbHiddenAt>60000)fbNudge()});
+window.addEventListener("online",fbNudge);
 async function startCloud(){
   if(!FIREBASE_CONFIG||cloudRetrying||fb)return;cloudRetrying=true;
   let waited=false; try{waited=!!localStorage.getItem(CLOUD_KEY)}catch(_){}
