@@ -1944,12 +1944,15 @@ body.jz-on{overflow:hidden}
 .st-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#3a3350;color:#fff;border-radius:12px;padding:8px 8px 8px 12px;font-size:13px;margin-bottom:8px}
 .st-undo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .st-undo button{flex:none;border:0;background:#fff;color:#3a3350;border-radius:999px;padding:4px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
-.ptx-line{margin-top:10px;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,#f0a63c 13%,var(--surface));border-radius:14px;padding:6px 6px 6px 4px}
-.ptx-l{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;font-size:13.5px;color:var(--fg);padding:4px 8px;cursor:pointer;text-align:left}
-.ptx-l b{font-weight:600;flex:0 1 auto;max-width:55%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptx-l span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.ptx-l .ptx-tm{color:#2a8a5f;font-weight:700;font-variant-numeric:tabular-nums;flex:none}
-.ptx-go{flex:none;border:0;border-radius:999px;background:#2f5d73;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:7px 14px;cursor:pointer}
-.ptx-line.run .ptx-go{background:#d9604f}
+.ptx-line{margin-top:10px;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,#f0a63c 12%,var(--surface));border-radius:16px;padding:6px 10px 6px 2px}
+.ptx-l{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;font:inherit;color:var(--fg);padding:4px 10px;cursor:pointer;text-align:left}
+.ptx-ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,#f0a63c 26%,var(--surface));color:#c27a1c}
+.ptx-tx{min-width:0;display:block}.ptx-tx b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptx-tx small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptx-tm{color:#2a8a5f;font-variant-numeric:tabular-nums}
+.ptx-go{flex:none;border:0;border-radius:999px;background:#eea33d;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:7px 14px;cursor:pointer;box-shadow:0 2px 0 #c9842b}
+.ptx-line.run{background:color-mix(in srgb,#3bb27a 11%,var(--surface))}.ptx-line.run .ptx-ic{background:color-mix(in srgb,#3bb27a 22%,var(--surface));color:#2a8a5f}
+.ptx-line.run .ptx-go{background:#ec7a66;box-shadow:0 2px 0 #c95b49}
 .ptx-sheet>*{flex-shrink:0}.ptx-sheet h3{margin-bottom:6px}
 .ptx-wk{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 8px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ptx-wk button{border:0;background:color-mix(in srgb,var(--fg) 7%,transparent);border-radius:999px;width:30px;height:30px;font-size:15px;color:var(--fg);cursor:pointer}.ptx-wk button:disabled{opacity:.3;cursor:default}
@@ -5403,8 +5406,9 @@ const ptElapsed=()=>{const s=Math.max(0,Math.floor((Date.now()-ptRun.start)/1e3)
 setInterval(()=>{if(!ptRun)return;document.querySelectorAll(".ptx-tm").forEach(e=>e.textContent=ptElapsed())},1000);
 // the line inside the focus card
 function ptLine(){if(!ptOn())return "";const ws=weekStart(todayStr()),m=ptMins(ptWeek(ws));
-  if(ptRun){const s=new Date(ptRun.start);return `<div class="ptx-line run"><button class="ptx-l" data-act="ptsheet"><b>${L("上班中","On the clock")}</b><span class="ptx-tm">${ptElapsed()}</span><span>${L(`${s.getHours()}:${String(s.getMinutes()).padStart(2,"0")} 开始`,`since ${s.getHours()}:${String(s.getMinutes()).padStart(2,"0")}`)}</span></button><button class="ptx-go" data-act="ptstop">${L("下班","Clock out")}</button></div>`}
-  return `<div class="ptx-line"><button class="ptx-l" data-act="ptsheet"><b>${esc(ptName())}</b><span>${L("这周","This week")} ${ptHM(m)}${ptRate()?` · ${L("约","about")} ${money(ptPay(m),ptCur())}`:""}</span></button><button class="ptx-go" data-act="ptstart">${L("开始上班","Clock in")}</button></div>`}
+  const ic=`<span class="ptx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>`,hm=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`;
+  if(ptRun){const s=new Date(ptRun.start);return `<div class="ptx-line run"><button class="ptx-l" data-act="ptsheet">${ic}<span class="ptx-tx"><b>${L("上班中","On the clock")} <span class="ptx-tm">${ptElapsed()}</span></b><small>${esc(ptName())} · ${L(`${s.getHours()}:${String(s.getMinutes()).padStart(2,"0")} 开始`,`since ${s.getHours()}:${String(s.getMinutes()).padStart(2,"0")}`)}</small></span></button><button class="ptx-go" data-act="ptstop">${L("下班","Clock out")}</button></div>`}
+  return `<div class="ptx-line"><button class="ptx-l" data-act="ptsheet">${ic}<span class="ptx-tx"><b>${esc(ptName())}</b><small>${L("这周","This week")} ${hm(m)}${ptRate()?` · ${L("约","about")} ${money(ptPay(m),ptCur())}`:""}</small></span></button><button class="ptx-go" data-act="ptstart">${L("开始上班","Clock in")}</button></div>`}
 // the weekly timesheet
 function ptSheetHTML(){const ws=ptOpenWk,days=ptWeek(ws),tot=ptMins(days),cur=ptCur(),[,m1,d1]=ws.split("-").map(Number),[,m2,d2]=days[6].split("-").map(Number);
   const rows=days.map(d=>{const r=ptRow(d),[,m,dd]=d.split("-").map(Number),wd=new Date(d+"T12:00").getDay();
