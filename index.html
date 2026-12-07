@@ -1946,7 +1946,7 @@ body.jz-on{overflow:hidden}
 .st-undo button{flex:none;border:0;background:#fff;color:#3a3350;border-radius:999px;padding:4px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
 .ptx-line{margin-top:10px;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,#f0a63c 13%,var(--surface));border-radius:14px;padding:6px 6px 6px 4px}
 .ptx-l{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;font-size:13.5px;color:var(--fg);padding:4px 8px;cursor:pointer;text-align:left}
-.ptx-l b{font-weight:600;flex:none}.ptx-l span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ptx-l b{font-weight:600;flex:0 1 auto;max-width:55%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptx-l span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ptx-l .ptx-tm{color:#2a8a5f;font-weight:700;font-variant-numeric:tabular-nums;flex:none}
 .ptx-go{flex:none;border:0;border-radius:999px;background:#2f5d73;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:7px 14px;cursor:pointer}
 .ptx-line.run .ptx-go{background:#d9604f}
@@ -1973,7 +1973,7 @@ body.jz-on{overflow:hidden}
 .ptx-set{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:14px;font-size:12.5px;color:var(--muted)}
 .ptx-set label{display:flex;align-items:center;gap:6px}
 .ptx-set input,.ptx-set select{font:inherit;font-size:13px;border:1.5px solid color-mix(in srgb,var(--fg) 14%,transparent);border-radius:10px;padding:4px 8px;background:var(--surface);color:var(--fg)}
-.ptx-set #ptName{width:6em}.ptx-set #ptRate{width:5em}
+.ptx-set label:has(#ptName){flex:1 1 100%}.ptx-set #ptName{flex:1;min-width:0;width:auto}.ptx-set #ptRate{width:5em}
 .ptx-pay{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(380px,calc(100% - 32px));background:var(--surface);border-radius:20px;box-shadow:0 14px 40px rgba(60,50,30,.25);padding:16px 18px;z-index:60;box-sizing:border-box;color:var(--fg)}
 .ptx-pay p{margin:0 0 4px;font-size:15px}.ptx-pay p b{color:color-mix(in srgb,#b5762a 85%,var(--fg))}.ptx-pay small{color:var(--muted);font-size:12.5px}
 .ptx-pay .row{display:flex;gap:8px;margin-top:12px}.ptx-pay .row button{flex:1;border:0;border-radius:999px;font:inherit;font-size:13.5px;padding:9px;cursor:pointer}
@@ -5418,7 +5418,7 @@ function ptSheetHTML(){const ws=ptOpenWk,days=ptWeek(ws),tot=ptMins(days),cur=pt
     <div class="ptx-tw"><table class="ptx-t"><tr><th>${L("日期","Day")}</th><th>${L("开始","Start")}</th><th>${L("结束","Finish")}</th><th>${L("中间休息<br>（分钟）","Break<br>(min)")}</th><th>${L("合计","Total")}</th></tr>${rows}<tr class="sum"><td colspan="4">${L("本周","This week")}</td><td>${ptHM(tot)}</td></tr></table></div>
     ${ed}
     <div class="ptx-m"><div><span>${L("本周时长","Hours this week")}</span><b>${ptHr(tot)}</b></div>${ptRate()?`<div class="pay"><span>${L("本周工资","Pay this week")}</span><b>${money(ptPay(tot),cur)}</b></div>`:""}</div>
-    <div class="ptx-set"><label>${L("名字","Name")}<input id="ptName" maxlength="12" value="${esc(ptCfg.name||"")}" placeholder="${L("兼职","Part-time")}"></label><label>${L(`时薪 ${cur}`,`Hourly ${cur}`)}<input id="ptRate" type="number" min="0" step="0.01" inputmode="decimal" value="${ptCfg.rate||""}" placeholder="${L("可以不写","optional")}"></label>
+    <div class="ptx-set"><label>${L("名字","Name")}<input id="ptName" maxlength="40" value="${esc(ptCfg.name||"")}" placeholder="${L("兼职","Part-time")}"></label><label>${L(`时薪 ${cur}`,`Hourly ${cur}`)}<input id="ptRate" type="number" min="0" step="0.01" inputmode="decimal" value="${ptCfg.rate||""}" placeholder="${L("可以不写","optional")}"></label>
       <label>${L("发工资","Payday")}<select id="ptDow">${[1,2,3,4,5,6,0].map(i=>`<option value="${i}"${(ptCfg.payDow??4)===i?" selected":""}>${L(`每周${WD[i]}，发上一周的`,`${WDEN[i]}, for last week`)}</option>`).join("")}</select></label></div>
     <div class="sheet-actions"><button class="btn" data-act="ptcopy">${L("复制这周（填表用）","Copy this week")}</button><button class="btn primary" data-act="ptclose">${L("好了","Done")}</button></div></div>`}
 function ptSheetRender(){const bg=document.getElementById("ptBg");if(!bg)return;const y=bg.querySelector(".sheet")?.scrollTop||0;bg.innerHTML=ptSheetHTML();const sh=bg.querySelector(".sheet");if(sh)sh.scrollTop=y}
@@ -5435,7 +5435,7 @@ function ptOpen(ws){ptOpenWk=ws||weekStart(todayStr());ptDay=null;document.getEl
       Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>cheer(L("复制好啦，照着填就行","Copied. Paste it into your timesheet"),"happy")).catch(()=>cheer(L("复制不了，换个浏览器试试","Couldn't copy here"),"think"));return}});
   bg.addEventListener("change",e=>{const t=e.target,id=t.dataset.pts||t.dataset.pte;
     if(id){const x=shifts.find(s=>s.id===id);if(!x||!t.value)return;const k=t.dataset.pts?"s":"e";x[k]=t.value;if(x.e<x.s){const o=x.s;x.s=x.e;x.e=o}const r=db.doc("shifts/"+id);queued(r.path,()=>r.update({s:x.s,e:x.e}));ptSheetRender();return}
-    if(t.id==="ptName"){ptCfg.name=t.value.trim().slice(0,12);ptSave();render();return}
+    if(t.id==="ptName"){ptCfg.name=t.value.trim().slice(0,40);ptSave();render();return}
     if(t.id==="ptRate"){ptCfg.rate=Math.max(0,+t.value||0);ptSave();ptSheetRender();render();return}
     if(t.id==="ptDow"){ptCfg.payDow=+t.value;ptSave();return}})}
 function ptClose(){document.getElementById("ptBg")?.remove();ptDay=null;render()}
