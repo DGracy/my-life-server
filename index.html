@@ -1953,7 +1953,7 @@ body.jz-on{overflow:hidden}
 .ptx-go{flex:none;border:0;border-radius:999px;background:#eea33d;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:7px 14px;cursor:pointer;box-shadow:0 2px 0 #c9842b}
 .ptx-line.run{background:color-mix(in srgb,#3bb27a 11%,var(--surface))}.ptx-line.run .ptx-ic{background:color-mix(in srgb,#3bb27a 22%,var(--surface));color:#2a8a5f}
 .ptx-line.run .ptx-go{background:#ec7a66;box-shadow:0 2px 0 #c95b49}
-.ptx-sheet>*{flex-shrink:0}.ptx-sheet h3{margin-bottom:6px}
+.ptx-sheet>*{flex-shrink:0}
 .ptx-wk{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 8px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ptx-wk button{border:0;background:color-mix(in srgb,var(--fg) 7%,transparent);border-radius:999px;width:30px;height:30px;font-size:15px;color:var(--fg);cursor:pointer}.ptx-wk button:disabled{opacity:.3;cursor:default}
 .ptx-tw{overflow-x:auto}
@@ -1973,10 +1973,16 @@ body.jz-on{overflow:hidden}
 .ptx-m{display:flex;gap:10px;margin-top:14px}
 .ptx-m div{flex:1;background:color-mix(in srgb,var(--fg) 5%,transparent);border-radius:14px;padding:10px 12px}.ptx-m span{display:block;font-size:12px;color:var(--muted)}.ptx-m b{font-size:17px}
 .ptx-m .pay{background:color-mix(in srgb,#f0a63c 15%,var(--surface))}.ptx-m .pay b{color:color-mix(in srgb,#a8661a 85%,var(--fg))}
-.ptx-set{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:14px;font-size:12.5px;color:var(--muted)}
-.ptx-set label{display:flex;align-items:center;gap:6px}
-.ptx-set input,.ptx-set select{font:inherit;font-size:13px;border:1.5px solid color-mix(in srgb,var(--fg) 14%,transparent);border-radius:10px;padding:4px 8px;background:var(--surface);color:var(--fg)}
-.ptx-set label:has(#ptName){flex:1 1 100%}.ptx-set #ptName{flex:1;min-width:0;width:auto}.ptx-set #ptRate{width:5em}
+.ptx-sheet h3{margin-bottom:2px;overflow-wrap:anywhere}.ptx-sub{margin:-6px 0 6px;font-size:12.5px;color:var(--muted);letter-spacing:.08em}
+.ptx-set{margin-top:16px;background:color-mix(in srgb,var(--fg) 4%,transparent);border-radius:16px;padding:2px 14px}
+.ptx-set .r{display:flex;align-items:center;gap:8px;min-height:46px;font-size:14px;color:var(--fg)}
+.ptx-set .r+.r{border-top:1px solid color-mix(in srgb,var(--fg) 8%,transparent)}
+.ptx-set .r>span{flex:none;color:var(--muted);font-size:13px;min-width:4.5em}
+.ptx-set .r em{font-style:normal;color:var(--muted);margin-left:auto}
+.ptx-set input,.ptx-set select{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:14px;color:var(--fg);text-align:right;padding:6px 0;outline:none}
+.ptx-set #ptRate{flex:0 0 3.8em;text-align:left;margin-left:2px}
+.ptx-set select{text-align-last:right;cursor:pointer;appearance:auto}
+.ptx-set input:focus{box-shadow:0 1.5px 0 #eea33d}
 .ptx-pay{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(380px,calc(100% - 32px));background:var(--surface);border-radius:20px;box-shadow:0 14px 40px rgba(60,50,30,.25);padding:16px 18px;z-index:60;box-sizing:border-box;color:var(--fg)}
 .ptx-pay p{margin:0 0 4px;font-size:15px}.ptx-pay p b{color:color-mix(in srgb,#b5762a 85%,var(--fg))}.ptx-pay small{color:var(--muted);font-size:12.5px}
 .ptx-pay .row{display:flex;gap:8px;margin-top:12px}.ptx-pay .row button{flex:1;border:0;border-radius:999px;font:inherit;font-size:13.5px;padding:9px;cursor:pointer}
@@ -5417,13 +5423,13 @@ function ptSheetHTML(){const ws=ptOpenWk,days=ptWeek(ws),tot=ptMins(days),cur=pt
   const ed=dd?`<div class="ptx-day"><b>${(()=>{const [,m,x]=dd.split("-").map(Number),wd=new Date(dd+"T12:00").getDay();return L(`周${WD[wd]} ${m}/${x}`,`${WDEN[wd]} ${x}/${m}`)})()}</b>
     ${dss.map(x=>`<div class="r"><input type="time" value="${x.s}" data-pts="${x.id}" aria-label="${L("开始","Start")}">–<input type="time" value="${x.e}" data-pte="${x.id}" aria-label="${L("结束","Finish")}"><button class="x" data-act="ptdel" data-id="${x.id}">${L("删掉","Delete")}</button></div>`).join("")}
     <button class="ptx-add" data-act="ptaddseg">＋ ${dss.length?L("再加一段","Add another stretch"):L("加一段","Add a stretch")}</button></div>`:`<p class="ptx-tip">${L("点某一天就能补时间、改时间","Tap a day to add or change times")}</p>`;
-  return `<div class="sheet ptx-sheet" role="dialog" aria-label="${L("时间表","Timesheet")}"><h3>${esc(ptName())} · ${L("时间表","timesheet")}</h3>
+  return `<div class="sheet ptx-sheet" role="dialog" aria-label="${L("时间表","Timesheet")}"><h3>${esc(ptName())}</h3><p class="ptx-sub">${L("时间表","Timesheet")}</p>
     <div class="ptx-wk"><button data-act="ptwk" data-v="-7" aria-label="${L("上一周","Previous week")}">‹</button><span>${m1}/${d1} – ${m2}/${d2}</span><button data-act="ptwk" data-v="7" aria-label="${L("下一周","Next week")}"${addDays(ws,7)>todayStr()?" disabled":""}>›</button></div>
     <div class="ptx-tw"><table class="ptx-t"><tr><th>${L("日期","Day")}</th><th>${L("开始","Start")}</th><th>${L("结束","Finish")}</th><th>${L("中间休息<br>（分钟）","Break<br>(min)")}</th><th>${L("合计","Total")}</th></tr>${rows}<tr class="sum"><td colspan="4">${L("本周","This week")}</td><td>${ptHM(tot)}</td></tr></table></div>
     ${ed}
     <div class="ptx-m"><div><span>${L("本周时长","Hours this week")}</span><b>${ptHr(tot)}</b></div>${ptRate()?`<div class="pay"><span>${L("本周工资","Pay this week")}</span><b>${money(ptPay(tot),cur)}</b></div>`:""}</div>
-    <div class="ptx-set"><label>${L("名字","Name")}<input id="ptName" maxlength="40" value="${esc(ptCfg.name||"")}" placeholder="${L("兼职","Part-time")}"></label><label>${L(`时薪 ${cur}`,`Hourly ${cur}`)}<input id="ptRate" type="number" min="0" step="0.01" inputmode="decimal" value="${ptCfg.rate||""}" placeholder="${L("可以不写","optional")}"></label>
-      <label>${L("发工资","Payday")}<select id="ptDow">${[1,2,3,4,5,6,0].map(i=>`<option value="${i}"${(ptCfg.payDow??4)===i?" selected":""}>${L(`每周${WD[i]}，发上一周的`,`${WDEN[i]}, for last week`)}</option>`).join("")}</select></label></div>
+    <div class="ptx-set"><label class="r"><span>${L("名字","Name")}</span><input id="ptName" maxlength="40" value="${esc(ptCfg.name||"")}" placeholder="${L("兼职","Part-time")}"></label><label class="r"><span>${L("时薪","Hourly rate")}</span><em>${cur}</em><input id="ptRate" type="number" min="0" step="0.01" inputmode="decimal" value="${ptCfg.rate||""}" placeholder="${L("可以不写","optional")}"></label>
+      <label class="r"><span>${L("发工资","Payday")}</span><select id="ptDow">${[1,2,3,4,5,6,0].map(i=>`<option value="${i}"${(ptCfg.payDow??4)===i?" selected":""}>${L(`每周${WD[i]}，发上一周的`,`${WDEN[i]}, for last week`)}</option>`).join("")}</select></label></div>
     <div class="sheet-actions"><button class="btn" data-act="ptcopy">${L("复制这周（填表用）","Copy this week")}</button><button class="btn primary" data-act="ptclose">${L("好了","Done")}</button></div></div>`}
 function ptSheetRender(){const bg=document.getElementById("ptBg");if(!bg)return;const y=bg.querySelector(".sheet")?.scrollTop||0;bg.innerHTML=ptSheetHTML();const sh=bg.querySelector(".sheet");if(sh)sh.scrollTop=y}
 function ptOpen(ws){ptOpenWk=ws||weekStart(todayStr());ptDay=null;document.getElementById("ptBg")?.remove();const bg=document.createElement("div");bg.className="sheet-bg";bg.id="ptBg";document.body.appendChild(bg);ptSheetRender();
