@@ -5675,11 +5675,12 @@ function odLetGo(t){const p={letGo:true,letGoAt:Date.now()};Object.assign(t,p);c
 function odPickUp(t){const p={letGo:false,letGoAt:null,due:null,dueTime:null,moved:0};Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p))}
 // auto mode: once a day, roll yesterday's leftovers onto today
 let midMoved="";
-function midPromote(){if(!loaded.t||!db)return;const td=todayStr();if(midMoved===td)return;midMoved=td;const lim=addDays(td,7),moved=[];
+function midPromote(){if(!loaded.t||!db||tasksStale())return;const td=todayStr();if(midMoved===td)return;midMoved=td;const lim=addDays(td,7),moved=[];
   tasks.filter(t=>!t.done&&!t.deleted&&!t.letGo&&!t.repeat&&(t.horizon==="month"||t.horizon==="inbox")&&t.due&&t.due<=lim).forEach(t=>{t.horizon="week";moved.push(t.title);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update({horizon:"week"}))});
   if(moved.length){render();setTimeout(()=>cheer(L(`「${moved[0]}」${moved.length>1?` 等 ${moved.length} 件`:""}一周内就到期啦，我帮你挪到近期了～`,`“${moved[0]}”${moved.length>1?` and ${moved.length-1} more`:""} ${moved.length>1?"are":"is"} due within a week, so I moved ${moved.length>1?"them":"it"} to This week～`),"think"),600)}}
 // a repeat round that was missed just moves on to its next day (today, for a daily one) instead of sitting there overdue
-function repRoll(){if(!loaded.t||!db)return;const td=todayStr(),y=addDays(td,-1);
+let tasksFresh=false;const tasksStale=()=>!!(db&&db.cloud&&!tasksFresh);
+function repRoll(){if(!loaded.t||!db||tasksStale())return;const td=todayStr(),y=addDays(td,-1);
   tasks.filter(t=>!t.done&&!t.deleted&&t.repeat&&t.repeat.freq&&t.due&&(t.plan||t.due)<td).forEach(t=>{
     const r=t.repeat;let after=y;if(r.pause&&r.pause>after)after=r.pause;const nx=repNext(r,after);
     const ser=t.series||t.id,later=tasks.some(x=>x!==t&&!x.done&&!x.deleted&&(x.series||x.id)===ser&&x.due>t.due);
@@ -5693,8 +5694,8 @@ function deepTwinFix(){let did=false;try{did=localStorage.getItem("lifeos-twinfi
   tasks.filter(t=>!t.done&&!t.deleted&&!t.repeat&&(+t.createdAt||0)>since).forEach(t=>{
     if(tasks.some(d=>d!==t&&d.done&&!d.deleted&&d.title===t.title&&d.space===t.space&&Math.abs((+d.createdAt||0)-(+t.createdAt||0))<10*60e3)){tasks=tasks.filter(x=>x!==t);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.delete())}});
   try{localStorage.setItem("lifeos-twinfix1129","1")}catch(_){}}
-function planFix(){if(loaded.t&&db&&tasks.length)deepTwinFix();repRoll();if(deepRoll())setTimeout(render,0);if(!loaded.t||!db)return;tasks.filter(t=>!t.done&&!t.deleted&&!t.repeat&&t.plan&&t.due&&t.plan>t.due).forEach(t=>{const p={due:t.plan,plan:null};Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p))})}
-function odAutoRoll(){if(!odAuto||!loaded.t||!db)return;const td=todayStr();if(odRolled===td)return;odRolled=td;
+function planFix(){if(tasksStale())return;if(loaded.t&&db&&tasks.length)deepTwinFix();repRoll();if(deepRoll())setTimeout(render,0);if(!loaded.t||!db)return;tasks.filter(t=>!t.done&&!t.deleted&&!t.repeat&&t.plan&&t.due&&t.plan>t.due).forEach(t=>{const p={due:t.plan,plan:null};Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p))})}
+function odAutoRoll(){if(!odAuto||!loaded.t||!db||tasksStale())return;const td=todayStr();if(odRolled===td)return;odRolled=td;
   // one-time clean-up: before this fix every automatic roll counted as a move, so counts got inflated
   let fixed=false;try{fixed=localStorage.getItem("lifeos-od-fix1125")==="1"}catch(_){}
   if(!fixed){tasks.filter(t=>(+t.moved||0)>0&&!t.done&&!t.deleted).forEach(t=>{t.moved=0;const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update({moved:0}))});try{localStorage.setItem("lifeos-od-fix1125","1")}catch(_){}}
@@ -9072,7 +9073,7 @@ function makeCloudDB(uid){
     get:async()=>{const s=await r.get();return {id:s.id,exists:s.exists,data:()=>s.data(),metadata:s.metadata}},
     set:(b,o)=>o?r.set(clone(b),o):r.set(clone(b)), update:b=>r.update(clone(b)), delete:()=>r.delete()});
   const wrapQuery=q=>({orderBy:(f,d)=>wrapQuery(q.orderBy(f,d)),limit:n=>wrapQuery(q.limit(n)),get:()=>q.get(),
-    onSnapshot:(cb,err)=>q.onSnapshot({includeMetadataChanges:false},cb,err)});
+    onSnapshot:(cb,err,meta)=>q.onSnapshot({includeMetadataChanges:!!meta},cb,err)});
   return {cloud:true,mergeSet:true,
     doc:p=>{const [c,i]=p.split("/");return wrapDoc(root.collection(c).doc(i))},
     collection:c=>{const col=root.collection(c);return {...wrapQuery(col),path:col.path,doc:id=>wrapDoc(id?col.doc(id):col.doc())}},
@@ -9098,7 +9099,9 @@ function startData(store){
   const fail=e=>{if(e&&e.code==="permission-denied")setStatus(L("没有权限读取数据，请重新登录。","No permission to read your data. Please sign in again."))};
   const sub=(c,fn,q)=>unsubs.push((q||db.collection(c)).onSnapshot(fn,fail));
   const ok=s=>!s.metadata.fromCache||!s.empty;
-  sub("tasks",s=>{tasks=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.t=true;planFix();render();odAutoRoll();midPromote()});
+  unsubs.push(db.collection("tasks").onSnapshot(s=>{const was=tasksFresh;tasksFresh=!db.cloud||!(s.metadata&&s.metadata.fromCache);
+    if(db.cloud&&typeof s.docChanges==="function"&&!s.docChanges().length&&loaded.t){if(tasksFresh&&!was){planFix();render();odAutoRoll();midPromote()}return}
+    tasks=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.t=true;planFix();render();odAutoRoll();midPromote()},fail,true));
   sub("deeps",s=>{const all=s.docs.map(d=>({id:d.id,...d.data()}));const cur=all.find(x=>x.id==="_cur");deeps=all.filter(x=>x.id!=="_cur");deepPull(cur);deepRoll();render()});
   sub("joys",s=>{joys=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.text);renderJoy()});
   sub("joylog",s=>{joylog=s.docs.map(d=>({id:d.id,...d.data()}));render();renderJoy()});
@@ -9622,8 +9625,10 @@ let cloudRetrying=false,cloudRetryT=null;
 function cloudRetryLater(){clearTimeout(cloudRetryT);cloudRetryT=setTimeout(()=>{if(cloudState==="unavailable")startCloud()},20000)}
 window.addEventListener("online",()=>{if(cloudState==="unavailable")startCloud()});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&cloudState==="unavailable")startCloud()});
-let fbHiddenAt=0;const fbNudge=()=>{try{if(fb&&fb.fs&&cloudState==="signedin")fb.fs.disableNetwork().then(()=>fb.fs.enableNetwork()).catch(()=>{})}catch(_){}};
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")fbHiddenAt=Date.now();else if(fbHiddenAt&&Date.now()-fbHiddenAt>60000)fbNudge()});
+let fbHiddenAt=0;const fbNudge=()=>{try{if(fb&&fb.fs&&cloudState==="signedin"){tasksFresh=false;fb.fs.disableNetwork().then(()=>fb.fs.enableNetwork()).catch(()=>{})}}catch(_){}};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){fbHiddenAt=Date.now();if(db&&db.cloud)tasksFresh=false;return}
+  // back after a long while: reconnect first, and let the fresh copy from the server run the automatic moves
+  if(fbHiddenAt&&Date.now()-fbHiddenAt>60000)fbNudge();else if(db&&db.cloud){tasksFresh=true;repRoll();midPromote()}});
 window.addEventListener("online",fbNudge);
 async function startCloud(){
   if(!FIREBASE_CONFIG||cloudRetrying||fb)return;cloudRetrying=true;
