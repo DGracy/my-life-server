@@ -5427,7 +5427,7 @@ function ptRow(d){const ss=ptOnDay(d);if(!ss.length)return null;const work=ss.re
   return {d,st,fi,brk:Math.max(0,ptMin(fi)-ptMin(st)-work),work,ss}}
 const ptWeek=ws=>Array.from({length:7},(_,i)=>addDays(ws,i));
 const ptMins=days=>days.reduce((a,d)=>a+((ptRow(d)||{}).work||0),0);
-function ptSave(){const r=db.collection("shifts").doc("_cfg");const v={on:!!ptCfg.on,name:ptCfg.name||"",rate:+ptCfg.rate||0,cur:ptCfg.cur||"",payDow:ptCfg.payDow??4,paid:ptCfg.paid||{},snooze:ptCfg.snooze||{}};queued(r.path,()=>r.set(v))}
+function ptSave(){const r=db.collection("shifts").doc("_cfg");const v={on:!!ptCfg.on,name:ptCfg.name||"",rate:+ptCfg.rate||0,cur:ptCfg.cur||"",payDow:ptCfg.payDow??4,payLag:ptCfg.payLag??1,paid:ptCfg.paid||{},snooze:ptCfg.snooze||{}};queued(r.path,()=>r.set(v))}
 function ptAdd(d,s,e){const ref=db.collection("shifts").doc(),x={d,s,e,at:Date.now()};shifts.push({id:ref.id,...x});queued(ref.path,()=>ref.set(x))}
 function ptStart(){const r=db.collection("shifts").doc("_run");ptRun={start:Date.now()};queued(r.path,()=>r.set(ptRun));render()}
 function ptStop(){if(!ptRun)return;const a=new Date(ptRun.start),b=new Date();const r=db.collection("shifts").doc("_run");ptRun=null;queued(r.path,()=>r.delete());
@@ -5461,7 +5461,7 @@ function ptSheetHTML(){const ws=ptOpenWk,days=ptWeek(ws),tot=ptMins(days),cur=pt
     <label>${L("名字","Name")}<input id="ptName" maxlength="40" value="${esc(ptCfg.name||"")}" placeholder="${L("兼职","Part-time")}"></label>
     <div class="two"><label>${L("时薪","Hourly rate")}<span class="pre"><i>${cur}</i><input id="ptRate" type="number" min="0" step="0.01" inputmode="decimal" value="${ptCfg.rate||""}" placeholder="${L("可以不写","optional")}"></span></label>
       <label>${L("发工资","Payday")}<select id="ptDow">${[1,2,3,4,5,6,0].map(i=>`<option value="${i}"${(ptCfg.payDow??4)===i?" selected":""}>${L("每周"+WD[i],WDEN[i])}</option>`).join("")}</select></label></div>
-    <p class="hint">${L(`周${WD[ptCfg.payDow??4]}发的是上一周的工资`,`${WDEN[ptCfg.payDow??4]} pays for the week before`)}</p><button class="go" data-act="ptgearok">${L("好了","Done")}</button></div>`:"";
+    <label>${L("发的是哪一周的","Pays for")}<select id="ptLag"><option value="1"${(ptCfg.payLag??1)===1?" selected":""}>${L("上一周的","The week before")}</option><option value="0"${(ptCfg.payLag??1)===0?" selected":""}>${L("当周的","That same week")}</option></select></label><button class="go" data-act="ptgearok">${L("好了","Done")}</button></div>`:"";
   return `<div class="sheet ptx-sheet" role="dialog" aria-label="${L("时间表","Timesheet")}"><div class="ptx-hd"><div><h3>${esc(ptName())}</h3><p class="ptx-sub">${L("时间表","Timesheet")}</p></div><button class="ptx-gear" data-act="ptgear" aria-label="${L("设置","Settings")}">${gear}</button></div>
     <div class="ptx-wkn"><button data-act="ptwk" data-v="-7" aria-label="${L("上一周","Previous week")}"${ws<=w0?" disabled":""}>‹</button><b>${(()=>{const e=addDays(ws,6),[,m1,d1]=ws.split("-").map(Number),[,m2,d2]=e.split("-").map(Number);return L(`${m1}月${d1}日 – ${m2}月${d2}日`,`${d1} ${MON[m1-1]} – ${d2} ${MON[m2-1]}`)})()}</b><button data-act="ptwk" data-v="7" aria-label="${L("下一周","Next week")}"${ws>=now?" disabled":""}>›</button></div>${ws===now||ws===addDays(now,-7)?`<div class="ptx-wkt"><span>${ws===now?L("这周","This week"):L("上周","Last week")}</span></div>`:`<div class="ptx-wkt"><button data-act="ptwkgo" data-v="${now}">${L("回到这周","Back to this week")}</button></div>`}
     <div class="ptx-pap"><table><thead><tr><th>${L("日期","Day")}</th><th>${L("开始","Start")}</th><th>${L("结束","Finish")}</th><th>${L("休息<br>（分钟）","Break<br>(min)")}</th><th>${L("合计","Total")}</th></tr></thead><tbody>${rows}</tbody>
@@ -5487,16 +5487,17 @@ function ptOpen(ws){ptOpenWk=ws||weekStart(todayStr());ptDay=null;ptGear=false;d
     if(id){const x=shifts.find(s=>s.id===id);if(!x||!t.value)return;const k=t.dataset.pts?"s":"e";x[k]=t.value;if(x.e<x.s){const o=x.s;x.s=x.e;x.e=o}const r=db.doc("shifts/"+id);queued(r.path,()=>r.update({s:x.s,e:x.e}));ptSheetRender();return}
     if(t.id==="ptName"){ptCfg.name=t.value.trim().slice(0,40);ptSave();ptSheetRender();render();return}
     if(t.id==="ptRate"){ptCfg.rate=Math.max(0,+t.value||0);ptSave();ptSheetRender();render();return}
-    if(t.id==="ptDow"){ptCfg.payDow=+t.value;ptSave();ptSheetRender();return}})}
+    if(t.id==="ptDow"){ptCfg.payDow=+t.value;ptSave();ptSheetRender();return}
+    if(t.id==="ptLag"){ptCfg.payLag=+t.value;ptSave();return}})}
 function ptClose(){document.getElementById("ptBg")?.remove();ptDay=null;render()}
 // payday: from the evening of payday on, ask once a day whether last week's pay came in
 function ptPayDue(){if(!ptOn()||!ptRate()||!loaded.t)return null;const now=new Date(),td=todayStr(),dow=ptCfg.payDow??4;
-  let back=(now.getDay()-dow+7)%7;if(back===0&&now.getHours()<17)back=7;const pd=addDays(td,-back),wk=addDays(weekStart(pd),-7);
+  let back=(now.getDay()-dow+7)%7;if(back===0&&now.getHours()<17)back=7;const pd=addDays(td,-back),wk=addDays(weekStart(pd),-7*(ptCfg.payLag??1));
   if((ptCfg.paid||{})[wk]||(ptCfg.snooze||{})[wk]===td)return null;const mins=ptMins(ptWeek(wk));if(!mins)return null;return {wk,mins,pay:ptPay(mins)}}
 function ptPayPrompt(){const due=ptPayDue(),old=document.getElementById("ptPay");if(!due){old?.remove();return}if(old&&old.dataset.wk===due.wk)return;old?.remove();
   const [,m1,d1]=due.wk.split("-").map(Number),[,m2,d2]=addDays(due.wk,6).split("-").map(Number),cur=ptCur();
   const el=document.createElement("div");el.className="ptx-pay";el.id="ptPay";el.dataset.wk=due.wk;el.setAttribute("role","dialog");el.setAttribute("aria-label",L("工资到账了吗","Payday"));
-  el.innerHTML=`<p>${L(`上周的工资 <b>${money(due.pay,cur)}</b> 到账了吗？`,`Did last week's pay of <b>${money(due.pay,cur)}</b> come in?`)}</p><small>${m1}/${d1} – ${m2}/${d2} · ${ptHr(due.mins)}</small><div class="row"><button class="q" data-p="no">${L("还没","Not yet")}</button><button class="y" data-p="yes">${L("到了，放进愿望基金","Yes, into the wish fund")}</button></div>`;
+  el.innerHTML=`<p>${L(`${(ptCfg.payLag??1)?"上周":"这周"}的工资 <b>${money(due.pay,cur)}</b> 到账了吗？`,`Did ${(ptCfg.payLag??1)?"last":"this"} week's pay of <b>${money(due.pay,cur)}</b> come in?`)}</p><small>${m1}/${d1} – ${m2}/${d2} · ${ptHr(due.mins)}</small><div class="row"><button class="q" data-p="no">${L("还没","Not yet")}</button><button class="y" data-p="yes">${L("到了，放进愿望基金","Yes, into the wish fund")}</button></div>`;
   document.body.appendChild(el);
   el.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;
     if(b.dataset.p==="no"){ptCfg.snooze={...(ptCfg.snooze||{}),[due.wk]:todayStr()};ptSave();el.remove();return}
