@@ -1933,6 +1933,51 @@ body.jz-on{overflow:hidden}
 .tl-ur button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--brand);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 0 var(--line)}
 .tl-ur button:disabled{color:var(--muted);box-shadow:none;opacity:.45;cursor:default}.tl-ur svg{width:17px;height:17px}
 .wmemo .wm-story{margin-top:8px}
+.jz-epq{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.jz-epq button{border:1.5px solid #e2c6d4;background:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;color:var(--fg);cursor:pointer}
+.jz-epadd{align-self:flex-start;border:0;background:none;padding:2px 0;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}.jz-epadd b{font-weight:400;color:#b07a3a}
+.st-it:has(.st-ops){flex-wrap:wrap}
+.st-ops{flex-basis:100%;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 0 2px 28px;font-size:12.5px;color:#7a6c3e}
+.st-ops button{border:1px solid #e6d59a;background:#fffbea;color:#5a4a1a;border-radius:999px;padding:3px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.st-ops .st-sp{display:none}.st-ops .st-del{margin-left:auto}
+.st-ops .st-del{border-color:#f0c4c4;background:#fff5f5;color:#b4443f}
+.st-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#3a3350;color:#fff;border-radius:12px;padding:8px 8px 8px 12px;font-size:13px;margin-bottom:8px}
+.st-undo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-undo button{flex:none;border:0;background:#fff;color:#3a3350;border-radius:999px;padding:4px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.ptx-line{margin-top:10px;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,#f0a63c 13%,var(--surface));border-radius:14px;padding:6px 6px 6px 4px}
+.ptx-l{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;font-size:13.5px;color:var(--fg);padding:4px 8px;cursor:pointer;text-align:left}
+.ptx-l b{font-weight:600;flex:none}.ptx-l span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ptx-l .ptx-tm{color:#2a8a5f;font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+.ptx-go{flex:none;border:0;border-radius:999px;background:#2f5d73;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:7px 14px;cursor:pointer}
+.ptx-line.run .ptx-go{background:#d9604f}
+.ptx-sheet>*{flex-shrink:0}.ptx-sheet h3{margin-bottom:6px}
+.ptx-wk{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 8px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ptx-wk button{border:0;background:color-mix(in srgb,var(--fg) 7%,transparent);border-radius:999px;width:30px;height:30px;font-size:15px;color:var(--fg);cursor:pointer}.ptx-wk button:disabled{opacity:.3;cursor:default}
+.ptx-tw{overflow-x:auto}
+.ptx-t{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.ptx-t th{font-size:11.5px;color:var(--muted);font-weight:500;text-align:center;padding:6px 2px;border-bottom:1.5px solid color-mix(in srgb,var(--fg) 12%,transparent);line-height:1.3}.ptx-t th:first-child{text-align:left}
+.ptx-t td{text-align:center;padding:9px 2px;border-bottom:1px solid color-mix(in srgb,var(--fg) 7%,transparent)}.ptx-t td:first-child{text-align:left;white-space:nowrap}
+.ptx-t td em{font-style:normal;color:var(--muted);font-size:12px;margin-left:5px}
+.ptx-t tr[data-ptday]{cursor:pointer}.ptx-t tr[data-ptday]:hover td{background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.ptx-t tr.off td{color:var(--muted)}.ptx-t tr.sel td{background:color-mix(in srgb,#f0a63c 14%,transparent)}
+.ptx-t td.t{font-weight:700}.ptx-t tr.sum td{border-bottom:0;font-weight:700;padding-top:12px;text-align:right}.ptx-t tr.sum td:last-child{text-align:center}
+.ptx-day{margin-top:12px;background:color-mix(in srgb,var(--fg) 5%,transparent);border-radius:16px;padding:12px 14px;font-size:14px}
+.ptx-day .r{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ptx-day input{font:inherit;font-size:14px;border:1.5px solid color-mix(in srgb,var(--fg) 14%,transparent);border-radius:10px;padding:5px 8px;background:var(--surface);color:var(--fg)}
+.ptx-day .x{margin-left:auto;border:0;background:none;color:#c0473f;font:inherit;font-size:13px;cursor:pointer}
+.ptx-add{margin-top:10px;border:0;background:none;color:#2f6f8f;font:inherit;font-size:13.5px;cursor:pointer;padding:2px 0}
+.ptx-tip{margin:10px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+.ptx-m{display:flex;gap:10px;margin-top:14px}
+.ptx-m div{flex:1;background:color-mix(in srgb,var(--fg) 5%,transparent);border-radius:14px;padding:10px 12px}.ptx-m span{display:block;font-size:12px;color:var(--muted)}.ptx-m b{font-size:17px}
+.ptx-m .pay{background:color-mix(in srgb,#f0a63c 15%,var(--surface))}.ptx-m .pay b{color:color-mix(in srgb,#a8661a 85%,var(--fg))}
+.ptx-set{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.ptx-set label{display:flex;align-items:center;gap:6px}
+.ptx-set input,.ptx-set select{font:inherit;font-size:13px;border:1.5px solid color-mix(in srgb,var(--fg) 14%,transparent);border-radius:10px;padding:4px 8px;background:var(--surface);color:var(--fg)}
+.ptx-set #ptName{width:6em}.ptx-set #ptRate{width:5em}
+.ptx-pay{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(380px,calc(100% - 32px));background:var(--surface);border-radius:20px;box-shadow:0 14px 40px rgba(60,50,30,.25);padding:16px 18px;z-index:60;box-sizing:border-box;color:var(--fg)}
+.ptx-pay p{margin:0 0 4px;font-size:15px}.ptx-pay p b{color:color-mix(in srgb,#b5762a 85%,var(--fg))}.ptx-pay small{color:var(--muted);font-size:12.5px}
+.ptx-pay .row{display:flex;gap:8px;margin-top:12px}.ptx-pay .row button{flex:1;border:0;border-radius:999px;font:inherit;font-size:13.5px;padding:9px;cursor:pointer}
+.ptx-pay .y{background:#e9a23b;color:#fff;font-weight:600}.ptx-pay .q{background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg)}
 #dyPage{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;background:#f3eee6;color:#3b3530;z-index:50;display:flex;flex-direction:column;color-scheme:light}
 #dyPage button{font:inherit;color:inherit;cursor:pointer}
 .dy-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));flex-wrap:wrap}
@@ -2213,17 +2258,6 @@ body.jz-on{overflow:hidden}
 .dy-dtsb .go{background:#2f5d73;color:#fff;padding:9px 26px;box-shadow:0 2px 0 #1f4252}
 .dy-wdl{display:flex;justify-content:center}
 
-.jz-epq{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
-.jz-epq button{border:1.5px solid #e2c6d4;background:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;color:var(--fg);cursor:pointer}
-.jz-epadd{align-self:flex-start;border:0;background:none;padding:2px 0;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}.jz-epadd b{font-weight:400;color:#b07a3a}
-.st-it:has(.st-ops){flex-wrap:wrap}
-.st-ops{flex-basis:100%;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 0 2px 28px;font-size:12.5px;color:#7a6c3e}
-.st-ops button{border:1px solid #e6d59a;background:#fffbea;color:#5a4a1a;border-radius:999px;padding:3px 11px;font:inherit;font-size:12.5px;cursor:pointer}
-.st-ops .st-sp{display:none}.st-ops .st-del{margin-left:auto}
-.st-ops .st-del{border-color:#f0c4c4;background:#fff5f5;color:#b4443f}
-.st-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#3a3350;color:#fff;border-radius:12px;padding:8px 8px 8px 12px;font-size:13px;margin-bottom:8px}
-.st-undo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.st-undo button{flex:none;border:0;background:#fff;color:#3a3350;border-radius:999px;padding:4px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
@@ -5340,6 +5374,85 @@ document.addEventListener("click",e=>{
     completeTask(t,b);toBreak(t);return}
 });
 
+/* ---------- work hours: clock in and out, a weekly timesheet, and payday into the wish fund ---------- */
+let shifts=[],ptCfg={},ptRun=null,ptOpenWk=null,ptDay=null;
+const ptOn=()=>!!ptCfg.on;
+const ptName=()=>(ptCfg.name||"").trim()||L("兼职","Part-time");
+const ptMin=t=>{const [h,m]=(t||"0:0").split(":").map(Number);return h*60+m};
+const ptHM=n=>`${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
+const ptHr=n=>L(n%60?`${Math.floor(n/60)} 小时 ${n%60} 分`:`${n/60} 小时`,n%60?`${Math.floor(n/60)}h ${n%60}m`:`${n/60}h`);
+const ptRate=()=>+ptCfg.rate>0?+ptCfg.rate:0;
+const ptPay=mins=>Math.round(mins/60*ptRate()*100)/100;
+const ptCur=()=>ptCfg.cur||(typeof fundCur==="function"?fundCur():"£");
+const ptOnDay=d=>shifts.filter(x=>x.d===d&&x.s&&x.e).sort((a,b)=>a.s<b.s?-1:1);
+// one row of the timesheet: first start, last finish, the gaps in between, and the time actually worked
+function ptRow(d){const ss=ptOnDay(d);if(!ss.length)return null;const work=ss.reduce((a,x)=>a+Math.max(0,ptMin(x.e)-ptMin(x.s)),0),st=ss[0].s,fi=ss.reduce((a,x)=>x.e>a?x.e:a,ss[0].e);
+  return {d,st,fi,brk:Math.max(0,ptMin(fi)-ptMin(st)-work),work,ss}}
+const ptWeek=ws=>Array.from({length:7},(_,i)=>addDays(ws,i));
+const ptMins=days=>days.reduce((a,d)=>a+((ptRow(d)||{}).work||0),0);
+function ptSave(){const r=db.collection("shifts").doc("_cfg");const v={on:!!ptCfg.on,name:ptCfg.name||"",rate:+ptCfg.rate||0,cur:ptCfg.cur||"",payDow:ptCfg.payDow??4,paid:ptCfg.paid||{},snooze:ptCfg.snooze||{}};queued(r.path,()=>r.set(v))}
+function ptAdd(d,s,e){const ref=db.collection("shifts").doc(),x={d,s,e,at:Date.now()};shifts.push({id:ref.id,...x});queued(ref.path,()=>ref.set(x))}
+function ptStart(){const r=db.collection("shifts").doc("_run");ptRun={start:Date.now()};queued(r.path,()=>r.set(ptRun));render()}
+function ptStop(){if(!ptRun)return;const a=new Date(ptRun.start),b=new Date();const r=db.collection("shifts").doc("_run");ptRun=null;queued(r.path,()=>r.delete());
+  const hm=x=>`${String(x.getHours()).padStart(2,"0")}:${String(x.getMinutes()).padStart(2,"0")}`;
+  if(b-a<60e3){render();return}
+  // past midnight: one piece for each day
+  let cur=a;while(ymd(cur)<ymd(b)){ptAdd(ymd(cur),hm(cur),"23:59");cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+1,0,0)}
+  ptAdd(ymd(b),hm(cur),hm(b));render();cheer(L(`下班啦，这次 ${ptHr(Math.round((b-a)/6e4))}`,`Clocked out: ${ptHr(Math.round((b-a)/6e4))}`),"happy")}
+const ptElapsed=()=>{const s=Math.max(0,Math.floor((Date.now()-ptRun.start)/1e3));return `${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`};
+setInterval(()=>{if(!ptRun)return;document.querySelectorAll(".ptx-tm").forEach(e=>e.textContent=ptElapsed())},1000);
+// the line inside the focus card
+function ptLine(){if(!ptOn())return "";const ws=weekStart(todayStr()),m=ptMins(ptWeek(ws));
+  if(ptRun){const s=new Date(ptRun.start);return `<div class="ptx-line run"><button class="ptx-l" data-act="ptsheet"><b>${L("上班中","On the clock")}</b><span class="ptx-tm">${ptElapsed()}</span><span>${L(`${s.getHours()}:${String(s.getMinutes()).padStart(2,"0")} 开始`,`since ${s.getHours()}:${String(s.getMinutes()).padStart(2,"0")}`)}</span></button><button class="ptx-go" data-act="ptstop">${L("下班","Clock out")}</button></div>`}
+  return `<div class="ptx-line"><button class="ptx-l" data-act="ptsheet"><b>${esc(ptName())}</b><span>${L("这周","This week")} ${ptHM(m)}${ptRate()?` · ${L("约","about")} ${money(ptPay(m),ptCur())}`:""}</span></button><button class="ptx-go" data-act="ptstart">${L("开始上班","Clock in")}</button></div>`}
+// the weekly timesheet
+function ptSheetHTML(){const ws=ptOpenWk,days=ptWeek(ws),tot=ptMins(days),cur=ptCur(),[,m1,d1]=ws.split("-").map(Number),[,m2,d2]=days[6].split("-").map(Number);
+  const rows=days.map(d=>{const r=ptRow(d),[,m,dd]=d.split("-").map(Number),wd=new Date(d+"T12:00").getDay();
+    return `<tr class="${r?"":"off"}${ptDay===d?" sel":""}" data-ptday="${d}"><td>${L("周"+WD[wd],WDEN[wd])}<em>${m}/${dd}</em></td><td>${r?r.st:""}</td><td>${r?r.fi:""}</td><td>${r&&r.brk?r.brk:""}</td><td class="t">${r?ptHM(r.work):""}</td></tr>`}).join("");
+  const dd=ptDay&&days.includes(ptDay)?ptDay:null,dss=dd?ptOnDay(dd):[];
+  const ed=dd?`<div class="ptx-day"><b>${(()=>{const [,m,x]=dd.split("-").map(Number),wd=new Date(dd+"T12:00").getDay();return L(`周${WD[wd]} ${m}/${x}`,`${WDEN[wd]} ${x}/${m}`)})()}</b>
+    ${dss.map(x=>`<div class="r"><input type="time" value="${x.s}" data-pts="${x.id}" aria-label="${L("开始","Start")}">–<input type="time" value="${x.e}" data-pte="${x.id}" aria-label="${L("结束","Finish")}"><button class="x" data-act="ptdel" data-id="${x.id}">${L("删掉","Delete")}</button></div>`).join("")}
+    <button class="ptx-add" data-act="ptaddseg">＋ ${dss.length?L("再加一段","Add another stretch"):L("加一段","Add a stretch")}</button></div>`:`<p class="ptx-tip">${L("点某一天就能补时间、改时间","Tap a day to add or change times")}</p>`;
+  return `<div class="sheet ptx-sheet" role="dialog" aria-label="${L("时间表","Timesheet")}"><h3>${esc(ptName())} · ${L("时间表","timesheet")}</h3>
+    <div class="ptx-wk"><button data-act="ptwk" data-v="-7" aria-label="${L("上一周","Previous week")}">‹</button><span>${m1}/${d1} – ${m2}/${d2}</span><button data-act="ptwk" data-v="7" aria-label="${L("下一周","Next week")}"${addDays(ws,7)>todayStr()?" disabled":""}>›</button></div>
+    <div class="ptx-tw"><table class="ptx-t"><tr><th>${L("日期","Day")}</th><th>${L("开始","Start")}</th><th>${L("结束","Finish")}</th><th>${L("中间休息<br>（分钟）","Break<br>(min)")}</th><th>${L("合计","Total")}</th></tr>${rows}<tr class="sum"><td colspan="4">${L("本周","This week")}</td><td>${ptHM(tot)}</td></tr></table></div>
+    ${ed}
+    <div class="ptx-m"><div><span>${L("本周时长","Hours this week")}</span><b>${ptHr(tot)}</b></div>${ptRate()?`<div class="pay"><span>${L("本周工资","Pay this week")}</span><b>${money(ptPay(tot),cur)}</b></div>`:""}</div>
+    <div class="ptx-set"><label>${L("名字","Name")}<input id="ptName" maxlength="12" value="${esc(ptCfg.name||"")}" placeholder="${L("兼职","Part-time")}"></label><label>${L(`时薪 ${cur}`,`Hourly ${cur}`)}<input id="ptRate" type="number" min="0" step="0.01" inputmode="decimal" value="${ptCfg.rate||""}" placeholder="${L("可以不写","optional")}"></label>
+      <label>${L("发工资","Payday")}<select id="ptDow">${[1,2,3,4,5,6,0].map(i=>`<option value="${i}"${(ptCfg.payDow??4)===i?" selected":""}>${L(`每周${WD[i]}，发上一周的`,`${WDEN[i]}, for last week`)}</option>`).join("")}</select></label></div>
+    <div class="sheet-actions"><button class="btn" data-act="ptcopy">${L("复制这周（填表用）","Copy this week")}</button><button class="btn primary" data-act="ptclose">${L("好了","Done")}</button></div></div>`}
+function ptSheetRender(){const bg=document.getElementById("ptBg");if(!bg)return;const y=bg.querySelector(".sheet")?.scrollTop||0;bg.innerHTML=ptSheetHTML();const sh=bg.querySelector(".sheet");if(sh)sh.scrollTop=y}
+function ptOpen(ws){ptOpenWk=ws||weekStart(todayStr());ptDay=null;document.getElementById("ptBg")?.remove();const bg=document.createElement("div");bg.className="sheet-bg";bg.id="ptBg";document.body.appendChild(bg);ptSheetRender();
+  bg.addEventListener("click",e=>{e.stopPropagation();if(e.target===bg){ptClose();return}
+    const row=e.target.closest("[data-ptday]");if(row){ptDay=ptDay===row.dataset.ptday?null:row.dataset.ptday;ptSheetRender();return}
+    const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+    if(a==="ptclose"){ptClose();return}
+    if(a==="ptwk"){ptOpenWk=addDays(ptOpenWk,+b.dataset.v);ptDay=null;ptSheetRender();return}
+    if(a==="ptaddseg"){const last=ptOnDay(ptDay).slice(-1)[0];const s=last?last.e:"09:00",e2=ptHM(Math.min(23*60+59,ptMin(s)+60));ptAdd(ptDay,s,e2);ptSheetRender();setTimeout(()=>{const i=[...bg.querySelectorAll("[data-pts]")].pop();i&&i.focus()},30);return}
+    if(a==="ptdel"){const id=b.dataset.id;shifts=shifts.filter(x=>x.id!==id);const r=db.doc("shifts/"+id);queued(r.path,()=>r.delete());ptSheetRender();return}
+    if(a==="ptcopy"){const days=ptWeek(ptOpenWk);const z=n=>String(n).padStart(2,"0");
+      const t=days.map(d=>{const r=ptRow(d),[y,m,x]=d.split("-").map(Number),wd=new Date(d+"T12:00").getDay();return [`${WDEN[wd]} ${z(x)}/${z(m)}/${String(y).slice(2)}`,r?r.st:"",r?r.fi:"",r&&r.brk?r.brk:"",r?ptHM(r.work):""].join("\t")}).join("\n")+`\nTotal hours:\t\t\t\t${ptHM(ptMins(days))}`;
+      Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>cheer(L("复制好啦，照着填就行","Copied. Paste it into your timesheet"),"happy")).catch(()=>cheer(L("复制不了，换个浏览器试试","Couldn't copy here"),"think"));return}});
+  bg.addEventListener("change",e=>{const t=e.target,id=t.dataset.pts||t.dataset.pte;
+    if(id){const x=shifts.find(s=>s.id===id);if(!x||!t.value)return;const k=t.dataset.pts?"s":"e";x[k]=t.value;if(x.e<x.s){const o=x.s;x.s=x.e;x.e=o}const r=db.doc("shifts/"+id);queued(r.path,()=>r.update({s:x.s,e:x.e}));ptSheetRender();return}
+    if(t.id==="ptName"){ptCfg.name=t.value.trim().slice(0,12);ptSave();render();return}
+    if(t.id==="ptRate"){ptCfg.rate=Math.max(0,+t.value||0);ptSave();ptSheetRender();render();return}
+    if(t.id==="ptDow"){ptCfg.payDow=+t.value;ptSave();return}})}
+function ptClose(){document.getElementById("ptBg")?.remove();ptDay=null;render()}
+// payday: from the evening of payday on, ask once a day whether last week's pay came in
+function ptPayDue(){if(!ptOn()||!ptRate()||!loaded.t)return null;const now=new Date(),td=todayStr(),dow=ptCfg.payDow??4;
+  let back=(now.getDay()-dow+7)%7;if(back===0&&now.getHours()<17)back=7;const pd=addDays(td,-back),wk=addDays(weekStart(pd),-7);
+  if((ptCfg.paid||{})[wk]||(ptCfg.snooze||{})[wk]===td)return null;const mins=ptMins(ptWeek(wk));if(!mins)return null;return {wk,mins,pay:ptPay(mins)}}
+function ptPayPrompt(){const due=ptPayDue(),old=document.getElementById("ptPay");if(!due){old?.remove();return}if(old&&old.dataset.wk===due.wk)return;old?.remove();
+  const [,m1,d1]=due.wk.split("-").map(Number),[,m2,d2]=addDays(due.wk,6).split("-").map(Number),cur=ptCur();
+  const el=document.createElement("div");el.className="ptx-pay";el.id="ptPay";el.dataset.wk=due.wk;el.setAttribute("role","dialog");el.setAttribute("aria-label",L("工资到账了吗","Payday"));
+  el.innerHTML=`<p>${L(`上周的工资 <b>${money(due.pay,cur)}</b> 到账了吗？`,`Did last week's pay of <b>${money(due.pay,cur)}</b> come in?`)}</p><small>${m1}/${d1} – ${m2}/${d2} · ${ptHr(due.mins)}</small><div class="row"><button class="q" data-p="no">${L("还没","Not yet")}</button><button class="y" data-p="yes">${L("到了，放进愿望基金","Yes, into the wish fund")}</button></div>`;
+  document.body.appendChild(el);
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;
+    if(b.dataset.p==="no"){ptCfg.snooze={...(ptCfg.snooze||{}),[due.wk]:todayStr()};ptSave();el.remove();return}
+    ptCfg.paid={...(ptCfg.paid||{}),[due.wk]:true};const keep=Object.keys(ptCfg.paid).sort().slice(-60);ptCfg.paid=Object.fromEntries(keep.map(k=>[k,true]));ptSave();el.remove();
+    openFund(false,{wage:due.pay,amt:due.pay,src:ptName()})})}
+
 function focusBar(k){
   const td=todayStr(), n=tomatoesOn(td), m=minsOn(td);
   if(P&&P.phase==="pick")return `<div class="pick">${SF.star}<div class="pt"><b>${P.ended?L("休息结束啦","Break's over"):L("挑下一件要专注的事","Pick what to focus on next")}</b><span>${P.ended?L("挑下一件，点右边的 ▶ 开始","Pick one and tap ▶ to start"):L("点右边的 ▶ 就开始新的番茄","Tap ▶ on a task to start a new tomato")}</span></div><button class="x" data-act="pickrest">${SF.nap}${P.ended?L("再歇会儿","Rest a bit more"):L("先歇会儿","Rest first")}</button></div>`;
@@ -5347,7 +5460,7 @@ function focusBar(k){
   const pl=live&&!P.deep;
   return `<div class="fcard"><h4>${L("专注","Focus")}${srOK()?`<button class="sr-link" data-act="sropen">${srCode?(typeof vcOn!=="undefined"&&vcOn?L("自习室 · 语音中 ›","Study room · voice ›"):L("自习室 · 在里面 ›","Study room ›")):L("自习室 ›","Study room ›")}</button>`:""}</h4><div class="fc2">
     <button class="fct r${pl?" on":""}" data-act="${pl?"pomoopen":"focusstart"}" data-space="${k}">${FB_ICON}<span><b>${L("番茄","Tomato")}</b><small>${pl?(P.phase==="break"?L("休息中 ›","On break ›"):L(`专注中 · ${Math.ceil(remain()/6e4)} 分 ›`,`${Math.ceil(remain()/6e4)} min left ›`)):n||m>=1?L(`今天 ${n} 个 · ${fmtHM(m)}`,`${n} today · ${fmtHM(m)}`):L("专注一会儿","Focus for a while")}</small></span></button>
-    <button class="fct b${deepLive()?" on":""}" data-act="deepopen" data-space="${k}"><span class="dpbars" aria-hidden="true"><i style="height:20px"></i><i style="height:20px"></i><i style="height:14px"></i></span><span><b>${L("专注半天","Deep half-day")}</b><small>${deepSub()}</small></span></button></div></div>`;
+    <button class="fct b${deepLive()?" on":""}" data-act="deepopen" data-space="${k}"><span class="dpbars" aria-hidden="true"><i style="height:20px"></i><i style="height:20px"></i><i style="height:14px"></i></span><span><b>${L("专注半天","Deep half-day")}</b><small>${deepSub()}</small></span></button></div>${k==="work"?ptLine():""}</div>`;
 }
 /* ---------- repeat / subtasks / snackbar ---------- */
 const REP_SVG=`<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 11a7 7 0 0 1 12-4.6M19 13a7 7 0 0 1-12 4.6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M17.5 2.8v4h-4M6.5 21.2v-4h4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -8062,17 +8175,17 @@ function openFundInfo(){const cur=fundCur(),lg=[...(wfund.log||[])].reverse();
     <div class="sheet-actions"><span></span><button class="btn primary" data-fi="x">${L("好","OK")}</button></div></div>`;
   document.body.appendChild(bg);
   bg.addEventListener("click",e=>{e.stopPropagation();if(e.target===bg||e.target.closest("[data-fi]"))bg.remove()})}
-function openFund(fromPool){
+function openFund(fromPool,pre){
   const cur=fundCur();let mode="auto",pick="";
   const bg=document.createElement("div");bg.className="sheet-bg";
-  const amt0=fromPool?r2(wfund.pool):"";let src=fundSrc();
+  const amt0=fromPool?r2(wfund.pool):pre?r2(pre.amt):"";let src=pre&&pre.src||fundSrc();
   const preview=()=>{const a=+bg.querySelector("#wfAmt").value||0;pick=bg.querySelector("#wfPick")?.value||pick;const {out,left}=fundPlan(a,mode,pick);
     bg.querySelector("#wfFlow").innerHTML=(out.map(([w,g])=>`<div><span>${w.done?L(`补「${esc(w.title)}」`,`Pay back “${esc(w.title)}”`):L(`给「${esc(w.title)}」`,`To “${esc(w.title)}”`)}</span><b>${money(g,cur)}</b></div>`).join("")||"")+(left>0?`<div><span>${fromPool?L("还留在基金里","Stays in the fund"):L("留在基金里","Kept in the fund")}</span><b>${money(left,cur)}</b></div>`:"")+`<div class="x">${L("顺序：先补先买了的，再给想买里排在最前面的。","Order: pay back early buys first, then the wish at the top of your list.")}</div>`};
   const q=fundQueue(cur);
   bg.innerHTML=`<div class="sheet wfs" role="dialog" aria-label="${L("愿望基金","Wish fund")}"><h3>${SF.happy||""}${fromPool?L("把基金里的钱分出去","Share out the fund"):L("这次放多少进愿望基金？","How much goes into the wish fund?")}</h3>
     <div class="wf-row">${fromPool?"":`<label>${L("哪一天","Date")}<input id="wfDate" type="date" value="${todayStr()}" max="${todayStr()}"></label></div>
-    <div class="wf-row"><span>${L("从哪来：","From:")}</span><div class="wf-src">${fundSrcs().map(x=>`<button data-src="${esc(x)}" class="${x===fundSrc()?"on":""}">${esc(x)}</button>`).join("")}<input id="wfSrcNew" maxlength="12" placeholder="${L("＋ 其他","＋ Other")}"></div></div>
-    <div class="wf-row"><label>${L(`这次拿到 ${cur}`,`Received ${cur}`)}<input id="wfWage" type="number" min="0" step="0.01" inputmode="decimal" placeholder="optional"></label>`}<label>${fromPool?L(`分出去 ${cur}`,`Share out ${cur}`):L(`放进基金 ${cur}`,`Into the fund ${cur}`)}<input id="wfAmt" type="number" min="0" step="0.01" inputmode="decimal" value="${amt0}"></label></div>
+    <div class="wf-row"><span>${L("从哪来：","From:")}</span><div class="wf-src">${fundSrcs().map(x=>`<button data-src="${esc(x)}" class="${x===src?"on":""}">${esc(x)}</button>`).join("")}<input id="wfSrcNew" maxlength="12" placeholder="${L("＋ 其他","＋ Other")}" value="${pre&&pre.src&&!fundSrcs().includes(pre.src)?esc(pre.src):""}"></div></div>
+    <div class="wf-row"><label>${L(`这次拿到 ${cur}`,`Received ${cur}`)}<input id="wfWage" type="number" min="0" step="0.01" inputmode="decimal" placeholder="optional" value="${pre&&pre.wage?r2(pre.wage):""}"></label>`}<label>${fromPool?L(`分出去 ${cur}`,`Share out ${cur}`):L(`放进基金 ${cur}`,`Into the fund ${cur}`)}<input id="wfAmt" type="number" min="0" step="0.01" inputmode="decimal" value="${amt0}"></label></div>
     <div class="wf-row"><span>${L("怎么分：","How:")}</span><div class="wf-seg">${[["auto",L("按顺序自动分","In order")],...(fromPool?[]:[["keep",L("先放着","Keep it")]]),["pick",L("指定给…","Choose…")]].map(([k,n])=>`<button data-m="${k}" class="${k==="auto"?"on":""}">${n}</button>`).join("")}</div><select id="wfPick" hidden>${q.map(w=>`<option value="${w.id}">${esc(w.title)}</option>`).join("")}</select></div>
     <div class="wf-flow" id="wfFlow"></div>
     ${(()=>{const o=[...new Set(wishes.filter(w=>!w.done&&+w.price>0||w.done&&w.pre&&+w.price>(+w.saved||0)).map(w=>w.cur||"£"))].filter(c=>c!==cur);return o.length?`<div class="wf-rates sm">${o.map(c=>`<label>${money(1,cur)} = ${esc(c)}<input type="number" min="0.0001" step="0.01" inputmode="decimal" data-fx="${esc(c)}" value="${fxRate(c)}" aria-label="${L(`${c} 汇率`,`${c} rate`)}"></label>`).join("")}</div>`:""})()}
@@ -8601,6 +8714,9 @@ document.addEventListener("click",async e=>{
   if(act.dataset.act==="wishundraw"){wishDrawn=null;render();return}
   if(act.dataset.act==="focus"){startFocus(id);return}
   if(act.dataset.act==="focusstart"){const t=defaultTask(act.dataset.space);startFocus(t?t.id:null);return}
+  if(act.dataset.act==="ptstart"){ptStart();return}
+  if(act.dataset.act==="ptstop"){ptStop();return}
+  if(act.dataset.act==="ptsheet"){ptOpen();return}
   if(act.dataset.act==="deepopen"){const fresh=!deepLive();openDeep(act.dataset.space);if(fresh&&act.dataset.from==="ov")deepPrefill();return}
   if(act.dataset.act==="sropen"){openRoom();return}
   if(act.dataset.act==="pomoopen"){if(P&&P.deep){openDeep();return}if(P){P.open=true;saveP();renderPomo()}return}
@@ -8928,6 +9044,7 @@ function openSettings(){
     <div class="field"><span>${L("过期的任务","Overdue tasks")}</span><div class="btnrow"><button class="chip hz${odAuto?" on":""}" data-set="odauto" aria-pressed="${odAuto}">${odAuto?"✓ ":""}${L("自动挪到今天","Move to today automatically")}</button></div><span class="hint">${L("打开后不用每天处理，过期的会自己挪到今天，依然会记「挪过几次」。","No daily sorting: overdue tasks move to today on their own, and moves are still counted.")}</span></div>
     <div class="field"><span>${L("购物清单","Shopping list")}</span><div class="btnrow"><button class="chip hz${stores.on?" on":""}" data-set="stores" aria-pressed="${stores.on}">${stores.on?"✓ ":""}${L("按超市分组","Group by shop")}</button></div></div>
     <details class="field set-fold"><summary>${L("冰箱：放多久提醒我","Fridge: remind me after")}<small>${L("点开调整","Tap to adjust")}</small></summary><div class="shelfset">${SHELF.map(([k,,d,zh,en])=>`<label><span>${L(zh,en)}</span><select data-shelf="${k}">${[1,2,3,4,5,7,10,14,21,30,60,0].map(v=>`<option value="${v}" ${shelfDays(k)===v?"selected":""}>${v?L(v>=30&&v%30===0?`${v/30} 个月`:v>=7&&v%7===0?`${v/7} 周`:`${v} 天`,v>=30&&v%30===0?`${v/30} mo`:v>=7&&v%7===0?`${v/7} wk`:`${v} d`):L("不提醒","Never")}${v===d?L("（默认）"," (default)"):""}</option>`).join("")}</select></label>`).join("")}</div></details>
+    <div class="field"><span>${L("记工时","Work hours")}</span><div class="btnrow"><button class="chip hz${ptOn()?" on":""}" data-set="pt" aria-pressed="${ptOn()}">${ptOn()?"✓ ":""}${L("上班打卡和时间表","Clock in & timesheet")}</button></div><span class="hint">${L("打开后「工作」的专注卡片里会多一行，点「开始上班」「下班」记时间，每周有一张时间表；填了时薪会算工资，发工资那天问你要不要放进愿望基金。","Adds a line to the Work focus card: clock in and out, see a weekly timesheet, and if you add an hourly rate, work out your pay and put it in the wish fund on payday.")}</span></div>
     <div class="field"><span>${L("小月亮","Little moon")}</span><div class="btnrow"><button class="chip hz${moonS.enabled?" on":""}" data-set="moon" aria-pressed="${!!moonS.enabled}">${moonS.enabled?"✓ ":""}${L("经期小记","Period note")}</button></div><span class="hint">${L("打开后在「小结」里记开始和结束，日历上那几天的日期会有淡粉底，{pet}这几天会温柔一点。只记日期，不会出现在总结和信里；关掉时记录会一起删掉。","Mark the start and end in Today; those dates get a soft pink badge on the calendar and {pet} goes gentle. Dates only; never in recaps or letters. Turning it off deletes the dates.")}</span></div>
     <div class="field"><span>${L("节日装扮","Festival dress-up")}</span><div class="btnrow"><button class="chip hz${festOff?"":" on"}" data-set="fest" aria-pressed="${!festOff}">${festOff?"":"✓ "}${L("过节时小芽换装","Dress up {pet} on holidays").replaceAll("{pet}",petName())}</button></div></div>
     </div>
@@ -8962,6 +9079,7 @@ function openSettings(){
     if(a==="tour"){bg.remove();setTimeout(()=>startTour("full"),250);return}
     if(a==="ideas"){bg.remove();openIdeas();return}
     if(a==="stores"){const on=!stores.on;setStores({...stores,on});b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));b.textContent=(on?"✓ ":"")+L("按超市分组","Group by shop");if(on&&!stores.list.length){bg.remove();tab="life";lifeSub="shop";render();setTimeout(openStores,200)}return}
+    if(a==="pt"){ptCfg.on=!ptCfg.on;ptSave();b.classList.toggle("on",ptOn());b.setAttribute("aria-pressed",String(ptOn()));b.textContent=(ptOn()?"✓ ":"")+L("上班打卡和时间表","Clock in & timesheet");render();return}
     if(a==="moon"){const en=!moonS.enabled;moonS.enabled=en;if(!en)moonS.list=[];moonSave();b.classList.toggle("on",en);b.setAttribute("aria-pressed",String(en));b.textContent=(en?"✓ ":"")+L("经期小记","Period note");return}
     if(a==="ask"){askOn=!askOn;try{localStorage.setItem("lifeos-ask",askOn?"on":"off")}catch(_){}b.classList.toggle("on",askOn);b.setAttribute("aria-pressed",String(askOn));b.textContent=(askOn?"✓ ":"")+L("今天还没排事时，问我今天想做什么","Ask what's on today when nothing is planned");lastBuddy="";renderBuddy();return}
     if(a==="odauto"){odAuto=!odAuto;try{localStorage.setItem(OD_AUTO,odAuto?"on":"off")}catch(_){}b.classList.toggle("on",odAuto);b.setAttribute("aria-pressed",String(odAuto));b.textContent=(odAuto?"✓ ":"")+L("自动挪到今天","Move to today automatically");odRolled="";odAutoRoll();render();return}
@@ -9051,7 +9169,7 @@ const FIREBASE_CONFIG={
   appId:"1:1053547899054:web:49caab221ae4f4171c253f"
 };
 const FB_VER="10.12.2";
-const COLS=["diary","deeps","joys","joylog","hgroups","gacha","tarot","lenorm","lennotes","stickies","letters","tasks","habits","checkins","shop","staples","trips","journal","forest","garden","milestones","weekly","yearly","wishes","wishfund","closet","moon","memos","yearlyDays","pomos","meals","rests","eats","fridge","tlog","courses","sleep"];
+const COLS=["diary","deeps","joys","joylog","hgroups","gacha","tarot","lenorm","lennotes","stickies","letters","tasks","habits","checkins","shop","staples","trips","journal","forest","garden","milestones","weekly","yearly","wishes","wishfund","closet","moon","memos","yearlyDays","pomos","meals","rests","eats","fridge","tlog","courses","sleep","shifts"];
 const CLOUD_KEY="lifeos-cloud-uid";
 let fb=null, cloudUser=null, cloudState=FIREBASE_CONFIG?"loading":"off"; // off | loading | unavailable | signedout | signedin
 let localDB=null, unsubs=[];
@@ -9094,7 +9212,7 @@ function makeCloudDB(uid){
 function startData(store){
   unsubs.forEach(u=>{try{u()}catch(_){}}); unsubs=[];
   db=store;
-  closet={};letters=[];tasks=[];habits=[];checkins={};hparts={};hgroups=[];joys=[];joylog=[];deeps=[];shop=[];staples=[];trips=[];journal={};milestones=[];yearlyDays=[];pomos=[];meals=[];rests=[];eats=[];fridge=[];tlog=[];courses=[];sleeps={};weekly={};yearly={};wishes=[];memos=[];forest=[];curTheme="lemon";
+  shifts=[];ptCfg={};ptRun=null;closet={};letters=[];tasks=[];habits=[];checkins={};hparts={};hgroups=[];joys=[];joylog=[];deeps=[];shop=[];staples=[];trips=[];journal={};milestones=[];yearlyDays=[];pomos=[];meals=[];rests=[];eats=[];fridge=[];tlog=[];courses=[];sleeps={};weekly={};yearly={};wishes=[];memos=[];forest=[];curTheme="lemon";
   for(const k in loaded)loaded[k]=false; recapChecked=false; lastStage=null; lastBuddy="";
   const fail=e=>{if(e&&e.code==="permission-denied")setStatus(L("没有权限读取数据，请重新登录。","No permission to read your data. Please sign in again."))};
   const sub=(c,fn,q)=>unsubs.push((q||db.collection(c)).onSnapshot(fn,fail));
@@ -9111,6 +9229,7 @@ function startData(store){
   sub("staples",s=>{staples=s.docs.map(d=>({id:d.id,...d.data()}));render()});
   sub("trips",s=>{trips=s.docs.map(d=>({id:d.id,...d.data()}));render()});
   sub("letters",s=>{letters=s.docs.map(d=>({id:d.id,...d.data()}));mbDot();if(mbOpen)renderMailbox()});
+  sub("shifts",s=>{const all=s.docs.map(d=>({id:d.id,...d.data()}));ptCfg=all.find(x=>x.id==="_cfg")||{};const r=all.find(x=>x.id==="_run");ptRun=r&&r.start?{start:+r.start}:null;shifts=all.filter(x=>x.id[0]!=="_");render();if(document.getElementById("ptBg")&&!document.activeElement?.closest?.("#ptBg"))ptSheetRender();ptPayPrompt()});
   sub("sleep",s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data()});sleeps=o;render()});
   for(const [c,set] of [["meals",v=>meals=v],["rests",v=>rests=v],["eats",v=>eats=v],["fridge",v=>fridge=v],["tlog",v=>tlog=v],["courses",v=>courses=v]])sub(c,s=>{set(s.docs.map(d=>({id:d.id,...d.data()})));if(!spinning)render()});
   sub("pomos",s=>{pomos=s.docs.map(d=>({id:d.id,...d.data()}));render();if(!pomoBooted){pomoBooted=true;setTimeout(()=>{let w=false;try{w=!!localStorage.getItem("lifeos-welcomed")}catch(_){};if(w||userName)maybeTour("new")},400);if(P&&(P.phase==="focus"||P.phase==="break"))P.open=P.open!==false;renderPomo()}});
