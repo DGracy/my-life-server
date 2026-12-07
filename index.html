@@ -1950,9 +1950,9 @@ body.jz-on{overflow:hidden}
 .ptx-tx{min-width:0;display:block}.ptx-tx b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ptx-tx small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ptx-tm{color:#2a8a5f;font-variant-numeric:tabular-nums}
-.ptx-go{flex:none;border:0;border-radius:999px;background:#eea33d;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:7px 14px;cursor:pointer;box-shadow:0 2px 0 #c9842b}
+.ptx-go{flex:none;border:0;border-radius:999px;background:#f0aa45;color:#4a2c05;font:inherit;font-size:13px;font-weight:600;padding:7px 14px;cursor:pointer;box-shadow:0 2px 0 #c9842b}
 .ptx-line.run{background:color-mix(in srgb,#3bb27a 11%,var(--surface))}.ptx-line.run .ptx-ic{background:color-mix(in srgb,#3bb27a 22%,var(--surface));color:#2a8a5f}
-.ptx-line.run .ptx-go{background:#ec7a66;box-shadow:0 2px 0 #c95b49}
+.ptx-line.run .ptx-go{background:#c4493a;color:#fff;box-shadow:0 2px 0 #c95b49}
 .ptx-sheet>*{flex-shrink:0}
 .ptx-wk{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 8px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ptx-wk button{border:0;background:color-mix(in srgb,var(--fg) 7%,transparent);border-radius:999px;width:30px;height:30px;font-size:15px;color:var(--fg);cursor:pointer}.ptx-wk button:disabled{opacity:.3;cursor:default}
@@ -2005,17 +2005,19 @@ body.jz-on{overflow:hidden}
 .ptx-pap td.t{font-weight:700;padding-right:12px}
 .ptx-pap tfoot td{background:color-mix(in srgb,var(--fg) 4%,transparent);font-weight:700}
 .ptx-act{display:flex;gap:10px;margin-top:16px}.ptx-act button{flex:1;border:0;border-radius:999px;padding:11px;font:inherit;font-size:14px;background:color-mix(in srgb,var(--fg) 6%,transparent);color:var(--fg);cursor:pointer}
-.ptx-act .go,.ptx-pop .go{background:#eea33d;color:#fff;font-weight:600;box-shadow:0 2px 0 #c9842b}
+.ptx-act .go,.ptx-pop .go{background:#f0aa45;color:#4a2c05;font-weight:600;box-shadow:0 2px 0 #c9842b}
 .ptx-pop{position:absolute;left:50%;top:64px;transform:translateX(-50%);width:min(340px,calc(100% - 28px));background:var(--surface);border-radius:22px;box-shadow:0 18px 50px rgba(30,30,60,.3);padding:18px;box-sizing:border-box;z-index:3}
 .ptx-pop h4{margin:0 0 12px;font-size:16px}.ptx-pop label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);margin-bottom:12px;min-width:0}
 .ptx-pop input,.ptx-pop select{border:1.5px solid color-mix(in srgb,var(--fg) 12%,transparent);border-radius:12px;padding:9px 11px;font:inherit;font-size:14px;color:var(--fg);background:var(--surface);min-width:0;width:100%;box-sizing:border-box}
 .ptx-pop .two{display:flex;gap:10px}.ptx-pop .two label{flex:1}
 .ptx-pop .pre{display:flex;align-items:center;border:1.5px solid color-mix(in srgb,var(--fg) 12%,transparent);border-radius:12px;padding-left:11px;background:var(--surface)}.ptx-pop .pre i{font-style:normal;color:var(--muted);font-size:14px}.ptx-pop .pre input{border:0;padding-left:4px}
 .ptx-pop .hint{margin:-4px 0 12px;font-size:12px;color:var(--muted)}.ptx-pop .go{width:100%;border:0;border-radius:999px;font:inherit;padding:10px;cursor:pointer}
+.ptx-freq{margin-bottom:12px}.ptx-freq>span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.ptx-freq div{display:flex;gap:6px;background:color-mix(in srgb,var(--fg) 5%,transparent);border-radius:12px;padding:3px}
+.ptx-freq button{flex:1;border:0;border-radius:10px;background:none;font:inherit;font-size:13.5px;padding:7px 0;color:var(--muted);cursor:pointer}.ptx-freq button.on{background:var(--surface);color:var(--fg);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .ptx-pay{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(380px,calc(100% - 32px));background:var(--surface);border-radius:20px;box-shadow:0 14px 40px rgba(60,50,30,.25);padding:16px 18px;z-index:60;box-sizing:border-box;color:var(--fg)}
 .ptx-pay p{margin:0 0 4px;font-size:15px}.ptx-pay p b{color:color-mix(in srgb,#b5762a 85%,var(--fg))}.ptx-pay small{color:var(--muted);font-size:12.5px}
 .ptx-pay .row{display:flex;gap:8px;margin-top:12px}.ptx-pay .row button{flex:1;border:0;border-radius:999px;font:inherit;font-size:13.5px;padding:9px;cursor:pointer}
-.ptx-pay .y{background:#e9a23b;color:#fff;font-weight:600}.ptx-pay .q{background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg)}
+.ptx-pay .y{background:#f0aa45;color:#4a2c05;font-weight:600}.ptx-pay .q{background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg)}
 #dyPage{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;background:#f3eee6;color:#3b3530;z-index:50;display:flex;flex-direction:column;color-scheme:light}
 #dyPage button{font:inherit;color:inherit;cursor:pointer}
 .dy-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));flex-wrap:wrap}
@@ -5428,7 +5430,7 @@ function ptRow(d){const ss=ptOnDay(d);if(!ss.length)return null;const work=ss.re
   return {d,st,fi,brk:Math.max(0,ptMin(fi)-ptMin(st)-work),work,ss}}
 const ptWeek=ws=>Array.from({length:7},(_,i)=>addDays(ws,i));
 const ptMins=days=>days.reduce((a,d)=>a+((ptRow(d)||{}).work||0),0);
-function ptSave(){const r=db.collection("shifts").doc("_cfg");const v={on:!!ptCfg.on,name:ptCfg.name||"",rate:+ptCfg.rate||0,cur:ptCfg.cur||"",payDow:ptCfg.payDow??4,payLag:ptCfg.payLag??1,paid:ptCfg.paid||{},snooze:ptCfg.snooze||{}};queued(r.path,()=>r.set(v))}
+function ptSave(){const r=db.collection("shifts").doc("_cfg");const v={on:!!ptCfg.on,name:ptCfg.name||"",rate:+ptCfg.rate||0,cur:ptCfg.cur||"",payDow:ptCfg.payDow??4,payLag:ptCfg.payLag??1,freq:ptFreq(),payDom:ptCfg.payDom||28,paid:ptCfg.paid||{},snooze:ptCfg.snooze||{}};queued(r.path,()=>r.set(v))}
 function ptAdd(d,s,e){const ref=db.collection("shifts").doc(),x={d,s,e,at:Date.now()};shifts.push({id:ref.id,...x});queued(ref.path,()=>ref.set(x))}
 function ptStart(){const r=db.collection("shifts").doc("_run");ptRun={start:Date.now()};queued(r.path,()=>r.set(ptRun));render()}
 function ptStop(){if(!ptRun)return;const a=new Date(ptRun.start),b=new Date();const r=db.collection("shifts").doc("_run");ptRun=null;queued(r.path,()=>r.delete());
@@ -5460,9 +5462,11 @@ function ptSheetHTML(){const ws=ptOpenWk,days=ptWeek(ws),tot=ptMins(days),cur=pt
   const gear=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
   const pop=ptGear?`<div class="ptx-pop" role="dialog" aria-label="${L("设置","Settings")}"><h4>${L("设置","Settings")}</h4>
     <label>${L("名字","Name")}<input id="ptName" maxlength="40" value="${esc(ptCfg.name||"")}" placeholder="${L("兼职","Part-time")}"></label>
-    <div class="two"><label>${L("时薪","Hourly rate")}<span class="pre"><i>${cur}</i><input id="ptRate" type="number" min="0" step="0.01" inputmode="decimal" value="${ptCfg.rate||""}" placeholder="${L("可以不写","optional")}"></span></label>
-      <label>${L("发工资","Payday")}<select id="ptDow">${[1,2,3,4,5,6,0].map(i=>`<option value="${i}"${(ptCfg.payDow??4)===i?" selected":""}>${L("每周"+WD[i],WDEN[i])}</option>`).join("")}</select></label></div>
-    <label>${L("发的是哪一周的","Pays for")}<select id="ptLag"><option value="1"${(ptCfg.payLag??1)===1?" selected":""}>${L("上一周的","The week before")}</option><option value="0"${(ptCfg.payLag??1)===0?" selected":""}>${L("当周的","That same week")}</option></select></label><button class="go" data-act="ptgearok">${L("好了","Done")}</button></div>`:"";
+    <div class="ptx-freq"><span>${L("多久结一次","How often you're paid")}</span><div>${[["d",L("按天","Daily")],["w",L("按周","Weekly")],["m",L("按月","Monthly")]].map(([k,t])=>`<button class="${ptFreq()===k?"on":""}" data-act="ptfreq" data-v="${k}">${t}</button>`).join("")}</div></div>
+    ${ptFreq()==="d"?"":`<div class="two"><label>${L("时薪","Hourly rate")}<span class="pre"><i>${cur}</i><input id="ptRate" type="number" min="0" step="0.01" inputmode="decimal" value="${ptCfg.rate||""}" placeholder="${L("可以不写","optional")}"></span></label>
+      ${ptFreq()==="m"?`<label>${L("每月几号发","Payday")}<select id="ptDom">${[...Array.from({length:28},(_,i)=>i+1),31].map(i=>`<option value="${i}"${(ptCfg.payDom||28)===i?" selected":""}>${i===31?L("月底","Last day"):L(i+" 号","Day "+i)}</option>`).join("")}</select></label>`:`<label>${L("发工资","Payday")}<select id="ptDow">${[1,2,3,4,5,6,0].map(i=>`<option value="${i}"${(ptCfg.payDow??4)===i?" selected":""}>${L("每周"+WD[i],WDEN[i])}</option>`).join("")}</select></label>`}</div>
+    <label>${L("发的是哪段时间的","Pays for")}<select id="ptLag"><option value="1"${(ptCfg.payLag??1)===1?" selected":""}>${ptFreq()==="m"?L("上个月的","The month before"):L("上一周的","The week before")}</option><option value="0"${(ptCfg.payLag??1)===0?" selected":""}>${ptFreq()==="m"?L("当月的","That same month"):L("当周的","That same week")}</option></select></label>`}
+    ${ptFreq()==="d"?`<label>${L("时薪","Hourly rate")}<span class="pre"><i>${cur}</i><input id="ptRate" type="number" min="0" step="0.01" inputmode="decimal" value="${ptCfg.rate||""}" placeholder="${L("可以不写","optional")}"></span></label>`:""}<button class="go" data-act="ptgearok">${L("好了","Done")}</button></div>`:"";
   return `<div class="sheet ptx-sheet" role="dialog" aria-label="${L("时间表","Timesheet")}"><div class="ptx-hd"><div><h3>${esc(ptName())}</h3><p class="ptx-sub">${L("时间表","Timesheet")}</p></div><button class="ptx-gear" data-act="ptgear" aria-label="${L("设置","Settings")}">${gear}</button></div>
 
     <div class="ptx-pap"><div class="ptx-cap"><button data-act="ptwk" data-v="-7" aria-label="${L("上一周","Previous week")}"${ws<=w0?" disabled":""}>‹</button><span><b>${(()=>{const e=addDays(ws,6),[,m1,d1]=ws.split("-").map(Number),[,m2,d2]=e.split("-").map(Number);return L(`${m1}月${d1}日 – ${m2}月${d2}日`,`${d1} ${MON[m1-1]} – ${d2} ${MON[m2-1]}`)})()}</b>${ws===now?`<em>${L("这周","This week")}</em>`:ws===addDays(now,-7)?`<em>${L("上周","Last week")}</em>`:ws===addDays(now,7)?`<em>${L("下周","Next week")}</em>`:`<button class="back" data-act="ptwkgo" data-v="${now}">${L("回到这周","This week")}</button>`}</span><button data-act="ptwk" data-v="7" aria-label="${L("下一周","Next week")}"${ws>=wMax?" disabled":""}>›</button></div><table><thead><tr><th>${L("日期","Day")}</th><th>${L("开始","Start")}</th><th>${L("结束","Finish")}</th><th>${L("休息<br>（分钟）","Break<br>(min)")}</th><th>${L("合计","Total")}</th></tr></thead><tbody>${rows}</tbody>
@@ -5470,7 +5474,7 @@ function ptSheetHTML(){const ws=ptOpenWk,days=ptWeek(ws),tot=ptMins(days),cur=pt
     ${ed}${dd?"":`<p class="ptx-tip">${L("点某一天就能补时间、改时间","Tap a day to add or change times")}</p>`}
     <div class="ptx-act"><button data-act="ptcopy">${L("复制这周（填表用）","Copy this week")}</button><button class="go" data-act="ptclose">${L("好了","Done")}</button></div>${pop}</div>`}
 function ptSheetRender(){const bg=document.getElementById("ptBg");if(!bg)return;const y=bg.querySelector(".sheet")?.scrollTop||0,tx=bg.querySelector(".ptx-tabs")?.scrollLeft;bg.innerHTML=ptSheetHTML();const sh=bg.querySelector(".sheet");if(sh)sh.scrollTop=y;const t=bg.querySelector(".ptx-tabs");if(t){if(tx!=null)t.scrollLeft=tx;const on=t.querySelector(".on");if(on&&(on.offsetLeft<t.scrollLeft||on.offsetLeft+on.offsetWidth>t.scrollLeft+t.clientWidth))t.scrollLeft=on.offsetLeft-t.clientWidth+on.offsetWidth+8}}
-function ptOpen(ws){ptOpenWk=ws||weekStart(todayStr());ptDay=null;ptGear=false;document.getElementById("ptBg")?.remove();const bg=document.createElement("div");bg.className="sheet-bg";bg.id="ptBg";document.body.appendChild(bg);ptSheetRender();
+function ptOpen(ws){ptOpenWk=ws||weekStart(todayStr());ptDay=null;ptGear=!ptCfg.freq;document.getElementById("ptBg")?.remove();const bg=document.createElement("div");bg.className="sheet-bg";bg.id="ptBg";document.body.appendChild(bg);ptSheetRender();
   bg.addEventListener("click",e=>{e.stopPropagation();if(e.target===bg){ptClose();return}
     const row=e.target.closest("[data-ptday]");if(row){ptDay=ptDay===row.dataset.ptday?null:row.dataset.ptday;ptSheetRender();return}
     const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
@@ -5478,6 +5482,7 @@ function ptOpen(ws){ptOpenWk=ws||weekStart(todayStr());ptDay=null;ptGear=false;d
     if(a==="ptwk"){ptOpenWk=addDays(ptOpenWk,+b.dataset.v);ptDay=null;ptSheetRender();return}
     if(a==="ptwkgo"){ptOpenWk=b.dataset.v;ptDay=null;ptSheetRender();return}
     if(a==="ptgear"){ptGear=!ptGear;ptSheetRender();return}
+    if(a==="ptfreq"){ptCfg.freq=b.dataset.v;ptSave();ptSheetRender();return}
     if(a==="ptgearok"){ptGear=false;ptSheetRender();render();return}
     if(a==="ptaddseg"){const last=ptOnDay(ptDay).slice(-1)[0];const s=last?last.e:"09:00",e2=ptHM(Math.min(23*60+59,ptMin(s)+60));ptAdd(ptDay,s,e2);ptSheetRender();setTimeout(()=>{const i=[...bg.querySelectorAll("[data-pts]")].pop();i&&i.focus()},30);return}
     if(a==="ptdel"){const id=b.dataset.id;shifts=shifts.filter(x=>x.id!==id);const r=db.doc("shifts/"+id);queued(r.path,()=>r.delete());ptSheetRender();return}
@@ -5489,20 +5494,36 @@ function ptOpen(ws){ptOpenWk=ws||weekStart(todayStr());ptDay=null;ptGear=false;d
     if(t.id==="ptName"){ptCfg.name=t.value.trim().slice(0,40);ptSave();ptSheetRender();render();return}
     if(t.id==="ptRate"){ptCfg.rate=Math.max(0,+t.value||0);ptSave();ptSheetRender();render();return}
     if(t.id==="ptDow"){ptCfg.payDow=+t.value;ptSave();ptSheetRender();return}
-    if(t.id==="ptLag"){ptCfg.payLag=+t.value;ptSave();return}})}
+    if(t.id==="ptLag"){ptCfg.payLag=+t.value;ptSave();return}
+    if(t.id==="ptDom"){ptCfg.payDom=+t.value;ptSave();return}})}
 function ptClose(){document.getElementById("ptBg")?.remove();ptDay=null;render()}
 // payday: from the evening of payday on, ask once a day whether last week's pay came in
-function ptPayDue(){if(!ptOn()||!ptRate()||!loaded.t)return null;const now=new Date(),td=todayStr(),dow=ptCfg.payDow??4;
-  let back=(now.getDay()-dow+7)%7;if(back===0&&now.getHours()<17)back=7;const pd=addDays(td,-back),wk=addDays(weekStart(pd),-7*(ptCfg.payLag??1));
-  if((ptCfg.paid||{})[wk]||(ptCfg.snooze||{})[wk]===td)return null;const mins=ptMins(ptWeek(wk));if(!mins)return null;return {wk,mins,pay:ptPay(mins)}}
-function ptPayPrompt(){const due=ptPayDue(),old=document.getElementById("ptPay");if(!due){old?.remove();return}if(old&&old.dataset.wk===due.wk)return;old?.remove();
-  const [,m1,d1]=due.wk.split("-").map(Number),[,m2,d2]=addDays(due.wk,6).split("-").map(Number),cur=ptCur();
-  const el=document.createElement("div");el.className="ptx-pay";el.id="ptPay";el.dataset.wk=due.wk;el.setAttribute("role","dialog");el.setAttribute("aria-label",L("工资到账了吗","Payday"));
-  el.innerHTML=`<p>${L(`${(ptCfg.payLag??1)?"上周":"这周"}的工资 <b>${money(due.pay,cur)}</b> 到账了吗？`,`Did ${(ptCfg.payLag??1)?"last":"this"} week's pay of <b>${money(due.pay,cur)}</b> come in?`)}</p><small>${m1}/${d1} – ${m2}/${d2} · ${ptHr(due.mins)}</small><div class="row"><button class="q" data-p="no">${L("还没","Not yet")}</button><button class="y" data-p="yes">${L("到了，放进愿望基金","Yes, into the wish fund")}</button></div>`;
+// payday: how often pay comes (daily, weekly or monthly) decides which hours it covers
+const ptFreq=()=>ptCfg.freq||"w";
+function ptPayDue(){if(!ptOn()||!ptRate()||!loaded.t)return null;const now=new Date(),td=todayStr(),paid=ptCfg.paid||{},snz=ptCfg.snooze||{},lag=ptCfg.payLag??1,fq=ptFreq();
+  const late=now.getHours()>=17;
+  if(fq==="d"){const ds=[];for(let i=1;i<=14;i++){const d=addDays(td,-i);if(!paid["d:"+d]&&(ptRow(d)||{}).work)ds.push(d)}
+    if(late&&!paid["d:"+td]&&(ptRow(td)||{}).work)ds.push(td);
+    if(!ds.length||snz.d===td)return null;ds.sort();const mins=ptMins(ds);return {keys:ds.map(d=>"d:"+d),snz:"d",mins,pay:ptPay(mins),fq,days:ds}}
+  if(fq==="m"){const dom=ptCfg.payDom||28,ym=td.slice(0,7),last=d=>{const [y,m]=d.split("-").map(Number);return new Date(y,m,0).getDate()};
+    const pdThis=`${ym}-${String(Math.min(dom,last(td))).padStart(2,"0")}`;let pd=pdThis;
+    if(td<pdThis||(td===pdThis&&!late)){const pm=addDays(ym+"-01",-1);pd=`${pm.slice(0,7)}-${String(Math.min(dom,last(pm))).padStart(2,"0")}`}
+    let per=pd.slice(0,7);if(lag)per=addDays(per+"-01",-1).slice(0,7);const key="m:"+per;
+    if(paid[key]||snz[key]===td)return null;const [y,m]=per.split("-").map(Number),n=new Date(y,m,0).getDate(),days=Array.from({length:n},(_,i)=>`${per}-${String(i+1).padStart(2,"0")}`);
+    const mins=ptMins(days);if(!mins)return null;return {keys:[key],snz:key,mins,pay:ptPay(mins),fq,per}}
+  const dow=ptCfg.payDow??4;let back=(now.getDay()-dow+7)%7;if(back===0&&!late)back=7;const pd=addDays(td,-back),wk=addDays(weekStart(pd),-7*lag);
+  if(paid[wk]||snz[wk]===td)return null;const mins=ptMins(ptWeek(wk));if(!mins)return null;return {keys:[wk],snz:wk,wk,mins,pay:ptPay(mins),fq}}
+function ptPayPrompt(){const due=ptPayDue(),old=document.getElementById("ptPay");if(!due){old?.remove();return}const id=due.keys.join(",");if(old&&old.dataset.k===id)return;old?.remove();
+  const cur=ptCur(),md=d=>{const [,m,x]=d.split("-").map(Number);return `${m}/${x}`};let what,range;
+  if(due.fq==="d"){what=due.days.length>1?L(`这 ${due.days.length} 天的工资`,`Pay for these ${due.days.length} days`):due.days[0]===todayStr()?L("今天的工资","Today's pay"):L(`${md(due.days[0])} 的工资`,`Pay for ${md(due.days[0])}`);range=due.days.length>1?`${md(due.days[0])} – ${md(due.days.at(-1))}`:md(due.days[0])}
+  else if(due.fq==="m"){const [y,m]=due.per.split("-").map(Number);what=L(`${m} 月的工资`,`${MON[m-1]} pay`);range=L(`${y} 年 ${m} 月`,`${MON[m-1]} ${y}`)}
+  else{const lag=ptCfg.payLag??1;what=lag?L("上周的工资","Last week's pay"):L("这周的工资","This week's pay");range=`${md(due.wk)} – ${md(addDays(due.wk,6))}`}
+  const el=document.createElement("div");el.className="ptx-pay";el.id="ptPay";el.dataset.k=id;el.setAttribute("role","dialog");el.setAttribute("aria-label",L("工资到账了吗","Payday"));
+  el.innerHTML=`<p>${what} <b>${money(due.pay,cur)}</b> ${L("到账了吗？","in yet?")}</p><small>${range} · ${ptHr(due.mins)}</small><div class="row"><button class="q" data-p="no">${L("还没","Not yet")}</button><button class="y" data-p="yes">${L("到了，放进愿望基金","Yes, into the wish fund")}</button></div>`;
   document.body.appendChild(el);
   el.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;
-    if(b.dataset.p==="no"){ptCfg.snooze={...(ptCfg.snooze||{}),[due.wk]:todayStr()};ptSave();el.remove();return}
-    ptCfg.paid={...(ptCfg.paid||{}),[due.wk]:true};const keep=Object.keys(ptCfg.paid).sort().slice(-60);ptCfg.paid=Object.fromEntries(keep.map(k=>[k,true]));ptSave();el.remove();
+    if(b.dataset.p==="no"){ptCfg.snooze={...(ptCfg.snooze||{}),[due.snz]:todayStr()};ptSave();el.remove();return}
+    const p={...(ptCfg.paid||{})};due.keys.forEach(k=>p[k]=true);ptCfg.paid=Object.fromEntries(Object.keys(p).sort().slice(-200).map(k=>[k,true]));ptSave();el.remove();
     openFund(false,{wage:due.pay,amt:due.pay,src:ptName()})})}
 
 function focusBar(k){
