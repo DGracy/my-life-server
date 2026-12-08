@@ -2139,6 +2139,12 @@ body.jz-on{overflow:hidden}
 .cr-catc{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
 .cr-catc button{border:0;font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;background:#f3ece4;color:#6b5a4a;cursor:pointer}
 .cr-catc button.on{background:#bc4262;color:#fff}
+.cr-got{background:var(--surface2,#f7f2ec)}.cr-got.ok{background:color-mix(in srgb,#ff2442 7%,var(--surface))}
+.cr-gotn{display:flex;align-items:center;gap:6px;border-bottom:1.5px dashed color-mix(in srgb,var(--muted) 45%,transparent);padding-bottom:2px;cursor:text}
+.cr-gotn input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;color:var(--fg);padding:4px 0;outline:0}
+.cr-gotn:focus-within{border-bottom-color:#bc4262;border-bottom-style:solid}
+.cr-gotn .pen{font-style:normal;color:var(--muted);display:inline-block;transform:scaleX(-1)}
+.cr-got small{display:block;margin-top:6px}
 #dyPage{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;background:#f3eee6;color:#3b3530;z-index:50;display:flex;flex-direction:column;color-scheme:light}
 #dyPage button{font:inherit;color:inherit;cursor:pointer}
 .dy-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));flex-wrap:wrap}
@@ -7433,12 +7439,11 @@ function crWorkSheet(w,pre){pre=pre||{};let photo=w?w.photo||"":"";const pats=cr
         if(w)crSet(w.id,v);else{crAdd({kind:"work",...v});if(pre.wip)crDel(pre.wip);if(v.pid){const p=cros.find(x=>x.id===v.pid);if(p&&p.st!=="ok")crSet(p.id,{st:"ok"})}crTab="works";cheer(L(`「${v.name||"新作品"}」挂上墙啦`,`“${v.name||"New piece"}” is on the wall`),"happy")}
         bg.remove();crRender()}});draw(bg)}
 function crImportSheet(){let imgs=[];const draw=bg=>{const p=crParse(bg.querySelector("#ciT").value);const tEl=bg.querySelector("#ciN");if(p.title&&!tEl.dataset.touched)tEl.value=p.title;
-    bg.querySelector("#ciGot").innerHTML=p.link?`<b>${esc(tEl.value||L("没认出标题","No title found"))}</b><small>${esc(p.link.replace(/^https?:\/\//,"").slice(0,40))} · ${L("已认出链接","link found")}</small>`:"";bg.querySelector("#ciGot").hidden=!p.link;
+    bg.querySelector("#ciLk").textContent=p.link?`${p.link.replace(/^https?:\/\//,"").slice(0,40)} · ${L("已认出链接","link found")}`:"";bg.querySelector("#ciLk").hidden=!p.link;bg.querySelector("#ciGot").classList.toggle("ok",!!p.link);
     bg.querySelector(".cr-shots").innerHTML=imgs.map((u,i)=>`<i style="background-image:url(${u})"><button data-cs="rm" data-i="${i}" aria-label="${L("去掉","Remove")}">×</button></i>`).join("")+(imgs.length<9?`<button class="add" data-cs="imgs" aria-label="${L("加图纸截图","Add screenshots")}">＋</button>`:"")};
   const bg=crSheet(`<h3>${L("从小红书导入","Add from Xiaohongshu")}</h3>
     <textarea id="ciT" class="cr-paste" rows="3" placeholder="${L("在小红书点「分享 → 复制链接」，粘贴到这里","In Xiaohongshu tap Share → Copy link, then paste here")}"></textarea>
-    <div class="cr-got" id="ciGot" hidden></div>
-    <label class="field"><span>${L("图纸名字","Pattern name")}</span><input id="ciN" maxlength="60"></label>
+    <div class="cr-got" id="ciGot"><label class="cr-gotn"><input id="ciN" maxlength="60" placeholder="${L("图纸名字","Pattern name")}" aria-label="${L("图纸名字","Pattern name")}"><i class="pen" aria-hidden="true">✎</i></label><small id="ciLk" hidden></small></div>
     ${crCatField("ciC","")}
     <div class="field"><span>${L("图纸截图","Screenshots")}</span><div class="cr-shots"></div></div>
     <div class="sheet-actions"><button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary" data-cs="save">${L("收进图纸","Save pattern")}</button></div>`,(a,b,bg)=>{
