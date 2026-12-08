@@ -7306,7 +7306,7 @@ function hbDots(){const t=document.getElementById("hbTrack"),d=document.getEleme
 function renderHobby(back){if(!hbOpen)return;let pg=document.getElementById("hbPage");
   if(!pg){pg=document.createElement("div");pg.id="hbPage";pg.className="mbpage hb-page";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("兴趣屋","Hobby rooms"));document.body.appendChild(pg);pg.addEventListener("click",hbClick)}
   pg.innerHTML=hbHTML();const t=document.getElementById("hbTrack");t.addEventListener("scroll",hbDots,{passive:true});hbDots();hbBubble();
-  if(back){const dw=pg.querySelector(`[data-hbdoor="${back}"]`);if(dw){dw.classList.add("open","noanim");dw.scrollIntoView({inline:"center",block:"nearest"});requestAnimationFrame(()=>requestAnimationFrame(()=>{dw.classList.remove("noanim");dw.classList.remove("open")}))}}}
+  if(back){const dw=pg.querySelector(`[data-hbdoor="${back}"]`);if(dw){dw.classList.add("open","noanim");{const tr=pg.querySelector("#hbTrack"),u=dw.closest(".hb-unit")||dw;if(tr)tr.scrollLeft=u.offsetLeft+u.offsetWidth/2-tr.clientWidth/2;pg.scrollLeft=0}requestAnimationFrame(()=>requestAnimationFrame(()=>{dw.classList.remove("noanim");dw.classList.remove("open")}))}}}
 function openHobby(){if(!db||!tarotOn)return;hbOpen=true;hbWake=null;document.body.classList.add("mb-on");renderHobby();clearInterval(hbMsgT);hbMsgT=setInterval(()=>{if(!document.getElementById("hbPage")||trOpen||crOpen)return;hbMsgI++;hbBubble()},7000)}
 function closeHobby(){hbOpen=false;clearInterval(hbMsgT);document.getElementById("hbPage")?.remove();if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen&&!trOpen&&!crOpen)document.body.classList.remove("mb-on")}
 const hbReduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
