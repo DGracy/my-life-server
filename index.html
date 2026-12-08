@@ -2018,6 +2018,7 @@ body.jz-on{overflow:hidden}
 .ptx-pay p{margin:0 0 4px;font-size:15px}.ptx-pay p b{color:color-mix(in srgb,#b5762a 85%,var(--fg))}.ptx-pay small{color:var(--muted);font-size:12.5px}
 .ptx-pay .row{display:flex;gap:8px;margin-top:12px}.ptx-pay .row button{flex:1;border:0;border-radius:999px;font:inherit;font-size:13.5px;padding:9px;cursor:pointer}
 .ptx-pay .y{background:#f0aa45;color:#4a2c05;font-weight:600}.ptx-pay .q{background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg)}
+.dtrow.tl-dt3{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}.dtrow.tl-dt3 select{min-width:0}
 #dyPage{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;background:#f3eee6;color:#3b3530;z-index:50;display:flex;flex-direction:column;color-scheme:light}
 #dyPage button{font:inherit;color:inherit;cursor:pointer}
 .dy-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));flex-wrap:wrap}
@@ -5072,7 +5073,7 @@ function openTlTime(ed,ts,label){
   const q=kind==="sleep"?(b==="bed"?L("几点去睡的？","When did you go to bed?"):L("几点起床的？","When did you get up?")):kind==="eat"?L("几点吃的？","When did you eat?"):kind==="trip"?L("几点去的超市？","When did you go shopping?"):L("这件事是几点完成的？","When did you finish it?");
   const bg=document.createElement("div");bg.className="sheet-bg";
   bg.innerHTML=`<div class="sheet st-sheet" role="dialog" aria-label="${L("改时间","Change the time")}"><h3>${q}</h3><p class="hint" style="margin:0">${label}${L(` · 现在记的是 ${hhmm(+ts)}`,` · logged at ${hhmm(+ts)}`)}</p>
-    <div class="dtrow"><select id="st-h" aria-label="${L("几点","Hour")}">${[...Array(24)].map((_,h)=>`<option value="${h}" ${h===old.getHours()?"selected":""}>${hl(h)}</option>`).join("")}</select><select id="st-m" aria-label="${L("几分","Minute")}">${mins.map(m=>`<option value="${m}" ${m===old.getMinutes()?"selected":""}>${pad(m)} ${L("分","min")}</option>`).join("")}</select></div>
+    <div class="dtrow tl-dt3">${tlDaySel(old)}<select id="st-h" aria-label="${L("几点","Hour")}">${[...Array(24)].map((_,h)=>`<option value="${h}" ${h===old.getHours()?"selected":""}>${hl(h)}</option>`).join("")}</select><select id="st-m" aria-label="${L("几分","Minute")}">${mins.map(m=>`<option value="${m}" ${m===old.getMinutes()?"selected":""}>${pad(m)} ${L("分","min")}</option>`).join("")}</select></div>
     <p class="hint bd-err" id="st-err" hidden></p><div class="sheet-actions tl-acts">${["task","habit","eat","trip"].includes(kind)?`<button class="btn tl-del" data-st="tldel">${kind==="task"||kind==="habit"?L("撤销这次","Undo this"):L("删掉这条","Delete")}</button>`:""}${kind==="task"?`<button class="btn tl-del" data-st="tlrm">${L("删掉记录","Delete record")}</button>`:""}<span class="tl-sp"></span><button class="btn" data-st="close">${L("取消","Cancel")}</button><button class="btn primary" data-st="save">${L("改好了","Save")}</button></div></div>`;
   document.body.appendChild(bg);
   bg.addEventListener("click",e=>{if(e.target===bg){bg.remove();return}const bt=e.target.closest("[data-st]");if(!bt)return;if(bt.dataset.st==="close"){bg.remove();return}
@@ -5080,18 +5081,20 @@ function openTlTime(ed,ts,label){
       const t=tasks.find(x=>x.id===a);if(t){t.deleted=true;const ref=db.doc("tasks/"+a);queued(ref.path,()=>ref.update({deleted:true}));tlTrashPut({kind:"task",id:a,title:t.title})}bg.remove();render();return}
     if(bt.dataset.st==="tldel"){if(!bt.classList.contains("sure")){bt.classList.add("sure");bt.textContent=L("再点一次确认","Tap again to confirm");return}
       tlDelete(kind,a,b);bg.remove();render();return}
-    const dt=new Date(old);dt.setHours(+bg.querySelector("#st-h").value,+bg.querySelector("#st-m").value,0,0);
+    const dt=kind==="sleep"||kind==="trip"?new Date(old):tlDayApply(bg,new Date(old));dt.setHours(+bg.querySelector("#st-h").value,+bg.querySelector("#st-m").value,0,0);
     if(kind==="sleep"&&b==="bed"&&dt.getHours()<12)dt.setDate(dt.getDate()+(old.getHours()<12?0:1));
     if(kind==="sleep"&&b==="bed"&&dt.getHours()>=12&&old.getHours()<12)dt.setDate(dt.getDate()-1);
     if(kind==="trip"){const x=trips.find(y=>y.id===a);if(x&&x.date){const [Y,M,D]=x.date.split("-").map(Number);dt.setFullYear(Y,M-1,D)}}
     const nts=dt.getTime();
     if(nts>Date.now()+60000){const er=bg.querySelector("#st-err");er.textContent=L("还没到这个时间哦","That time hasn't happened yet");er.hidden=false;return}
-    if(kind==="habit"){const cur={...(checkins[a]||{}),[b]:nts};checkins[a]=cur;const ref=db.doc("checkins/"+a);queued(ref.path,()=>db.mergeSet?ref.set({date:a,done:{[b]:nts}},{merge:true}):ref.set({date:a,done:cur}))}
+    if(kind==="habit"){const nd=dayOf(nts);
+      if(nd!==a){const src={...(checkins[a]||{})};delete src[b];checkins[a]=src;const r0=db.doc("checkins/"+a);queued(r0.path,()=>r0.set({date:a,done:src}))}
+      const cur={...(checkins[nd]||{}),[b]:nts};checkins[nd]=cur;const ref=db.doc("checkins/"+nd);queued(ref.path,()=>db.mergeSet?ref.set({date:nd,done:{[b]:nts}},{merge:true}):ref.set({date:nd,done:cur}))}
     if(kind==="task"){const t=tasks.find(x=>x.id===a);if(t){t.doneAt=nts;const ref=db.doc("tasks/"+a);queued(ref.path,()=>ref.update({doneAt:nts}))}}
     if(kind==="trip"){const x=trips.find(y=>y.id===a);if(x){x.at=nts;const ref=db.doc("trips/"+a);queued(ref.path,()=>ref.update({at:nts}))}}
     if(kind==="eat"){const x=eats.find(y=>y.id===a);if(x){x.at=nts;const ref=db.doc("eats/"+a);queued(ref.path,()=>ref.update({at:nts}))}}
     if(kind==="sleep"){const sl=sleeps[a]||{};if(b==="wake"&&sl.bed&&nts<=sl.bed||b==="bed"&&sl.wake&&nts>=sl.wake){const er=bg.querySelector("#st-err");er.textContent=L("起床要比睡觉晚哦","Wake-up has to be after bedtime");er.hidden=false;return}saveSleep(a,{[b]:nts})}
-    if(nts!==+old){const nm=String(label||"").replace(/<[^>]+>/g,"").slice(0,30);tlPush({k:"time",kind,a,b,prev:+old,title:L(`${nm} 改回 ${hhmm(+old)}`,`${hhmm(+old)} again`)})}
+    if(nts!==+old&&!(kind==="habit"&&dayOf(nts)!==a)){const nm=String(label||"").replace(/<[^>]+>/g,"").slice(0,30);tlPush({k:"time",kind,a,b,prev:+old,title:L(`${nm} 改回 ${hhmm(+old)}`,`${hhmm(+old)} again`)})}
     bg.remove();render();cheer(L(`改好啦，记成 ${hhmm(nts)}`,`Done. Now ${hhmm(nts)}`),"happy")});
 }
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tle]");if(!t||!db)return;if(t.dataset.tle.startsWith("pomo|")){openPomoEdit(t.dataset.tle.slice(5));return}const lab=t.querySelector(".tx>span");openTlTime(t.dataset.tle,t.dataset.t,lab?lab.innerHTML:"")});
@@ -5658,6 +5661,10 @@ function snack(title,sub,btn,fn,btn2,fn2){
   snackT=setTimeout(()=>el.remove(),6500);
 }
 const dayLabel=d=>{const [,m,dd]=d.split("-").map(Number);return L(`${m}月${dd}日`,`${dd} ${MON[m-1]}`)};
+const tlDaySel=old=>{const d0=dayOf(+old),td=todayStr(),opts=[0,-1,-2].map(i=>addDays(d0,i));if(d0<td&&!opts.includes(addDays(d0,1)))opts.unshift(addDays(d0,1));
+  const nm=d=>d===td?L("今天","Today"):d===addDays(td,-1)?L("昨天","Yesterday"):d===addDays(td,-2)?L("前天","2 days ago"):dayLabel(d);
+  return `<select id="st-d" aria-label="${L("哪一天","Which day")}">${opts.filter(d=>d<=td).map(d=>`<option value="${d}" ${d===d0?"selected":""}>${nm(d)}</option>`).join("")}</select>`};
+const tlDayApply=(bg,dt)=>{const v=bg.querySelector("#st-d")?.value;if(v){const [Y,M,D]=v.split("-").map(Number);dt.setFullYear(Y,M-1,D)}return dt};
 const noonOf=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd,12).getTime()};
 function openSlotTime(id,k){
   let t=tasks.find(x=>x.id===id); if(!t||!(t.slotDone||{})[k])return;
@@ -5669,7 +5676,7 @@ function openSlotTime(id,k){
   bg.innerHTML=`<div class="sheet st-sheet" role="dialog" aria-label="${L("改完成时间","Change the time")}">
     <h3>${L(`${n}那次是几点完成的？`,`When did you finish the ${n.toLowerCase()} one?`)}</h3>
     <p class="hint" style="margin:0">「${esc(t.title)}」 · ${dayLabel(dayOf(t.slotDone[k]))}${L(` · 现在记的是 ${hhmm(t.slotDone[k])}`,` · logged at ${hhmm(t.slotDone[k])}`)}</p>
-    <div class="dtrow"><select id="st-h" aria-label="${L("几点","Hour")}">${[...Array(24)].map((_,h)=>`<option value="${h}" ${h===old.getHours()?"selected":""}>${hl(h)}</option>`).join("")}</select><select id="st-m" aria-label="${L("几分","Minute")}">${mins.map(m=>`<option value="${m}" ${m===old.getMinutes()?"selected":""}>${pad(m)} ${L("分","min")}</option>`).join("")}</select></div>
+    <div class="dtrow tl-dt3">${tlDaySel(old)}<select id="st-h" aria-label="${L("几点","Hour")}">${[...Array(24)].map((_,h)=>`<option value="${h}" ${h===old.getHours()?"selected":""}>${hl(h)}</option>`).join("")}</select><select id="st-m" aria-label="${L("几分","Minute")}">${mins.map(m=>`<option value="${m}" ${m===old.getMinutes()?"selected":""}>${pad(m)} ${L("分","min")}</option>`).join("")}</select></div>
     <p class="hint bd-err" id="st-err" hidden></p>
     <div class="sheet-actions tl-acts"><button class="btn tl-del" data-st="tldel">${L("撤销这次","Undo this")}</button><span class="tl-sp"></span><button class="btn" data-st="close">${L("取消","Cancel")}</button><button class="btn primary" data-st="save">${L("改好了","Save")}</button></div></div>`;
   document.body.appendChild(bg);
@@ -5682,7 +5689,7 @@ function openSlotTime(id,k){
       if(t.done){p.done=false;p.doneAt=null;p.nextId=null;const nx=t.nextId&&tasks.find(x=>x.id===t.nextId);if(nx&&!nx.done&&!Object.keys(nx.slotDone||{}).length){tasks=tasks.filter(x=>x.id!==nx.id);const r2=db.doc("tasks/"+nx.id);queued(r2.path,()=>r2.delete())}}
       Object.assign(t,p);const ref=db.doc("tasks/"+t.id);queued(ref.path,()=>ref.update(p));
       bg.remove();render();cheer(L(`撤销了「${t.title}」${n}这次`,`Undid the ${n.toLowerCase()} “${t.title}”`),"happy");return}
-    const d=new Date(old);d.setHours(+bg.querySelector("#st-h").value,+bg.querySelector("#st-m").value,0,0);const ts=d.getTime();
+    const d=tlDayApply(bg,new Date(old));d.setHours(+bg.querySelector("#st-h").value,+bg.querySelector("#st-m").value,0,0);const ts=d.getTime();
     if(ts>Date.now()+60000){const er=bg.querySelector("#st-err");er.textContent=L("还没到这个时间哦","That time hasn't happened yet");er.hidden=false;return}
     if(t.slotDone&&t.slotDone[k])tlPush({k:"time",kind:"slot",a:t.id,b:k,prev:t.slotDone[k],title:L(`「${t.title}」${n} 改回 ${hhmm(t.slotDone[k])}`,`${hhmm(t.slotDone[k])} again`)});
     const sd={...t.slotDone,[k]:ts};t.slotDone=sd;const ref=db.doc("tasks/"+t.id);queued(ref.path,()=>ref.update({slotDone:sd}));
