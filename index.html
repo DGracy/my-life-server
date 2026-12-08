@@ -2186,6 +2186,7 @@ body.jz-on{overflow:hidden}
 .cr-xbtn{display:flex;gap:8px;justify-content:flex-end}.cr-xbtn button{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
 .cr-xbtn .n{background:#fff;color:#6b5a4a}.cr-xbtn .y{background:#7f5fc4;color:#fff}
 .cr-setw{margin:0}
+.cr-steps{grid-template-columns:minmax(0,1fr)}.cr-step{min-width:0}.cr-stepb .tx{flex:1;min-width:0}
 #dyPage{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;background:#f3eee6;color:#3b3530;z-index:50;display:flex;flex-direction:column;color-scheme:light}
 #dyPage button{font:inherit;color:inherit;cursor:pointer}
 .dy-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));flex-wrap:wrap}
@@ -7395,9 +7396,13 @@ const CR_TAPE=["rgba(247,221,138,.8)","rgba(169,194,224,.7)","rgba(245,195,201,.
 const crBy=k=>cros.filter(x=>x.kind===k);
 const crImgs=pid=>cros.filter(x=>x.kind==="img"&&x.pid===pid).sort((a,b)=>(a.i||0)-(b.i||0));
 const crIsXhs=l=>/xhslink\.com|xiaohongshu\.com/i.test(l||"");
+// 小红书 puts a rotating "copy this and open the app" line after the link — that is never part of the title
+const CR_CTA=/(【?小红书】?\s*)?(里的笔记已备好|把这段复制好|复制这段|复制本条信息|复制后[打快去]|去发现更多|然后去就能看|就能看笔记|快来看看吧|打开【?小红书|打开App|查看精彩内容)[\s\S]*$/;
 function crParse(t){t=String(t||"");const m=t.match(/https?:\/\/[^\s，。,"'<>]+/);const link=m?m[0].replace(/[)）】」]+$/,""):"";let ti=t;
+  if(m){const pre=t.slice(0,m.index);ti=/[\p{L}\p{N}]/u.test(pre.replace(/\p{Extended_Pictographic}[\s\S]*?\p{Extended_Pictographic}/gu,""))?pre:t.slice(m.index+m[0].length)}
+  ti=ti.replace(CR_CTA,"").replace(/\p{Extended_Pictographic}\s*[A-Za-z0-9]{4,}\s*\p{Extended_Pictographic}/gu," ");
   const br=ti.match(/【([^】]+?)\s*[-|｜]\s*[^】]*小红书[^】]*】/);if(br)ti=br[1];
-  ti=ti.replace(m?m[0]:"\u0000","").replace(/复制本条信息[^！!]*[！!]?/g,"").replace(/^[\s\S]*?发布了一篇小红书笔记[，,]?\s*快来看吧[！!]?/,"").replace(/【小红书】|小红书/g,"").replace(/\p{Extended_Pictographic}|️/gu,"").replace(/\s+/g," ").trim().replace(/^[-|｜:：\s]+|[-|｜:：\s]+$/g,"");
+  ti=ti.replace(m?m[0]:"\u0000","").replace(CR_CTA,"").replace(/复制本条信息[^！!]*[！!]?/g,"").replace(/^[\s\S]*?发布了一篇小红书笔记[，,]?\s*快来看吧[！!]?/,"").replace(/【小红书】|小红书/g,"").replace(/\p{Extended_Pictographic}|️/gu,"").replace(/\s+/g," ").trim().replace(/^[-|｜:：\s]+|[-|｜:：\s]+$/g,"");
   return {title:ti.slice(0,60),link}}
 function crShrink(file,max){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL("image/jpeg",.75))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
 function crPick(multi,cb){const f=document.createElement("input");f.type="file";f.accept="image/*";f.multiple=!!multi;f.style.display="none";document.body.appendChild(f);f.onchange=async()=>{const fs=[...(f.files||[])].slice(0,9);f.remove();const out=[];for(const x of fs){try{out.push(await crShrink(x,multi?1200:900))}catch(_){}}if(fs.length&&!out.length)cheer(L("照片打不开，换一张试试","Couldn't open that photo"),"think");if(out.length)cb(out)};f.click()}
@@ -7461,7 +7466,7 @@ function crSetSheet(sid){const s=cros.find(x=>x.id===sid&&x.kind==="set");if(!s)
   const bg=crSheet(`<div class="cr-gotn cr-setn"><input id="csN" maxlength="40" value="${esc(s.title||"")}" aria-label="${L("教程名字","Tutorial name")}"><i class="pen" aria-hidden="true">✎</i></div><small class="cr-setsub">${L(`一个教程 · 分 ${ms.length} 集${done?` · 勾好 ${done} 集`:""}`,`One tutorial · ${ms.length} parts${done?` · ${done} done`:""}`)}</small>
     <div class="cr-bar"><i style="width:${ms.length?Math.round(done/ms.length*100):0}%"></i></div>
     <div class="cr-steps">${ms.map(row).join("")}</div>
-    <div class="sheet-actions"><button class="btn" data-cs="add">＋ ${L("再加一集","Add a part")}</button><span class="tl-sp"></span>${nx?`<button class="btn primary" data-cs="go">${L(`接着勾第 ${ni} 集`,`Carry on with part ${ni}`)}</button>`:`<button class="btn primary" data-cs="close">${L("好了","Done")}</button>`}</div>
+    <div class="sheet-actions"><button class="btn" data-cs="add">＋ ${L("再加一集","Add a part")}</button><span class="tl-sp"></span>${nx?`<button class="btn primary" data-cs="go">${ms.some(p=>p.st==="ok"||p.st==="d")||crBy("wip").some(w=>ms.some(p=>p.id===w.pid))?L(`接着勾第 ${ni} 集`,`Carry on with part ${ni}`):L(`开始勾第 ${ni} 集`,`Start part ${ni}`)}</button>`:`<button class="btn primary" data-cs="close">${L("好了","Done")}</button>`}</div>
     <button class="cr-link" data-cs="split">${L("拆成单独的图纸","Split into single patterns")}</button>`,(a,b,bg)=>{
       const nm=bg.querySelector("#csN").value.trim().slice(0,40);if(nm&&nm!==s.title)crSet(sid,{title:nm});
       if(a==="close"){bg.remove();crRender();return}
@@ -7487,7 +7492,8 @@ function crMergeHint(){let no=[];try{no=JSON.parse(localStorage.getItem("lifeos-
   return `<div class="cr-tip"><span>${L(`这 ${v.ps.length} 篇 <b>${esc(v.name)}</b> 好像是同一个教程分的几集，放在一起吗？`,`These ${v.ps.length} look like parts of one tutorial: <b>${esc(v.name)}</b>. Keep them together?`)}</span><span class="bt"><button class="n" data-cr="nomerge" data-v="${esc(k)}">${L("不用","No")}</button><button class="y" data-cr="merge" data-v="${esc(k)}">${L("放一起","Keep together")}</button></span></div>`}
 function crMerge(k){const ps=crBy("pat").filter(p=>!p.sid&&crStepOf(p.title).key===k).sort((a,b)=>(crStepOf(a.title).n||0)-(crStepOf(b.title).n||0)||(a.at||0)-(b.at||0));if(ps.length<2)return;
   const sid=crJoin(ps[1].id,{pid:ps[0].id,name:crStepOf(ps[0].title).base});ps.slice(2).forEach(p=>crJoin(p.id,{sid}));cheer(L("放在一起啦","Kept together"),"happy");return sid}
-function crPatsHTML(){const ps=crBy("pat").sort((a,b)=>(b.at||0)-(a.at||0)),cats=[...new Set(ps.map(p=>p.cat).filter(Boolean))];if(crCat&&!cats.includes(crCat))crCat="";const st=CR_ST();
+let crTidied=false;function crTidy(){if(crTidied||!crBy("pat").length)return;crTidied=true;crBy("pat").forEach(p=>{const t=String(p.title||"");if(!CR_CTA.test(t))return;const n=t.replace(CR_CTA,"").replace(/[\s,，。.!！]+$/,"").trim();if(n&&n!==t)crSet(p.id,{title:n.slice(0,60)})})}
+function crPatsHTML(){crTidy();const ps=crBy("pat").sort((a,b)=>(b.at||0)-(a.at||0)),cats=[...new Set(ps.map(p=>p.cat).filter(Boolean))];if(crCat&&!cats.includes(crCat))crCat="";const st=CR_ST();
   const sets=crBy("set").map(x=>({s:x,ms:crMembers(x.id)})).filter(x=>x.ms.length),inSet=new Set(sets.flatMap(x=>x.ms.map(p=>p.id)));
   const items=[...ps.filter(p=>!inSet.has(p.id)).map(p=>({p,at:p.at||0})),...sets.map(x=>({...x,at:Math.max(x.s.at||0,...x.ms.map(p=>p.at||0))}))].sort((a,b)=>b.at-a.at);
   const list=items.filter(it=>!crCat||(it.p?it.p.cat===crCat:it.ms.some(p=>p.cat===crCat)));
