@@ -2078,7 +2078,7 @@ body.jz-on{overflow:hidden}
 .cr-back{width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);box-shadow:0 2px 0 rgba(0,0,0,.06);font-size:20px;color:var(--fg);cursor:pointer}
 .cr-tabs{display:flex;gap:6px;background:color-mix(in srgb,var(--fg) 5%,transparent);border-radius:14px;padding:3px;margin-top:14px}
 .cr-tabs button{flex:1;border:0;background:none;border-radius:11px;padding:9px 0;font:inherit;font-size:14px;color:var(--muted);cursor:pointer}.cr-tabs .on{background:var(--surface);color:var(--fg);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.cr-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px;margin-top:22px;padding:0 4px}
+.cr-wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 14px;margin-top:22px;padding:0 4px}
 .cr-pol{display:block;border:0;font:inherit;text-align:left;background:#fff;padding:7px 7px 36px;box-shadow:0 5px 14px rgba(80,60,40,.16);transform:rotate(var(--r));position:relative;cursor:pointer;min-width:0}
 .cr-pol>i{display:grid;place-items:center;aspect-ratio:1;background-size:cover;background-position:center}.cr-pol>i.none{background:linear-gradient(135deg,#fde8ee,#f7cfd9)}.cr-pol>i.none svg{width:45%}
 .cr-pol::before{content:"";position:absolute;top:-8px;left:50%;width:40px;height:14px;transform:translateX(-50%) rotate(-4deg);background:var(--t)}
@@ -2117,6 +2117,25 @@ body.jz-on{overflow:hidden}
 .cr-zoom{position:fixed;inset:0;z-index:30;background:rgba(20,18,30,.92);display:grid;place-items:center;cursor:zoom-out}.cr-zoom img{max-width:94vw;max-height:88vh;border-radius:8px}
 .cr-zoom .zl,.cr-zoom .zr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;cursor:pointer}.cr-zoom .zl{left:12px}.cr-zoom .zr{right:12px}
 .cr-zoom .zc{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fff;font-size:13px}
+
+.cr-pw{position:relative;width:clamp(130px,36vw,190px);min-width:0;max-width:100%}
+.cr-pw.s{width:clamp(92px,25vw,140px)}.cr-pw.l{width:clamp(190px,52vw,270px)}
+.cr-pw .cr-pol{width:100%}
+.cr-pw.s .cr-pol{padding-bottom:30px}.cr-pw.s .cr-pol b{font-size:12px;bottom:13px}.cr-pw.s .cr-pol small{font-size:10px}
+.cr-pw.sel .cr-pol{outline:2.5px solid #ef9bb0;outline-offset:3px}
+.cr-pw.sel{z-index:3}
+.cr-tb{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);display:flex;align-items:stretch;gap:2px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(80,60,40,.22);white-space:nowrap;z-index:4}
+.cr-tb button{border:0;background:none;font:600 13px/1 inherit;font-family:inherit;color:#6b5a4a;padding:8px 10px;border-radius:999px;cursor:pointer;min-height:32px}
+.cr-tb button.on{background:#fde3ea;color:#a83a58}
+.cr-tb i{width:1px;background:#eadfd4;margin:5px 2px}
+.phf-box{position:relative;width:min(300px,100%);margin:6px auto 4px;background:#fff;padding:8px;box-shadow:0 4px 12px rgba(80,60,40,.16)}
+.phf{display:block;aspect-ratio:1;background-repeat:no-repeat;background-color:#f3ece4;cursor:grab;touch-action:none;user-select:none}
+.phf:active{cursor:grabbing}
+.phf-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(40,30,20,.55);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px;pointer-events:none}
+.phf-z{display:flex;align-items:center;gap:10px;margin:14px auto 4px;max-width:320px;font-size:12px;color:var(--muted,#7a6a5a)}
+.phf-z input{flex:1;accent-color:#bc4262}
+.cr-tb.below{bottom:auto;top:calc(100% + 12px)}
+.sheet-bg.phf-bg{z-index:90}
 #dyPage{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;background:#f3eee6;color:#3b3530;z-index:50;display:flex;flex-direction:column;color-scheme:light}
 #dyPage button{font:inherit;color:inherit;cursor:pointer}
 .dy-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));flex-wrap:wrap}
@@ -2407,6 +2426,7 @@ body.jz-on{overflow:hidden}
 .dy-pg .dy-mpbar button{border:0!important;background:none!important;color:#fff!important;font:500 12px/1.2 system-ui,sans-serif;padding:6px 7px;border-radius:9px;cursor:pointer;box-shadow:none;min-height:0;letter-spacing:0}
 .dy-pg .dy-mpbar button.on{background:rgba(255,255,255,.24)!important}
 .dy-mpbar span{width:1px;align-self:stretch;background:rgba(255,255,255,.25);margin:4px 2px}
+#dyPage .dy-wact .go{color:#fff}
 
 </style>
 </head>
@@ -4860,7 +4880,7 @@ function dySplitTrip(p,meas){const w=p.w,solo=!(w.photo||w.img),tx=dyTripText(w)
 const DY_MZH=["一","二","三","四","五","六","七","八","九","十","十一","十二"];
 const DY_TAPES=["rgba(169,194,224,.65)","rgba(247,221,138,.75)","rgba(245,195,201,.75)","rgba(216,207,243,.75)"],DY_TILT=[-3,2.5,-1.5,3,-2,1.5,2,-2.5];
 function dyWallHTML(p){const [y,m]=p.m.split("-").map(Number),its=p.its||[],ph=its.filter(x=>!x.add),off=p.off||0;
-  return `${p.cont?"":`<div class="dy-mh${L("","en")?" en":""}"><b>${L(DY_MZH[m-1]+"月",new Date(2000,m-1,1).toLocaleString("en",{month:"long"}))}</b><span>${y}</span></div>`}<div class="dy-wg${p.few?" few":""}${ph.length?"":" none"}"${p.cw?` style="grid-template-columns:repeat(${p.few?Math.min(2,p.cols):p.cols},${p.cw}px)"`:""}>${its.map((x,i)=>x.add?`<button class="dy-wadd" data-dy="wadd" data-v="${p.m}">＋ ${L("放一张照片","Add a photo")}</button>`:`<button class="dy-wp" data-dy="wp" data-id="${x.id}" style="--r:${DY_TILT[(off+i)%8]}deg;--t:${DY_TAPES[(off+i)%4]}" aria-label="${esc(x.cap||L("照片","Photo"))}"><i style="background-image:url(${x.img})"></i>${x.cap?`<small>${esc(x.cap)}</small>`:""}${x.d?`<em class="dt">${+x.d.slice(5,7)}.${+x.d.slice(8)}</em>`:""}</button>`).join("")}</div>`}
+  return `${p.cont?"":`<div class="dy-mh${L("","en")?" en":""}"><b>${L(DY_MZH[m-1]+"月",new Date(2000,m-1,1).toLocaleString("en",{month:"long"}))}</b><span>${y}</span></div>`}<div class="dy-wg${p.few?" few":""}${ph.length?"":" none"}"${p.cw?` style="grid-template-columns:repeat(${p.few?Math.min(2,p.cols):p.cols},${p.cw}px)"`:""}>${its.map((x,i)=>x.add?`<button class="dy-wadd" data-dy="wadd" data-v="${p.m}">＋ ${L("放一张照片","Add a photo")}</button>`:`<button class="dy-wp" data-dy="wp" data-id="${x.id}" style="--r:${DY_TILT[(off+i)%8]}deg;--t:${DY_TAPES[(off+i)%4]}" aria-label="${esc(x.cap||L("照片","Photo"))}"><i style="${phBg(x.img,x.fr)}"></i>${x.cap?`<small>${esc(x.cap)}</small>`:""}${x.d?`<em class="dt">${+x.d.slice(5,7)}.${+x.d.slice(8)}</em>`:""}</button>`).join("")}</div>`}
 function dySplitWall(p,meas){const ph=dyWallPh().filter(x=>x.m===p.m),seq=[...ph,...(dyExporting?[]:[{add:1}])];if(!ph.length&&dyExporting)return [];
   const few=ph.length<=2,key="w|"+p.m+"|"+meas.clientWidth+"x"+meas.clientHeight+"|"+seq.map(x=>x.add?"+":x.id+(x.cap||"").length).join(",");
   if(dyLayCache.has(key))return dyLayCache.get(key);
@@ -4871,7 +4891,7 @@ function dySplitWall(p,meas){const ph=dyWallPh().filter(x=>x.m===p.m),seq=[...ph
   while(i<seq.length){let n=1;const base={...p,few,cont:i>0,off:i,cols,cw};while(i+n<seq.length&&fits({...base,its:seq.slice(i,i+n+1)}))n++;out.push({...base,its:seq.slice(i,i+n)});i+=n}
   dyLayCache.set(key,out);return out}
 function dyWallSheet(){const x=diary["pw-"+dyWallId];if(!x)return "";
-  return `<div class="dy-lb dy-wlb" role="dialog" aria-label="${L("照片","Photo")}"><figure><img src="${x.img}" alt="${esc(x.cap||"")}"><input id="dyWcap" maxlength="30" value="${esc(x.cap||"")}" placeholder="${L("写一句 · 可以不写","A few words · optional")}" aria-label="${L("写一句","A few words")}"><div class="dy-wdl">${dyDayChip("dyWd",x.d||"",L("拍摄日期","Taken on"))}</div><div class="dy-wact"><button data-dy="wdel">${dyWDel?L("确定删掉？","Delete it?"):L("删掉","Delete")}</button><button class="go" data-dy="wok">${L("好了","Done")}</button></div></figure></div>`}
+  return `<div class="dy-lb dy-wlb" role="dialog" aria-label="${L("照片","Photo")}"><figure><img src="${x.img}" alt="${esc(x.cap||"")}"><input id="dyWcap" maxlength="30" value="${esc(x.cap||"")}" placeholder="${L("写一句 · 可以不写","A few words · optional")}" aria-label="${L("写一句","A few words")}"><div class="dy-wdl">${dyDayChip("dyWd",x.d||"",L("拍摄日期","Taken on"))}</div><div class="dy-wact"><button data-dy="wdel">${dyWDel?L("确定删掉？","Delete it?"):L("删掉","Delete")}</button><button data-dy="wfr">${L("调位置","Frame")}</button><button class="go" data-dy="wok">${L("好了","Done")}</button></div></figure></div>`}
 // writing about a trip gets a whole page of its own, saved as you go
 let dyWrT=null;
 function dyWriteOpen(id){const w=wishes.find(x=>x.id===id);if(!w)return;document.getElementById("dyWr")?.remove();const [y,m,d]=dayOf(w.doneAt).split("-").map(Number),tx=dyTripText(w);
@@ -4996,6 +5016,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("#dyPage [data-dy
   if(a==="dtsok"){(dyAskDates||[]).forEach(id=>{const v=document.getElementById("dyD"+id)?.value,x=diary["pw-"+id];if(v&&x){x.d=v;const ref=db.doc("diary/pw-"+id);queued(ref.path,()=>ref.update({d:v}))}});dyAskDates=null;dyLayCache.clear();renderDiary();return}
   if(a==="wp"){dyWallId=b.dataset.id;dyWDel=false;renderDiary();return}
   if(a==="wok"){const x=diary["pw-"+dyWallId],v=(document.getElementById("dyWcap")?.value||"").trim().slice(0,30),dv=document.getElementById("dyWd")?.value||"";if(x&&(v!==(x.cap||"")||(dv||null)!==(x.d||null))){x.cap=v;x.d=dv||null;const ref=db.doc("diary/pw-"+dyWallId);queued(ref.path,()=>ref.update({cap:v,d:dv||null}));dyLayCache.clear()}dyWallId=null;dyWDel=false;renderDiary();return}
+  if(a==="wfr"){const id=dyWallId,x=diary["pw-"+id];if(x)phFrameSheet(x.img,x.fr,fr=>{const keep=document.getElementById("dyWcap")?.value;x.fr=fr;const ref=db.doc("diary/pw-"+id);queued(ref.path,()=>ref.update({fr}));dyLayCache.clear();renderDiary();const c=document.getElementById("dyWcap");if(c&&keep!=null)c.value=keep});return}
   if(a==="wdel"){if(!dyWDel){dyWDel=true;b.textContent=L("确定删掉？","Delete it?");return}const id=dyWallId;delete diary["pw-"+id];const ref=db.doc("diary/pw-"+id);queued(ref.path,()=>ref.delete());dyWallId=null;dyWDel=false;dyLayCache.clear();renderDiary();return}
   if(a==="styx"){dyStoryId=null;renderDiary();return}
   if(a==="stysave"){const w=wishes.find(x=>x.id===dyStoryId),v=(document.getElementById("dyStory")?.value||"").trim().slice(0,3000);dyStoryId=null;
@@ -7236,7 +7257,7 @@ function tarotDueRow(){if(!tarotOn)return "";const td=todayStr();const due=tarot
   return due.map(t=>`<button class="ov-tr" data-tropen="${t.id}">${CRYSTAL.replace(/<defs>.*?<\/defs>/,"")}<span>${L(`问问${esc(t.who||"")}后来怎么样`,`Check in with ${esc(t.who||"them")}`)}${t.q?`<small>${esc(t.q)}</small>`:""}</span><i>›</i></button>`).join("")}
 /* ---------- 兴趣屋: a hallway of doors, one per hobby (own account only) ---------- */
 let hbOpen=false,hbMsgI=0,hbMsgT=null,hbWake=null,hbBusy=false;
-const HB_HOUSE=`<svg viewBox="2 2 20 20" width="20" height="20" aria-hidden="true" style="display:block"><path d="M4 11.2 12 4.5l8 6.7V20a.9.9 0 0 1-.9.9H4.9A.9.9 0 0 1 4 20z" fill="#f4c99a"/><path d="M2.8 11.6 12 3.8l9.2 7.8" fill="none" stroke="#c27a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.6 20.9v-5.2a2.4 2.4 0 0 1 4.8 0v5.2" fill="#9b7bd8"/><circle cx="13.3" cy="18" r=".7" fill="#f7d77a"/></svg>`;
+const HB_HOUSE=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="display:block"><path d="M1.5 4.5q10.5 5 21 0" fill="none" stroke="#b89a74" stroke-width="1"/><circle cx="5" cy="6.4" r="1.3" fill="#ff9db8"/><circle cx="12" cy="7.6" r="1.3" fill="#f7d77a"/><circle cx="19" cy="6.4" r="1.3" fill="#9fd8ff"/><path d="M6.5 22.5v-8a5.5 5.5 0 0 1 11 0v8z" fill="#9b7bd8"/><circle cx="12" cy="14.2" r="2" fill="#3b2f6e" stroke="#f0c96a" stroke-width="1"/><circle cx="15.3" cy="18.6" r=".85" fill="#f0c96a"/></svg>`;
 const HB_SVG={
  moon:`<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M28 6a16 16 0 1 0 10 26A13 13 0 0 1 28 6z" fill="#f7e08a"/><circle cx="12" cy="10" r="2" fill="#fff"/></svg>`,
  yarn:`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="15" fill="#f29bb0"/><path d="M9 18c8 3 18 3 26-2M8 25c10 4 20 4 28-1M13 33c6-8 14-17 21-20" fill="none" stroke="#c9566f" stroke-width="2.2"/></svg>`,
@@ -7289,10 +7310,29 @@ function hbClick(e){const b=e.target.closest("[data-hb],[data-hbgo],#hbCat,#hbBu
   if(b.id==="hbBub"){const g=b.dataset.go;if(g!==""){const m=hbMsgs()[+g];if(m)m.go()}return}
   if(b.id==="hbCat"){const ms=hbMsgs();if(ms.length){hbMsgI++;hbBubble();return}hbWake=[L("喵～ 今天也要开心哦","Meow, have a lovely day"),L("喵～","Meow~"),L("呼噜呼噜……","Purr…")][Math.floor(Math.random()*3)];hbBubble();b.classList.add("stretch");setTimeout(()=>{b.classList.remove("stretch");hbWake=null;hbBubble()},3200)}}
 addEventListener("resize",()=>{if(hbOpen&&!trOpen&&!crOpen&&document.getElementById("hbPage"))renderHobby()});
-document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".sheet-bg"))return;if(crZoom){crZoom=null;crRender();return}if(crOpen){crClose();return}if(hbOpen&&!trOpen)closeHobby()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".sheet-bg"))return;if(crZoom){crZoom=null;crRender();return}if(crSel){crSel=null;crRender();return}if(crOpen){crClose();return}if(hbOpen&&!trOpen)closeHobby()});
 
+/* ---------- photo framing: choose which part of a photo shows in a square frame ---------- */
+// fr = {x,y: 0-100 position, z: zoom >=1, a: image width/height}
+function phBg(src,fr){if(!fr||!fr.a)return `background-image:url(${src})`;const z=Math.max(1,Math.min(4,fr.z||1)),w=Math.max(100,fr.a*100)*z;
+  return `background-image:url(${src});background-size:${w.toFixed(2)}% auto;background-position:${(+fr.x||0).toFixed(1)}% ${(+fr.y||0).toFixed(1)}%`}
+function phFrameSheet(src,fr0,onSave){const im=new Image();im.onload=()=>{const a=im.naturalWidth/im.naturalHeight||1;let f={x:50,y:50,z:1,...(fr0||{}),a};
+  const bg=crSheet(`<h3>${L("调一下照片","Frame the photo")}</h3><div class="phf-box"><i class="phf" id="phfI"></i><span class="phf-hint">${L("拖动照片","Drag to move")}</span></div>
+    <label class="phf-z"><span>${L("缩小","Smaller")}</span><input type="range" id="phfZ" min="1" max="3" step="0.01" value="${f.z}" aria-label="${L("放大缩小","Zoom")}"><span>${L("放大","Bigger")}</span></label>
+    <div class="sheet-actions"><button class="btn" data-cs="reset">${L("还原","Reset")}</button><span class="tl-sp"></span><button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary" data-cs="ok">${L("好了","Done")}</button></div>`,(k,b,bg)=>{
+      if(k==="close"){bg.remove();return}if(k==="reset"){f={x:50,y:50,z:1,a};bg.querySelector("#phfZ").value=1;draw();return}
+      if(k==="ok"){bg.remove();onSave({x:+f.x.toFixed(1),y:+f.y.toFixed(1),z:+(+f.z).toFixed(2),a:+a.toFixed(4)})}});
+    bg.classList.add("phf-bg");bg.querySelector(".sheet").classList.add("phf-sheet");
+    const el=bg.querySelector("#phfI"),draw=()=>{el.setAttribute("style",phBg(src,f))};draw();
+    bg.querySelector("#phfZ").addEventListener("input",e=>{f.z=+e.target.value;draw()});
+    let st=null;el.addEventListener("pointerdown",e=>{e.preventDefault();el.setPointerCapture(e.pointerId);st={px:e.clientX,py:e.clientY,x:f.x,y:f.y};bg.querySelector(".phf-hint")?.remove()});
+    el.addEventListener("pointermove",e=>{if(!st)return;const W=el.clientWidth,bw=Math.max(1,a)*f.z*W,bh=bw/a,ox=bw-W,oy=bh-W;
+      if(ox>0.5)f.x=Math.max(0,Math.min(100,st.x-(e.clientX-st.px)/ox*100));if(oy>0.5)f.y=Math.max(0,Math.min(100,st.y-(e.clientY-st.py)/oy*100));draw()});
+    const end=()=>{st=null};el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+    el.addEventListener("wheel",e=>{e.preventDefault();f.z=Math.max(1,Math.min(3,f.z*(e.deltaY<0?1.08:1/1.08)));bg.querySelector("#phfZ").value=f.z;draw()},{passive:false})};
+  im.onerror=()=>cheer(L("照片打不开","Couldn't open that photo"),"think");im.src=src}
 /* ---------- 钩织屋: finished pieces, saved patterns, and a row counter ---------- */
-let cros=[],crOpen=false,crTab="works",crCat="",crWip=null,crZoom=null,crT={};
+let crSel=null,cros=[],crOpen=false,crTab="works",crCat="",crWip=null,crZoom=null,crT={};
 const CR_CATS=()=>[L("玩偶","Amigurumi"),L("包包","Bags"),L("小物","Small things"),L("杯垫","Coasters"),L("衣物","Wearables"),L("其他","Other")];
 const CR_ST=()=>({w:L("想勾","Want to"),d:L("在勾","On the hook"),ok:L("勾好了","Done")});
 const CR_TAPE=["rgba(247,221,138,.8)","rgba(169,194,224,.7)","rgba(245,195,201,.8)","rgba(216,207,243,.8)"],CR_TILT=[-2.5,2,-1,2.5,-2,1.5];
@@ -7308,11 +7348,11 @@ function crPick(multi,cb){const f=document.createElement("input");f.type="file";
 function crSet(id,patch){const x=cros.find(y=>y.id===id);if(x)Object.assign(x,patch);const r=db.doc("crochet/"+id);queued(r.path,()=>r.update(patch))}
 function crAdd(o){const ref=db.collection("crochet").doc(),x={...o,at:Date.now()};cros.push({id:ref.id,...x});queued(ref.path,()=>ref.set(x));return ref.id}
 function crDel(id){cros.filter(x=>x.kind==="img"&&x.pid===id).forEach(x=>{const r=db.doc("crochet/"+x.id);queued(r.path,()=>r.delete())});cros=cros.filter(x=>x.id!==id&&!(x.kind==="img"&&x.pid===id));const r=db.doc("crochet/"+id);queued(r.path,()=>r.delete())}
-const crPh=(x,cls)=>x?`<i class="${cls||""}" style="background-image:url(${x})"></i>`:`<i class="${cls||""} none">${HB_SVG.yarn}</i>`;
+const crPh=(x,cls,fr)=>x?`<i class="${cls||""}" style="${phBg(x,fr)}"></i>`:`<i class="${cls||""} none">${HB_SVG.yarn}</i>`;
 const crDay=d=>{if(!d)return "";const [,m,dd]=d.split("-").map(Number);return `${m}.${dd}`};
 function crWorksHTML(){const ws=crBy("work").sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.at||0)-(a.at||0));
   if(!ws.length)return `<div class="cr-empty">${HB_SVG.yarn}<p>${L("勾好的小东西会挂在这里","Finished pieces hang here")}</p></div>`;
-  return `<div class="cr-wall">${ws.map((w,i)=>`<button class="cr-pol" data-cr="work" data-id="${w.id}" style="--r:${CR_TILT[i%6]}deg;--t:${CR_TAPE[i%4]}">${crPh(w.photo)}<b>${esc(w.name||L("小作品","A piece"))}</b><small>${[crDay(w.date),w.note].filter(Boolean).map(esc).join(" · ")}</small></button>`).join("")}</div>`}
+  return `<div class="cr-wall">${ws.map((w,i)=>`<div class="cr-pw ${w.sz||"m"}${crSel===w.id?" sel":""}"><button class="cr-pol" data-cr="work" data-id="${w.id}" aria-expanded="${crSel===w.id}" style="--r:${CR_TILT[i%6]}deg;--t:${CR_TAPE[i%4]}">${crPh(w.photo,"",w.fr)}<b>${esc(w.name||L("小作品","A piece"))}</b><small>${[crDay(w.date),w.note].filter(Boolean).map(esc).join(" · ")}</small></button>${crSel===w.id?`<div class="cr-tb" role="toolbar" aria-label="${L("照片","Photo")}">${[["s",L("小","S")],["m",L("中","M")],["l",L("大","L")]].map(([k,t])=>`<button data-cr="wsz" data-id="${w.id}" data-v="${k}" class="${(w.sz||"m")===k?"on":""}" aria-pressed="${(w.sz||"m")===k}">${t}</button>`).join("")}<i></i>${w.photo?`<button data-cr="wfr" data-id="${w.id}">${L("调位置","Frame")}</button>`:""}<button data-cr="wedit" data-id="${w.id}">✎ ${L("编辑","Edit")}</button></div>`:""}</div>`).join("")}</div>`}
 function crPatsHTML(){const ps=crBy("pat").sort((a,b)=>(b.at||0)-(a.at||0)),cats=[...new Set(ps.map(p=>p.cat).filter(Boolean))];if(crCat&&!cats.includes(crCat))crCat="";const st=CR_ST();
   const list=ps.filter(p=>!crCat||p.cat===crCat);
   if(!ps.length)return `<div class="cr-empty">${HB_SVG.yarn}<p>${L("在小红书看到喜欢的图纸，复制分享链接，放进来","Copy a share link from Xiaohongshu and keep the pattern here")}</p></div>`;
@@ -7335,21 +7375,27 @@ function crRender(){if(!crOpen)return;let pg=document.getElementById("crPage");
   const fab=crTab==="works"?`<button class="cr-fab" data-cr="worknew">＋ ${L("勾好了一个","Add a piece")}</button>`:crTab==="pats"?`<button class="cr-fab" data-cr="patnew">＋ ${L("从小红书导入","Add from Xiaohongshu")}</button>`:"";
   pg.innerHTML=`<div class="cr-in"><div class="cr-top"><button class="cr-back" data-cr="x" aria-label="${L("返回","Back")}">‹</button><h2>${L("钩织屋","Crochet room")}</h2></div>
     <div class="cr-tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${crTab===k}" class="${crTab===k?"on":""}" data-cr="tab" data-v="${k}">${t}</button>`).join("")}</div>
-    ${crTab==="works"?crWorksHTML():crTab==="pats"?crPatsHTML():crWipHTML()}</div>${fab}${crZoom?crZoomHTML():""}`;pg.scrollTop=y}
+    ${crTab==="works"?crWorksHTML():crTab==="pats"?crPatsHTML():crWipHTML()}</div>${fab}${crZoom?crZoomHTML():""}`;pg.scrollTop=y;crTbFit()}
+// keep the photo toolbar on screen: below the photo if there is no room above, nudged in from the edges
+function crTbFit(){const tb=document.querySelector("#crPage .cr-tb");if(!tb)return;const tabs=document.querySelector("#crPage .cr-tabs"),lim=tabs?tabs.getBoundingClientRect().bottom+6:8;
+  if(tb.getBoundingClientRect().top<lim)tb.classList.add("below");const r=tb.getBoundingClientRect(),W=document.documentElement.clientWidth;let dx=0;if(r.left<8)dx=8-r.left;else if(r.right>W-8)dx=W-8-r.right;if(dx)tb.style.marginLeft=dx+"px"}
 function crClose(){crOpen=false;crZoom=null;Object.values(crT).forEach(clearTimeout);crFlush();document.getElementById("crPage")?.remove();if(hbOpen){renderHobby("crochet")}else if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen)document.body.classList.remove("mb-on")}
 let crPendRow=null;function crFlush(){if(crPendRow){crSet(crPendRow.id,{row:crPendRow.row,upd:Date.now()});crPendRow=null}}
 function crZoomHTML(){const ims=crZoom.list,i=crZoom.i;return `<div class="cr-zoom" data-cr="zx" role="dialog" aria-label="${L("看大图","Photo")}"><img src="${ims[i]}" alt="">${ims.length>1?`<button class="zl" data-cr="zp" aria-label="${L("上一张","Previous")}">‹</button><button class="zr" data-cr="zn" aria-label="${L("下一张","Next")}">›</button><span class="zc">${i+1} / ${ims.length}</span>`:""}</div>`}
 function crInput(e){const w=crBy("wip").find(x=>x.id===crWip);if(!w)return;const t=e.target;
   if(t.id==="crSts"){clearTimeout(crT.s);crT.s=setTimeout(()=>crSet(w.id,{sts:Math.max(0,+t.value||0)}),500)}
   if(t.id==="crNote"){clearTimeout(crT.n);crT.n=setTimeout(()=>crSet(w.id,{note:t.value.slice(0,300)}),600)}}
-function crClick(e){const b=e.target.closest("[data-cr]");if(!b)return;const a=b.dataset.cr,id=b.dataset.id;
+function crClick(e){const b=e.target.closest("[data-cr]");if(crSel&&!e.target.closest(".cr-pw")){crSel=null;crRender();if(!b||b.dataset.cr==="work")return}if(!b)return;const a=b.dataset.cr,id=b.dataset.id;
   if(a==="x"){crClose();return}
-  if(a==="tab"){crFlush();crTab=b.dataset.v;crRender();return}
+  if(a==="tab"){crFlush();crSel=null;crTab=b.dataset.v;crRender();return}
   if(a==="cat"){crCat=b.dataset.v;crRender();return}
   if(a==="zx"){if(e.target.closest(".zl,.zr"))return;crZoom=null;crRender();return}
   if(a==="zp"||a==="zn"){const n=crZoom.list.length;crZoom.i=(crZoom.i+(a==="zn"?1:n-1))%n;crRender();return}
   if(a==="worknew"){crWorkSheet(null);return}
-  if(a==="work"){crWorkSheet(cros.find(x=>x.id===id));return}
+  if(a==="work"){crSel=crSel===id?null:id;crRender();return}
+  if(a==="wsz"){crSet(id,{sz:b.dataset.v});crRender();return}
+  if(a==="wedit"){crSel=null;crRender();crWorkSheet(cros.find(x=>x.id===id));return}
+  if(a==="wfr"){const w=cros.find(x=>x.id===id);if(w&&w.photo)phFrameSheet(w.photo,w.fr,fr=>{crSet(id,{fr});crRender()});return}
   if(a==="patnew"){crImportSheet();return}
   if(a==="pat"){crPatSheet(cros.find(x=>x.id===id));return}
   if(a==="wipnew"){crWipSheet();return}
@@ -7374,7 +7420,7 @@ function crWorkSheet(w,pre){pre=pre||{};let photo=w?w.photo||"":"";const pats=cr
       if(a==="close"){bg.remove();return}
       if(a==="photo"){crPick(false,u=>{photo=u[0];draw(bg)});return}
       if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}crDel(w.id);bg.remove();crRender();return}
-      if(a==="save"){const v={name:bg.querySelector("#cwN").value.trim().slice(0,30),date:bg.querySelector("#cwD").value||today,note:bg.querySelector("#cwT").value.trim().slice(0,40),pid:bg.querySelector("#cwP")?.value||"",photo:photo||""};
+      if(a==="save"){const v={name:bg.querySelector("#cwN").value.trim().slice(0,30),date:bg.querySelector("#cwD").value||today,note:bg.querySelector("#cwT").value.trim().slice(0,40),pid:bg.querySelector("#cwP")?.value||"",photo:photo||""};if(w&&photo!==(w.photo||""))v.fr=null;
         if(w)crSet(w.id,v);else{crAdd({kind:"work",...v});if(pre.wip)crDel(pre.wip);if(v.pid){const p=cros.find(x=>x.id===v.pid);if(p&&p.st!=="ok")crSet(p.id,{st:"ok"})}crTab="works";cheer(L(`「${v.name||"新作品"}」挂上墙啦`,`“${v.name||"New piece"}” is on the wall`),"happy")}
         bg.remove();crRender()}});draw(bg)}
 function crImportSheet(){let imgs=[];const draw=bg=>{const p=crParse(bg.querySelector("#ciT").value);const tEl=bg.querySelector("#ciN");if(p.title&&!tEl.dataset.touched)tEl.value=p.title;
