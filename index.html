@@ -2019,6 +2019,104 @@ body.jz-on{overflow:hidden}
 .ptx-pay .row{display:flex;gap:8px;margin-top:12px}.ptx-pay .row button{flex:1;border:0;border-radius:999px;font:inherit;font-size:13.5px;padding:9px;cursor:pointer}
 .ptx-pay .y{background:#f0aa45;color:#4a2c05;font-weight:600}.ptx-pay .q{background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg)}
 .dtrow.tl-dt3{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}.dtrow.tl-dt3 select{min-width:0}
+/* 兴趣屋 hallway: one fixed storybook look */
+.hb-page{background:linear-gradient(#fbf3e6 0 70%,#e7cfae 70% 100%);overflow:hidden;color:#4a3d30;color-scheme:light}
+.hb-page::before{content:"";position:absolute;left:0;right:0;top:0;height:70%;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(214,186,150,.18) 46px 48px)}
+.hb-page::after{content:"";position:absolute;left:0;right:0;top:70%;height:12px;background:#cfae86;z-index:1}
+.hb-wain{position:absolute;left:0;right:0;top:52%;height:18%;background:repeating-linear-gradient(90deg,#f4e6d2 0 70px,#ead8be 70px 72px);border-top:6px solid #e2c9a6}
+.hb-planks{position:absolute;left:0;right:0;top:calc(70% + 12px);bottom:0;background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(170,130,90,.18) 46px 48px)}
+.hb-rug{position:absolute;left:-10%;right:-10%;top:calc(70% + 40px);height:70px;background:repeating-linear-gradient(90deg,#d98f8f 0 14px,#e8aaa6 14px 28px);opacity:.55;border-radius:6px;transform:perspective(300px) rotateX(35deg)}
+.hb-back{position:absolute;left:max(16px,env(safe-area-inset-left));top:calc(14px + env(safe-area-inset-top));z-index:6;width:40px;height:40px;border-radius:50%;border:0;background:#fffaf2;box-shadow:0 2px 0 rgba(0,0,0,.06);font-size:20px;color:#4a3d30;cursor:pointer}
+.hb-lights{position:absolute;left:0;right:0;top:calc(64px + env(safe-area-inset-top));height:64px;z-index:2;pointer-events:none}.hb-lights svg{position:absolute;inset:0 0 auto;width:100%;height:60px}
+.hb-lights i{position:absolute;width:9px;height:12px;border-radius:50% 50% 45% 45%;transform:translateX(-50%);background:var(--c);box-shadow:0 0 8px 3px var(--c);animation:hbTw 2.4s infinite}
+@keyframes hbTw{0%,100%{opacity:1}50%{opacity:.5}}
+.hb-track{position:absolute;left:0;right:0;bottom:30%;z-index:3;display:flex;align-items:flex-end;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;scrollbar-width:none;padding:240px max(14px,env(safe-area-inset-left)) 40px;margin-bottom:-40px;justify-content:safe center}
+.hb-track::-webkit-scrollbar{display:none}
+.hb-unit{flex:none;height:calc(310px * var(--hs,1));position:relative;scroll-snap-align:center}
+.hb-sc{flex:none;position:relative;align-self:stretch}
+.hb-scin{position:absolute;left:0;bottom:0;width:26px;height:310px;transform-origin:left bottom}
+.hb-sc .br{position:absolute;left:50%;top:-6px;width:18px;height:6px;transform:translateX(-50%);background:#b88f64;border-radius:3px}
+.hb-sc .gl{position:absolute;left:50%;top:-30px;transform:translateX(-50%);width:20px;height:26px;border-radius:10px 10px 6px 6px;background:linear-gradient(#fff6d6,#ffd88a);box-shadow:0 0 0 2px #c9a37a inset}
+.hb-sc .gl::after{content:"";position:absolute;left:50%;top:7px;width:6px;height:10px;transform:translateX(-50%);border-radius:50% 50% 45% 45%;background:#ffb347}
+.hb-sc .halo{position:absolute;left:50%;top:-18px;width:150px;height:150px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.55),rgba(255,214,130,.18) 45%,transparent 70%);animation:hbFk 3.2s infinite;pointer-events:none}
+@keyframes hbFk{0%,100%{opacity:1}8%{opacity:.8}12%{opacity:.96}40%{opacity:.88}43%{opacity:1}70%{opacity:.84}}
+.hb-dw{position:absolute;left:0;bottom:0;width:168px;height:310px;transform-origin:left bottom;perspective:800px}
+.hb-frame{position:absolute;inset:-8px -8px 0;border-radius:72px 72px 0 0;background:#c9a37a;box-shadow:inset 0 0 0 4px #b88f64}
+.hb-inside{position:absolute;inset:0;border-radius:66px 66px 0 0;overflow:hidden;background:var(--in)}.hb-inside .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 70%,rgba(255,255,255,.8),transparent 60%)}
+.hb-door{position:absolute;inset:0;border:0;padding:0;cursor:pointer;border-radius:66px 66px 0 0;background:repeating-linear-gradient(90deg,var(--c) 0 26px,color-mix(in srgb,var(--c) 88%,#000) 26px 28px);transform-origin:left center;transition:transform .62s cubic-bezier(.3,.7,.3,1),filter .62s;box-shadow:inset 0 0 0 3px rgba(0,0,0,.06)}
+.hb-dw.open .hb-door{transform:rotateY(-104deg);filter:brightness(.92)}.hb-dw.noanim .hb-door{transition:none}
+.hb-door:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.hb-port{position:absolute;left:50%;top:26px;transform:translateX(-50%);width:100px;height:100px;box-sizing:border-box;border-radius:50%;background:var(--g);border:6px solid #e8c47a;box-shadow:0 2px 0 #c99a48,inset 0 0 0 3px rgba(255,255,255,.4);display:grid;place-items:center}.hb-port svg{width:58px;height:58px}
+.hb-knob{position:absolute;right:22px;top:206px;width:16px;height:16px;border-radius:50%;background:#f4d48a;box-shadow:0 2px 0 #c9a34f}
+.hb-catdoor{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:64px;height:54px;border-radius:30px 30px 6px 6px;background:rgba(0,0,0,.12);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.hb-catdoor::after{content:"";position:absolute;left:50%;top:8px;width:14px;height:5px;transform:translateX(-50%);border-radius:3px;background:rgba(255,255,255,.45)}
+.hb-name{position:absolute;left:50%;top:160px;transform:translateX(-50%) rotate(-3deg);background:#fffaf2;color:#4a3d30;font-family:"Xiaolai SC","LXGW WenKai",sans-serif;font-size:16px;letter-spacing:.06em;padding:8px 14px;border-radius:9px;white-space:nowrap;box-shadow:0 3px 6px rgba(0,0,0,.14);pointer-events:none;transition:opacity .3s}
+.hb-name::before{content:"";position:absolute;left:50%;top:-14px;width:6px;height:6px;border-radius:50%;background:#c99a48;transform:translateX(-50%)}
+.hb-dw.open .hb-name{opacity:0}
+.hb-hang{position:absolute;left:50%;bottom:calc(100% + 18px);transform:translateX(-50%);filter:drop-shadow(0 3px 4px rgba(90,60,30,.18));animation:hbSway 5s ease-in-out infinite;transform-origin:50% 0}
+@keyframes hbSway{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+.hb-prop{position:absolute;bottom:-14px;right:-34px;z-index:2;filter:drop-shadow(0 4px 4px rgba(90,60,30,.2));pointer-events:none}
+.hb-mat{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);width:140px;height:14px;border-radius:8px;background:var(--m)}
+.hb-flame{transform-origin:20px 18px;animation:hbFl 1.6s ease-in-out infinite}@keyframes hbFl{0%,100%{transform:scale(1)}50%{transform:scale(.88,1.06)}}
+.hb-dots{position:absolute;left:0;right:0;bottom:13%;display:flex;justify-content:center;gap:7px;z-index:3}.hb-dots i{width:7px;height:7px;border-radius:50%;background:#d3bb9a;transition:width .2s}.hb-dots i.on{width:20px;border-radius:4px;background:#b8946a}
+.hb-cat{position:absolute;left:calc(50% - 75px);top:calc(70% + 48px);z-index:4;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 4px 4px rgba(90,60,30,.18))}
+.hb-cat svg{display:block}.hb-cat .hb-body{transform-origin:34px 38px;animation:hbBr 3.4s ease-in-out infinite}@keyframes hbBr{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.06)}}
+.hb-cat.zz::after{content:"z z";position:absolute;left:62px;top:-16px;font-size:12px;font-weight:700;color:#b8946a;animation:hbZ 2.6s ease-in-out infinite}@keyframes hbZ{0%,100%{opacity:.4;transform:translateY(2px)}50%{opacity:1;transform:translateY(-3px)}}
+.hb-cat.stretch svg{animation:hbSt .8s ease-in-out 2}@keyframes hbSt{50%{transform:scaleX(1.12) translateY(-2px)}}
+.hb-bub{position:absolute;left:calc(50% - 45px);top:calc(70% - 92px);z-index:5;width:250px;height:118px;cursor:pointer;font-family:"Xiaolai SC","LXGW WenKai",sans-serif;filter:drop-shadow(0 4px 6px rgba(90,60,30,.16));animation:hbFloat 4s ease-in-out infinite}
+.hb-bub.pop{animation:hbPop .45s cubic-bezier(.3,1.6,.5,1),hbFloat 4s ease-in-out .45s infinite}
+@keyframes hbPop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}@keyframes hbFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.hb-bub svg{position:absolute;inset:0;width:100%;height:100%}
+.hb-bub p{position:absolute;left:38px;right:34px;top:36px;height:52px;margin:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden;font-size:14px;line-height:1.5;color:#5a4636;text-align:center}
+.hb-bub p>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb-bub b{color:#7a5fc9;font-weight:400}
+.hb-bub i{position:absolute;border-radius:50%;background:#fffaf2}.hb-bub .t1{left:58px;bottom:-12px;width:15px;height:15px}.hb-bub .t2{left:60px;bottom:-28px;width:8px;height:8px}
+.hb-page.zoom .hb-track{transition:transform .5s ease-in,opacity .5s ease-in;transform:scale(2.4);opacity:0;transform-origin:50% 70%}
+@media (prefers-reduced-motion:reduce){.hb-page *{animation:none!important;transition:none!important}}
+/* 钩织屋 */
+.cr-page{background:var(--bg)}.cr-in{max-width:760px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 110px max(16px,env(safe-area-inset-left))}
+.cr-top{display:flex;align-items:center;gap:10px}.cr-top h2{margin:0;font-size:20px}
+.cr-back{width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);box-shadow:0 2px 0 rgba(0,0,0,.06);font-size:20px;color:var(--fg);cursor:pointer}
+.cr-tabs{display:flex;gap:6px;background:color-mix(in srgb,var(--fg) 5%,transparent);border-radius:14px;padding:3px;margin-top:14px}
+.cr-tabs button{flex:1;border:0;background:none;border-radius:11px;padding:9px 0;font:inherit;font-size:14px;color:var(--muted);cursor:pointer}.cr-tabs .on{background:var(--surface);color:var(--fg);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cr-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px;margin-top:22px;padding:0 4px}
+.cr-pol{display:block;border:0;font:inherit;text-align:left;background:#fff;padding:7px 7px 36px;box-shadow:0 5px 14px rgba(80,60,40,.16);transform:rotate(var(--r));position:relative;cursor:pointer;min-width:0}
+.cr-pol>i{display:grid;place-items:center;aspect-ratio:1;background-size:cover;background-position:center}.cr-pol>i.none{background:linear-gradient(135deg,#fde8ee,#f7cfd9)}.cr-pol>i.none svg{width:45%}
+.cr-pol::before{content:"";position:absolute;top:-8px;left:50%;width:40px;height:14px;transform:translateX(-50%) rotate(-4deg);background:var(--t)}
+.cr-pol b{position:absolute;left:10px;right:10px;bottom:16px;font-size:13px;color:#4a3d30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cr-pol small{position:absolute;left:10px;right:10px;bottom:3px;font-size:11px;color:#7a6a5a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr-fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));z-index:2;border:0;border-radius:999px;background:#bc4262;color:#fff;font:inherit;font-weight:600;padding:12px 18px;box-shadow:0 6px 16px rgba(217,96,125,.4);cursor:pointer;white-space:nowrap}
+.cr-chips{display:flex;gap:6px;margin-top:14px;overflow-x:auto;scrollbar-width:none}.cr-chips button{flex:none;border:0;font:inherit;font-size:13px;border-radius:999px;padding:6px 13px;background:color-mix(in srgb,var(--fg) 6%,transparent);color:var(--muted);cursor:pointer}.cr-chips .on{background:#fde3e8;color:#a5405a;font-weight:600}
+.cr-pats{display:grid;gap:10px;margin-top:12px}
+.cr-pat{display:flex;gap:12px;align-items:center;border:0;font:inherit;text-align:left;color:var(--fg);background:var(--surface);border-radius:18px;padding:10px;box-shadow:0 2px 0 rgba(0,0,0,.04);cursor:pointer}
+.cr-pat .th,.cr-cnt .th{width:64px;height:64px;border-radius:12px;flex:none;background-size:cover;background-position:center;display:grid;place-items:center}.cr-pat .th.none,.cr-cnt .th.none{background:linear-gradient(135deg,#fde8ee,#f7cfd9)}.th.none svg{width:60%}
+.cr-pat .tx{flex:1;min-width:0}.cr-pat .tx b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cr-pat .tx small{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px;margin-top:4px}
+.cr-st{font-size:11.5px;border-radius:999px;padding:2px 8px}.cr-st.w{background:#eef2fb;color:#3f4f78}.cr-st.d{background:#fff1d6;color:#7a4e0c}.cr-st.ok{background:#e1f5ea;color:#1f6b46}
+.xhs{color:#e0123a;font-weight:700;font-size:11px}
+.cr-empty{text-align:center;color:var(--muted);padding:50px 20px}.cr-empty svg{width:64px;opacity:.8}.cr-empty p{margin:10px 0 18px;font-size:14px}
+.cr-go{border:0;border-radius:999px;background:#bc4262;color:#fff;font:inherit;font-weight:600;padding:11px 20px;cursor:pointer}.cr-go.sm{display:block;margin:16px auto 0;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg);font-weight:500}
+.cr-cnt{margin-top:16px;background:var(--surface);border-radius:24px;padding:16px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.04)}
+.cr-cnt .nm{display:flex;align-items:center;gap:12px;text-align:left}.cr-cnt .nm .th{width:48px;height:48px}.cr-cnt .nm b{display:block}.cr-cnt .nm small{color:var(--muted);font-size:12px}
+.cr-big{width:180px;height:180px;margin:20px auto 8px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffc6d3,#e9839d);color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 0 #c9637c;cursor:pointer;transition:transform .08s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cr-big:active{transform:translateY(4px);box-shadow:0 4px 0 #c9637c}.cr-big b{font-size:60px;line-height:1;text-shadow:0 2px 0 rgba(150,40,70,.25)}.cr-big span{font-size:13px;margin-top:4px;color:#fff}
+.cr-big.bump b{animation:crBump .25s}@keyframes crBump{50%{transform:scale(1.18)}}
+.cr-sub{display:flex;justify-content:center;color:var(--muted);font-size:13.5px;margin-top:10px}.cr-sub input{width:4.2em;font:inherit;text-align:center;border:1.5px solid color-mix(in srgb,var(--fg) 14%,transparent);border-radius:10px;padding:4px;background:var(--bg);color:var(--fg)}
+.cr-btns{display:flex;gap:10px;margin-top:14px}.cr-btns button{flex:1;border:0;border-radius:999px;padding:11px 0;font:inherit;font-size:14px;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg);cursor:pointer;white-space:nowrap}
+.cr-note{width:100%;box-sizing:border-box;margin-top:12px;border:0;border-radius:14px;padding:10px 12px;font:inherit;font-size:13.5px;background:color-mix(in srgb,#f7dd8a 26%,var(--surface));color:var(--fg);resize:vertical}
+.cr-link{display:block;margin:12px auto 0;border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer}.cr-link.sure{color:#c0473f}
+.cr-sheet .field{display:flex;flex-direction:column;gap:6px;margin-top:12px}.cr-sheet .field>span{font-size:12.5px;color:var(--muted)}
+.cr-sheet input,.cr-sheet select,.cr-sheet textarea{font:inherit;font-size:14px;border:1.5px solid color-mix(in srgb,var(--fg) 12%,transparent);border-radius:12px;padding:9px 11px;background:var(--bg);color:var(--fg);width:100%;box-sizing:border-box}
+.cr-phpick{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;margin-top:6px}.cr-phpick i{display:block;height:180px;border-radius:16px;background-size:cover;background-position:center}.cr-phpick>span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px}
+.cr-phpick .add{display:grid;place-items:center;height:110px;border-radius:16px;border:2px dashed color-mix(in srgb,var(--fg) 18%,transparent);color:var(--muted);font-size:14px;margin:0}
+.cr-paste{height:84px;resize:none}
+.cr-got{margin-top:10px;background:color-mix(in srgb,#ff2442 7%,var(--surface));border-radius:14px;padding:10px 12px;font-size:13px}.cr-got b{display:block}.cr-got small{color:var(--muted)}
+.cr-shots{display:flex;gap:8px;flex-wrap:wrap}.cr-shots i{position:relative;width:64px;height:84px;border-radius:10px;background-size:cover;background-position:center}
+.cr-shots i button{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#3a3350;color:#fff;font-size:13px;line-height:1;cursor:pointer}
+.cr-shots .add{width:64px;height:84px;border-radius:10px;border:2px dashed color-mix(in srgb,var(--fg) 18%,transparent);background:none;color:var(--muted);font-size:22px;cursor:pointer}
+.cr-gal{display:flex;gap:8px;overflow-x:auto;margin-top:4px}.cr-gal button{flex:none;width:110px;height:140px;border:0;border-radius:12px;background-size:cover;background-position:center;cursor:zoom-in}
+.cr-seg{display:flex;gap:4px;background:color-mix(in srgb,var(--fg) 5%,transparent);border-radius:12px;padding:3px}.cr-seg button{flex:1;border:0;background:none;border-radius:9px;padding:7px 0;font:inherit;font-size:13.5px;color:var(--muted);cursor:pointer}.cr-seg .on{background:var(--surface);color:var(--fg);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cr-xlink{display:inline-block;margin-top:12px;color:#d0103a;font-size:13.5px;text-decoration:none;font-weight:600}
+.cr-zoom{position:fixed;inset:0;z-index:30;background:rgba(20,18,30,.92);display:grid;place-items:center;cursor:zoom-out}.cr-zoom img{max-width:94vw;max-height:88vh;border-radius:8px}
+.cr-zoom .zl,.cr-zoom .zr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;cursor:pointer}.cr-zoom .zl{left:12px}.cr-zoom .zr{right:12px}
+.cr-zoom .zc{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fff;font-size:13px}
 #dyPage{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;background:#f3eee6;color:#3b3530;z-index:50;display:flex;flex-direction:column;color-scheme:light}
 #dyPage button{font:inherit;color:inherit;cursor:pointer}
 .dy-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));flex-wrap:wrap}
@@ -6898,10 +6996,10 @@ const trType=v=>(TR_TYPES().find(x=>x[0]===v)||["",""])[1];
 const trUid=()=>Math.random().toString(36).slice(2,8);
 const trCase=()=>tarots.find(x=>x.id===trId);
 const CRYSTAL=`<svg viewBox="2 2 20 20" width="20" height="20" aria-hidden="true" style="display:block"><defs><radialGradient id="trcb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#d9ccff" stop-opacity=".35"/><stop offset="1" stop-color="#7b5fe0" stop-opacity=".65"/></radialGradient></defs><circle cx="12" cy="10.6" r="7" fill="#b9a3ff"/><circle cx="12" cy="10.6" r="7" fill="url(#trcb)"/><path d="M14.4 7.4l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z" fill="#fff"/><path d="M6.6 19.8h10.8l-1.2-2.6H7.8z" fill="#c9965a"/><path d="M6.6 19.8h10.8" stroke="#a6743c" stroke-width="1.2" stroke-linecap="round"/></svg>`;;
-function setTarot(v,sync=true){tarotOn=!!v;try{localStorage.setItem("lifeos-tarot",tarotOn?"1":"0")}catch(_){}if(sync&&db&&db.meta)db.meta.set({tarot:tarotOn},{merge:true}).catch(()=>{});const b=document.getElementById("tarotBtn");if(b)b.hidden=!tarotOn;if(!tarotOn&&trOpen)closeTarot()}
+function setTarot(v,sync=true){tarotOn=!!v;try{localStorage.setItem("lifeos-tarot",tarotOn?"1":"0")}catch(_){}if(sync&&db&&db.meta)db.meta.set({tarot:tarotOn},{merge:true}).catch(()=>{});const b=document.getElementById("tarotBtn");if(b)b.hidden=!tarotOn;if(!tarotOn&&trOpen)closeTarot();if(!tarotOn&&crOpen)crClose();if(!tarotOn&&hbOpen)closeHobby()}
 try{const q=new URLSearchParams(location.search).get("tarot");if(q==="on"||q==="off")setTimeout(()=>setTarot(q==="on"),1500)}catch(_){}
 function openTarot(){if(!db||!tarotOn)return;trOpen=true;trView="list";lnView=lnView==="book"?"book":"list";trSheet=null;trZoom=null;document.body.classList.add("mb-on");renderTarot()}
-function closeTarot(){if(Object.keys(trPend).length)trSave({});if(Object.keys(lnPend).length)lnSave({});trCleanup();lnCleanup();lnSheet=null;lnZoom=null;lnCardN=null;trOpen=false;document.getElementById("tarotPage")?.remove();if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen)document.body.classList.remove("mb-on")}
+function closeTarot(){if(Object.keys(trPend).length)trSave({});if(Object.keys(lnPend).length)lnSave({});trCleanup();lnCleanup();lnSheet=null;lnZoom=null;lnCardN=null;trOpen=false;document.getElementById("tarotPage")?.remove();if(hbOpen)renderHobby("tarot");else if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen&&!crOpen)document.body.classList.remove("mb-on")}
 function trCleanup(){const c=trCase();if(c&&!(c.cards||[]).length&&!c.who&&!c.q&&!c.read&&!c.advice&&!c.after){const r=db.doc("tarot/"+c.id);queued(r.path,()=>r.delete());tarots=tarots.filter(x=>x!==c)}}
 let trPend={};
 function trSave(patch){const c=trCase();if(!c)return;clearTimeout(trTimer);Object.assign(c,trPend,patch,{updatedAt:Date.now()});trPend={};const r=db.doc("tarot/"+c.id);const body={...c};delete body.id;queued(r.path,()=>r.set(body))}
@@ -7136,8 +7234,189 @@ function lnEsc(){if(lnZoom!==null){lnZoom=null}else if(lnSheet){lnSheet=null}els
 
 function tarotDueRow(){if(!tarotOn)return "";const td=todayStr();const due=tarots.filter(t=>t.revisit&&t.revisit<=td&&!t.after);if(!due.length)return "";
   return due.map(t=>`<button class="ov-tr" data-tropen="${t.id}">${CRYSTAL.replace(/<defs>.*?<\/defs>/,"")}<span>${L(`问问${esc(t.who||"")}后来怎么样`,`Check in with ${esc(t.who||"them")}`)}${t.q?`<small>${esc(t.q)}</small>`:""}</span><i>›</i></button>`).join("")}
-{const b=document.getElementById("tarotBtn");if(b){b.innerHTML=CRYSTAL;b.hidden=!tarotOn}}
-document.addEventListener("click",e=>{if(e.target.closest("#tarotBtn")){openTarot();return}const o=e.target.closest("[data-tropen]");if(o){openTarot();trId=o.dataset.tropen;trView="case";renderTarot()}});
+/* ---------- 兴趣屋: a hallway of doors, one per hobby (own account only) ---------- */
+let hbOpen=false,hbMsgI=0,hbMsgT=null,hbWake=null,hbBusy=false;
+const HB_HOUSE=`<svg viewBox="2 2 20 20" width="20" height="20" aria-hidden="true" style="display:block"><path d="M4 11.2 12 4.5l8 6.7V20a.9.9 0 0 1-.9.9H4.9A.9.9 0 0 1 4 20z" fill="#f4c99a"/><path d="M2.8 11.6 12 3.8l9.2 7.8" fill="none" stroke="#c27a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.6 20.9v-5.2a2.4 2.4 0 0 1 4.8 0v5.2" fill="#9b7bd8"/><circle cx="13.3" cy="18" r=".7" fill="#f7d77a"/></svg>`;
+const HB_SVG={
+ moon:`<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M28 6a16 16 0 1 0 10 26A13 13 0 0 1 28 6z" fill="#f7e08a"/><circle cx="12" cy="10" r="2" fill="#fff"/></svg>`,
+ yarn:`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="15" fill="#f29bb0"/><path d="M9 18c8 3 18 3 26-2M8 25c10 4 20 4 28-1M13 33c6-8 14-17 21-20" fill="none" stroke="#c9566f" stroke-width="2.2"/></svg>`,
+ mobile:`<svg width="64" height="74" viewBox="0 0 70 80" aria-hidden="true"><path d="M35 0v12M8 12h54" stroke="#b89a74" stroke-width="2"/><path d="M14 12v26M35 12v40M56 12v20" stroke="#b89a74" stroke-width="1.2"/><path d="M8 40a9 9 0 1 0 12-10 7 7 0 0 1-12 10z" fill="#f7d77a"/><path d="M35 52l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#b9a3f2"/><circle cx="56" cy="36" r="4.5" fill="#ffd56b"/></svg>`,
+ hoop:`<svg width="70" height="78" viewBox="0 0 78 88" aria-hidden="true"><path d="M39 0v10" stroke="#b89a74" stroke-width="1.5"/><rect x="33" y="8" width="12" height="8" rx="2" fill="#c9a37a"/><circle cx="39" cy="50" r="32" fill="#fffaf2" stroke="#c9a37a" stroke-width="6"/>${[0,72,144,216,288].map(r=>`<ellipse cx="39" cy="38" rx="7" ry="11" fill="#f6b8c6" transform="rotate(${r} 39 50)"/>`).join("")}<circle cx="39" cy="50" r="6" fill="#f7d77a"/></svg>`,
+ candle:`<svg width="40" height="52" viewBox="0 0 40 52" aria-hidden="true"><ellipse cx="20" cy="48" rx="16" ry="4" fill="#c9a37a"/><rect x="13" y="22" width="14" height="26" rx="3" fill="#fff2dc"/><path d="M20 22v-4" stroke="#6b5640" stroke-width="1.5"/><path class="hb-flame" d="M20 6c4 5 4 9 0 12-4-3-4-7 0-12z" fill="#ffb347"/><circle cx="34" cy="44" r="5" fill="#b9a3f2"/></svg>`,
+ basket:`<svg width="56" height="48" viewBox="0 0 56 48" aria-hidden="true"><circle cx="18" cy="16" r="10" fill="#f29bb0"/><circle cx="34" cy="14" r="9" fill="#9fd8c0"/><circle cx="26" cy="20" r="9" fill="#f7d77a"/><path d="M4 22h48l-5 24H9z" fill="#d8b384"/><path d="M8 30h40M10 38h36" stroke="#c19a6a" stroke-width="2"/></svg>`,
+ cloud:`<svg viewBox="0 0 250 118" aria-hidden="true"><path d="M40 98 C14 98 8 74 24 64 C8 50 22 26 44 30 C48 10 76 6 90 18 C102 2 134 2 146 16 C160 4 190 8 194 28 C218 22 240 42 228 62 C246 76 232 100 210 98 C200 112 172 112 160 102 C146 114 118 114 106 102 C92 114 64 112 56 100 C50 102 44 101 40 98Z" fill="#fffaf2"/></svg>`};
+const hbCat=awake=>`<svg width="70" height="40" viewBox="0 0 70 40" aria-hidden="true"><path class="hb-tail" d="M10 30q-8-6 0-12" stroke="#f4c99a" stroke-width="6" fill="none" stroke-linecap="round"/><g class="hb-body"><ellipse cx="34" cy="28" rx="26" ry="11" fill="#f4c99a"/><path d="M24 24q4-3 8 0M30 30q4-3 8 0" stroke="#e3ac74" stroke-width="2" fill="none"/></g><circle cx="54" cy="22" r="10" fill="#f4c99a"/><path d="M47 15l2-8 5 6M58 13l4-6 1 9" fill="#f4c99a"/>${awake?`<circle cx="51" cy="22" r="1.8" fill="#6b5640"/><circle cx="58" cy="22" r="1.8" fill="#6b5640"/><path d="M53 26q1.5 1.5 3 0" stroke="#6b5640" stroke-width="1.1" fill="none"/>`:`<path d="M49 23q2 1 4 0M56 23q2 1 4 0" stroke="#6b5640" stroke-width="1.3" fill="none"/>`}</svg>`;
+const HB_ROOMS=()=>[
+ {k:"tarot",name:L("占卜小屋","Reading room"),c:"#8f7bd6",g:"linear-gradient(#3b2f6e,#6a56b8)",in:"linear-gradient(#2c2356,#5a48a8)",m:"#c8bdf0",icon:HB_SVG.moon,hang:HB_SVG.mobile,prop:HB_SVG.candle},
+ {k:"crochet",name:L("钩织屋","Crochet room"),c:"#ef9bb0",g:"linear-gradient(#ffe0e8,#ffc2d2)",in:"linear-gradient(#ffe9ec,#f9cfd6)",m:"#f7c6d0",icon:HB_SVG.yarn,hang:HB_SVG.hoop,prop:HB_SVG.basket}];
+function hbMsgs(){const td=todayStr(),out=[];
+  tarots.filter(t=>t.revisit&&t.revisit<=td&&!t.after).forEach(t=>out.push({a:[L("要不要去问问 ","Check in with "),t.who||L("那个人","them")],b:L("后来怎么样啦？","How did it go?"),go:()=>{hbOpenRoom("tarot",()=>{trId=t.id;trView="case";renderTarot()})}}));
+  cros.filter(x=>x.kind==="wip").sort((a,b)=>(b.upd||0)-(a.upd||0)).slice(0,2).forEach(w=>out.push({a:[`${w.name||L("在勾的","Your project")}`,L(` 勾到第 ${w.row||0} 圈啦`,` is on row ${w.row||0}`)],b:L("今天要不要接着勾？","Carry on today?"),go:()=>{crTab="wip";crWip=w.id;hbOpenRoom("crochet")}}));
+  return out}
+function hbBubble(){const el=document.getElementById("hbBub"),cat=document.getElementById("hbCat");if(!el||!cat)return;const ms=hbMsgs();
+  if(hbWake){el.innerHTML=`${HB_SVG.cloud}<p><span>${esc(hbWake)}</span></p><i class="t1"></i><i class="t2"></i>`;el.hidden=false;el.dataset.go="";cat.innerHTML=hbCat(true);cat.classList.remove("zz");return}
+  if(!ms.length){el.hidden=true;cat.innerHTML=hbCat(false);cat.classList.add("zz");return}
+  const m=ms[hbMsgI%ms.length];el.innerHTML=`${HB_SVG.cloud}<p><span>${esc(m.a[0])}<b>${esc(m.a[1])}</b></span><span>${esc(m.b)}</span></p><i class="t1"></i><i class="t2"></i>`;el.hidden=false;el.dataset.go=String(hbMsgI%ms.length);
+  el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");cat.innerHTML=hbCat(true);cat.classList.remove("zz")}
+function hbLights(w){const seg=Math.max(2,Math.round(w/200)),n=Math.round(w/44),cols=["#ffd56b","#ff9db8","#9fd8ff","#b9f0a8","#d7b8ff"],sw=w/seg;
+  const d=Array.from({length:seg},(_,j)=>`M${(j*sw).toFixed(0)} 6 Q${((j+.5)*sw).toFixed(0)} 60 ${((j+1)*sw).toFixed(0)} 6`).join(" ");
+  const pts=Array.from({length:n},(_,k)=>{const x=(k+.5)*w/n,t=(x%sw)/sw;const y=6+2*(1-t)*t*54;return `<i style="left:${x.toFixed(0)}px;top:${(y+4).toFixed(0)}px;--c:${cols[k%5]};animation-delay:${((k*.37)%2.4).toFixed(2)}s"></i>`}).join("");
+  return `<div class="hb-lights" aria-hidden="true"><svg viewBox="0 0 ${w} 60" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#9b7d5a" stroke-width="1.5"/></svg>${pts}</div>`}
+function hbHTML(){const w=innerWidth,h=innerHeight,s=Math.max(.6,Math.min(w>=700?1.15:1,(h*.42)/310)),rooms=HB_ROOMS();
+  const sconce=`<div class="hb-sc" style="width:${Math.round(26*s)}px"><div class="hb-scin" style="transform:scale(${s})"><span class="halo"></span><span class="gl"></span><span class="br"></span></div></div>`;
+  const door=r=>`<div class="hb-unit" style="width:${Math.round(168*s)}px"><div class="hb-dw" style="transform:scale(${s});--c:${r.c};--g:${r.g};--in:${r.in};--m:${r.m}" data-hbdoor="${r.k}">
+     <div class="hb-hang">${r.hang}</div><div class="hb-frame"></div><div class="hb-inside"><div class="glow"></div></div>
+     <button class="hb-door" data-hbgo="${r.k}" aria-label="${r.name}"><span class="hb-port">${r.icon}</span><span class="hb-knob"></span><span class="hb-catdoor"></span></button>
+     <span class="hb-name">${r.name}</span><div class="hb-prop">${r.prop}</div><div class="hb-mat"></div></div></div>`;
+  return `<button class="hb-back" data-hb="x" aria-label="${L("返回","Back")}">‹</button>${hbLights(w)}<div class="hb-wain"></div><div class="hb-planks"></div><div class="hb-rug"></div>
+    <div class="hb-track" id="hbTrack">${sconce}${rooms.map(r=>door(r)+sconce).join("")}</div><div class="hb-dots" id="hbDots"></div>
+    <div class="hb-bub" id="hbBub" hidden role="button" tabindex="0" aria-label="${L("小猫想说","The cat says")}"></div><button class="hb-cat zz" id="hbCat" aria-label="${L("小猫","Cat")}">${hbCat(false)}</button>`}
+function hbDots(){const t=document.getElementById("hbTrack"),d=document.getElementById("hbDots");if(!t||!d)return;const n=Math.ceil(t.scrollWidth/t.clientWidth-.05);if(n<2){d.innerHTML="";return}
+  const i=Math.round(t.scrollLeft/(t.scrollWidth-t.clientWidth)*(n-1));d.innerHTML=Array.from({length:n},(_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}
+function renderHobby(back){if(!hbOpen)return;let pg=document.getElementById("hbPage");
+  if(!pg){pg=document.createElement("div");pg.id="hbPage";pg.className="mbpage hb-page";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("兴趣屋","Hobby rooms"));document.body.appendChild(pg);pg.addEventListener("click",hbClick)}
+  pg.innerHTML=hbHTML();const t=document.getElementById("hbTrack");t.addEventListener("scroll",hbDots,{passive:true});hbDots();hbBubble();
+  if(back){const dw=pg.querySelector(`[data-hbdoor="${back}"]`);if(dw){dw.classList.add("open","noanim");dw.scrollIntoView({inline:"center",block:"nearest"});requestAnimationFrame(()=>requestAnimationFrame(()=>{dw.classList.remove("noanim");dw.classList.remove("open")}))}}}
+function openHobby(){if(!db||!tarotOn)return;hbOpen=true;hbWake=null;document.body.classList.add("mb-on");renderHobby();clearInterval(hbMsgT);hbMsgT=setInterval(()=>{if(!document.getElementById("hbPage")||trOpen||crOpen)return;hbMsgI++;hbBubble()},7000)}
+function closeHobby(){hbOpen=false;clearInterval(hbMsgT);document.getElementById("hbPage")?.remove();if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen&&!trOpen&&!crOpen)document.body.classList.remove("mb-on")}
+const hbReduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function hbOpenRoom(k,then){if(hbBusy)return;const go=()=>{hbBusy=false;if(k==="tarot"){openTarot();then&&then()}else{crOpen=true;crRender();then&&then()}};
+  const pg=document.getElementById("hbPage"),dw=pg&&pg.querySelector(`[data-hbdoor="${k}"]`);if(!dw||hbReduce()){go();return}
+  hbBusy=true;dw.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});dw.classList.add("open");setTimeout(()=>pg.classList.add("zoom"),420);setTimeout(()=>{go();setTimeout(()=>{pg.classList.remove("zoom");dw.classList.add("noanim");dw.classList.remove("open");requestAnimationFrame(()=>dw.classList.remove("noanim"))},80)},760)}
+function hbClick(e){const b=e.target.closest("[data-hb],[data-hbgo],#hbCat,#hbBub");if(!b)return;
+  if(b.dataset.hb==="x"){closeHobby();return}
+  if(b.dataset.hbgo){hbOpenRoom(b.dataset.hbgo);return}
+  if(b.id==="hbBub"){const g=b.dataset.go;if(g!==""){const m=hbMsgs()[+g];if(m)m.go()}return}
+  if(b.id==="hbCat"){const ms=hbMsgs();if(ms.length){hbMsgI++;hbBubble();return}hbWake=[L("喵～ 今天也要开心哦","Meow, have a lovely day"),L("喵～","Meow~"),L("呼噜呼噜……","Purr…")][Math.floor(Math.random()*3)];hbBubble();b.classList.add("stretch");setTimeout(()=>{b.classList.remove("stretch");hbWake=null;hbBubble()},3200)}}
+addEventListener("resize",()=>{if(hbOpen&&!trOpen&&!crOpen&&document.getElementById("hbPage"))renderHobby()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".sheet-bg"))return;if(crZoom){crZoom=null;crRender();return}if(crOpen){crClose();return}if(hbOpen&&!trOpen)closeHobby()});
+
+/* ---------- 钩织屋: finished pieces, saved patterns, and a row counter ---------- */
+let cros=[],crOpen=false,crTab="works",crCat="",crWip=null,crZoom=null,crT={};
+const CR_CATS=()=>[L("玩偶","Amigurumi"),L("包包","Bags"),L("小物","Small things"),L("杯垫","Coasters"),L("衣物","Wearables"),L("其他","Other")];
+const CR_ST=()=>({w:L("想勾","Want to"),d:L("在勾","On the hook"),ok:L("勾好了","Done")});
+const CR_TAPE=["rgba(247,221,138,.8)","rgba(169,194,224,.7)","rgba(245,195,201,.8)","rgba(216,207,243,.8)"],CR_TILT=[-2.5,2,-1,2.5,-2,1.5];
+const crBy=k=>cros.filter(x=>x.kind===k);
+const crImgs=pid=>cros.filter(x=>x.kind==="img"&&x.pid===pid).sort((a,b)=>(a.i||0)-(b.i||0));
+const crIsXhs=l=>/xhslink\.com|xiaohongshu\.com/i.test(l||"");
+function crParse(t){t=String(t||"");const m=t.match(/https?:\/\/[^\s，。,"'<>]+/);const link=m?m[0].replace(/[)）】」]+$/,""):"";let ti=t;
+  const br=ti.match(/【([^】]+?)\s*[-|｜]\s*[^】]*小红书[^】]*】/);if(br)ti=br[1];
+  ti=ti.replace(m?m[0]:"\u0000","").replace(/复制本条信息[^！!]*[！!]?/g,"").replace(/^[\s\S]*?发布了一篇小红书笔记[，,]?\s*快来看吧[！!]?/,"").replace(/【小红书】|小红书/g,"").replace(/\p{Extended_Pictographic}|️/gu,"").replace(/\s+/g," ").trim().replace(/^[-|｜:：\s]+|[-|｜:：\s]+$/g,"");
+  return {title:ti.slice(0,60),link}}
+function crShrink(file,max){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL("image/jpeg",.75))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+function crPick(multi,cb){const f=document.createElement("input");f.type="file";f.accept="image/*";f.multiple=!!multi;f.style.display="none";document.body.appendChild(f);f.onchange=async()=>{const fs=[...(f.files||[])].slice(0,9);f.remove();const out=[];for(const x of fs){try{out.push(await crShrink(x,multi?1200:900))}catch(_){}}if(fs.length&&!out.length)cheer(L("照片打不开，换一张试试","Couldn't open that photo"),"think");if(out.length)cb(out)};f.click()}
+function crSet(id,patch){const x=cros.find(y=>y.id===id);if(x)Object.assign(x,patch);const r=db.doc("crochet/"+id);queued(r.path,()=>r.update(patch))}
+function crAdd(o){const ref=db.collection("crochet").doc(),x={...o,at:Date.now()};cros.push({id:ref.id,...x});queued(ref.path,()=>ref.set(x));return ref.id}
+function crDel(id){cros.filter(x=>x.kind==="img"&&x.pid===id).forEach(x=>{const r=db.doc("crochet/"+x.id);queued(r.path,()=>r.delete())});cros=cros.filter(x=>x.id!==id&&!(x.kind==="img"&&x.pid===id));const r=db.doc("crochet/"+id);queued(r.path,()=>r.delete())}
+const crPh=(x,cls)=>x?`<i class="${cls||""}" style="background-image:url(${x})"></i>`:`<i class="${cls||""} none">${HB_SVG.yarn}</i>`;
+const crDay=d=>{if(!d)return "";const [,m,dd]=d.split("-").map(Number);return `${m}.${dd}`};
+function crWorksHTML(){const ws=crBy("work").sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.at||0)-(a.at||0));
+  if(!ws.length)return `<div class="cr-empty">${HB_SVG.yarn}<p>${L("勾好的小东西会挂在这里","Finished pieces hang here")}</p></div>`;
+  return `<div class="cr-wall">${ws.map((w,i)=>`<button class="cr-pol" data-cr="work" data-id="${w.id}" style="--r:${CR_TILT[i%6]}deg;--t:${CR_TAPE[i%4]}">${crPh(w.photo)}<b>${esc(w.name||L("小作品","A piece"))}</b><small>${[crDay(w.date),w.note].filter(Boolean).map(esc).join(" · ")}</small></button>`).join("")}</div>`}
+function crPatsHTML(){const ps=crBy("pat").sort((a,b)=>(b.at||0)-(a.at||0)),cats=[...new Set(ps.map(p=>p.cat).filter(Boolean))];if(crCat&&!cats.includes(crCat))crCat="";const st=CR_ST();
+  const list=ps.filter(p=>!crCat||p.cat===crCat);
+  if(!ps.length)return `<div class="cr-empty">${HB_SVG.yarn}<p>${L("在小红书看到喜欢的图纸，复制分享链接，放进来","Copy a share link from Xiaohongshu and keep the pattern here")}</p></div>`;
+  return `${cats.length?`<div class="cr-chips"><button class="${crCat?"":"on"}" data-cr="cat" data-v="">${L(`全部 ${ps.length}`,`All ${ps.length}`)}</button>${cats.map(c=>`<button class="${crCat===c?"on":""}" data-cr="cat" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""}
+    <div class="cr-pats">${list.map(p=>{const im=crImgs(p.id)[0];return `<button class="cr-pat" data-cr="pat" data-id="${p.id}">${crPh(im&&im.img,"th")}<span class="tx"><b>${esc(p.title||L("一张图纸","A pattern"))}</b><small><span class="cr-st ${p.st||"w"}">${st[p.st||"w"]}</span>${p.cat?esc(p.cat):""}${crIsXhs(p.link)?`<span class="xhs">${L("小红书","Xiaohongshu")}</span>`:""}</small></span></button>`}).join("")}</div>`}
+function crWipHTML(){const ws=crBy("wip").sort((a,b)=>(b.upd||b.at||0)-(a.upd||a.at||0));
+  if(!ws.length)return `<div class="cr-empty">${HB_SVG.yarn}<p>${L("开始勾一个，就能在这里数圈数","Start a project to count rows here")}</p><button class="cr-go" data-cr="wipnew">＋ ${L("开始勾一个新的","Start a new one")}</button></div>`;
+  if(!ws.some(w=>w.id===crWip))crWip=ws[0].id;const w=ws.find(x=>x.id===crWip),p=w.pid&&cros.find(x=>x.id===w.pid),im=p&&crImgs(p.id)[0];
+  return `${ws.length>1?`<div class="cr-chips">${ws.map(x=>`<button class="${x.id===crWip?"on":""}" data-cr="wipsel" data-id="${x.id}">${esc(x.name||L("在勾的","Project"))}</button>`).join("")}</div>`:""}
+    <div class="cr-cnt"><div class="nm">${crPh(im&&im.img,"th")}<div><b>${esc(w.name||L("在勾的","Project"))}</b><small>${p?`${L("图纸：","Pattern: ")}${esc(p.title||"")} · `:""}${L(`第 ${w.part||1} 片`,`Piece ${w.part||1}`)}</small></div></div>
+    <button class="cr-big" data-cr="plus" aria-label="${L("加一圈","Add a row")}"><b id="crRow">${w.row||0}</b><span>${L("第几圈 · 点一下 +1","Row · tap to add one")}</span></button>
+    <div class="cr-sub"><label>${L("这圈","This row")} <input id="crSts" type="number" min="0" inputmode="numeric" value="${w.sts||""}" placeholder="—"> ${L("针","sts")}</label></div>
+    <div class="cr-btns"><button data-cr="minus">−1</button><button data-cr="part">${L("换一片","Next piece")}</button><button data-cr="wipdone">${L("勾好了","Finished")}</button></div>
+    <textarea id="crNote" class="cr-note" rows="2" maxlength="300" placeholder="${L("备注 · 可以不写","Note · optional")}">${esc(w.note||"")}</textarea>
+    <button class="cr-link" data-cr="wipdel">${L("不勾了，删掉","Drop this project")}</button></div>
+    <button class="cr-go sm" data-cr="wipnew">＋ ${L("再开始一个","Start another")}</button>`}
+function crRender(){if(!crOpen)return;let pg=document.getElementById("crPage");
+  if(!pg){pg=document.createElement("div");pg.id="crPage";pg.className="mbpage cr-page";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("钩织屋","Crochet room"));document.body.appendChild(pg);pg.addEventListener("click",crClick);pg.addEventListener("input",crInput);document.body.classList.add("mb-on")}
+  const y=pg.scrollTop,tabs=[["works",L("作品","Pieces")],["pats",L("图纸","Patterns")],["wip",L("正在勾","On the hook")]];
+  const fab=crTab==="works"?`<button class="cr-fab" data-cr="worknew">＋ ${L("勾好了一个","Add a piece")}</button>`:crTab==="pats"?`<button class="cr-fab" data-cr="patnew">＋ ${L("从小红书导入","Add from Xiaohongshu")}</button>`:"";
+  pg.innerHTML=`<div class="cr-in"><div class="cr-top"><button class="cr-back" data-cr="x" aria-label="${L("返回","Back")}">‹</button><h2>${L("钩织屋","Crochet room")}</h2></div>
+    <div class="cr-tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${crTab===k}" class="${crTab===k?"on":""}" data-cr="tab" data-v="${k}">${t}</button>`).join("")}</div>
+    ${crTab==="works"?crWorksHTML():crTab==="pats"?crPatsHTML():crWipHTML()}</div>${fab}${crZoom?crZoomHTML():""}`;pg.scrollTop=y}
+function crClose(){crOpen=false;crZoom=null;Object.values(crT).forEach(clearTimeout);crFlush();document.getElementById("crPage")?.remove();if(hbOpen){renderHobby("crochet")}else if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen)document.body.classList.remove("mb-on")}
+let crPendRow=null;function crFlush(){if(crPendRow){crSet(crPendRow.id,{row:crPendRow.row,upd:Date.now()});crPendRow=null}}
+function crZoomHTML(){const ims=crZoom.list,i=crZoom.i;return `<div class="cr-zoom" data-cr="zx" role="dialog" aria-label="${L("看大图","Photo")}"><img src="${ims[i]}" alt="">${ims.length>1?`<button class="zl" data-cr="zp" aria-label="${L("上一张","Previous")}">‹</button><button class="zr" data-cr="zn" aria-label="${L("下一张","Next")}">›</button><span class="zc">${i+1} / ${ims.length}</span>`:""}</div>`}
+function crInput(e){const w=crBy("wip").find(x=>x.id===crWip);if(!w)return;const t=e.target;
+  if(t.id==="crSts"){clearTimeout(crT.s);crT.s=setTimeout(()=>crSet(w.id,{sts:Math.max(0,+t.value||0)}),500)}
+  if(t.id==="crNote"){clearTimeout(crT.n);crT.n=setTimeout(()=>crSet(w.id,{note:t.value.slice(0,300)}),600)}}
+function crClick(e){const b=e.target.closest("[data-cr]");if(!b)return;const a=b.dataset.cr,id=b.dataset.id;
+  if(a==="x"){crClose();return}
+  if(a==="tab"){crFlush();crTab=b.dataset.v;crRender();return}
+  if(a==="cat"){crCat=b.dataset.v;crRender();return}
+  if(a==="zx"){if(e.target.closest(".zl,.zr"))return;crZoom=null;crRender();return}
+  if(a==="zp"||a==="zn"){const n=crZoom.list.length;crZoom.i=(crZoom.i+(a==="zn"?1:n-1))%n;crRender();return}
+  if(a==="worknew"){crWorkSheet(null);return}
+  if(a==="work"){crWorkSheet(cros.find(x=>x.id===id));return}
+  if(a==="patnew"){crImportSheet();return}
+  if(a==="pat"){crPatSheet(cros.find(x=>x.id===id));return}
+  if(a==="wipnew"){crWipSheet();return}
+  if(a==="wipsel"){crFlush();crWip=id;crRender();return}
+  const w=crBy("wip").find(x=>x.id===crWip);if(!w)return;
+  if(a==="plus"||a==="minus"){w.row=Math.max(0,(w.row||0)+(a==="plus"?1:-1));w.upd=Date.now();const el=document.getElementById("crRow");if(el){el.textContent=w.row;el.parentElement.classList.remove("bump");void el.offsetWidth;el.parentElement.classList.add("bump")}
+    try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}crPendRow={id:w.id,row:w.row};clearTimeout(crT.r);crT.r=setTimeout(crFlush,700);return}
+  if(a==="part"){crFlush();const parts=[...(w.parts||[]),{part:w.part||1,row:w.row||0}].slice(-30);crSet(w.id,{part:(w.part||1)+1,row:0,parts,upd:Date.now()});crRender();cheer(L(`第 ${w.part} 片开始啦`,`Piece ${w.part} started`),"happy");return}
+  if(a==="wipdel"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认删除","Tap again to delete");return}crDel(w.id);crWip=null;crRender();return}
+  if(a==="wipdone"){crFlush();crWorkSheet(null,{name:w.name,pid:w.pid,wip:w.id});return}}
+function crSheet(html,on){const bg=document.createElement("div");bg.className="sheet-bg";bg.innerHTML=`<div class="sheet cr-sheet" role="dialog">${html}</div>`;document.body.appendChild(bg);
+  bg.addEventListener("click",e=>{if(e.target===bg){bg.remove();return}const b=e.target.closest("[data-cs]");if(b)on(b.dataset.cs,b,bg)});return bg}
+function crWorkSheet(w,pre){pre=pre||{};let photo=w?w.photo||"":"";const pats=crBy("pat");const today=todayStr();
+  const draw=bg=>{bg.querySelector(".cr-phpick").innerHTML=photo?`<i style="background-image:url(${photo})"></i><span>${L("换一张","Change")}</span>`:`<span class="add">＋ ${L("拍一张照片","Add a photo")}</span>`};
+  const bg=crSheet(`<h3>${w?L("这件作品","This piece"):L("勾好了一个","A finished piece")}</h3>
+    <button class="cr-phpick" data-cs="photo"></button>
+    <label class="field"><span>${L("叫什么","Name")}</span><input id="cwN" maxlength="30" value="${esc(w?w.name||"":pre.name||"")}" placeholder="${L("比如：小熊挂件","e.g. Little bear charm")}"></label>
+    <label class="field"><span>${L("哪天勾好的","Finished on")}</span><input id="cwD" type="date" max="${today}" value="${w?w.date||today:today}"></label>
+    <label class="field"><span>${L("写一句 · 可以不写","A few words · optional")}</span><input id="cwT" maxlength="40" value="${esc(w?w.note||"":"")}" placeholder="${L("比如：送给了好朋友","e.g. a gift for a friend")}"></label>
+    ${pats.length?`<label class="field"><span>${L("用的图纸 · 可以不写","Pattern · optional")}</span><select id="cwP"><option value="">—</option>${pats.map(p=>`<option value="${p.id}"${(w?w.pid:pre.pid)===p.id?" selected":""}>${esc(p.title||L("一张图纸","A pattern"))}</option>`).join("")}</select></label>`:""}
+    <div class="sheet-actions">${w?`<button class="btn danger" data-cs="del">${L("删掉","Delete")}</button><span class="tl-sp"></span>`:""}<button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary" data-cs="save">${L("挂上墙","Hang it up")}</button></div>`,(a,b,bg)=>{
+      if(a==="close"){bg.remove();return}
+      if(a==="photo"){crPick(false,u=>{photo=u[0];draw(bg)});return}
+      if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}crDel(w.id);bg.remove();crRender();return}
+      if(a==="save"){const v={name:bg.querySelector("#cwN").value.trim().slice(0,30),date:bg.querySelector("#cwD").value||today,note:bg.querySelector("#cwT").value.trim().slice(0,40),pid:bg.querySelector("#cwP")?.value||"",photo:photo||""};
+        if(w)crSet(w.id,v);else{crAdd({kind:"work",...v});if(pre.wip)crDel(pre.wip);if(v.pid){const p=cros.find(x=>x.id===v.pid);if(p&&p.st!=="ok")crSet(p.id,{st:"ok"})}crTab="works";cheer(L(`「${v.name||"新作品"}」挂上墙啦`,`“${v.name||"New piece"}” is on the wall`),"happy")}
+        bg.remove();crRender()}});draw(bg)}
+function crImportSheet(){let imgs=[];const draw=bg=>{const p=crParse(bg.querySelector("#ciT").value);const tEl=bg.querySelector("#ciN");if(p.title&&!tEl.dataset.touched)tEl.value=p.title;
+    bg.querySelector("#ciGot").innerHTML=p.link?`<b>${esc(tEl.value||L("没认出标题","No title found"))}</b><small>${esc(p.link.replace(/^https?:\/\//,"").slice(0,40))} · ${L("已认出链接","link found")}</small>`:"";bg.querySelector("#ciGot").hidden=!p.link;
+    bg.querySelector(".cr-shots").innerHTML=imgs.map((u,i)=>`<i style="background-image:url(${u})"><button data-cs="rm" data-i="${i}" aria-label="${L("去掉","Remove")}">×</button></i>`).join("")+(imgs.length<9?`<button class="add" data-cs="imgs" aria-label="${L("加图纸截图","Add screenshots")}">＋</button>`:"")};
+  const bg=crSheet(`<h3>${L("从小红书导入","Add from Xiaohongshu")}</h3>
+    <textarea id="ciT" class="cr-paste" rows="3" placeholder="${L("在小红书点「分享 → 复制链接」，粘贴到这里","In Xiaohongshu tap Share → Copy link, then paste here")}"></textarea>
+    <div class="cr-got" id="ciGot" hidden></div>
+    <label class="field"><span>${L("图纸名字","Pattern name")}</span><input id="ciN" maxlength="60"></label>
+    <label class="field"><span>${L("分类 · 可以不写","Category · optional")}</span><select id="ciC"><option value="">—</option>${CR_CATS().map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>
+    <div class="field"><span>${L("图纸截图","Screenshots")}</span><div class="cr-shots"></div></div>
+    <div class="sheet-actions"><button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary" data-cs="save">${L("收进图纸","Save pattern")}</button></div>`,(a,b,bg)=>{
+      if(a==="close"){bg.remove();return}
+      if(a==="imgs"){crPick(true,u=>{imgs=[...imgs,...u].slice(0,9);draw(bg)});return}
+      if(a==="rm"){imgs.splice(+b.dataset.i,1);draw(bg);return}
+      if(a==="save"){const p=crParse(bg.querySelector("#ciT").value),title=bg.querySelector("#ciN").value.trim().slice(0,60);if(!title&&!p.link&&!imgs.length){bg.querySelector("#ciT").focus();return}
+        const pid=crAdd({kind:"pat",title:title||L("一张图纸","A pattern"),link:p.link,cat:bg.querySelector("#ciC").value,st:"w",note:"",n:imgs.length});imgs.forEach((u,i)=>crAdd({kind:"img",pid,i,img:u}));crTab="pats";bg.remove();crRender();cheer(L("收进图纸啦","Pattern saved"),"happy")}});
+  const ta=bg.querySelector("#ciT");ta.addEventListener("input",()=>draw(bg));bg.querySelector("#ciN").addEventListener("input",e=>{e.target.dataset.touched="1";draw(bg)});draw(bg);setTimeout(()=>ta.focus(),60)}
+function crPatSheet(p){if(!p)return;const ims=crImgs(p.id),st=CR_ST();let cur=p.st||"w";
+  const bg=crSheet(`<h3>${L("图纸","Pattern")}</h3>${ims.length?`<div class="cr-gal">${ims.map((x,i)=>`<button data-cs="zoom" data-i="${i}" style="background-image:url(${x.img})" aria-label="${L("看大图","View")}"></button>`).join("")}</div>`:""}
+    <label class="field"><span>${L("名字","Name")}</span><input id="cpN" maxlength="60" value="${esc(p.title||"")}"></label>
+    <div class="field"><span>${L("状态","Status")}</span><div class="cr-seg">${Object.entries(st).map(([k,t])=>`<button data-cs="st" data-v="${k}" class="${cur===k?"on":""}">${t}</button>`).join("")}</div></div>
+    <label class="field"><span>${L("分类 · 可以不写","Category · optional")}</span><select id="cpC"><option value="">—</option>${[...new Set([...CR_CATS(),p.cat].filter(Boolean))].map(c=>`<option${p.cat===c?" selected":""}>${esc(c)}</option>`).join("")}</select></label>
+    <label class="field"><span>${L("备注 · 可以不写","Note · optional")}</span><textarea id="cpT" rows="2" maxlength="300">${esc(p.note||"")}</textarea></label>
+    ${p.link?`<a class="cr-xlink" href="${esc(p.link)}" target="_blank" rel="noopener">${crIsXhs(p.link)?L("去小红书看原笔记 ›","Open in Xiaohongshu ›"):L("打开原链接 ›","Open link ›")}</a>`:""}
+    <div class="sheet-actions"><button class="btn danger" data-cs="del">${L("删掉","Delete")}</button><span class="tl-sp"></span><button class="btn" data-cs="start">${L("开始勾这个","Start this")}</button><button class="btn primary" data-cs="save">${L("好了","Done")}</button></div>`,(a,b,bg)=>{
+      if(a==="zoom"){crZoom={list:ims.map(x=>x.img),i:+b.dataset.i};crRender();return}
+      if(a==="st"){cur=b.dataset.v;bg.querySelectorAll(".cr-seg button").forEach(x=>x.classList.toggle("on",x.dataset.v===cur));return}
+      if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}crDel(p.id);bg.remove();crRender();return}
+      const v={title:bg.querySelector("#cpN").value.trim().slice(0,60)||p.title,cat:bg.querySelector("#cpC").value,note:bg.querySelector("#cpT").value.slice(0,300),st:cur};
+      if(a==="save"){crSet(p.id,v);bg.remove();crRender();return}
+      if(a==="start"){crSet(p.id,{...v,st:"d"});crWip=crAdd({kind:"wip",name:v.title,pid:p.id,part:1,row:0,upd:Date.now()});crTab="wip";bg.remove();crRender()}})}
+function crWipSheet(){const pats=crBy("pat").filter(p=>p.st!=="ok");
+  crSheet(`<h3>${L("开始勾一个新的","Start a new project")}</h3><label class="field"><span>${L("勾的是什么","What are you making")}</span><input id="cnN" maxlength="30" placeholder="${L("比如：云朵小包","e.g. Cloud bag")}"></label>
+    ${pats.length?`<label class="field"><span>${L("用的图纸 · 可以不写","Pattern · optional")}</span><select id="cnP"><option value="">—</option>${pats.map(p=>`<option value="${p.id}">${esc(p.title||"")}</option>`).join("")}</select></label>`:""}
+    <div class="sheet-actions"><button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary" data-cs="save">${L("开始","Start")}</button></div>`,(a,b,bg)=>{
+      if(a==="close"){bg.remove();return}
+      const pid=bg.querySelector("#cnP")?.value||"",p=pid&&cros.find(x=>x.id===pid),name=bg.querySelector("#cnN").value.trim().slice(0,30)||(p&&p.title)||"";if(!name){bg.querySelector("#cnN").focus();return}
+      crWip=crAdd({kind:"wip",name,pid,part:1,row:0,upd:Date.now()});if(p&&p.st!=="d")crSet(p.id,{st:"d"});crTab="wip";bg.remove();crRender()});setTimeout(()=>document.getElementById("cnN")?.focus(),60)}
+
+{const b=document.getElementById("tarotBtn");if(b){b.innerHTML=HB_HOUSE;b.hidden=!tarotOn;b.setAttribute("aria-label",L("兴趣屋","Hobby rooms"));b.title=L("兴趣屋","Hobby rooms")}}
+document.addEventListener("click",e=>{if(e.target.closest("#tarotBtn")){openHobby();return}const o=e.target.closest("[data-tropen]");if(o){openTarot();trId=o.dataset.tropen;trView="case";renderTarot()}});
 document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!trOpen||document.querySelector(".sheet-bg"))return;if(trDeck==="l"){if(!lnEsc())closeTarot();return}if(trZoom){trZoom=null;renderTarot()}else if(trSheet){trSheet=null;renderTarot()}else if(trView==="case"){trCleanup();trView="list";renderTarot()}else closeTarot()});
 /* ---------- 我的家园: a little front-facing stage ---------- */
 let hmOpen=false,homeS={items:{},off:[]},hmEdit=false,hmSel=null;
@@ -9279,7 +9558,7 @@ const FIREBASE_CONFIG={
   appId:"1:1053547899054:web:49caab221ae4f4171c253f"
 };
 const FB_VER="10.12.2";
-const COLS=["diary","deeps","joys","joylog","hgroups","gacha","tarot","lenorm","lennotes","stickies","letters","tasks","habits","checkins","shop","staples","trips","journal","forest","garden","milestones","weekly","yearly","wishes","wishfund","closet","moon","memos","yearlyDays","pomos","meals","rests","eats","fridge","tlog","courses","sleep","shifts"];
+const COLS=["diary","deeps","joys","joylog","hgroups","gacha","tarot","lenorm","lennotes","stickies","letters","tasks","habits","checkins","shop","staples","trips","journal","forest","garden","milestones","weekly","yearly","wishes","wishfund","closet","moon","memos","yearlyDays","pomos","meals","rests","eats","fridge","tlog","courses","sleep","shifts","crochet"];
 const CLOUD_KEY="lifeos-cloud-uid";
 let fb=null, cloudUser=null, cloudState=FIREBASE_CONFIG?"loading":"off"; // off | loading | unavailable | signedout | signedin
 let localDB=null, unsubs=[];
@@ -9322,7 +9601,7 @@ function makeCloudDB(uid){
 function startData(store){
   unsubs.forEach(u=>{try{u()}catch(_){}}); unsubs=[];
   db=store;
-  shifts=[];ptCfg={};ptRun=null;closet={};letters=[];tasks=[];habits=[];checkins={};hparts={};hgroups=[];joys=[];joylog=[];deeps=[];shop=[];staples=[];trips=[];journal={};milestones=[];yearlyDays=[];pomos=[];meals=[];rests=[];eats=[];fridge=[];tlog=[];courses=[];sleeps={};weekly={};yearly={};wishes=[];memos=[];forest=[];curTheme="lemon";
+  shifts=[];ptCfg={};ptRun=null;cros=[];closet={};letters=[];tasks=[];habits=[];checkins={};hparts={};hgroups=[];joys=[];joylog=[];deeps=[];shop=[];staples=[];trips=[];journal={};milestones=[];yearlyDays=[];pomos=[];meals=[];rests=[];eats=[];fridge=[];tlog=[];courses=[];sleeps={};weekly={};yearly={};wishes=[];memos=[];forest=[];curTheme="lemon";
   for(const k in loaded)loaded[k]=false; recapChecked=false; lastStage=null; lastBuddy="";
   const fail=e=>{if(e&&e.code==="permission-denied")setStatus(L("没有权限读取数据，请重新登录。","No permission to read your data. Please sign in again."))};
   const sub=(c,fn,q)=>unsubs.push((q||db.collection(c)).onSnapshot(fn,fail));
@@ -9351,6 +9630,7 @@ function startData(store){
   sub("gacha",s=>{gachas=s.docs.map(d=>({id:d.id,...d.data()}));renderBuddy()});
   sub("lenorm",s=>{lens=s.docs.map(d=>({id:d.id,...d.data()}));{const c=lnCase();if(c)Object.assign(c,lnPend)}if(trOpen&&trDeck==="l"&&!document.activeElement?.closest?.("#tarotPage"))renderTarot()});
   sub("lennotes",s=>{lnNotes={};s.docs.forEach(d=>lnNotes[d.id]=d.data());if(trOpen&&trDeck==="l"&&!document.activeElement?.closest?.("#tarotPage"))renderTarot()});
+  sub("crochet",s=>{cros=s.docs.map(d=>({id:d.id,...d.data()}));{const w=crPendRow&&cros.find(x=>x.id===crPendRow.id);if(w)w.row=crPendRow.row}if(crOpen&&!document.activeElement?.closest?.("#crPage")&&!document.querySelector(".cr-sheet"))crRender();if(hbOpen&&!trOpen&&!crOpen)hbBubble()});
   sub("tarot",s=>{tarots=s.docs.map(d=>({id:d.id,...d.data()}));{const c=trCase();if(c)Object.assign(c,trPend)}if(trOpen&&!document.activeElement?.closest?.("#tarotPage"))renderTarot();if(tab==="ov")render()});
   sub("stickies",s=>{stickies=s.docs.map(d=>({id:d.id,...d.data()}));if(!(document.activeElement&&(document.activeElement.id==="stEd")))stRender()});
   sub("diary",s=>{diary={};s.docs.forEach(d=>diary[d.id]=d.data());if(dyOpen)renderDiary()});
