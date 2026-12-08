@@ -2136,6 +2136,9 @@ body.jz-on{overflow:hidden}
 .phf-z input{flex:1;accent-color:#bc4262}
 .cr-tb.below{bottom:auto;top:calc(100% + 12px)}
 .sheet-bg.phf-bg{z-index:90}
+.cr-catc{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.cr-catc button{border:0;font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;background:#f3ece4;color:#6b5a4a;cursor:pointer}
+.cr-catc button.on{background:#bc4262;color:#fff}
 #dyPage{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;background:#f3eee6;color:#3b3530;z-index:50;display:flex;flex-direction:column;color-scheme:light}
 #dyPage button{font:inherit;color:inherit;cursor:pointer}
 .dy-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));flex-wrap:wrap}
@@ -7333,6 +7336,12 @@ function phFrameSheet(src,fr0,onSave){const im=new Image();im.onload=()=>{const 
   im.onerror=()=>cheer(L("照片打不开","Couldn't open that photo"),"think");im.src=src}
 /* ---------- 钩织屋: finished pieces, saved patterns, and a row counter ---------- */
 let crSel=null,cros=[],crOpen=false,crTab="works",crCat="",crWip=null,crZoom=null,crT={};
+// category: tap a chip or write your own (e.g. 帽子); chips = the ones already used + a few starters
+function crCatField(id,cur){const cats=[...new Set([...crBy("pat").map(p=>p.cat),...CR_CATS(),cur].filter(Boolean))];
+  return `<div class="field cr-catf"><span>${L("分类 · 可以不写","Category · optional")}</span><div class="cr-catc" data-for="${id}">${cats.map(c=>`<button type="button" class="${cur===c?"on":""}" aria-pressed="${cur===c}">${esc(c)}</button>`).join("")}</div><input id="${id}" maxlength="12" autocomplete="off" placeholder="${L("或者自己写，比如 帽子","Or write your own, e.g. Hats")}" value="${esc(cur||"")}" aria-label="${L("分类","Category")}"></div>`}
+function crCatSync(inp){const w=inp.closest(".cr-catf");if(!w)return;const v=inp.value.trim();w.querySelectorAll(".cr-catc button").forEach(b=>{const on=b.textContent===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
+document.addEventListener("click",e=>{const b=e.target.closest(".cr-catc button");if(!b)return;e.preventDefault();const inp=document.getElementById(b.parentElement.dataset.for);if(!inp)return;inp.value=b.classList.contains("on")?"":b.textContent;crCatSync(inp)});
+document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches(".cr-catf input"))crCatSync(e.target)});
 const CR_CATS=()=>[L("玩偶","Amigurumi"),L("包包","Bags"),L("小物","Small things"),L("杯垫","Coasters"),L("衣物","Wearables"),L("其他","Other")];
 const CR_ST=()=>({w:L("想勾","Want to"),d:L("在勾","On the hook"),ok:L("勾好了","Done")});
 const CR_TAPE=["rgba(247,221,138,.8)","rgba(169,194,224,.7)","rgba(245,195,201,.8)","rgba(216,207,243,.8)"],CR_TILT=[-2.5,2,-1,2.5,-2,1.5];
@@ -7430,27 +7439,27 @@ function crImportSheet(){let imgs=[];const draw=bg=>{const p=crParse(bg.querySel
     <textarea id="ciT" class="cr-paste" rows="3" placeholder="${L("在小红书点「分享 → 复制链接」，粘贴到这里","In Xiaohongshu tap Share → Copy link, then paste here")}"></textarea>
     <div class="cr-got" id="ciGot" hidden></div>
     <label class="field"><span>${L("图纸名字","Pattern name")}</span><input id="ciN" maxlength="60"></label>
-    <label class="field"><span>${L("分类 · 可以不写","Category · optional")}</span><select id="ciC"><option value="">—</option>${CR_CATS().map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>
+    ${crCatField("ciC","")}
     <div class="field"><span>${L("图纸截图","Screenshots")}</span><div class="cr-shots"></div></div>
     <div class="sheet-actions"><button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary" data-cs="save">${L("收进图纸","Save pattern")}</button></div>`,(a,b,bg)=>{
       if(a==="close"){bg.remove();return}
       if(a==="imgs"){crPick(true,u=>{imgs=[...imgs,...u].slice(0,9);draw(bg)});return}
       if(a==="rm"){imgs.splice(+b.dataset.i,1);draw(bg);return}
       if(a==="save"){const p=crParse(bg.querySelector("#ciT").value),title=bg.querySelector("#ciN").value.trim().slice(0,60);if(!title&&!p.link&&!imgs.length){bg.querySelector("#ciT").focus();return}
-        const pid=crAdd({kind:"pat",title:title||L("一张图纸","A pattern"),link:p.link,cat:bg.querySelector("#ciC").value,st:"w",note:"",n:imgs.length});imgs.forEach((u,i)=>crAdd({kind:"img",pid,i,img:u}));crTab="pats";bg.remove();crRender();cheer(L("收进图纸啦","Pattern saved"),"happy")}});
+        const pid=crAdd({kind:"pat",title:title||L("一张图纸","A pattern"),link:p.link,cat:bg.querySelector("#ciC").value.trim(),st:"w",note:"",n:imgs.length});imgs.forEach((u,i)=>crAdd({kind:"img",pid,i,img:u}));crTab="pats";bg.remove();crRender();cheer(L("收进图纸啦","Pattern saved"),"happy")}});
   const ta=bg.querySelector("#ciT");ta.addEventListener("input",()=>draw(bg));bg.querySelector("#ciN").addEventListener("input",e=>{e.target.dataset.touched="1";draw(bg)});draw(bg);setTimeout(()=>ta.focus(),60)}
 function crPatSheet(p){if(!p)return;const ims=crImgs(p.id),st=CR_ST();let cur=p.st||"w";
   const bg=crSheet(`<h3>${L("图纸","Pattern")}</h3>${ims.length?`<div class="cr-gal">${ims.map((x,i)=>`<button data-cs="zoom" data-i="${i}" style="background-image:url(${x.img})" aria-label="${L("看大图","View")}"></button>`).join("")}</div>`:""}
     <label class="field"><span>${L("名字","Name")}</span><input id="cpN" maxlength="60" value="${esc(p.title||"")}"></label>
     <div class="field"><span>${L("状态","Status")}</span><div class="cr-seg">${Object.entries(st).map(([k,t])=>`<button data-cs="st" data-v="${k}" class="${cur===k?"on":""}">${t}</button>`).join("")}</div></div>
-    <label class="field"><span>${L("分类 · 可以不写","Category · optional")}</span><select id="cpC"><option value="">—</option>${[...new Set([...CR_CATS(),p.cat].filter(Boolean))].map(c=>`<option${p.cat===c?" selected":""}>${esc(c)}</option>`).join("")}</select></label>
+    ${crCatField("cpC",p.cat||"")}
     <label class="field"><span>${L("备注 · 可以不写","Note · optional")}</span><textarea id="cpT" rows="2" maxlength="300">${esc(p.note||"")}</textarea></label>
     ${p.link?`<a class="cr-xlink" href="${esc(p.link)}" target="_blank" rel="noopener">${crIsXhs(p.link)?L("去小红书看原笔记 ›","Open in Xiaohongshu ›"):L("打开原链接 ›","Open link ›")}</a>`:""}
     <div class="sheet-actions"><button class="btn danger" data-cs="del">${L("删掉","Delete")}</button><span class="tl-sp"></span><button class="btn" data-cs="start">${L("开始勾这个","Start this")}</button><button class="btn primary" data-cs="save">${L("好了","Done")}</button></div>`,(a,b,bg)=>{
       if(a==="zoom"){crZoom={list:ims.map(x=>x.img),i:+b.dataset.i};crRender();return}
       if(a==="st"){cur=b.dataset.v;bg.querySelectorAll(".cr-seg button").forEach(x=>x.classList.toggle("on",x.dataset.v===cur));return}
       if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}crDel(p.id);bg.remove();crRender();return}
-      const v={title:bg.querySelector("#cpN").value.trim().slice(0,60)||p.title,cat:bg.querySelector("#cpC").value,note:bg.querySelector("#cpT").value.slice(0,300),st:cur};
+      const v={title:bg.querySelector("#cpN").value.trim().slice(0,60)||p.title,cat:bg.querySelector("#cpC").value.trim(),note:bg.querySelector("#cpT").value.slice(0,300),st:cur};
       if(a==="save"){crSet(p.id,v);bg.remove();crRender();return}
       if(a==="start"){crSet(p.id,{...v,st:"d"});crWip=crAdd({kind:"wip",name:v.title,pid:p.id,part:1,row:0,upd:Date.now()});crTab="wip";bg.remove();crRender()}})}
 function crWipSheet(){const pats=crBy("pat").filter(p=>p.st!=="ok");
