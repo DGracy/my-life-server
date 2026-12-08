@@ -7524,7 +7524,9 @@ function crMergeHint(){let no=[];try{no=JSON.parse(localStorage.getItem("lifeos-
   return `<div class="cr-tip"><span>${L(`这 ${v.ps.length} 篇 <b>${esc(v.name)}</b> 好像是同一个教程分的几集，放在一起吗？`,`These ${v.ps.length} look like parts of one tutorial: <b>${esc(v.name)}</b>. Keep them together?`)}</span><span class="bt"><button class="n" data-cr="nomerge" data-v="${esc(k)}">${L("不用","No")}</button><button class="y" data-cr="merge" data-v="${esc(k)}">${L("放一起","Keep together")}</button></span></div>`}
 function crMerge(k){const ps=crBy("pat").filter(p=>!p.sid&&crStepOf(p.title).key===k).sort((a,b)=>(crStepOf(a.title).n||0)-(crStepOf(b.title).n||0)||(a.at||0)-(b.at||0));if(ps.length<2)return;
   const sid=crJoin(ps[1].id,{pid:ps[0].id,name:crStepOf(ps[0].title).base});ps.slice(2).forEach(p=>crJoin(p.id,{sid}));cheer(L("放在一起啦","Kept together"),"happy");return sid}
-let crTidied=false;function crTidy(){if(crTidied||!crBy("pat").length)return;crTidied=true;crBy("pat").forEach(p=>{const t=String(p.title||"");if(!CR_CTA.test(t))return;const n=t.replace(CR_CTA,"").replace(/[\s,，。.!！]+$/,"").trim();if(n&&n!==t)crSet(p.id,{title:n.slice(0,60)})})}
+// titles / project names saved before the share-text fix still carry 小红书's "copy this" line — trim it (pattern titles and project names)
+function crTidy(){cros.forEach(p=>{const k=p.kind==="pat"?"title":p.kind==="wip"?"name":null;if(!k)return;const t=String(p[k]||"");if(!CR_CTA.test(t))return;let n=t.replace(CR_CTA,"").replace(/[\s,，。.!！…]+$/,"").trim();
+  if(k==="name"){const q=p.pid&&cros.find(x=>x.id===p.pid),st=q&&crSetOf(q);if(st)n=st.title||n}if(n&&n!==t)crSet(p.id,{[k]:n.slice(0,60)})})}
 let crKind=null;
 function crUnitHTML(it,st){if(!it.p)return crSetCard(it.s,it.ms,st);const p=it.p,im=crImgs(p.id)[0];return `<button class="cr-pat" data-cr="pat" data-id="${p.id}">${crPh(im&&im.img,"th")}<span class="tx"><b>${esc(p.title||L("一张图纸","A pattern"))}</b><small><span class="cr-st ${p.st||"w"}">${st[p.st||"w"]}</span>${crIsXhs(p.link)?`<span class="xhs">${L("小红书","Xiaohongshu")}</span>`:""}</small></span></button>`}
 function crPatsHTML(){crTidy();const ps=crBy("pat").sort((a,b)=>(b.at||0)-(a.at||0)),cats=[...new Set(ps.map(p=>p.cat).filter(Boolean))].sort((a,b)=>{const d=CR_CATS(),i=d.indexOf(a),j=d.indexOf(b);return (i<0?99:i)-(j<0?99:j)});if(crCat&&!cats.includes(crCat))crCat="";const st=CR_ST();
@@ -7551,7 +7553,7 @@ function crWipHTML(){const ws=crBy("wip").sort((a,b)=>(b.upd||b.at||0)-(a.upd||a
     <textarea id="crNote" class="cr-note" rows="2" maxlength="300" placeholder="${L("备注 · 可以不写","Note · optional")}">${esc(w.note||"")}</textarea>
     <button class="cr-link" data-cr="wipdel">${L("不勾了，删掉","Drop this project")}</button></div>
     <button class="cr-go sm" data-cr="wipnew">＋ ${L("再开始一个","Start another")}</button>`}
-function crRender(){if(!crOpen)return;let pg=document.getElementById("crPage");
+function crRender(){try{crTidy()}catch(_){}if(!crOpen)return;let pg=document.getElementById("crPage");
   if(!pg){pg=document.createElement("div");pg.id="crPage";pg.className="mbpage cr-page";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("钩织屋","Crochet room"));document.body.appendChild(pg);pg.addEventListener("click",crClick);pg.addEventListener("input",crInput);document.body.classList.add("mb-on")}
   const y=pg.scrollTop,tabs=[["works",L("作品","Pieces")],["pats",L("图纸","Patterns")],["wip",L("正在勾","On the hook")]];
   const fab=crTab==="works"?`<button class="cr-fab" data-cr="worknew">＋ ${L("勾好了一个","Add a piece")}</button>`:crTab==="pats"?`<button class="cr-fab" data-cr="patnew">＋ ${L("从小红书导入","Add from Xiaohongshu")}</button>`:"";
