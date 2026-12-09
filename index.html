@@ -2250,6 +2250,7 @@ body.jz-on{overflow:hidden}
 .cr-rpt{font-size:12px;font-weight:700;color:var(--muted);margin:6px 2px 0}
 .cr-rng{display:flex;align-items:center;gap:8px;color:var(--fg)}.cr-rng input{width:72px;text-align:center}
 .cr-ab.c-wf,.cr-ab.c-nf,.cr-ab.c-wx,.cr-ab.c-nx,.cr-ab.c-wt,.cr-ab.c-nt{background:#e3f3f1;color:#1f6b63}
+.cr-big.cr-sgb b.xs{font-size:21px;padding:0 18px;word-break:break-all;line-height:1.2}
 #dyPage{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;background:#f3eee6;color:#3b3530;z-index:50;display:flex;flex-direction:column;color-scheme:light}
 #dyPage button{font:inherit;color:inherit;cursor:pointer}
 .dy-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));flex-wrap:wrap}
@@ -7636,12 +7637,12 @@ function crRowsExtract(text){return String(text||"").split(/\n+/).map(l=>l.repla
 const crOut=(code)=>(CR_ST_DEF[code]||[0,0])[1];
 function crTotal(nodes){return nodes.reduce((s,k)=>s+(k.t==="st"?k.n*crOut(k.code):k.t==="grp"?crTotal(k.items)*k.rep:0),0)}
 // a small repeat like (2F, FA)*22 is tapped once per repeat; a big one like (10F, FV, 20F…)*2 is tapped per part
-let crGid=0;function crSegs(nodes){const out=[];const walk=(ns,pass)=>ns.forEach(k=>{if(k.t==="grp"){if(k.items.every(x=>x.t!=="grp")&&crTotal(k.items)<=8){const g=++crGid;for(let r=0;r<k.rep;r++)out.push({t:"rep",items:k.items,r:r+1,rep:k.rep,gid:g,pass})}else for(let r=0;r<k.rep;r++)walk(k.items,ns===nodes&&nodes.length===1?r+1:pass)}else out.push({...k,pass})});walk(nodes,0);return out}
-const crSegOut=k=>k.t==="st"?k.n*crOut(k.code):k.t==="rep"?crTotal(k.items):0;
+let crGid=0;function crSegs(nodes){const out=[];const walk=(ns,pass)=>ns.forEach(k=>{if(k.t==="grp"){if(k.items.every(x=>x.t!=="grp")&&crTotal(k.items)<=8)out.push({t:"rep",items:k.items,rep:k.rep,pass});else for(let r=0;r<k.rep;r++)walk(k.items,ns===nodes&&nodes.length===1?r+1:pass)}else out.push({...k,pass})});walk(nodes,0);return out}
+const crSegOut=k=>k.t==="st"?k.n*crOut(k.code):k.t==="rep"?crTotal(k.items)*k.rep:0;
 const crName=c=>(CR_ST_DEF[c]||[c])[0];
-function crSegLabel(k,first){if(k.t==="raw")return k.s;if(k.t==="rep")return L(`(${crDescNodes(k.items)}) · 第 ${k.r} / ${k.rep} 组`,`(${crDescNodes(k.items)}) · ${k.r} of ${k.rep}`);const nm=crName(k.code);if(k.code==="CH"&&first)return L(`起立针 · ${k.n} 针锁针`,`Turning chain · ${k.n} ch`);if(k.code==="MR")return nm;
+function crSegLabel(k,first){if(k.t==="raw")return k.s;if(k.t==="rep")return L(`(${crDescNodes(k.items)}) × ${k.rep}`,`(${crDescNodes(k.items)}) × ${k.rep}`);const nm=crName(k.code);if(k.code==="CH"&&first)return L(`起立针 · ${k.n} 针锁针`,`Turning chain · ${k.n} ch`);if(k.code==="MR")return nm;
   if(k.n===1)return nm;return /加针|减针|里|并/.test(nm)?L(`${k.n} 个${nm}`,`${k.n} × ${nm}`):L(`${k.n} 针${nm}`,`${k.n} ${nm}`)}
-const crAbbr=k=>k.t==="raw"?k.s:k.t==="rep"?k.items.map(x=>crAbbr(x)).join(","):k.code==="CH"||k.code==="SL"||k.code==="MR"?`${k.n>1?k.n:""}${k.code.toLowerCase()}`:`${k.n>1?k.n:""}${k.code}`;
+const crAbbr=k=>k.t==="raw"?k.s:k.t==="rep"?`(${k.items.map(x=>crAbbr(x)).join(",")})×${k.rep}`:k.code==="CH"||k.code==="SL"||k.code==="MR"?`${k.n>1?k.n:""}${k.code.toLowerCase()}`:`${k.n>1?k.n:""}${k.code}`;
 function crDescNodes(ns){return ns.map(k=>k.t==="grp"?`(${crDescNodes(k.items)}) × ${k.rep}`:k.t==="raw"?k.s:crSegLabel(k,false)).join(", ")}
 const crRowsOf=(w,p)=>(p&&p.rows)||w.rows||"";
 // a tutorial in parts: every part's rows count, each tagged with its part; a part covers 第 a–b 圈 (set by hand, or read off its rows)
@@ -7659,13 +7660,12 @@ function crRecipeHTML(w,p){const rows=crRowsFor(w,p);if(!rows.length)return null
   const segs=crSegs(rw.nodes),n=segs.length,si=Math.min(w.seg||0,n-1),cur=segs[si],nx=segs[si+1],tot=crTotal(rw.nodes),done=segs.slice(0,si).reduce((s,k)=>s+crSegOut(k),0),pct=tot?Math.round(done/tot*100):Math.round(si/n*100);
   const topIdx=rw.nodes.length===1&&rw.nodes[0].t==="grp"?-1:(()=>{let c=0;for(let i=0;i<rw.nodes.length;i++){const k=rw.nodes[i],len=k.t==="grp"?crSegs([k]).length:1;if(si<c+len)return i;c+=len}return -1})();
   const passes=Math.max(...segs.map(s=>s.pass||0));
-  let step=0;const list=segs.map((k,i)=>{if(k.t==="rep"&&i&&segs[i-1].gid===k.gid)return "";step++;
-    if(k.t==="rep"){const end=i+k.rep-1,st=si>end?" done":si>=i?" now":"",d=Math.max(0,Math.min(k.rep,si-i));return `<button class="cr-stp${st}" data-cr="segto" data-v="${si>=i&&si<=end?si:i}"><span class="n">${si>end?"✓":step}</span><span class="cr-ab">(${esc(crAbbr(k))}) × ${k.rep}</span><span class="tx">${esc(crDescNodes(k.items))}</span><small class="cr-stc">${L(`${d} / ${k.rep} 组`,`${d} / ${k.rep}`)}</small></button>`}
+  let step=0;const list=segs.map((k,i)=>{step++;
     return `${passes&&(i===0||segs[i-1].pass!==k.pass)?`${i?"</div>":""}<div class="cr-pass"><em>${L(`第 ${k.pass} 遍`,`Pass ${k.pass}`)}</em>`:""}<button class="cr-stp${i<si?" done":i===si?" now":""}" data-cr="segto" data-v="${i}"><span class="n">${i<si?"✓":step}</span><span class="cr-ab ${k.t==="st"?"c-"+k.code.toLowerCase():""}">${esc(crAbbr(k))}</span><span class="tx">${esc(crSegLabel(k,i===0))}</span></button>`}).join("")+(passes?"</div>":"");
   return `<div class="cr-rline"><span class="cr-rlb">R${r}</span> ${crChipsHTML(rw.nodes,topIdx)}<small>${tot?L(`这圈 ${tot} 针`,`${tot} sts this round`):""}</small></div>
-    <button class="cr-big cr-sgb" data-cr="segnext" style="--p:${pct}%" aria-label="${L("这一段勾完了","This segment is done")}"><b class="${cur.t==="rep"?"sm":""}">${esc(crAbbr(cur))}</b><span class="lb">${esc(cur.t==="rep"?crDescNodes(cur.items):crSegLabel(cur,si===0))}</span><span>${L("勾完这一段，点一下","Done with it? Tap")}</span></button>
-    <p class="cr-where">${cur.t==="rep"?L(`第 ${cur.r} / ${cur.rep} 组`,`Repeat ${cur.r} of ${cur.rep}`):L(`第 ${si+1} / ${n} 段`,`Segment ${si+1} of ${n}`)} · ${nx?L(`下一段 ${esc(crAbbr(nx))}`,`next ${esc(crAbbr(nx))}`):L(`点完就到 R${r+1}`,`then R${r+1}`)}</p>
-    <!--steps--><div class="cr-steps2"><h4>R${r} ${L("一步一步","step by step")}</h4>${list}</div>`}
+    <button class="cr-big cr-sgb" data-cr="segnext" style="--p:${pct}%" aria-label="${L("这一段勾完了","This segment is done")}"><b class="${crAbbr(cur).length>9?"xs":cur.t==="rep"?"sm":""}">${esc(crAbbr(cur))}</b><span class="lb">${esc(cur.t==="rep"?L(`${crDescNodes(cur.items)} · 重复 ${cur.rep} 次`,`${crDescNodes(cur.items)} · ${cur.rep} times`):crSegLabel(cur,si===0))}</span><span>${n===1?L("这圈勾完，点一下","Round done? Tap"):L("勾完这一段，点一下","Done with it? Tap")}</span></button>
+    <p class="cr-where">${n===1?"":L(`第 ${si+1} / ${n} 段`,`Segment ${si+1} of ${n}`)+" · "}${nx?L(`下一段 ${esc(crAbbr(nx))}`,`next ${esc(crAbbr(nx))}`):L(`点完就到 R${r+1}`,`then R${r+1}`)}</p>
+    <!--steps-->${n===1?"":`<div class="cr-steps2"><h4>R${r} ${L("一步一步","step by step")}</h4>${list}</div>`}`}
 function crRowsTableHTML(w,p){const rows=crRowsFor(w,p).slice().sort((x,y)=>x.a-y.a),r=Math.max(1,w.row||0),multi=new Set(rows.map(x=>x.part)).size>1;
   return `<div class="cr-rtab"><h4>${L("每圈怎么勾","Rows")}<button class="cr-xsw" data-cr="rowsedit">✎ ${rows.length?L("改","Edit"):L("写一下","Write them")}</button></h4>${rows.map((x,i)=>`${multi&&(i===0||rows[i-1].part!==x.part)?`<div class="cr-rpt">${L(`第 ${x.part} 集`,`Part ${x.part}`)}</div>`:""}<div class="cr-rr${r>x.b?" done":r>=x.a?" now":""}"><b>R${x.a}${x.b>x.a?`–${x.b}`:""}</b><span>${esc(crDescNodes(x.nodes))}</span><em>${crTotal(x.nodes)?L(`${crTotal(x.nodes)} 针`,`${crTotal(x.nodes)} sts`):""}</em></div>`).join("")}</div>`}
 // the rows on a pattern, for the pattern / finished-piece sheets (write them in after the fact, ready for next time)
