@@ -5188,7 +5188,10 @@ function tlGetTime(kind,a,b){if(kind==="habit")return (checkins[a]||{})[b];if(ki
   if(kind==="trip"||kind==="eat"){const x=(kind==="trip"?trips:eats).find(y=>y.id===a);return x&&x.at}if(kind==="sleep")return (sleeps[a]||{})[b];
   if(kind==="slot"){const t=tasks.find(x=>x.id===a);return t&&(t.slotDone||{})[b]}return null}
 // apply one remembered change and hand back the change that would undo it
+function tlMoveHabit(b,from,to,ts){const src={...(checkins[from]||{})};delete src[b];checkins[from]=src;const r0=db.doc("checkins/"+from);queued(r0.path,()=>r0.set({date:from,done:src}));
+  const cur={...(checkins[to]||{}),[b]:ts};checkins[to]=cur;const ref=db.doc("checkins/"+to);queued(ref.path,()=>db.mergeSet?ref.set({date:to,done:{[b]:ts}},{merge:true}):ref.set({date:to,done:cur}))}
 function tlApply(e){
+  if(e.k==="hmove"){if((checkins[e.from]||{})[e.b])return null;tlMoveHabit(e.b,e.to,e.from,e.prevTs);return {...e,from:e.to,to:e.from,prevTs:e.newTs,newTs:e.prevTs}}
   if(e.k==="time"){const cur=tlGetTime(e.kind,e.a,e.b);tlSetTime(e.kind,e.a,e.b,e.prev);return {...e,prev:cur}}
   if(e.k==="pomo"){const p=pomos.find(x=>x.id===e.id),cur={};for(const k in e.prev)cur[k]=p?p[k]:null;if(p)Object.assign(p,e.prev);const ref=db.doc("pomos/"+e.id);queued(ref.path,()=>ref.update(e.prev));return {...e,prev:cur}}
   if(e.k==="deltask"||e.k==="redeltask"){const del=e.k==="redeltask",t=tasks.find(x=>x.id===e.id);if(t)t.deleted=del;const ref=db.doc("tasks/"+e.id);queued(ref.path,()=>ref.update({deleted:del}));return {...e,k:del?"deltask":"redeltask"}}
@@ -5272,15 +5275,18 @@ function openTlTime(ed,ts,label){
     if(kind==="trip"){const x=trips.find(y=>y.id===a);if(x&&x.date){const [Y,M,D]=x.date.split("-").map(Number);dt.setFullYear(Y,M-1,D)}}
     const nts=dt.getTime();
     if(nts>Date.now()+60000){const er=bg.querySelector("#st-err");er.textContent=L("还没到这个时间哦","That time hasn't happened yet");er.hidden=false;return}
-    if(kind==="habit"){const nd=dayOf(nts);
-      if(nd!==a){const src={...(checkins[a]||{})};delete src[b];checkins[a]=src;const r0=db.doc("checkins/"+a);queued(r0.path,()=>r0.set({date:a,done:src}))}
-      const cur={...(checkins[nd]||{}),[b]:nts};checkins[nd]=cur;const ref=db.doc("checkins/"+nd);queued(ref.path,()=>db.mergeSet?ref.set({date:nd,done:{[b]:nts}},{merge:true}):ref.set({date:nd,done:cur}))}
+    let hMoved=null;
+    if(kind==="habit"){const nd=bg.querySelector("#st-d")?.value||a;
+      if(nd!==a&&(checkins[nd]||{})[b]){const er=bg.querySelector("#st-err");er.textContent=L(`${dayLabel(nd)}已经打过这个卡了`,`Already ticked on ${dayLabel(nd)}`);er.hidden=false;return}
+      if(nd!==a){tlMoveHabit(b,a,nd,nts);hMoved=nd}else tlSetTime("habit",a,b,nts)}
     if(kind==="task"){const t=tasks.find(x=>x.id===a);if(t){t.doneAt=nts;const ref=db.doc("tasks/"+a);queued(ref.path,()=>ref.update({doneAt:nts}))}}
     if(kind==="trip"){const x=trips.find(y=>y.id===a);if(x){x.at=nts;const ref=db.doc("trips/"+a);queued(ref.path,()=>ref.update({at:nts}))}}
     if(kind==="eat"){const x=eats.find(y=>y.id===a);if(x){x.at=nts;const ref=db.doc("eats/"+a);queued(ref.path,()=>ref.update({at:nts}))}}
     if(kind==="sleep"){const sl=sleeps[a]||{};if(b==="wake"&&sl.bed&&nts<=sl.bed||b==="bed"&&sl.wake&&nts>=sl.wake){const er=bg.querySelector("#st-err");er.textContent=L("起床要比睡觉晚哦","Wake-up has to be after bedtime");er.hidden=false;return}saveSleep(a,{[b]:nts})}
-    if(nts!==+old&&!(kind==="habit"&&dayOf(nts)!==a)){const nm=String(label||"").replace(/<[^>]+>/g,"").slice(0,30);tlPush({k:"time",kind,a,b,prev:+old,title:L(`${nm} 改回 ${hhmm(+old)}`,`${hhmm(+old)} again`)})}
-    bg.remove();render();cheer(L(`改好啦，记成 ${hhmm(nts)}`,`Done. Now ${hhmm(nts)}`),"happy")});
+    const nm=String(label||"").replace(/<[^>]+>/g,"").slice(0,30);
+    if(hMoved)tlPush({k:"hmove",b,from:a,to:hMoved,prevTs:+old,newTs:nts,title:L(`${nm} 挪回 ${dayLabel(a)} ${hhmm(+old)}`,`${nm} back to ${dayLabel(a)}`)});
+    else if(nts!==+old)tlPush({k:"time",kind,a,b,prev:+old,title:L(`${nm} 改回 ${hhmm(+old)}`,`${hhmm(+old)} again`)});
+    bg.remove();render();cheer(hMoved?L(`挪到${dayLabel(hMoved)}啦，记成 ${hhmm(nts)}`,`Moved to ${dayLabel(hMoved)}, ${hhmm(nts)}`):L(`改好啦，记成 ${hhmm(nts)}`,`Done. Now ${hhmm(nts)}`),"happy")});
 }
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tle]");if(!t||!db)return;if(t.dataset.tle.startsWith("pomo|")){openPomoEdit(t.dataset.tle.slice(5));return}const lab=t.querySelector(".tx>span");openTlTime(t.dataset.tle,t.dataset.t,lab?lab.innerHTML:"")});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tlrest]");if(!b||!db||b.disabled)return;tlRestore()});
