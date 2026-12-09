@@ -7638,7 +7638,9 @@ function crRecipeHTML(w,p){const rows=crParseRows(crRowsOf(w,p));if(!rows.length
     <!--steps--><div class="cr-steps2"><h4>R${r} ${L("一步一步","step by step")}</h4>${list}</div>`}
 function crRowsTableHTML(w,p){const rows=crParseRows(crRowsOf(w,p)),r=Math.max(1,w.row||0);
   return `<div class="cr-rtab"><h4>${L("每圈怎么勾","Rows")}<button class="cr-xsw" data-cr="rowsedit">✎ ${rows.length?L("改","Edit"):L("写一下","Write them")}</button></h4>${rows.map(x=>`<div class="cr-rr${r>x.b?" done":r>=x.a?" now":""}"><b>R${x.a}${x.b>x.a?`–${x.b}`:""}</b><span>${esc(crDescNodes(x.nodes))}</span><em>${crTotal(x.nodes)?L(`${crTotal(x.nodes)} 针`,`${crTotal(x.nodes)} sts`):""}</em></div>`).join("")}</div>`}
-function crRowsSheet(w,p){const tgt=p||w;const keys=["X","V","A","F","FV","FA","T","ch","sl","(",")","*",",","R"];
+// the rows on a pattern, for the pattern / finished-piece sheets (write them in after the fact, ready for next time)
+function crPatRowsHTML(p){const rows=crParseRows(p&&p.rows);return `<div class="cr-rtab"><h4>${L("每圈怎么勾","Rows")}<button type="button" class="cr-xsw" data-cs="rows">✎ ${rows.length?L("改","Edit"):L("写一下","Write them")}</button></h4>${rows.map(x=>`<div class="cr-rr"><b>R${x.a}${x.b>x.a?`–${x.b}`:""}</b><span>${esc(crDescNodes(x.nodes))}</span><em>${crTotal(x.nodes)?L(`${crTotal(x.nodes)} 针`,`${crTotal(x.nodes)} sts`):""}</em></div>`).join("")}</div>`}
+function crRowsSheet(w,p,onDone){const tgt=p||w;w=w||{};const keys=["X","V","A","F","FV","FA","T","ch","sl","(",")","*",",","R"];
   const bg=crSheet(`<h3>${L("每圈怎么勾","Rows")}</h3><textarea id="crRT" class="cr-rt" rows="6" spellcheck="false" placeholder="${L("把小红书笔记的文字整段粘进来，会自动挑出 R1、R2…\n也可以自己写，比如 R1: 6X","Paste the note text — R1, R2… lines are picked out\nor write: R1: 6X")}">${esc(crRowsOf(w,p))}</textarea>
     <div class="cr-keys">${keys.map(k=>`<button type="button" data-cs="key" data-v="${esc(k)}">${esc(k)}</button>`).join("")}</div>
     <div id="crRP"></div>
@@ -7646,7 +7648,7 @@ function crRowsSheet(w,p){const tgt=p||w;const keys=["X","V","A","F","FV","FA","
       const t=bg.querySelector("#crRT");
       if(a==="close"){bg.remove();return}
       if(a==="key"){const v=b.dataset.v,ins=v==="R"?"\nR":v===","?", ":v;const s0=t.selectionStart||t.value.length;t.setRangeText(ins,s0,t.selectionEnd||s0,"end");t.focus();prev();return}
-      if(a==="ok"){const v=crRowsExtract(t.value)||t.value.trim();crSet(tgt.id,{rows:v.slice(0,4000)});if((w.row||0)<1)crSet(w.id,{row:1,seg:0});bg.remove();crRender();return}});
+      if(a==="ok"){const v=crRowsExtract(t.value)||t.value.trim();crSet(tgt.id,{rows:v.slice(0,4000)});if(w.id&&(w.row||0)<1)crSet(w.id,{row:1,seg:0});bg.remove();crRender();if(onDone)onDone();return}});
   const t=bg.querySelector("#crRT"),prev=()=>{const rows=crParseRows(t.value),bad=t.value.split(/\n+/).filter(l=>l.trim()&&/^(R|r|第)\s*\d/.test(l.trim())&&!crParseRows(l).length);
     bg.querySelector("#crRP").innerHTML=rows.length?`<div class="cr-gl">${L("认出来了","Recognised")}</div><div class="cr-rtab">${rows.map(x=>{const raw=crSegs(x.nodes).filter(k=>k.t==="raw");return `<div class="cr-rr"><b>R${x.a}${x.b>x.a?`–${x.b}`:""}</b><span>${esc(crDescNodes(x.nodes))}${raw.length?`<i class="bad">${L("认不出：","Unknown: ")}${esc([...new Set(raw.map(k=>k.s))].join(" "))}</i>`:""}</span><em>${crTotal(x.nodes)?L(`${crTotal(x.nodes)} 针`,`${crTotal(x.nodes)} sts`):""}</em></div>`}).join("")}</div>`:"";};
   t.addEventListener("paste",()=>setTimeout(()=>{const ex=crRowsExtract(t.value);if(ex&&ex!==t.value.trim()){t.value=ex;cheer(L(`挑出了 ${ex.split("\n").length} 行勾法`,`Picked out ${ex.split("\n").length} rows`),"happy")}prev()},0));
@@ -7747,9 +7749,12 @@ function crWorkSheet(w,pre){pre=pre||{};let photo=w?w.photo||"":"";const pats=cr
     <label class="field"><span>${L("哪天勾好的","Finished on")}</span><input id="cwD" type="date" max="${today}" value="${w?w.date||today:today}"></label>
     <label class="field"><span>${L("写一句 · 可以不写","A few words · optional")}</span><input id="cwT" maxlength="40" value="${esc(w?w.note||"":"")}" placeholder="${L("比如：送给了好朋友","e.g. a gift for a friend")}"></label>
     ${pats.length?`<label class="field"><span>${L("用的图纸 · 可以不写","Pattern · optional")}</span><select id="cwP"><option value="">—</option>${crPatOpts(w?w.pid:pre.pid)}</select></label>`:""}
+    ${w?`<div id="cwRw">${crPatRowsHTML(cros.find(x=>x.id===w.pid))}</div>`:""}
     <div class="sheet-actions">${w?`<button class="btn danger" data-cs="del">${L("删掉","Delete")}</button><span class="tl-sp"></span>`:""}<button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary" data-cs="save">${L("挂上墙","Hang it up")}</button></div>`,(a,b,bg)=>{
       if(a==="close"){bg.remove();return}
       if(a==="photo"){crPick(false,u=>{photo=u[0];draw(bg)});return}
+      if(a==="rows"&&w){let pid=bg.querySelector("#cwP")?.value||w.pid||"";if(!pid||!cros.some(x=>x.id===pid)){pid=crAdd({kind:"pat",title:(bg.querySelector("#cwN").value.trim()||w.name||L("一张图纸","A pattern")).slice(0,60),st:"ok",link:""});crSet(w.id,{pid});w.pid=pid}
+        crRowsSheet(null,cros.find(x=>x.id===pid),()=>{bg.querySelector("#cwRw").innerHTML=crPatRowsHTML(cros.find(x=>x.id===pid));const sel=bg.querySelector("#cwP");if(sel&&![...sel.options].some(o=>o.value===pid))sel.insertAdjacentHTML("beforeend",`<option value="${pid}" selected>${esc((cros.find(x=>x.id===pid)||{}).title||"")}</option>`);else if(sel)sel.value=pid});return}
       if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}crDel(w.id);bg.remove();crRender();return}
       if(a==="save"){const v={name:bg.querySelector("#cwN").value.trim().slice(0,30),date:bg.querySelector("#cwD").value||today,note:bg.querySelector("#cwT").value.trim().slice(0,40),pid:bg.querySelector("#cwP")?.value||"",photo:photo||""};if(w&&photo!==(w.photo||""))v.fr=null;
         if(w)crSet(w.id,v);else{crAdd({kind:"work",...v});if(pre.wip)crDel(pre.wip);if(v.pid){const p=cros.find(x=>x.id===v.pid);(p&&p.sid?crMembers(p.sid):[p]).forEach(q=>{if(q&&q.st!=="ok")crSet(q.id,{st:"ok"})})}crTab="works";cheer(L(`「${v.name||"新作品"}」挂上墙啦`,`“${v.name||"New piece"}” is on the wall`),"happy")}
@@ -7783,12 +7788,14 @@ function crPatSheet(p){if(!p)return;const ims=crImgs(p.id),st=CR_ST();let cur=p.
     <div id="cpTip">${crSpTipHTML(g,sp)}</div><div id="cpSp" hidden></div>
     ${crGroupField("cp",p.cat||"",p.sub||"")}
     <label class="field"><span>${L("备注 · 可以不写","Note · optional")}</span><textarea id="cpT" rows="2" maxlength="300">${esc(p.note||"")}</textarea></label>
+    <div id="cpRw">${crPatRowsHTML(p)}</div>
     <div class="cr-xrow" id="cpXr">${crXrowHTML(p)}</div>
     <div class="cr-xbox" id="cpX" hidden><h4>${p.link?L("换一篇笔记","Swap the note"):L("加一篇笔记","Add a note")}</h4><textarea id="cpXT" rows="2" placeholder="${L("在小红书点「分享 → 复制链接」，粘贴到这里","In Xiaohongshu tap Share → Copy link, then paste here")}"></textarea>
       <div class="cr-xnew" id="cpXN" hidden></div><label class="cr-xck" id="cpXC" hidden><input type="checkbox" id="cpXK" checked><span></span></label>
       <div class="cr-xbtn"><button type="button" class="n" data-cs="xno">${L("取消","Cancel")}</button><button type="button" class="y" data-cs="xok">${L("换上","Use it")}</button></div></div>
     <div class="sheet-actions"><button class="btn danger" data-cs="del">${L("删掉","Delete")}</button><span class="tl-sp"></span><button class="btn" data-cs="start">${wp?L("去接着勾","Carry on"):p.st==="ok"?L("再勾一次","Make it again"):L("开始勾这个","Start this")}</button><button class="btn primary" data-cs="save">${L("好了","Done")}</button></div>`,(a,b,bg)=>{
       if(crSpClick(a,b,sp,g)){bg.querySelector("#cpTip").innerHTML=crSpTipHTML(g,sp);bg.querySelector("#cpSp").innerHTML=crSpHTML(sp,g);if(sp.m==="new")setTimeout(()=>document.getElementById("crSpN")?.focus(),30);return}
+      if(a==="rows"){crRowsSheet(null,p,()=>{const q=cros.find(x=>x.id===p.id);if(q)p=q;bg.querySelector("#cpRw").innerHTML=crPatRowsHTML(p)});return}
       if(a==="xsw"){const x=bg.querySelector("#cpX");x.hidden=false;bg.querySelector("#cpXr").hidden=true;setTimeout(()=>bg.querySelector("#cpXT").focus(),30);return}
       if(a==="xno"){bg.querySelector("#cpX").hidden=true;bg.querySelector("#cpXr").hidden=false;bg.querySelector("#cpXT").value="";crXdraw(bg);return}
       if(a==="xok"){const q=crParse(bg.querySelector("#cpXT").value);if(!q.link){bg.querySelector("#cpXT").focus();return}const patch={link:q.link};
