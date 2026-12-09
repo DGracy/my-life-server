@@ -2019,6 +2019,7 @@ body.jz-on{overflow:hidden}
 .ptx-pay .row{display:flex;gap:8px;margin-top:12px}.ptx-pay .row button{flex:1;border:0;border-radius:999px;font:inherit;font-size:13.5px;padding:9px;cursor:pointer}
 .ptx-pay .y{background:#f0aa45;color:#4a2c05;font-weight:600}.ptx-pay .q{background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg)}
 .dtrow.tl-dt3{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}.dtrow.tl-dt3 select{min-width:0}
+.shop-pv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 2px 0;font-size:13px;color:var(--muted)}.shop-pv i{font-style:normal;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--life,#5aa469) 14%,transparent);color:var(--fg)}
 /* 兴趣屋 hallway: one fixed storybook look */
 .hb-page{background:linear-gradient(#fbf3e6 0 70%,#e7cfae 70% 100%);overflow:hidden;color:#4a3d30;color-scheme:light}
 .hb-page::before{content:"";position:absolute;left:0;right:0;top:0;height:70%;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(214,186,150,.18) 46px 48px)}
@@ -3123,10 +3124,11 @@ function shopBoard(){
     <div class="card">
       <div class="card-head"><h3>${L("下次去超市","Next shop")}</h3><span class="sub">${need.length?L(`还要买 ${need.length} 样`,`${need.length} to buy`):L("清单是空的","The list is empty")}</span>${stores.on?`<span class="right"><button class="gear sm" data-act="storemgr" aria-label="${L("管理商店","Manage shops")}" title="${L("管理商店","Manage shops")}">⚙️</button></span>`:""}</div>
       <form class="shop-add" id="shopForm">
-        <input type="text" id="shopName" placeholder="${L("要买什么？可以一次写好几样，用逗号隔开","What do you need? Add several at once, separated by commas")}" maxlength="200" aria-label="${L("要买的东西","Item to buy")}">
+        <input type="text" id="shopName" placeholder="${L("要买什么？一次写好几样也行，比如：牛奶 鸡蛋 番茄","What do you need? Several at once is fine: milk, eggs, tomatoes")}" maxlength="200" aria-label="${L("要买的东西","Item to buy")}">
         <label><input type="checkbox" id="shopStaple"> ${L("设为常买","Save as staple")}</label>
         <button class="btn life" type="submit">${L("添加","Add")}</button>
       </form>
+      <div class="shop-pv" id="shopPv" hidden></div>
       ${stores.on&&stores.list.length?`<div class="stchips" aria-label="${L("在哪家买","Which shop")}"><span class="hint">${L("在哪家买（可多选）：","Where (pick any):")}</span>${stores.list.map(st=>`<button type="button" class="stc${shopStoreSel.has(st.id)?" on":""}" data-act="shopsel" data-id="${st.id}" aria-pressed="${shopStoreSel.has(st.id)}">${esc(st.name)}</button>`).join("")}<button type="button" class="stc${!shopStoreSel.size?" on":""}" data-act="shopsel" data-id="" aria-pressed="${!shopStoreSel.size}">${L("哪家都行","Any")}</button></div>`:""}
       ${stores.on?`<div class="items">${[...stores.list.map(st=>st.id),""].map(gid=>{const inG=x=>gid?storesOf(x).includes(gid):!storesOf(x).length,n=need.filter(inG),g=got.filter(inG);if(!n.length&&!g.length)return "";const fold=!!stores.fold[gid||"_any"];
           return `<div class="sgrp"><button class="sgh" data-act="shopfold" data-id="${gid||"_any"}" aria-expanded="${!fold}"><span class="ar">${fold?"▸":"▾"}</span>${esc(storeName(gid))}<span class="c">${n.length}${g.length?`<i>+${g.length}</i>`:""}</span></button>${fold?"":`<div class="items-need" data-sort="shop">${n.map(row).join("")}</div>${g.map(row).join("")}`}</div>`}).join("")||emptyBox(L("想到要买的就记在这里，到了超市一样样勾掉。","Note things down as you think of them, then tick them off at the shop."))}</div>`
@@ -3763,6 +3765,18 @@ async function addFridge(items,date,frozen){
 }
 const NONFOOD=/洗衣|纸巾|卫生纸|洗发|沐浴|牙膏|牙刷|洗洁精|垃圾袋|电池|洗手液|清洁|detergent|tissue|toilet|shampoo|soap|toothpaste|bin bag|batter|cleaner|sponge/i;
 let boughtBuf=[], boughtT=null;
+document.addEventListener("input",e=>{if(e.target.id!=="shopName")return;const pv=document.getElementById("shopPv");if(!pv)return;const it=splitItems(e.target.value);pv.hidden=it.length<2;pv.innerHTML=it.length>1?`<span>${L(`会加 ${it.length} 样：`,`Adds ${it.length}: `)}</span>${it.map(x=>`<i>${esc(x)}</i>`).join("")}`:""});
+document.addEventListener("submit",e=>{if(e.target.id==="shopForm"){const pv=document.getElementById("shopPv");if(pv){pv.hidden=true;pv.innerHTML=""}}},true);
+// 2) 买完收进冰箱: ticking food off the list puts it straight in the fridge (undo in the snack; unticking takes it back out)
+let fzBuf=[],fzT=null;
+function fridgeTake(x){if(!x||!x.fz)return;const f=x.fz;if(f.id){if(f.isNew){const r=db.doc("fridge/"+f.id);queued(r.path,()=>r.delete());fridge=fridge.filter(y=>y.id!==f.id)}else{const r=db.doc("fridge/"+f.id);queued(r.path,()=>r.update({addedAt:f.prevAt||todayStr(),qty:f.prevQty||null}))}}
+  const sr=db.doc("shop/"+x.id);queued(sr.path,()=>sr.update({fz:null}))}
+function fridgeFromShop(x){if(!x||NONFOOD.test(x.name))return;const nm=x.name.trim().slice(0,40),t=todayStr(),ex=fridge.find(y=>norm(y.name)===norm(nm));let fz;
+  if(ex){const c=ex.qty?qtyCount(ex.qty):{n:1,u:""};const q=c?`${c.n+1}${c.u||""}`:ex.qty;fz={id:ex.id,isNew:false,prevAt:ex.addedAt||null,prevQty:ex.qty||null};const r=db.doc("fridge/"+ex.id);queued(r.path,()=>r.update({addedAt:t,qty:q}))}
+  else{const ref=db.collection("fridge").doc();fz={id:ref.id,isNew:true};queued(ref.path,()=>ref.set({name:nm,addedAt:t,qty:null,frozen:false,createdAt:Date.now()}))}
+  const sr=db.doc("shop/"+x.id);queued(sr.path,()=>sr.update({fz}));x.fz=fz;fzBuf.push(x);clearTimeout(fzT);
+  fzT=setTimeout(()=>{const got=fzBuf.splice(0);if(!got.length)return;const ns=[...new Set(got.map(y=>y.name))];
+    snack(L(`放进冰箱了：${ns.slice(0,3).join("、")}${ns.length>3?" 等":""}`,`In the fridge: ${ns.slice(0,3).join(", ")}${ns.length>3?"…":""}`),L("日期记成今天","Dated today"),L("撤回","Undo"),()=>{got.forEach(y=>fridgeTake(shop.find(z=>z.id===y.id)||y));cheer(L("拿出来啦","Taken back out"))})},900)}
 function noteBought(name){
   if(NONFOOD.test(name))return;
   boughtBuf.push(name); clearTimeout(boughtT);
@@ -3885,7 +3899,7 @@ document.addEventListener("click",e=>{
     if(n<=0){fOpen=null;queued(r.path,()=>r.delete());cheer(L(`${x.name}吃完啦～`,`${x.name}: all used up～`));return}
     x.qty=n>1||c.u?`${n}${c.u}`:null;render();queued(r.path,()=>r.update({qty:x.qty}));return}
   if(a==="pvq"){const nm=b.dataset.v;const it=pvItems().find(y=>y.name===nm);const c=fPvQty[nm]||(it&&it.qty?qtyCount(it.qty):{n:1,u:""});if(!c)return;fPvQty[nm]={n:Math.max(1,c.n+(+b.dataset.d)),u:c.u};drawPreview();return}
-  if(a==="fdel"){if(fOpen===id)fOpen=null;const x=fridge.find(y=>y.id===id);const r=db.doc("fridge/"+id);queued(r.path,()=>r.delete());if(x)cheer(L(`${x.name}吃完啦～`,`${x.name}: all used up～`));return}
+  if(a==="fdel"){if(fOpen===id)fOpen=null;const x=fridge.find(y=>y.id===id);const r=db.doc("fridge/"+id);queued(r.path,()=>r.delete());if(x){const onList=shop.some(y=>!y.bought&&norm(y.name)===norm(x.name));if(onList)cheer(L(`${x.name}吃完啦～ 购物清单里已经有了`,`${x.name}: all used up～ already on your list`));else snack(L(`${x.name}吃完啦～`,`${x.name}: all used up～`),L("要补货吗？","Buy more?"),L("加进购物清单","Add to list"),()=>{addShop(x.name);cheer(L(`${x.name} 加进购物清单啦`,`${x.name} is on your list`),"happy")})}return}
 });
 /* ---------- sleep ---------- */
 let sleeps={}, letters=[];
@@ -8746,7 +8760,7 @@ async function addStaple(name){
   const ref=db.collection("staples").doc();
   return queued(ref.path,()=>ref.set({name,order:Date.now(),createdAt:Date.now()}));
 }
-const splitItems=t=>t.split(/[,，、;；\n]+/).map(x=>x.trim()).filter(Boolean);
+const splitItems=t=>{const s=String(t||"");const parts=/[,，、;；\n]/.test(s)||!/[\u4e00-\u9fa5]/.test(s)?s.split(/[,，、;；\n]+/):s.split(/\s+/);return [...new Set(parts.map(x=>x.trim()).filter(Boolean))]};
 
 /* ---------- Sprout icons for sections ---------- */
 function sproutIcon(kind){
@@ -9588,7 +9602,7 @@ document.addEventListener("click",async e=>{
   if(act.dataset.act==="shopfold"){const f={...stores.fold};const k=act.dataset.id;if(f[k])delete f[k];else f[k]=true;setStores({...stores,fold:f});return}
   if(act.dataset.act==="storemgr"){openStores();return}
   if(act.dataset.act==="shopmv"){const x=shop.find(y=>y.id===id);if(!x)return;pickStore(x);return}
-  if(act.dataset.act==="shopbuy"){const x=shop.find(y=>y.id===id);if(!x)return;const ref=db.doc("shop/"+id);const nb=!x.bought;queued(ref.path,()=>ref.update({bought:nb,boughtAt:nb?Date.now():null}));if(nb)noteBought(x.name);return}
+  if(act.dataset.act==="shopbuy"){const x=shop.find(y=>y.id===id);if(!x)return;const ref=db.doc("shop/"+id);const nb=!x.bought;queued(ref.path,()=>ref.update({bought:nb,boughtAt:nb?Date.now():null}));if(nb)fridgeFromShop(x);else if(x.fz)fridgeTake(x);return}
   if(act.dataset.act==="shopdel"){const ref=db.doc("shop/"+id);queued(ref.path,()=>ref.delete());return}
   if(act.dataset.act==="shopstar"){const x=shop.find(y=>y.id===id);if(!x)return;const st=staples.find(y=>norm(y.name)===norm(x.name));
     if(st){const ref=db.doc("staples/"+st.id);queued(ref.path,()=>ref.delete())}else{await addStaple(x.name);cheer(L(`「${x.name}」加进常买了`,`“${x.name}” saved as a staple`))}return}
