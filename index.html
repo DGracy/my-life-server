@@ -2249,6 +2249,7 @@ body.jz-on{overflow:hidden}
 .cr-big.cr-pdone b{font-size:24px}
 .cr-rpt{font-size:12px;font-weight:700;color:var(--muted);margin:6px 2px 0}
 .cr-rng{display:flex;align-items:center;gap:8px;color:var(--fg)}.cr-rng input{width:72px;text-align:center}
+.cr-ab.c-wf,.cr-ab.c-nf,.cr-ab.c-wx,.cr-ab.c-nx,.cr-ab.c-wt,.cr-ab.c-nt{background:#e3f3f1;color:#1f6b63}
 #dyPage{--pp:#fffdf8;--pl:#efe6d8;--pi:#3b3530;--pm:#6c6156;--pa:#f3eee6;background:#f3eee6;color:#3b3530;z-index:50;display:flex;flex-direction:column;color-scheme:light}
 #dyPage button{font:inherit;color:inherit;cursor:pointer}
 .dy-top{display:flex;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));flex-wrap:wrap}
@@ -7610,12 +7611,16 @@ function crPatsHTML(){crTidy();const ps=crBy("pat").sort((a,b)=>(b.at||0)-(a.at|
   return `${cats.length?`<div class="cr-chips"><button class="${crCat?"":"on"}" data-cr="cat" data-v="">${L("全部","All")}</button>${cats.map(c=>`<button class="${crCat===c?"on":""}" data-cr="cat" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""}
     ${crCat?"":crMergeHint()}<div class="cr-pats">${rows.map(r=>r.kind?kindCard(r):crUnitHTML(r,st)).join("")}</div>`}
 /* ---------- 钩织屋: 每圈怎么勾 — rows written the way charts write them (R7: (10F, FV, 20F, FV, 10F)*2), counted one segment at a time ---------- */
-const CR_ST_DEF={X:["短针",1],V:["短针加针",2],A:["短针减针",1],T:["中长针",1],TV:["中长针加针",2],TA:["中长针减针",1],F:["长针",1],FV:["长针加针",2],FA:["长针减针",1],E:["长长针",1],EV:["长长针加针",2],EA:["长长针减针",1],W:["1 针里 3 短针",3],M:["3 针并 1",1],CH:["锁针",0],SL:["引拔",0],MR:["魔术环",0]};
-const CR_ZH={"短针":"X","加针":"V","短针加针":"V","减针":"A","短针减针":"A","中长针":"T","中长针加针":"TV","中长针减针":"TA","长针":"F","长针加针":"FV","长针减针":"FA","长长针":"E","锁针":"CH","锁":"CH","引拔":"SL","引拔针":"SL","魔术环":"MR","环":"MR","起立针":"CH"};
+const CR_ST_DEF={X:["短针",1],V:["短针加针",2],A:["短针减针",1],T:["中长针",1],TV:["中长针加针",2],TA:["中长针减针",1],F:["长针",1],FV:["长针加针",2],FA:["长针减针",1],E:["长长针",1],EV:["长长针加针",2],EA:["长长针减针",1],W:["1 针里 3 短针",3],WF:["外钩长针",1],NF:["内钩长针",1],WX:["外钩短针",1],NX:["内钩短针",1],WT:["外钩中长针",1],NT:["内钩中长针",1],M:["3 针并 1",1],CH:["锁针",0],SL:["引拔",0],MR:["魔术环",0]};
+const CR_ZH={"短针":"X","加针":"V","短针加针":"V","减针":"A","短针减针":"A","中长针":"T","中长针加针":"TV","中长针减针":"TA","长针":"F","长针加针":"FV","长针减针":"FA","长长针":"E","锁针":"CH","锁":"CH","引拔":"SL","外钩长针":"WF","内钩长针":"NF","外钩短针":"WX","内钩短针":"NX","外钩中长针":"WT","内钩中长针":"NT","引拔针":"SL","魔术环":"MR","环":"MR","起立针":"CH"};
 const CR_HOW={X:["钩针插进下一个针眼","挂线，拉出来，针上有 2 个线圈","再挂线，一次穿过这 2 个线圈"],V:["在同一个针眼里勾 1 针短针","不换针眼，再勾 1 针短针","1 个针眼变成 2 针"],A:["插进下一个针眼，挂线拉出（针上 2 个圈）","不收针，插进再下一个针眼，挂线拉出（针上 3 个圈）","挂线，一次穿过这 3 个线圈 · 2 针变 1 针"],
   T:["先在钩针上绕 1 圈线","插进针眼，挂线拉出（针上 3 个圈）","挂线，一次穿过这 3 个线圈"],TV:["在同一个针眼里勾 2 针中长针"],TA:["绕线插进下一针拉出，再绕线插进再下一针拉出","挂线，一次穿过针上所有线圈 · 2 针变 1 针"],
   F:["先在钩针上绕 1 圈线","插进针眼，挂线拉出（针上 3 个圈）","挂线，穿过 2 个线圈","再挂线，穿过剩下 2 个线圈"],FV:["在同一个针眼里勾 2 针长针","1 个针眼变成 2 针"],FA:["绕线插进下一针拉出，挂线穿过 2 个圈（先不收）","再绕线插进再下一针拉出，挂线穿过 2 个圈","挂线，一次穿过剩下 3 个线圈 · 2 针变 1 针"],
-  E:["先在钩针上绕 2 圈线","插进针眼，挂线拉出（针上 4 个圈）","挂线穿过 2 个圈，重复 3 次"],W:["在同一个针眼里勾 3 针短针"],M:["连着 3 个针眼各拉出一个线圈","挂线，一次穿过针上所有线圈"],
+  E:["先在钩针上绕 2 圈线","插进针眼，挂线拉出（针上 4 个圈）","挂线穿过 2 个圈，重复 3 次"],W:["在同一个针眼里勾 3 针短针"],
+  WF:["先在钩针上绕 1 圈线","钩针从正面插到上一圈那针的柱子后面，再从正面穿出来（柱子挑在钩针上）","挂线拉出（针上 3 个圈）","挂线穿过 2 个圈，再挂线穿过剩下 2 个圈 · 纹路在正面鼓出来"],
+  NF:["先在钩针上绕 1 圈线","钩针从背面插到上一圈那针的柱子前面，再从背面穿出来","挂线拉出（针上 3 个圈）","挂线穿过 2 个圈，再挂线穿过剩下 2 个圈 · 纹路往里凹，常和外钩长针交替做罗纹"],
+  WX:["钩针从正面绕过上一圈那针的柱子（不插进针眼）","挂线拉出，再挂线一次穿过 2 个圈"],NX:["钩针从背面绕过上一圈那针的柱子","挂线拉出，再挂线一次穿过 2 个圈"],
+  WT:["先绕 1 圈线，从正面绕过上一圈那针的柱子","挂线拉出（针上 3 个圈），再挂线一次穿过 3 个圈"],NT:["先绕 1 圈线，从背面绕过上一圈那针的柱子","挂线拉出（针上 3 个圈），再挂线一次穿过 3 个圈"],M:["连着 3 个针眼各拉出一个线圈","挂线，一次穿过针上所有线圈"],
   CH:["钩针上挂线","从针上的线圈里拉出来 · 这就是 1 针锁针","每圈开头的锁针叫起立针，一般不算进这圈的针数"],SL:["钩针插进针眼","挂线，直接一次穿过针眼和针上的线圈","常用在一圈最后，连回第一针"],MR:["线在手指上绕一个圈","在圈里勾第一圈的针","勾完拉紧线尾，圈就收起来了"]};
 function crTok(item){const t=item.trim().replace(/\s+/g,"");if(!t)return null;let m=t.match(/^(\d+)?([A-Za-z]+|[一-龥]+)(\d+)?$/);if(!m)return {t:"raw",s:item.trim()};
   let code=m[2],n=+(m[1]||m[3]||1);if(/[一-龥]/.test(code)){code=CR_ZH[code]||null;if(!code)return {t:"raw",s:item.trim()}}else code=code.toUpperCase();
