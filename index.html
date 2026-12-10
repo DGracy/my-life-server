@@ -7620,8 +7620,14 @@ function crPatsHTML(){crTidy();const ps=crBy("pat").sort((a,b)=>(b.at||0)-(a.at|
   return `${cats.length?`<div class="cr-chips"><button class="${crCat?"":"on"}" data-cr="cat" data-v="">${L("全部","All")}</button>${cats.map(c=>`<button class="${crCat===c?"on":""}" data-cr="cat" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""}
     ${crCat?"":crMergeHint()}<div class="cr-pats">${rows.map(r=>r.kind?kindCard(r):crUnitHTML(r,st)).join("")}</div>`}
 /* ---------- 钩织屋: 每圈怎么勾 — rows written the way charts write them (R7: (10F, FV, 20F, FV, 10F)*2), counted one segment at a time ---------- */
-const CR_ST_DEF={X:["短针",1],V:["短针加针",2],A:["短针减针",1],T:["中长针",1],TV:["中长针加针",2],TA:["中长针减针",1],F:["长针",1],FV:["长针加针",2],FA:["长针减针",1],E:["长长针",1],EV:["长长针加针",2],EA:["长长针减针",1],W:["1 针里 3 短针",3],WF:["外钩长针",1],NF:["内钩长针",1],WX:["外钩短针",1],NX:["内钩短针",1],WT:["外钩中长针",1],NT:["内钩中长针",1],M:["3 针并 1",1],CH:["锁针",0],SL:["引拔",0],MR:["魔术环",0]};
-const CR_ZH={"短针":"X","加针":"V","短针加针":"V","减针":"A","短针减针":"A","中长针":"T","中长针加针":"TV","中长针减针":"TA","长针":"F","长针加针":"FV","长针减针":"FA","长长针":"E","锁针":"CH","锁":"CH","引拔":"SL","外钩长针":"WF","内钩长针":"NF","外钩短针":"WX","内钩短针":"NX","外钩中长针":"WT","内钩中长针":"NT","引拔针":"SL","魔术环":"MR","环":"MR","起立针":"CH"};
+const CR_ST_DEF={X:["短针",1],V:["短针加针",2],A:["短针减针",1],T:["中长针",1],TV:["中长针加针",2],TA:["中长针减针",1],F:["长针",1],FV:["长针加针",2],FA:["长针减针",1],E:["长长针",1],EV:["长长针加针",2],EA:["长长针减针",1],W:["1 针里 3 短针",3],FW:["1 针里 3 长针",3],TW:["1 针里 3 中长针",3],G:["四卷长针",1],K:["空针",0],BO:["枣形针",1],PF:["泡芙针",1],PC:["爆米花针",1],WF:["外钩长针",1],NF:["内钩长针",1],WX:["外钩短针",1],NX:["内钩短针",1],WT:["外钩中长针",1],NT:["内钩中长针",1],M:["3 针并 1",1],CH:["锁针",0],SL:["引拔",0],MR:["魔术环",0]};
+const CR_ZH={"短针":"X","加针":"V","短针加针":"V","减针":"A","短针减针":"A","中长针":"T","中长针加针":"TV","中长针减针":"TA","长针":"F","长针加针":"FV","长针减针":"FA","长长针":"E","锁针":"CH","锁":"CH","引拔":"SL","外钩长针":"WF","内钩长针":"NF","外钩短针":"WX","内钩短针":"NX","外钩中长针":"WT","内钩中长针":"NT","引拔针":"SL","魔术环":"MR","环":"MR","起立针":"CH","空针":"K","跳针":"K","四卷长针":"G","三卷长针":"E","枣形针":"BO","枣针":"BO","泡芙针":"PF","爆米花针":"PC","短":"X","长":"F","中长":"T"};
+// English pattern words, and the same thing written other ways
+const CR_EN={SC:"X",HDC:"T",DC:"F",TR:"E",DTR:"G",INC:"V",DEC:"A",SLST:"SL",SS:"SL",SC2TOG:"A",INVDEC:"A",HDC2TOG:"TA",DC2TOG:"FA",FPDC:"WF",BPDC:"NF",FPSC:"WX",BPSC:"NX",FPHDC:"WT",BPHDC:"NT",MC:"MR",SK:"K",SKIP:"K",S:"SL",FV:"FV"};
+const CR_NOTE=/^(只?钩?后半针|只?钩?前半针|内侧半针|外侧半针|BLO|FLO|换色|换线|断线|藏线头|塞棉花?)$/i;
+// stitches taken from the round below (a decrease takes 2, a chain none) — used to work out "循环" without a total
+const CR_IN={A:2,FA:2,TA:2,EA:2,M:3,CH:0,SL:0,MR:0,K:1};const crIn=c=>c in CR_IN?CR_IN[c]:1;
+function crInTotal(nodes){return nodes.reduce((s,k)=>s+(k.t==="st"?k.n*crIn(k.code):k.t==="grp"?crInTotal(k.items)*Math.max(1,k.rep):0),0)}
 const CR_HOW={X:["钩针插进下一个针眼","挂线，拉出来，针上有 2 个线圈","再挂线，一次穿过这 2 个线圈"],V:["在同一个针眼里勾 1 针短针","不换针眼，再勾 1 针短针","1 个针眼变成 2 针"],A:["插进下一个针眼，挂线拉出（针上 2 个圈）","不收针，插进再下一个针眼，挂线拉出（针上 3 个圈）","挂线，一次穿过这 3 个线圈 · 2 针变 1 针"],
   T:["先在钩针上绕 1 圈线","插进针眼，挂线拉出（针上 3 个圈）","挂线，一次穿过这 3 个线圈"],TV:["在同一个针眼里勾 2 针中长针"],TA:["绕线插进下一针拉出，再绕线插进再下一针拉出","挂线，一次穿过针上所有线圈 · 2 针变 1 针"],
   F:["先在钩针上绕 1 圈线","插进针眼，挂线拉出（针上 3 个圈）","挂线，穿过 2 个线圈","再挂线，穿过剩下 2 个线圈"],FV:["在同一个针眼里勾 2 针长针","1 个针眼变成 2 针"],FA:["绕线插进下一针拉出，挂线穿过 2 个圈（先不收）","再绕线插进再下一针拉出，挂线穿过 2 个圈","挂线，一次穿过剩下 3 个线圈 · 2 针变 1 针"],
@@ -7631,29 +7637,48 @@ const CR_HOW={X:["钩针插进下一个针眼","挂线，拉出来，针上有 2
   WX:["钩针从正面绕过上一圈那针的柱子（不插进针眼）","挂线拉出，再挂线一次穿过 2 个圈"],NX:["钩针从背面绕过上一圈那针的柱子","挂线拉出，再挂线一次穿过 2 个圈"],
   WT:["先绕 1 圈线，从正面绕过上一圈那针的柱子","挂线拉出（针上 3 个圈），再挂线一次穿过 3 个圈"],NT:["先绕 1 圈线，从背面绕过上一圈那针的柱子","挂线拉出（针上 3 个圈），再挂线一次穿过 3 个圈"],M:["连着 3 个针眼各拉出一个线圈","挂线，一次穿过针上所有线圈"],
   CH:["钩针上挂线","从针上的线圈里拉出来 · 这就是 1 针锁针","每圈开头的锁针叫起立针，一般不算进这圈的针数"],SL:["钩针插进针眼","挂线，直接一次穿过针眼和针上的线圈","常用在一圈最后，连回第一针"],MR:["线在手指上绕一个圈","在圈里勾第一圈的针","勾完拉紧线尾，圈就收起来了"]};
-function crTok(item){const t=item.trim().replace(/\s+/g,"");if(!t)return null;let m=t.match(/^(\d+)?([A-Za-z]+|[一-龥]+)(\d+)?$/);if(!m)return {t:"raw",s:item.trim()};
-  let code=m[2],n=+(m[1]||m[3]||1);if(/[一-龥]/.test(code)){code=CR_ZH[code]||null;if(!code)return {t:"raw",s:item.trim()}}else code=code.toUpperCase();
+function crTok(item){const t=item.trim().replace(/\s+/g,"");if(!t)return null;if(CR_NOTE.test(t))return {t:"note",s:t};const xm=t.match(/^([A-Za-z]+)[*×](\d+)$/);if(xm){const k=crTok(xm[1]);return k&&k.t==="st"?{...k,n:k.n*+xm[2]}:{t:"raw",s:item.trim()}}let m=t.match(/^(\d+)?([A-Za-z]+|[一-龥]+)(\d+)?$/);if(!m)return {t:"raw",s:item.trim()};
+  let code=m[2],n=+(m[1]||m[3]||1);if(/[一-龥]/.test(code)){code=CR_ZH[code]||null;if(!code)return {t:"raw",s:item.trim()}}else{code=code.toUpperCase();if(!CR_ST_DEF[code]&&CR_EN[code])code=CR_EN[code]}
   if(!CR_ST_DEF[code])return {t:"raw",s:item.trim()};return {t:"st",code,n}}
 // also understands 小红书-style lines: "环起12F", "(F, FV)循环，共36F" (repeat count worked out from the total), "12FV 共24F"
-function crParseBody(s){s=String(s||"").replace(/[（]/g,"(").replace(/[）]/g,")").replace(/[，、;；]/g,",").replace(/[×✕]/g,"×").trim();let decl=0;
-  const dm=s.match(/[,\s]*(?:=|共|一共|合计)\s*(\d+)\s*(?:针|个|[A-Za-z]{1,3})?\s*[)）]?\s*[,。.]?\s*$/);if(dm){decl=+dm[1];s=s.slice(0,dm.index).trim()}
-  else{const pm=s.match(/\(\s*(\d+)\s*针?\s*\)\s*$/);if(pm){decl=+pm[1];s=s.slice(0,pm.index).trim()}}
+const CR_NUM={一:1,二:2,两:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10};
+// turn the many ways people write a round into one notation the parser reads
+function crNormalise(s,ctx){ctx=ctx||{};const P=ctx.prevTotal||0,base=c=>c==="F"?"F":c==="T"?"T":c==="E"?"E":"X",B=base(ctx.prevCode),st=w=>/长长针/.test(w||"")?"E":/中长针/.test(w||"")?"T":/长针/.test(w||"")?"F":/短针/.test(w||"")?"X":B,inc=c=>c==="X"?"V":c+"V",dec=c=>c==="X"?"A":c+"A";
+  s=String(s||"").replace(/[（【\[{]/g,"(").replace(/[）】\]}]/g,")").replace(/[，、;；]/g,",").replace(/[×✕]/g,"×").replace(/[：]/g,":");
+  s=s.replace(/([一二两三四五六七八九十])(?=\s*(?:针|个|锁|次|组|遍|圈|并))/g,m=>CR_NUM[m]);
+  s=s.replace(/sl\s*st/gi,"SL").replace(/sc\s*2\s*tog|inv\s*dec/gi,"A").replace(/hdc\s*2\s*tog/gi,"TA").replace(/dc\s*2\s*tog/gi,"FA").replace(/(\d+)\s+(?=[A-Za-z])/g,"$1").replace(/\s+([*×])\s*(\d+)/g,"$1$2");
+  s=s.replace(/拉成环后?|绕线圈|形成|结尾拉紧[^,]*|钩一圈|一圈/g," ").replace(/钩\s*(?=\d|[A-Za-z(])/g,"");
+  s=s.replace(/(?:立起?|起立)\s*(\d+)\s*(?:针)?\s*(?:锁针?|ch)/gi,"$1CH,").replace(/起针\s*(\d+)\s*(?:锁针?|ch)|起\s*(\d+)\s*(?:锁针?|ch)/gi,(m,a,b)=>(a||b)+"CH,").replace(/(\d+)\s*锁针?(?!\S*加|\S*减)/g,"$1CH").replace(/锁\s*(\d+)/g,"$1CH");
+  s=s.replace(/(?:最后|结尾)?\s*引拔(?:针)?(?:结束|连接|到第一针|收尾)?/g,"SL");
+  s=s.replace(/(\d+)\s*针?\s*放\s*(\d+)\s*针?\s*(长长针|中长针|长针|短针)?/g,(m,a,b,w)=>{const c=st(w||"短针");return +b===2?inc(c):+b===3?(c==="X"?"W":c+"W"):m}).replace(/(\d+)\s*针?\s*并\s*1\s*针?\s*(长长针|中长针|长针|短针)?/g,(m,a,w)=>{const c=st(w||"短针");return +a===2?dec(c):+a===3&&c==="X"?"M":m});
+  s=s.replace(/每\s*针\s*(?:都)?\s*加\s*1?\s*针|全加针|全部加针/g,`(${inc(B)})循环`);
+  s=s.replace(/(?:每\s*)?隔\s*(\d+)\s*针\s*(长长针|中长针|长针|短针)?\s*加\s*1?\s*针/g,(m,n,w)=>{const c=st(w);return `(${+n>1?n:""}${c},${inc(c)})循环`}).replace(/(?:每\s*)?隔\s*(\d+)\s*针\s*(长长针|中长针|长针|短针)?\s*减\s*1?\s*针/g,(m,n,w)=>{const c=st(w);return `(${+n>1?n:""}${c},${dec(c)})循环`});
+  s=s.replace(/(均匀)?\s*(加|减)\s*(\d+)\s*针/g,(m,u,op,k)=>{k=+k;if(!P||!k)return m;const per=Math.floor(P/k),left=P-per*k,c=B;if(op==="加"){const x=per-1;return `(${x>1?x:""}${x?c+",":""}${inc(c)})×${k}${left?`,${left}${c}`:""}`}const x=per-2;return `(${x>1?x:""}${x>0?c+",":""}${dec(c)})×${k}${left?`,${left}${c}`:""}`});
+  return s}
+// also understands 小红书-style lines: "环起12F", "(F, FV)循环，共36F" (repeat count worked out from the total), "12FV 共24F", "6(X,V)", "隔1针加1针", "均匀加6针", English sc/inc/dec
+function crParseBody(s,ctx){ctx=ctx||{};s=crNormalise(s,ctx).trim();let decl=0;
+  s=s.replace(/\(\s*[^()]*?(?:→|->|=>)\s*(?:共)?\s*(\d+)\s*针?\s*\)/g,(m,n)=>{decl=+n;return " "}).trim();
+  if(!decl){const dm=s.match(/[,\s]*(?:=|共|一共|合计|总共|→|->|=>)\s*(\d+)\s*(?:针|个|[A-Za-z]{1,3})?\s*[)]?\s*[,。.]?\s*$/);if(dm){decl=+dm[1];s=s.slice(0,dm.index).trim()}
+  else{const pm=s.match(/\(\s*(\d+)\s*针?\s*\)\s*$/);if(pm){decl=+pm[1];s=s.slice(0,pm.index).trim()}}}
+  s=s.replace(/\(\s*\d*\s*[A-Za-z]{0,3}\s*(?:→|->)\s*\d+\s*针?\s*\)/g," ");
   s=s.replace(/^(?:魔术环|魔法环|环)\s*起?\s*(?:,\s*)?/,"MR, ").replace(/[,\s]+$/,"");
-  // 不加不减: a plain round — "不加不减88F" is just 88F; bare "不加不减 (共88针)" is filled in from the round before
-  const FLAT=/(?:钩\s*)?(?:一圈\s*)?(不加不减|无加无减|无加减|不加减|平钩)(?:\s*钩?\s*一圈)?/;
+  const FLAT=/(?:钩\s*)?(不加不减|无加无减|无加减|不加减|平钩)/;
   if(FLAT.test(s)){s=s.replace(FLAT," ").replace(/^[,\s]+|[,\s]+$/g,"");if(!s)return Object.assign([],{isFlat:true,decl})}
-  if(/循环/.test(s)&&!/\(/.test(s))s=s.replace(/^(.*?)(?:[*×xX]\s*)?循环/,(m0,a)=>{const lead=a.match(/^(MR,\s*|\d*\s*ch\s*,\s*)/i);return (lead?lead[0]:"")+"("+a.slice(lead?lead[0].length:0)+")循环"});
+  if(/循环/.test(s)&&!/\(/.test(s))s=s.replace(/^(.*?)(?:[*×xX]\s*)?循环/,(m0,a)=>{const lead=a.match(/^(MR,\s*|\d*\s*CH\s*,\s*)/i);return (lead?lead[0]:"")+"("+a.slice(lead?lead[0].length:0)+")循环"});
   let i=0;
-  const seq=()=>{const out=[];let buf="";const flush=()=>{buf.split(/[,\s]+/).forEach(x=>{if(/^循环/.test(x.trim()))return;const k=crTok(x);if(k)out.push(k)});buf=""};
-    while(i<s.length){const c=s[i];if(c==="("){flush();i++;const items=seq();let rep=1;const rest=s.slice(i);let m=rest.match(/^\s*[*×xX]\s*(\d+)/);
-        if(m){rep=+m[1];i+=m[0].length}else if((m=rest.match(/^\s*(?:[*×xX]\s*)?循环\s*(?:(\d+)\s*次)?/))){rep=m[1]?+m[1]:-1;i+=m[0].length}out.push({t:"grp",items,rep});continue}
+  const seq=()=>{const out=[];let buf="";const flush=()=>{buf.split(/[,\s]+/).forEach(x=>{if(/^(循环|重复|\d+次)$/.test(x.trim()))return;const k=crTok(x);if(k)out.push(k)});buf=""};
+    while(i<s.length){const c=s[i];if(c==="("){let lead=0;const lm=buf.match(/(?:^|[,\s])(\d+)\s*[*×xX]?\s*$/);if(lm){lead=+lm[1];buf=buf.slice(0,lm.index)}
+        flush();i++;const items=seq();let rep=lead||1;const rest=s.slice(i);let m=rest.match(/^\s*[*×xX]\s*(\d+)/);
+        if(m){rep=+m[1];i+=m[0].length}else if((m=rest.match(/^\s*(?:重复|共)?\s*(\d+)\s*(?:次|组|遍)/))){rep=+m[1];i+=m[0].length}else if((m=rest.match(/^\s*(?:[*×xX]\s*)?(?:循环|重复)\s*(?:(\d+)\s*次)?/))){rep=m[1]?+m[1]:-1;i+=m[0].length}
+        out.push({t:"grp",items,rep});continue}
       if(c===")"){flush();i++;return out}buf+=c;i++}flush();return out};
   const nodes=seq(),loops=nodes.filter(k=>k.t==="grp"&&k.rep===-1);
-  if(loops.length){const other=crTotal(nodes.filter(k=>!(k.t==="grp"&&k.rep===-1)));loops.forEach(k=>{const per=crTotal(k.items);k.rep=decl&&per?Math.max(1,Math.round((decl-other)/loops.length/per)):1})}
+  if(loops.length){const rest=nodes.filter(k=>!(k.t==="grp"&&k.rep===-1)),other=crTotal(rest),otherIn=crInTotal(rest);
+    loops.forEach(k=>{const per=crTotal(k.items),pin=crInTotal(k.items);k.rep=decl&&per?Math.max(1,Math.round((decl-other)/loops.length/per)):ctx.prevTotal&&pin?Math.max(1,Math.round((ctx.prevTotal-otherIn)/loops.length/pin)):1})}
   return nodes}
 // the stitch a round is mostly made of (for filling in "不加不减")
 function crMainSt(nodes){const c={};const walk=(ns,k0)=>ns.forEach(k=>{if(k.t==="grp")walk(k.items,k0*k.rep);else if(k.t==="st"&&crOut(k.code)){const base=k.code.replace(/[VA]$/,"")||"X";c[base]=(c[base]||0)+k.n*k0}});walk(nodes,1);return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]||""}
-function crParseRows(text){const rows=[];let prev=null;String(text||"").split(/\n+/).forEach(line=>{const m=line.trim().match(/^(?:R|r|第)\s*(\d+)\s*(?:[-–—~～至到]\s*(?:R|r|第)?\s*(\d+))?\s*圈?\s*[:：.、]?\s*(.+)$/);if(!m)return;const a=+m[1],b=+(m[2]||m[1]);let nodes=crParseBody(m[3]);
+function crParseRows(text){const rows=[];let prev=null;String(text||"").split(/\n+/).forEach(line=>{const m=line.trim().match(/^(?:R|r|第)\s*(\d+)\s*(?:[-–—~～至到]\s*(?:R|r|第)?\s*(\d+))?\s*圈?\s*[:：.、]?\s*(.+)$/);if(!m)return;const a=+m[1],b=+(m[2]||m[1]);let nodes=crParseBody(m[3],{prevTotal:prev&&prev.total,prevCode:prev&&prev.code});
     if(nodes.isFlat){const n=nodes.decl||(prev&&prev.total)||0,code=(prev&&prev.code)||"X";nodes=n?[{t:"st",code:CR_ST_DEF[code]?code:"X",n}]:[]}
     if(nodes.length)prev={total:crTotal(nodes),code:crMainSt(nodes)};if(nodes.length)rows.push({a:Math.min(a,b),b:Math.max(a,b),src:m[3].trim(),nodes})});return rows}
 // keep only the row lines out of a pasted note (intro text, tags and emoji go)
@@ -7661,13 +7686,13 @@ function crRowsExtract(text){return String(text||"").split(/\n+/).map(l=>l.repla
 const crOut=(code)=>(CR_ST_DEF[code]||[0,0])[1];
 function crTotal(nodes){return nodes.reduce((s,k)=>s+(k.t==="st"?k.n*crOut(k.code):k.t==="grp"?crTotal(k.items)*k.rep:0),0)}
 // a small repeat like (2F, FA)*22 is tapped once per repeat; a big one like (10F, FV, 20F…)*2 is tapped per part
-let crGid=0;function crSegs(nodes){const out=[];const walk=(ns,pass)=>ns.forEach(k=>{if(k.t==="grp"){if(k.items.every(x=>x.t!=="grp")&&crTotal(k.items)<=8)out.push({t:"rep",items:k.items,rep:k.rep,pass});else for(let r=0;r<k.rep;r++)walk(k.items,ns===nodes&&nodes.length===1?r+1:pass)}else out.push({...k,pass})});walk(nodes,0);return out}
+let crGid=0;function crSegs(nodes){const out=[];const walk=(ns,pass)=>ns.forEach(k=>{if(k.t==="grp"){if(k.items.every(x=>x.t!=="grp")&&crTotal(k.items)<=8)out.push({t:"rep",items:k.items,rep:k.rep,pass});else for(let r=0;r<k.rep;r++)walk(k.items,ns===nodes&&nodes.length===1?r+1:pass)}else if(k.t!=="note")out.push({...k,pass})});walk(nodes,0);return out}
 const crSegOut=k=>k.t==="st"?k.n*crOut(k.code):k.t==="rep"?crTotal(k.items)*k.rep:0;
 const crName=c=>(CR_ST_DEF[c]||[c])[0];
 function crSegLabel(k,first){if(k.t==="raw")return k.s;if(k.t==="rep")return L(`(${crDescNodes(k.items)}) × ${k.rep}`,`(${crDescNodes(k.items)}) × ${k.rep}`);const nm=crName(k.code);if(k.code==="CH"&&first)return L(`起立针 · ${k.n} 针锁针`,`Turning chain · ${k.n} ch`);if(k.code==="MR")return nm;
   if(k.n===1)return nm;return /加针|减针|里|并/.test(nm)?L(`${k.n} 个${nm}`,`${k.n} × ${nm}`):L(`${k.n} 针${nm}`,`${k.n} ${nm}`)}
 const crAbbr=k=>k.t==="raw"?k.s:k.t==="rep"?`(${k.items.map(x=>crAbbr(x)).join(",")})×${k.rep}`:k.code==="CH"||k.code==="SL"||k.code==="MR"?`${k.n>1?k.n:""}${k.code.toLowerCase()}`:`${k.n>1?k.n:""}${k.code}`;
-function crDescNodes(ns){return ns.map(k=>k.t==="grp"?`(${crDescNodes(k.items)}) × ${k.rep}`:k.t==="raw"?k.s:crSegLabel(k,false)).join(", ")}
+function crDescNodes(ns){return ns.map(k=>k.t==="note"?k.s:k.t==="grp"?`(${crDescNodes(k.items)}) × ${k.rep}`:k.t==="raw"?k.s:crSegLabel(k,false)).join(", ")}
 const crRowsOf=(w,p)=>(p&&p.rows)||w.rows||"";
 // a tutorial in parts: every part's rows count, each tagged with its part; a part covers 第 a–b 圈 (set by hand, or read off its rows)
 function crRowsFor(w,p){if(!p||!p.sid)return crParseRows(crRowsOf(w,p));const out=[];crMembers(p.sid).forEach((m,i)=>crParseRows(m.id===p.id?crRowsOf(w,m):m.rows).forEach(x=>out.push({...x,part:i+1,pid:m.id})));
