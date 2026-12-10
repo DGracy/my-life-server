@@ -7639,6 +7639,9 @@ function crParseBody(s){s=String(s||"").replace(/[（]/g,"(").replace(/[）]/g,"
   const dm=s.match(/[,\s]*(?:=|共|一共|合计)\s*(\d+)\s*(?:针|个|[A-Za-z]{1,3})?\s*[)）]?\s*[,。.]?\s*$/);if(dm){decl=+dm[1];s=s.slice(0,dm.index).trim()}
   else{const pm=s.match(/\(\s*(\d+)\s*针?\s*\)\s*$/);if(pm){decl=+pm[1];s=s.slice(0,pm.index).trim()}}
   s=s.replace(/^(?:魔术环|魔法环|环)\s*起?\s*(?:,\s*)?/,"MR, ").replace(/[,\s]+$/,"");
+  // 不加不减: a plain round — "不加不减88F" is just 88F; bare "不加不减 (共88针)" is filled in from the round before
+  const FLAT=/(?:钩\s*)?(?:一圈\s*)?(不加不减|无加无减|无加减|不加减|平钩)(?:\s*钩?\s*一圈)?/;
+  if(FLAT.test(s)){s=s.replace(FLAT," ").replace(/^[,\s]+|[,\s]+$/g,"");if(!s)return Object.assign([],{isFlat:true,decl})}
   if(/循环/.test(s)&&!/\(/.test(s))s=s.replace(/^(.*?)(?:[*×xX]\s*)?循环/,(m0,a)=>{const lead=a.match(/^(MR,\s*|\d*\s*ch\s*,\s*)/i);return (lead?lead[0]:"")+"("+a.slice(lead?lead[0].length:0)+")循环"});
   let i=0;
   const seq=()=>{const out=[];let buf="";const flush=()=>{buf.split(/[,\s]+/).forEach(x=>{if(/^循环/.test(x.trim()))return;const k=crTok(x);if(k)out.push(k)});buf=""};
@@ -7648,7 +7651,11 @@ function crParseBody(s){s=String(s||"").replace(/[（]/g,"(").replace(/[）]/g,"
   const nodes=seq(),loops=nodes.filter(k=>k.t==="grp"&&k.rep===-1);
   if(loops.length){const other=crTotal(nodes.filter(k=>!(k.t==="grp"&&k.rep===-1)));loops.forEach(k=>{const per=crTotal(k.items);k.rep=decl&&per?Math.max(1,Math.round((decl-other)/loops.length/per)):1})}
   return nodes}
-function crParseRows(text){const rows=[];String(text||"").split(/\n+/).forEach(line=>{const m=line.trim().match(/^(?:R|r|第)\s*(\d+)\s*(?:[-–—~～至到]\s*(?:R|r|第)?\s*(\d+))?\s*圈?\s*[:：.、]?\s*(.+)$/);if(!m)return;const a=+m[1],b=+(m[2]||m[1]),nodes=crParseBody(m[3]);if(nodes.length)rows.push({a:Math.min(a,b),b:Math.max(a,b),src:m[3].trim(),nodes})});return rows}
+// the stitch a round is mostly made of (for filling in "不加不减")
+function crMainSt(nodes){const c={};const walk=(ns,k0)=>ns.forEach(k=>{if(k.t==="grp")walk(k.items,k0*k.rep);else if(k.t==="st"&&crOut(k.code)){const base=k.code.replace(/[VA]$/,"")||"X";c[base]=(c[base]||0)+k.n*k0}});walk(nodes,1);return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]||""}
+function crParseRows(text){const rows=[];let prev=null;String(text||"").split(/\n+/).forEach(line=>{const m=line.trim().match(/^(?:R|r|第)\s*(\d+)\s*(?:[-–—~～至到]\s*(?:R|r|第)?\s*(\d+))?\s*圈?\s*[:：.、]?\s*(.+)$/);if(!m)return;const a=+m[1],b=+(m[2]||m[1]);let nodes=crParseBody(m[3]);
+    if(nodes.isFlat){const n=nodes.decl||(prev&&prev.total)||0,code=(prev&&prev.code)||"X";nodes=n?[{t:"st",code:CR_ST_DEF[code]?code:"X",n}]:[]}
+    if(nodes.length)prev={total:crTotal(nodes),code:crMainSt(nodes)};if(nodes.length)rows.push({a:Math.min(a,b),b:Math.max(a,b),src:m[3].trim(),nodes})});return rows}
 // keep only the row lines out of a pasted note (intro text, tags and emoji go)
 function crRowsExtract(text){return String(text||"").split(/\n+/).map(l=>l.replace(/\p{Extended_Pictographic}/gu,"").trim()).filter(l=>/^(?:R|r|第)\s*\d+/.test(l)&&crParseRows(l).length).join("\n")}
 const crOut=(code)=>(CR_ST_DEF[code]||[0,0])[1];
