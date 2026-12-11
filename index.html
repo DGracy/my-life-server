@@ -7828,7 +7828,7 @@ function crClick(e){const b=e.target.closest("[data-cr]");if(crSel&&!e.target.cl
     {const pp=cros.find(x=>x.id===w.pid),rg=crPartRange(pp);if(a==="plus"&&rg&&w.row>=rg.b&&crNextPart(pp)){crFlush();crRender();crPartDoneSheet(crBy("wip").find(x=>x.id===w.id)||w)}
       else if(crRowAt(crRowsFor(w,pp),Math.max(1,w.row))){crFlush();crRender()}}return}
   if(a==="part"){crFlush();const parts=[...(w.parts||[]),{part:w.part||1,row:w.row||0}].slice(-30);crSet(w.id,{part:(w.part||1)+1,row:0,parts,upd:Date.now()});crRender();cheer(L(`第 ${w.part} 片开始啦`,`Piece ${w.part} started`),"happy");return}
-  if(a==="wipdel"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认删除","Tap again to delete");return}crDel(w.id);crWip=null;crRender();return}
+  if(a==="wipdel"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认删除","Tap again to delete");return}crDel(w.id);crWip=null;{const p=cros.find(x=>x.id===w.pid);if(p&&p.st==="d"&&!crBy("wip").some(x=>x.pid===p.id))crSet(p.id,{st:"w"})}crRender();return}
   if(a==="wipdone"){crFlush();const p=cros.find(x=>x.id===w.pid),st=p&&crSetOf(p);crWorkSheet(null,{name:(st&&st.title)||w.name,pid:w.pid,wip:w.id});return}}
 function crSheet(html,on){const bg=document.createElement("div");bg.className="sheet-bg";bg.innerHTML=`<div class="sheet cr-sheet" role="dialog">${html}</div>`;document.body.appendChild(bg);
   bg.addEventListener("click",e=>{if(e.target===bg){bg.remove();return}const b=e.target.closest("[data-cs]");if(b)on(b.dataset.cs,b,bg)});return bg}
@@ -7899,6 +7899,14 @@ function crImportSheet(pre){pre=pre||{};let imgs=[],cov="";const sp=pre.sid?{m:"
   const ta=bg.querySelector("#ciT");ta.addEventListener("input",()=>draw(bg));bg.querySelector("#ciN").addEventListener("input",e=>{e.target.dataset.touched="1";draw(bg)});draw(bg);setTimeout(()=>ta.focus(),60)}
 // the project already on the hook for this pattern (or another part of the same tutorial)
 const crWipFor=p=>p&&crBy("wip").find(x=>x.pid===p.id||(p.sid&&crMembers(p.sid).some(m=>m.id===x.pid)));
+// a pattern's status and 正在勾 always agree, whichever side you change
+function crStSync(p,nw){const old=p.st||"w";if(!nw||nw===old)return null;const w=crBy("wip").find(x=>x.pid===p.id);
+  if(w&&nw==="ok"){const s=crSetOf(p),ms=s?crMembers(s.id):[],i=ms.findIndex(x=>x.id===p.id),nx=i>=0?ms.slice(i+1).find(x=>x.st!=="ok"):null;
+    if(nx){crSet(nx.id,{st:"d"});crSet(w.id,{pid:nx.id,seg:0,upd:Date.now()});cheer(L(`第 ${ms.indexOf(nx)+1} 集开始啦`,`Part ${ms.indexOf(nx)+1} started`),"happy");return null}
+    crDel0(w.id);if(crWip===w.id)crWip=null;return {finish:{name:(s&&s.title)||w.name,pid:p.id}}}
+  if(w&&nw==="w"){crDel0(w.id);if(crWip===w.id)crWip=null;return null}
+  if(!w&&nw==="d"&&!crWipFor(p))crAdd({kind:"wip",name:(crSetOf(p)||{}).title||p.title,pid:p.id,part:1,row:0,upd:Date.now()});
+  return null}
 function crGoWip(w){crWip=w.id;crTab="wip";crKind=crKind;crRender();const pg=document.getElementById("crPage");if(pg)pg.scrollTop=0}
 const crCovHTML=c=>c?`<i style="background-image:url(${c})"><button type="button" data-cs="covrm" aria-label="${L("去掉封面","Remove cover")}">×</button></i><button type="button" class="ch" data-cs="cov">${L("换一张","Change")}</button>`:`<button type="button" class="add" data-cs="cov">＋ ${L("加封面","Add a cover")}</button>`;
 function crShotsHTML(pid){const ims=crImgs(pid);return ims.map((x,i)=>`<i style="background-image:url(${x.img})"><button type="button" class="z" data-cs="zoom" data-i="${i}" aria-label="${L("看大图","View")}"></button><button type="button" data-cs="shrm" data-id="${x.id}" aria-label="${L("去掉这张","Remove")}">×</button></i>`).join("")+(ims.length<9?`<button type="button" class="add" data-cs="shadd" aria-label="${L("加图纸截图","Add screenshots")}">＋</button>`:"")}
@@ -7931,13 +7939,15 @@ function crPatSheet(p){if(!p)return;let ims=crImgs(p.id),st=CR_ST();let cur=p.st
       if(a==="shadd"){crPick(true,u=>{const cur=crImgs(p.id),i0=cur.length?Math.max(...cur.map(x=>x.i||0))+1:0;(u||[]).slice(0,9-cur.length).forEach((x,k)=>crAdd({kind:"img",pid:p.id,i:i0+k,img:x}));bg.querySelector("#cpSh").innerHTML=crShotsHTML(p.id)});return}
       if(a==="shrm"){crDel0(b.dataset.id);bg.querySelector("#cpSh").innerHTML=crShotsHTML(p.id);return}
       if(a==="st"){cur=b.dataset.v;bg.querySelectorAll(".cr-seg button").forEach(x=>x.classList.toggle("on",x.dataset.v===cur));const sb=bg.querySelector('[data-cs="start"]');if(sb&&!wp)sb.textContent=cur==="ok"?L("再勾一次","Make it again"):L("开始勾这个","Start this");return}
-      if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}crDel(p.id);bg.remove();crRender();return}
+      if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}
+        crBy("wip").filter(x=>x.pid===p.id).forEach(x=>{const ms=p.sid?crMembers(p.sid):[],nx=ms.find(m=>m.id!==p.id&&m.st!=="ok");if(nx){crSet(nx.id,{st:"d"});crSet(x.id,{pid:nx.id,seg:0,upd:Date.now()})}else{crDel0(x.id);if(crWip===x.id)crWip=null}});
+        crDel(p.id);bg.remove();crRender();return}
       const v={title:bg.querySelector("#cpN").value.trim().slice(0,60)||p.title,cat:bg.querySelector("#cpC").value.trim(),sub:bg.querySelector("#cpS").value.trim(),note:bg.querySelector("#cpT").value.slice(0,300),st:cur};
       if(p.sid){const ra=+bg.querySelector("#cpRa").value||0,rb=+bg.querySelector("#cpRb").value||0;v.ra=ra||null;v.rb=ra?Math.max(ra,rb||ra):null}
       const spGo=()=>{if(!(sp.m==="set"&&sp.id===p.sid)&&!(sp.m==="none"&&!p.sid))crSpApply(p.id,sp)};
       const grpSync=()=>{const q=cros.find(x=>x.id===p.id);if(q&&q.sid)crMembers(q.sid).forEach(m=>{if(m.id!==q.id&&(m.cat!==v.cat||m.sub!==v.sub))crSet(m.id,{cat:v.cat,sub:v.sub})})};
-      if(a==="save"){crSet(p.id,v);spGo();grpSync();bg.remove();crRender();return}
-      if(a==="gowip"&&wp){crSet(p.id,v);spGo();grpSync();bg.remove();crGoWip(wp);return}
+      if(a==="save"){const sy=crStSync(p,v.st);crSet(p.id,v);spGo();grpSync();bg.remove();crRender();if(sy)crWorkSheet(null,sy.finish);return}
+      if(a==="gowip"&&wp){const sy=crStSync(p,v.st);crSet(p.id,v);spGo();grpSync();bg.remove();if(sy){crRender();crWorkSheet(null,sy.finish);return}const w2=crWipFor(cros.find(x=>x.id===p.id)||p);if(w2)crGoWip(w2);else crRender();return}
       if(a==="start"){if(wp){crSet(p.id,v);spGo();grpSync();bg.remove();crGoWip(wp);return}crSet(p.id,{...v,st:"d"});spGo();grpSync();crWip=crAdd({kind:"wip",name:v.title,pid:p.id,part:1,row:0,upd:Date.now()});crTab="wip";bg.remove();crRender()}})}
 function crXrowHTML(p){return `${p.link?`<a class="cr-xlink" href="${esc(p.link)}" target="_blank" rel="noopener">${crIsXhs(p.link)?L("去小红书看原笔记 ›","Open in Xiaohongshu ›"):L("打开原链接 ›","Open link ›")}</a>`:""}<button type="button" class="cr-xsw" data-cs="xsw">${p.link?L("换一篇笔记","Swap the note"):L("＋ 加小红书笔记","＋ Add a Xiaohongshu note")}</button>`}
 function crXdraw(bg){const q=crParse(bg.querySelector("#cpXT").value),n=bg.querySelector("#cpXN"),c=bg.querySelector("#cpXC");
