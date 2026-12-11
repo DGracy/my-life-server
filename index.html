@@ -2105,6 +2105,11 @@ body.jz-on{overflow:hidden}
 .cr-fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));z-index:2;border:0;border-radius:999px;background:#bc4262;color:#fff;font:inherit;font-weight:600;padding:12px 18px;box-shadow:0 6px 16px rgba(217,96,125,.4);cursor:pointer;white-space:nowrap}
 .cr-chips{display:flex;gap:6px;margin-top:14px;overflow-x:auto;scrollbar-width:none}.cr-chips button{flex:none;border:0;font:inherit;font-size:13px;border-radius:999px;padding:6px 13px;background:color-mix(in srgb,var(--fg) 6%,transparent);color:var(--muted);cursor:pointer}.cr-chips .on{background:#fde3e8;color:#a5405a;font-weight:600}
 .cr-pats{display:grid;gap:10px;margin-top:12px}
+.cr-shelf{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:18px;background:none;font:inherit;color:var(--fg);text-align:left;cursor:pointer}
+.cr-shelf .stk{flex:none;width:82px;height:40px;position:relative}.cr-shelf .stk i{position:absolute;top:0;width:40px;height:40px;border-radius:11px;background-size:cover;background-position:center;border:2px solid var(--surface)}.cr-shelf .stk i:nth-child(2){left:21px}.cr-shelf .stk i:nth-child(3){left:42px}.cr-shelf .stk i.none{display:grid;place-items:center;background:var(--surface-2)}.cr-shelf .stk i.none svg{width:26px;height:26px}
+.cr-shelf .tx{min-width:0}.cr-shelf b{display:block;font-size:15px}.cr-shelf small{color:var(--muted);font-size:12.5px}.cr-shelf .ar{margin-left:auto;color:var(--muted);font-size:18px}
+.cr-again{display:flex;align-items:center;gap:8px;margin:-4px 4px 4px;font-size:12.5px;color:var(--muted)}.cr-again button{margin-left:auto;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;background:color-mix(in srgb,var(--danger) 16%,var(--surface));color:var(--danger);cursor:pointer;white-space:nowrap}
+.cr-asub{color:var(--muted);font-size:12.5px;margin:6px 2px 0}
 .cr-pat{display:flex;gap:12px;align-items:center;border:0;font:inherit;text-align:left;color:var(--fg);background:var(--surface);border-radius:18px;padding:10px;box-shadow:0 2px 0 rgba(0,0,0,.04);cursor:pointer}
 .cr-pat .th,.cr-cnt .th{width:64px;height:64px;border-radius:12px;flex:none;background-size:cover;background-position:center;display:grid;place-items:center}.cr-pat .th.none,.cr-cnt .th.none{background:linear-gradient(135deg,#fde8ee,#f7cfd9)}.th.none svg{width:60%}
 .cr-pat .tx{flex:1;min-width:0}.cr-pat .tx b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cr-pat .tx small{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px;margin-top:4px}
@@ -7635,10 +7640,23 @@ function crMerge(k){const ps=crBy("pat").filter(p=>!p.sid&&crStepOf(p.title).key
 // titles / project names saved before the share-text fix still carry 小红书's "copy this" line — trim it (pattern titles and project names)
 function crTidy(){cros.forEach(p=>{const k=p.kind==="pat"?"title":p.kind==="wip"?"name":null;if(!k)return;const t=String(p[k]||"");if(!CR_CTA.test(t))return;let n=t.replace(CR_CTA,"").replace(/[\s,，。.!！…]+$/,"").trim();
   if(k==="name"){const q=p.pid&&cros.find(x=>x.id===p.pid),st=q&&crSetOf(q);if(st)n=st.title||n}if(n&&n!==t)crSet(p.id,{[k]:n.slice(0,60)})})}
-let crKind=null;
+let crKind=null,crArch=false;
 const crCov=p=>p&&p.cover?{img:p.cover}:null;
 function crUnitHTML(it,st){if(!it.p)return crSetCard(it.s,it.ms,st);const p=it.p,im=crCov(p);return `<button class="cr-pat" data-cr="pat" data-id="${p.id}">${crPh(im&&im.img,"th")}<span class="tx"><b>${esc(p.title||L("一张图纸","A pattern"))}</b><small><span class="cr-st ${p.st||"w"}">${st[p.st||"w"]}</span>${crIsXhs(p.link)?`<span class="xhs">${L("小红书","Xiaohongshu")}</span>`:""}</small></span></button>`}
-function crPatsHTML(){crTidy();const ps=crBy("pat").sort((a,b)=>(b.at||0)-(a.at||0)),cats=[...new Set(ps.map(p=>p.cat).filter(Boolean))].sort((a,b)=>{const d=CR_CATS(),i=d.indexOf(a),j=d.indexOf(b);return (i<0?99:i)-(j<0?99:j)});if(crCat&&!cats.includes(crCat))crCat="";const st=CR_ST();
+// finished patterns (a tutorial only once every part is done) live in 勾好的图纸, out of the way
+function crDoneIds(){const out=new Set();crBy("pat").forEach(p=>{if(p.sid){const ms=crMembers(p.sid);if(ms.length&&ms.every(x=>x.st==="ok"))out.add(p.id)}else if(p.st==="ok")out.add(p.id)});return out}
+function crPatsHTML(){crTidy();const done=crDoneIds(),all=cros;
+  if(crArch)return crArchHTML(done);
+  cros=all.filter(x=>!(x.kind==="pat"&&done.has(x.id)));let h;try{h=crPatsHTML0(done.size)}finally{cros=all}
+  if(!done.size||crKind)return h;const dp=[...done].map(id=>all.find(x=>x.id===id)),n=new Set(dp.map(p=>p.sid||p.id)).size,ims=dp.map(crCov).filter(Boolean).slice(0,3);
+  return h+`<button class="cr-shelf" data-cr="arch"><span class="stk">${ims.length?ims.map(x=>`<i style="background-image:url(${x.img})"></i>`).join(""):`<i class="none">${HB_SVG.yarn}</i>`}</span><span class="tx"><b>${L("勾好的图纸","Finished patterns")}</b><small>${L(`${n} 张 · 想再勾一次随时拿出来`,`${n} · take one out to make it again`)}</small></span><span class="ar">›</span></button>`}
+function crArchHTML(done){const st=CR_ST(),seen=new Set(),units=[];
+  crBy("pat").filter(p=>done.has(p.id)).sort((a,b)=>(b.at||0)-(a.at||0)).forEach(p=>{if(p.sid){if(seen.has(p.sid))return;seen.add(p.sid);const s=cros.find(x=>x.id===p.sid);if(s)units.push({s,ms:crMembers(p.sid)})}else units.push({p})});
+  const body=units.map(u=>{const ids=u.p?[u.p.id]:u.ms.map(x=>x.id),ws=crBy("work").filter(w=>ids.includes(w.pid)),last=ws.map(w=>w.date||"").sort().pop();
+    const info=ws.length?L(`勾过 ${ws.length} 次`,`Made ${ws.length}×`)+(last?L(` · 最后一次 ${+last.slice(5,7)}/${+last.slice(8,10)}`,` · last ${+last.slice(5,7)}/${+last.slice(8,10)}`):""):L("勾好了","Finished");
+    return `${crUnitHTML(u,st)}<div class="cr-again"><span>${info}</span><button type="button" data-cr="again" data-id="${u.p?u.p.id:u.s.id}">${L("再勾一次","Make it again")}</button></div>`}).join("");
+  return `<div class="cr-khd"><button class="cr-kbk" data-cr="archback" aria-label="${L("返回","Back")}">‹</button><b>${L("勾好的图纸","Finished patterns")}</b></div><p class="cr-asub">${L("勾完的图纸都收在这里，不占地方","Finished patterns rest here, out of the way")}</p>${units.length?`<div class="cr-pats">${body}</div>`:`<p class="cr-asub">${L("还没有勾完的图纸","Nothing finished yet")}</p>`}`}
+function crPatsHTML0(nDone){const ps=crBy("pat").sort((a,b)=>(b.at||0)-(a.at||0)),cats=[...new Set(ps.map(p=>p.cat).filter(Boolean))].sort((a,b)=>{const d=CR_CATS(),i=d.indexOf(a),j=d.indexOf(b);return (i<0?99:i)-(j<0?99:j)});if(crCat&&!cats.includes(crCat))crCat="";const st=CR_ST();
   const sets=crBy("set").map(x=>({s:x,ms:crMembers(x.id)})).filter(x=>x.ms.length),inSet=new Set(sets.flatMap(x=>x.ms.map(p=>p.id)));
   const items=[...ps.filter(p=>!inSet.has(p.id)).map(p=>({p,at:p.at||0})),...sets.map(x=>({...x,at:Math.max(x.s.at||0,...x.ms.map(p=>p.at||0))}))].sort((a,b)=>b.at-a.at);
   items.forEach(it=>{const f=it.p||it.ms.find(x=>x.cat||x.sub)||it.ms[0];it.cat=f.cat||"";it.sub=f.sub||""});
@@ -7648,7 +7666,7 @@ function crPatsHTML(){crTidy();const ps=crBy("pat").sort((a,b)=>(b.at||0)-(a.at|
   const kindCard=g=>{if(g.its.length===1)return crUnitHTML(g.its[0],st);const pats=g.its.flatMap(it=>it.p?[it.p]:it.ms),ims=pats.map(crCov).filter(Boolean).slice(0,3),on=pats.filter(p=>p.st==="d"||crBy("wip").some(w=>w.pid===p.id)).length;
     const th=ims.length?ims.map(x=>`<i style="background-image:url(${x.img})"></i>`).join(""):`<i class="none">${HB_SVG.yarn}</i>`;
     return `<div class="cr-grpw"><button class="cr-pat" data-cr="kind" data-cat="${esc(g.cat)}" data-sub="${esc(g.sub)}"><span class="cr-stk">${th}</span><span class="tx"><b>${esc(g.sub)}</b><small><span class="cr-stag">${L(`${g.its.length} 篇`,`${g.its.length} patterns`)}</span>${on?L(`${on} 个在勾`,`${on} on the hook`):""}</small></span></button></div>`};
-  if(!ps.length)return `<div class="cr-empty">${HB_SVG.yarn}<p>${L("在小红书看到喜欢的图纸，复制分享链接，放进来","Copy a share link from Xiaohongshu and keep the pattern here")}</p></div>`;
+  if(!ps.length&&nDone)return "";if(!ps.length)return `<div class="cr-empty">${HB_SVG.yarn}<p>${L("在小红书看到喜欢的图纸，复制分享链接，放进来","Copy a share link from Xiaohongshu and keep the pattern here")}</p></div>`;
   return `${cats.length?`<div class="cr-chips"><button class="${crCat?"":"on"}" data-cr="cat" data-v="">${L("全部","All")}</button>${cats.map(c=>`<button class="${crCat===c?"on":""}" data-cr="cat" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""}
     ${crCat?"":crMergeHint()}<div class="cr-pats">${rows.map(r=>r.kind?kindCard(r):crUnitHTML(r,st)).join("")}</div>`}
 /* ---------- 钩织屋: 每圈怎么勾 — rows written the way charts write them (R7: (10F, FV, 20F, FV, 10F)*2), counted one segment at a time ---------- */
@@ -7780,7 +7798,7 @@ function crWipHTML(){const ws=crBy("wip").sort((a,b)=>(b.upd||b.at||0)-(a.upd||a
 function crRender(){try{crTidy()}catch(_){}if(!crOpen)return;let pg=document.getElementById("crPage");
   if(!pg){pg=document.createElement("div");pg.id="crPage";pg.className="mbpage cr-page";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("钩织屋","Crochet room"));document.body.appendChild(pg);pg.addEventListener("click",crClick);pg.addEventListener("input",crInput);document.body.classList.add("mb-on")}
   const y=pg.scrollTop,tabs=[["works",L("作品","Pieces")],["pats",L("图纸","Patterns")],["wip",L("正在勾","On the hook")]];
-  const fab=crTab==="works"?`<button class="cr-fab" data-cr="worknew">＋ ${L("勾好了一个","Add a piece")}</button>`:crTab==="pats"?`<button class="cr-fab" data-cr="patnew">＋ ${L("从小红书导入","Add from Xiaohongshu")}</button>`:"";
+  const fab=crTab==="works"?`<button class="cr-fab" data-cr="worknew">＋ ${L("勾好了一个","Add a piece")}</button>`:crTab==="pats"&&!crArch?`<button class="cr-fab" data-cr="patnew">＋ ${L("从小红书导入","Add from Xiaohongshu")}</button>`:"";
   pg.innerHTML=`<div class="cr-in"><div class="cr-top"><button class="cr-back" data-cr="x" aria-label="${L("返回","Back")}">‹</button><h2>${L("钩织屋","Crochet room")}</h2></div>
     <div class="cr-tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${crTab===k}" class="${crTab===k?"on":""}" data-cr="tab" data-v="${k}">${t}</button>`).join("")}</div>
     ${crTab==="works"?crWorksHTML():crTab==="pats"?crPatsHTML():crWipHTML()}</div>${fab}${crZoom?crZoomHTML():""}`;pg.scrollTop=y;crTbFit()}
@@ -7795,7 +7813,7 @@ function crInput(e){const w=crBy("wip").find(x=>x.id===crWip);if(!w)return;const
   if(t.id==="crNote"){clearTimeout(crT.n);crT.n=setTimeout(()=>crSet(w.id,{note:t.value.slice(0,300)}),600)}}
 function crClick(e){const b=e.target.closest("[data-cr]");if(crSel&&!e.target.closest(".cr-pw")){crSel=null;crRender();if(!b||b.dataset.cr==="work")return}if(!b)return;const a=b.dataset.cr,id=b.dataset.id;
   if(a==="x"){crClose();return}
-  if(a==="tab"){crFlush();crSel=null;crKind=null;crTab=b.dataset.v;crRender();return}
+  if(a==="tab"){crFlush();crSel=null;crKind=null;crArch=false;crTab=b.dataset.v;crRender();return}
   if(a==="cat"){crCat=b.dataset.v;crKind=null;crRender();return}
   if(a==="zx"){if(e.target.closest(".zl,.zr"))return;crZoom=null;crRender();return}
   if(a==="zp"||a==="zn"){const n=crZoom.list.length;crZoom.i=(crZoom.i+(a==="zn"?1:n-1))%n;crRender();return}
@@ -7809,6 +7827,11 @@ function crClick(e){const b=e.target.closest("[data-cr]");if(crSel&&!e.target.cl
   if(a==="set"){crSetSheet(id);return}
   if(a==="kind"){crKind={cat:b.dataset.cat,sub:b.dataset.sub};crRender();document.getElementById("crPage").scrollTop=0;return}
   if(a==="kback"){crKind=null;crRender();return}
+  if(a==="arch"){crArch=true;crKind=null;crRender();const pg=document.getElementById("crPage");if(pg)pg.scrollTop=0;return}
+  if(a==="archback"){crArch=false;crRender();return}
+  if(a==="again"){const sid=id,set=cros.find(x=>x.id===sid&&x.kind==="set");let pid,name;
+    if(set){const ms=crMembers(sid);if(!ms.length)return;ms.forEach((m,i)=>crSet(m.id,{st:i?"w":"d"}));pid=ms[0].id;name=set.title}else{const p=cros.find(x=>x.id===sid);if(!p)return;crSet(p.id,{st:"d"});pid=p.id;name=p.title}
+    crWip=crAdd({kind:"wip",name:(name||"").slice(0,30),pid,part:1,row:0,upd:Date.now()});crArch=false;crTab="wip";crRender();cheer(L("从抽屉里拿出来啦，开勾","Out of the drawer. Let's go"),"happy");return}
   if(a==="merge"){const sid=crMerge(b.dataset.v);crRender();if(sid)crSetSheet(sid);return}
   if(a==="nomerge"){try{const no=JSON.parse(localStorage.getItem("lifeos-cr-nomerge")||"[]");no.push(b.dataset.v);localStorage.setItem("lifeos-cr-nomerge",JSON.stringify(no.slice(-50)))}catch(_){}crRender();return}
   if(a==="wipnext"){crFlush();const w=crBy("wip").find(x=>x.id===crWip),p=w&&cros.find(x=>x.id===w.pid);if(!p||!p.sid)return;const ms=crMembers(p.sid),nx=ms.slice(ms.indexOf(p)+1).find(x=>x.st!=="ok");if(!nx)return;
