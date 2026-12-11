@@ -7362,7 +7362,7 @@ function bcMigrate(){if(!bcLd||!tarots.length)return;const old=tarots.filter(t=>
   tarots=tarots.filter(t=>!old.includes(t));bcS.people=ps;bcSave()}
 function bcFateHTML(){const n=Object.values(bcS.mean||{}).reduce((a,m)=>a+["p","s","y"].filter(f=>m&&m[f]).length,0);
   const ppl=(bcS.people||[]).map(x=>{const c=bcCalc(x.bday);if(!c)return "";const d=x.bday.split("-").map(Number);
-    return `<div class="bc-p${bcF.pid===x.id?" on":""}"><button class="bc-pb" data-bc="popen" data-id="${x.id}"><span class="tx"><b>${esc(x.name||L("没写名字","No name"))}</b><small>${d[0]}.${d[1]}.${d[2]}</small></span><span class="th">${[c.P,...c.S].map(i=>trImg(bcK(i),20)).join("")}</span></button><button class="bc-ps${x.shareId?" on":""}" data-bc="pshare" data-id="${x.id}">${x.shareId?L("已分享","Shared"):L("分享","Share")}</button><button class="bc-px" data-bc="pdel" data-id="${x.id}" aria-label="${L("删掉","Remove")}">×</button></div>`}).join("");
+    return `<div class="bc-p${bcF.pid===x.id?" on":""}"><button class="bc-pb" data-bc="popen" data-id="${x.id}"><span class="tx"><b>${esc(x.name||L("没写名字","No name"))}</b><small>${d[0]}.${d[1]}.${d[2]}</small></span><span class="th">${[c.P,...c.S].map(i=>trImg(bcK(i),20)).join("")}</span></button><button class="bc-ps" data-bc="pshare" data-id="${x.id}">${L("分享","Share")}</button><button class="bc-px" data-bc="pdel" data-id="${x.id}" aria-label="${L("删掉","Remove")}">×</button></div>`}).join("");
   // folded by default, so nobody looking over your shoulder sees your cards or your friends'
   // the cards lie face down until you turn them over, so nobody looking over your shoulder sees yours or your friends'
   const backs=n=>`<span class="bc-backs">${Array.from({length:n},()=>`<i>${BC_BACK}</i>`).join("")}</span>`;
