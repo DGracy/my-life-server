@@ -7724,7 +7724,9 @@ function crMergeHint(){let no=[];try{no=JSON.parse(localStorage.getItem("lifeos-
 function crMerge(k){const ps=crBy("pat").filter(p=>!p.sid&&crStepOf(p.title).key===k).sort((a,b)=>(crStepOf(a.title).n||0)-(crStepOf(b.title).n||0)||(a.at||0)-(b.at||0));if(ps.length<2)return;
   const sid=crJoin(ps[1].id,{pid:ps[0].id,name:crStepOf(ps[0].title).base});ps.slice(2).forEach(p=>crJoin(p.id,{sid}));cheer(L("放在一起啦","Kept together"),"happy");return sid}
 // titles / project names saved before the share-text fix still carry 小红书's "copy this" line — trim it (pattern titles and project names)
-function crTidy(){cros.forEach(p=>{const k=p.kind==="pat"?"title":p.kind==="wip"?"name":null;if(!k)return;const t=String(p[k]||"");if(!CR_CTA.test(t))return;let n=t.replace(CR_CTA,"").replace(/[\s,，。.!！…]+$/,"").trim();
+function crHeal(){if(!cros.length)return;crBy("wip").forEach(w=>{const p=cros.find(x=>x.id===w.pid);if(!p||p.st!=="ok")return;const s=crSetOf(p),ms=s?crMembers(s.id):[],nx=ms.find(x=>x.st!=="ok");
+  if(nx){crSet(nx.id,{st:"d"});crSet(w.id,{pid:nx.id,seg:0,upd:Date.now()})}else{crDel0(w.id);if(crWip===w.id)crWip=null}})}
+function crTidy(){try{crHeal()}catch(_){}cros.forEach(p=>{const k=p.kind==="pat"?"title":p.kind==="wip"?"name":null;if(!k)return;const t=String(p[k]||"");if(!CR_CTA.test(t))return;let n=t.replace(CR_CTA,"").replace(/[\s,，。.!！…]+$/,"").trim();
   if(k==="name"){const q=p.pid&&cros.find(x=>x.id===p.pid),st=q&&crSetOf(q);if(st)n=st.title||n}if(n&&n!==t)crSet(p.id,{[k]:n.slice(0,60)})})}
 let crKind=null,crArch=false;
 const crCov=p=>p&&p.cover?{img:p.cover}:null;
@@ -8009,7 +8011,7 @@ function crImportSheet(pre){pre=pre||{};let imgs=[],cov="";const sp=pre.sid?{m:"
 // the project already on the hook for this pattern (or another part of the same tutorial)
 const crWipFor=p=>p&&crBy("wip").find(x=>x.pid===p.id||(p.sid&&crMembers(p.sid).some(m=>m.id===x.pid)));
 // a pattern's status and 正在勾 always agree, whichever side you change
-function crStSync(p,nw){const old=p.st||"w";if(!nw||nw===old)return null;const w=crBy("wip").find(x=>x.pid===p.id);
+function crStSync(p,nw){const old=p.st||"w";const w=crBy("wip").find(x=>x.pid===p.id);if(!nw||(nw===old&&!(w&&nw==="ok")))return null;
   if(w&&nw==="ok"){const s=crSetOf(p),ms=s?crMembers(s.id):[],i=ms.findIndex(x=>x.id===p.id),nx=i>=0?ms.slice(i+1).find(x=>x.st!=="ok"):null;
     if(nx){crSet(nx.id,{st:"d"});crSet(w.id,{pid:nx.id,seg:0,upd:Date.now()});cheer(L(`第 ${ms.indexOf(nx)+1} 集开始啦`,`Part ${ms.indexOf(nx)+1} started`),"happy");return null}
     crDel0(w.id);if(crWip===w.id)crWip=null;return {finish:{name:(s&&s.title)||w.name,pid:p.id}}}
