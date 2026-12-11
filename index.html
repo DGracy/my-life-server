@@ -1182,7 +1182,27 @@ body.pomo-open .snack{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
 .tr-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
 .tr-sheetbg{position:fixed;inset:0;background:rgba(20,15,45,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .tr-sheet{background:var(--surface);border-radius:22px 22px 0 0;width:100%;max-width:640px;max-height:86vh;overflow:auto;box-sizing:border-box;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
-.tr-sheet>*{flex:none}.tr-shd{display:flex;align-items:center;justify-content:space-between}.tr-shd b{font-size:17px}
+.tr-sheet>*{flex:none}
+.bc-card{background:linear-gradient(160deg,#2b2350,#3b2f6b);color:#fff;border-radius:22px;padding:14px 14px 12px;margin:4px 0 12px;display:flex;flex-direction:column;gap:10px}.bc-card.yr{background:linear-gradient(160deg,#5a3d1e,#8a5a24)}
+.bc-hd{display:flex;align-items:center;gap:8px}.bc-hd b{font-size:16px}.bc-hd .ed{margin-left:auto;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:99px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.bc-sm{color:#d9d0ff;margin-top:-6px;font-size:12.5px}.bc-card.yr .bc-sm{color:#f3dcb2}
+.bc-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bc-c{border:0;font:inherit;color:#fff;cursor:pointer;background:rgba(255,255,255,.08);border-radius:16px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:0}
+.bc-c .lb{font-size:11.5px;color:#d9d0ff;letter-spacing:.06em}.bc-c .nm{font-size:13.5px;font-weight:700}.bc-c .no{font-size:11px;color:#d9d0ff}
+.bc-c .imgs{display:flex;gap:3px;justify-content:center;height:74px;align-items:center}.bc-card .tr-img{border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.bc-yr{margin-left:auto;display:flex;align-items:center;gap:2px;font-size:14px}.bc-yr button{border:0;background:none;color:#fff;font:inherit;font-size:16px;padding:0 6px;cursor:pointer}
+.bc-yc{display:flex;gap:12px;align-items:center;border:0;background:none;color:#fff;font:inherit;text-align:left;padding:0;cursor:pointer}.bc-yc>span{display:flex;flex-direction:column;gap:3px;min-width:0}.bc-yc b{font-size:17px}.bc-yc small{font-size:12.5px;color:#f3dcb2;font-variant-numeric:tabular-nums}.bc-yc em{font-style:normal;font-size:13px;opacity:.9;line-height:1.5}
+.bc-acts{display:flex;gap:8px;margin:-2px 0 14px}.bc-acts button{flex:1;border:0;border-radius:99px;padding:10px;font:inherit;font-weight:700;font-size:13.5px;background:#3b2f6b;color:#fff;cursor:pointer}.bc-acts button.gh{background:var(--surface-2);color:var(--fg)}
+.bc-in{display:flex;gap:8px}.bc-in input{flex:1;min-width:0;border:0;border-radius:12px;padding:9px 10px;font:inherit}.bc-in button{border:0;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;background:#ffd96a;color:#3b2f6b;cursor:pointer}
+.bc-lab{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}.bc-lab input,.bc-lab textarea{border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;font:inherit;font-size:14px;background:var(--surface-2);color:var(--fg)}.bc-lab textarea{min-height:58px;resize:vertical;background:var(--surface)}.bc-lab.yr{width:96px;flex:none}
+.bc-go{border:0;border-radius:999px;padding:11px;font:inherit;font-weight:700;font-size:14.5px;background:#ffd96a;color:#3b2f6b;cursor:pointer}.bc-go.dk{background:#3b2f6b;color:#fff;width:100%;margin-top:4px}
+.bc-sec{font-weight:700;font-size:13.5px;margin:10px 2px 8px}.bc-sec.row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.bc-res{display:flex;flex-direction:column;gap:10px}.bc-r{display:flex;gap:12px;background:var(--surface-2);border-radius:16px;padding:10px}.bc-r .imgs{display:flex;gap:4px;flex:none}.bc-r .tx{min-width:0;display:flex;flex-direction:column;gap:3px}.bc-r .lb{font-size:12px;color:var(--muted)}.bc-r b{font-size:15px}.bc-r p{margin:0;font-size:13px;line-height:1.55}.bc-r p.no{color:var(--muted)}
+.bc-math{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bc-bk{display:flex;flex-direction:column;gap:8px}.bc-i{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:0;border-radius:14px;padding:8px 10px;font:inherit;color:var(--fg);text-align:left;cursor:pointer;width:100%}.bc-i .tx{flex:1;min-width:0}.bc-i b{font-size:14px}.bc-i small{display:block;font-size:12px;color:var(--muted)}
+.bc-dots{display:flex;gap:4px}.bc-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.bc-dots i.on{background:#8b6cf0}
+.bc-open{background:var(--surface-2);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}.bc-open .hd{display:flex;gap:10px;align-items:center;border:0;background:none;font:inherit;color:var(--fg);padding:0;cursor:pointer;text-align:left}
+.tr-shd{display:flex;align-items:center;justify-content:space-between}.tr-shd b{font-size:17px}
 .tr-suits{display:flex;gap:6px;overflow-x:auto;padding:3px;margin:-3px;scrollbar-width:none}.tr-suits::-webkit-scrollbar{display:none}.tr-suits button{flex:none;border:none;border-radius:99px;padding:6px 14px;font:inherit;font-size:13.5px;background:var(--bg-2);color:var(--muted);cursor:pointer;box-shadow:0 0 0 1px var(--line)}.tr-suits button.on{background:var(--study-soft);color:var(--study-ink);font-weight:600;box-shadow:0 0 0 1.5px var(--study)}
 .tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:10px 8px}.tr-grid button{border:none;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;font-size:11px;color:var(--muted);text-align:center}.tr-grid button.pick .tr-img{outline:3px solid var(--study);outline-offset:2px}.tr-grid button.pick span{color:var(--study-ink);font-weight:600}
 .tr-zoom{position:fixed;inset:0;background:rgba(15,10,35,.86);z-index:21;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#f6f0ff;font-size:14.5px;padding:20px}.tr-zoom .tr-img{border-radius:10px;box-shadow:0 10px 40px #000a;max-height:60vh;width:auto!important}
@@ -7184,7 +7204,7 @@ function isWornIn(w,k){const x=SHOPI[k];const v=w[x.slot];return Array.isArray(v
 let tarotOn=false;try{tarotOn=localStorage.getItem("lifeos-tarot")==="1"}catch(_){}
 let tarots=[],trOpen=false,trView="list",trId=null,trWho="",trQ="",trSheet=null,trZoom=null,trDel=false,trTimer=null;
 const TR_BASE="tarot/";
-const TR_MAJ=[["愚者","The Fool"],["魔术师","The Magician"],["女祭司","The High Priestess"],["皇后","The Empress"],["皇帝","The Emperor"],["教皇","The Hierophant"],["恋人","The Lovers"],["战车","The Chariot"],["力量","Strength"],["隐士","The Hermit"],["命运之轮","Wheel of Fortune"],["正义","Justice"],["倒吊人","The Hanged Man"],["死神","Death"],["节制","Temperance"],["恶魔","The Devil"],["塔","The Tower"],["星星","The Star"],["月亮","The Moon"],["太阳","The Sun"],["审判","Judgement"],["世界","The World"]];
+const TR_MAJ=[["愚人","The Fool"],["魔术师","The Magician"],["女祭司","The High Priestess"],["皇后","The Empress"],["皇帝","The Emperor"],["教皇","The Hierophant"],["恋人","The Lovers"],["战车","The Chariot"],["力量","Strength"],["隐士","The Hermit"],["命运之轮","Wheel of Fortune"],["正义","Justice"],["倒吊人","The Hanged Man"],["死神","Death"],["节制","Temperance"],["恶魔","The Devil"],["高塔","The Tower"],["星星","The Star"],["月亮","The Moon"],["太阳","The Sun"],["审判","Judgement"],["世界","The World"]];
 const TR_SUIT={w:["权杖","Wands"],c:["圣杯","Cups"],s:["宝剑","Swords"],p:["星币","Pentacles"]};
 const TR_RANK=[["王牌","Ace"],["二","Two"],["三","Three"],["四","Four"],["五","Five"],["六","Six"],["七","Seven"],["八","Eight"],["九","Nine"],["十","Ten"],["侍从","Page"],["骑士","Knight"],["王后","Queen"],["国王","King"]];
 const trName=k=>{if(!k)return "";if(k[0]==="m"){const x=TR_MAJ[+k.slice(1)]||["?","?"];return L(x[0],x[1])}const s=TR_SUIT[k[0]],r=TR_RANK[+k.slice(1)-1];return s&&r?L(s[0]+r[0],`${r[1]} of ${s[1]}`):k};
@@ -7248,10 +7268,62 @@ function trZoomHTML(){if(!trZoom)return "";const t=trCase(),c=(t.cards||[]).find
   return `<div class="tr-zoom" data-tr="zoomx" role="dialog" aria-label="${esc(trName(c.k))}">${trImg(c,200)}<div class="tr-zn">${esc(trName(c.k))} · ${c.rv?L("逆位","Reversed"):L("正位","Upright")}${c.of?L(" · 补牌"," · clarifier"):""}</div>
     <div class="tr-zb"><button data-tr="zchange">${L("换一张","Change")}</button><button data-tr="zflip">${L("正 / 逆","Flip")}</button><button data-tr="zdel">${L("删掉","Remove")}</button><button data-tr="zoomx">${L("关闭","Close")}</button></div></div>`}
 function renderTarot(){if(!trOpen)return;let pg=document.getElementById("tarotPage");
-  if(!pg){pg=document.createElement("div");pg.id="tarotPage";pg.className="mbpage trpage";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("占卜小屋","Reading room"));document.body.appendChild(pg);pg.addEventListener("click",trClick);pg.addEventListener("input",trInput);pg.addEventListener("change",trInput);pg.addEventListener("click",lnClick);pg.addEventListener("input",lnInput);pg.addEventListener("change",lnInput);pg.addEventListener("keydown",lnKey)}
+  if(!pg){pg=document.createElement("div");pg.id="tarotPage";pg.className="mbpage trpage";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("占卜小屋","Reading room"));document.body.appendChild(pg);pg.addEventListener("click",trClick);pg.addEventListener("input",trInput);pg.addEventListener("change",trInput);pg.addEventListener("click",lnClick);pg.addEventListener("input",lnInput);pg.addEventListener("click",bcClick);pg.addEventListener("input",bcInput);pg.addEventListener("change",lnInput);pg.addEventListener("keydown",lnKey)}
   const sc=pg.scrollTop;if(trView==="case"&&!trCase())trView="list";
   if(lnView==="case"&&!lnCase())lnView="list";
-  pg.innerHTML=trDeck==="l"?`<div class="tr-in${lnView==="case"?" case":""}">${lnView==="case"?lnCaseHTML():lnListHTML()}</div>${lnSheetHTML()}${lnZoomHTML()}${lnCardSheetHTML()}`:`<div class="tr-in${trView==="case"?" case":""}">${trView==="case"?trCaseHTML():trListHTML()}</div>${trSheetHTML()}${trZoomHTML()}`;pg.scrollTop=sc}
+  pg.innerHTML=trDeck==="l"?`<div class="tr-in${lnView==="case"?" case":""}">${lnView==="case"?lnCaseHTML():lnListHTML()}</div>${lnSheetHTML()}${lnZoomHTML()}${lnCardSheetHTML()}`:`<div class="tr-in${trView==="case"?" case":""}">${trView==="case"?trCaseHTML():trListHTML()}</div>${trSheetHTML()}${trZoomHTML()}${bcSheetHTML()}`;if(trDeck!=="l"&&trView!=="case"){const hd=pg.querySelector(".tr-in .oc-hd");if(hd)hd.insertAdjacentHTML("afterend",bcHTML())}pg.scrollTop=sc}
+
+/* ---------- 生日牌: 性格牌 / 灵魂牌 from the birthday, 年度牌 from a year + birth month and day (22 major arcana) ---------- */
+let bcS={},bcLd=false,bcYear=new Date().getFullYear(),bcSheet=null,bcF={d:"",y:new Date().getFullYear()},bcOpen=null,bcT=null;
+const bcDs=n=>String(n).split("").reduce((a,c)=>a+(+c||0),0);
+const bcRed=n=>{let x=bcDs(n);while(x>22)x=bcDs(x);return x===22?0:x};
+const bcSoul=p=>p===10?[1,0]:p===0?[4]:p>9?[bcDs(p)]:[p];
+function bcCalc(bd,yr){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(bd||"");if(!m)return null;const Y=+m[1],M=+m[2],D=+m[3],P=bcRed(Y+M+D),y=yr||bcYear,A=bcRed(y+M+D);
+  const sum=(a,b,c)=>{const t=a+b+c,d=bcDs(t);return `${a}+${b}+${c}=${t} → ${String(t).split("").join("+")}=${d}${d>22?` → ${String(d).split("").join("+")}=${bcDs(d)}`:""}`};
+  const pn=P===0?22:P;return {P,S:bcSoul(P),A,y,pm:sum(Y,M,D),sm:pn>9?`${pn} → ${String(pn).split("").join("+")}=${bcDs(pn)}`:L("一位数，和性格牌是同一张","One digit: same card as personality"),am:sum(y,M,D)}}
+const bcK=i=>({k:"m"+String(i).padStart(2,"0")});
+const bcNm=i=>trName("m"+String(i).padStart(2,"0"));
+const bcMean=(i,f)=>((bcS.mean||{})[i]||{})[f]||"";
+function bcSave(){const r=db.doc("garden/bc"),b=JSON.parse(JSON.stringify(bcS));queued(r.path,()=>r.set(b))}
+function bcHTML(){if(!tarotOn)return "";const c=bcCalc(bcS.bday);
+  if(!c)return `<div class="bc-card"><div class="bc-hd"><b>${L("我的性格牌和灵魂牌","My personality & soul cards")}</b></div><small class="bc-sm">${L("填上公历生日就能算","Add your birthday (Gregorian) to see them")}</small><div class="bc-in dk"><input type="date" id="bcBd" aria-label="${L("公历生日","Birthday")}"><button data-bc="bdok">${L("算一算","Show me")}</button></div></div><div class="bc-acts"><button data-bc="friend">${L("帮朋友算","For a friend")}</button><button class="gh" data-bc="book">${L("我的牌义本","My card notes")}</button></div>`;
+  const cell=(lb,ids,sub)=>`<button class="bc-c" data-bc="mean" data-v="${ids[0]}"><span class="lb">${lb}</span><span class="imgs">${ids.map(i=>trImg(bcK(i),ids.length>1?34:42)).join("")}</span><span class="nm">${ids.map(bcNm).join(" + ")}</span><span class="no">${sub}</span></button>`;
+  const bd=bcS.bday.split("-").map(Number);
+  return `<div class="bc-card"><div class="bc-hd"><b>${L("我的性格牌和灵魂牌","My personality & soul cards")}</b><button class="ed" data-bc="bday">${L("改生日","Change")}</button></div><small class="bc-sm">${L(`用出生年月日算 · ${bd[0]}.${bd[1]}.${bd[2]} · 公历`,`From your birthday · ${bd[0]}.${bd[1]}.${bd[2]}`)}</small>
+    <div class="bc-row">${cell(L("性格牌","Personality"),[c.P],L("性格底色","Who you are"))}${cell(L("灵魂牌","Soul"),c.S,L("一生的课题","Your life lesson"))}</div></div>
+    <div class="bc-card yr"><div class="bc-hd"><b>${L("年度牌","Year card")}</b><span class="bc-yr"><button data-bc="yr" data-v="-1" aria-label="${L("上一年","Previous year")}">‹</button>${c.y}<button data-bc="yr" data-v="1" aria-label="${L("下一年","Next year")}">›</button></span></div><small class="bc-sm">${L(`用这一年 + 生日的月和日算 · ${c.y} + ${bd[1]} + ${bd[2]}`,`This year + your birth month and day`)}</small>
+    <button class="bc-yc" data-bc="mean" data-v="${c.A}">${trImg(bcK(c.A),54)}<span><b>${c.A} ${bcNm(c.A)}</b><small>${c.am}</small><em>${esc(bcMean(c.A,"y"))||L("这张还没写牌义","No notes for this card yet")}</em></span></button></div>
+    <div class="bc-acts"><button data-bc="friend">${L("帮朋友算","For a friend")}</button><button class="gh" data-bc="book">${L("我的牌义本","My card notes")}</button></div>`}
+function bcResHTML(c,withYear){const r=(lb,ids,f,math)=>`<div class="bc-r"><span class="imgs">${ids.map(i=>trImg(bcK(i),40)).join("")}</span><span class="tx"><span class="lb">${lb}</span><b>${ids.map(i=>`${i} ${bcNm(i)}`).join(" + ")}</b><span class="bc-math">${math}</span>${ids.map(i=>bcMean(i,f)).filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join("")||`<p class="no">${L("这张还没写牌义","No notes for this card yet")}</p>`}</span></div>`;
+  return withYear?r(L(`年度牌 · ${c.y}`,`Year card · ${c.y}`),[c.A],"y",c.am):r(L("性格牌","Personality"),[c.P],"p",c.pm)+r(L("灵魂牌","Soul"),c.S,"s",c.sm)}
+function bcSheetHTML(){if(!bcSheet||trDeck==="l")return "";let body="",t="";
+  if(bcSheet==="bday"){t=L("改生日","Change birthday");body=`<label class="bc-lab">${L("你的公历生日","Your birthday (Gregorian)")}<input type="date" id="bcBd" value="${esc(bcS.bday||"")}"></label><button class="bc-go" data-bc="bdok">${L("好了","Done")}</button>`}
+  if(bcSheet==="friend"){t=L("帮朋友算","For a friend");const c=bcCalc(bcF.d,+bcF.y||bcYear);
+    body=`<label class="bc-lab">${L("朋友的公历生日","Their birthday (Gregorian)")}<input type="date" id="bcFd" value="${esc(bcF.d)}"></label><div id="bcFr">${bcFriendRes(c)}</div>`}
+  if(bcSheet==="book"){t=L("我的牌义本","My card notes");const n=Object.values(bcS.mean||{}).reduce((a,m)=>a+["p","s","y"].filter(f=>m&&m[f]).length,0);
+    body=`<div class="bc-math">${L(`22 张大牌 · 已经写了 ${n} 段`,`22 major cards · ${n} notes written`)}</div><div class="bc-bk">${Array.from({length:22},(_,i)=>{const m=(bcS.mean||{})[i]||{},on=bcOpen===i;
+      return on?`<div class="bc-open"><button class="hd" data-bc="bkopen" data-v="${i}">${trImg(bcK(i),36)}<b>${i} ${bcNm(i)}</b></button>${[["p",L("当性格牌","As personality card")],["s",L("当灵魂牌","As soul card")],["y",L("当年度牌","As year card")]].map(([f,lb])=>`<label class="bc-lab">${lb}<textarea data-bcm="${i}" data-f="${f}" placeholder="· ${L("可以不写","optional")}">${esc(m[f]||"")}</textarea></label>`).join("")}</div>`
+      :`<button class="bc-i" data-bc="bkopen" data-v="${i}">${trImg(bcK(i),28)}<span class="tx"><b>${i} ${bcNm(i)}</b><small>${["p","s","y"].some(f=>m[f])?[["p",L("性格","personality")],["s",L("灵魂","soul")],["y",L("年度","year")]].filter(([f])=>m[f]).map(x=>x[1]).join(" · ")+L(" 写了"," written"):L("还没写","Nothing yet")}</small></span><span class="bc-dots">${["p","s","y"].map(f=>`<i class="${m[f]?"on":""}"></i>`).join("")}</span></button>`}).join("")}</div>`}
+  return `<div class="tr-sheetbg" data-bc="sx"><div class="tr-sheet bc-sh" role="dialog" aria-label="${t}"><div class="tr-shd"><b>${t}</b><button class="tr-back dk" data-bc="sx">${L("关闭","Close")}</button></div>${body}</div></div>`}
+function bcFriendRes(c){if(!c)return `<p class="bc-math">${L("填上生日就出结果","Add a birthday to see the cards")}</p>`;
+  return `<div class="bc-sec">${L("性格牌和灵魂牌","Personality & soul")}</div><div class="bc-res">${bcResHTML(c,false)}</div>
+    <div class="bc-sec row"><span>${L("年度牌","Year card")}</span><label class="bc-lab yr">${L("看哪一年","Year")}<input type="number" id="bcFy" value="${c.y}" min="1900" max="2200"></label></div><div class="bc-res">${bcResHTML(c,true)}</div>
+    <button class="bc-go dk" data-bc="fsave">${L("存成一个案例","Save as a reading")}</button>`}
+function bcClick(e){const b=e.target.closest("[data-bc]");if(!b)return;const a=b.dataset.bc;
+  if(a==="sx"){if(b.classList.contains("tr-sheetbg")&&e.target!==b)return;bcSheet=null;bcOpen=null;renderTarot();return}
+  if(a==="bdok"){const v=(document.getElementById("bcBd")||{}).value||"";if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;bcS.bday=v;bcSave();bcSheet=null;renderTarot();return}
+  if(a==="bday"){bcSheet="bday";renderTarot();return}
+  if(a==="yr"){bcYear+=+b.dataset.v;renderTarot();return}
+  if(a==="friend"){bcSheet="friend";bcF={d:"",y:bcYear};renderTarot();return}
+  if(a==="book"){bcSheet="book";bcOpen=null;renderTarot();return}
+  if(a==="mean"){bcSheet="book";bcOpen=+b.dataset.v;renderTarot();return}
+  if(a==="bkopen"){const i=+b.dataset.v;bcOpen=bcOpen===i?null:i;renderTarot();return}
+  if(a==="fsave"){const c=bcCalc(bcF.d,+bcF.y||bcYear);if(!c)return;const u=()=>Math.random().toString(36).slice(2,8),bd=bcF.d.split("-").map(Number);
+    const ref=db.collection("tarot").doc(),doc={who:"",date:todayStr(),type:"other",q:L(`生日牌 · ${bd[0]}.${bd[1]}.${bd[2]}`,`Birth cards · ${bd[0]}.${bd[1]}.${bd[2]}`),read:L(`性格牌 ${c.P} ${bcNm(c.P)} · 灵魂牌 ${c.S.map(i=>`${i} ${bcNm(i)}`).join(" + ")} · ${c.y} 年度牌 ${c.A} ${bcNm(c.A)}`,`Personality ${bcNm(c.P)} · Soul ${c.S.map(bcNm).join(" + ")} · ${c.y} year card ${bcNm(c.A)}`),advice:"",after:"",revisit:null,cards:[c.P,...c.S,c.A].map(i=>({k:"m"+String(i).padStart(2,"0"),u:u()})),createdAt:Date.now(),updatedAt:Date.now()};
+    tarots.push({id:ref.id,...doc});queued(ref.path,()=>ref.set(doc));bcSheet=null;trId=ref.id;trView="case";renderTarot();cheer(L("存好啦，写上名字吧","Saved. Add their name"),"happy");return}}
+function bcInput(e){const t=e.target;
+  if(t.id==="bcFd"||t.id==="bcFy"){if(t.id==="bcFd")bcF.d=t.value;else bcF.y=+t.value||bcYear;const box=document.getElementById("bcFr");if(box&&(t.id==="bcFd"||(+t.value>=1900&&+t.value<=2200))){const c=bcCalc(bcF.d,+bcF.y||bcYear);if(t.id==="bcFd")box.innerHTML=bcFriendRes(c);else{const rs=box.querySelectorAll(".bc-res");if(c&&rs[1])rs[1].innerHTML=bcResHTML(c,true)}}return}
+  if(t.dataset&&t.dataset.bcm!=null){const i=t.dataset.bcm,f=t.dataset.f;bcS.mean={...(bcS.mean||{})};bcS.mean[i]={...(bcS.mean[i]||{}),[f]:t.value.slice(0,600)};clearTimeout(bcT);bcT=setTimeout(bcSave,600)}}
 function trInput(e){const f=e.target.dataset&&e.target.dataset.trf;
   if(e.target.id==="trQ"){if(e.type!=="input")return;trQ=e.target.value;const pos=e.target.selectionStart;renderTarot();const n=document.getElementById("trQ");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}return}
   if(!f)return;const v=e.target.value;const c=trCase();if(!c)return;c[f]=trPend[f]=f==="revisit"?(v||null):v;const sv=document.getElementById("trSaved");if(sv)sv.textContent=L("正在保存…","Saving…");
@@ -10311,7 +10383,7 @@ function startData(store){
   sub("wishes",s=>{wishes=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.wi=true;render();wishMsMigrate();wishMsSync()});
   sub("closet",s=>{const c={};let w=null;s.docs.forEach(d=>{if(d.id==="_wear"&&(+d.data().at||0)>=wearAt)w=d.data().wear;else c[d.id]=d.data()});closet=c;if(w&&typeof w==="object")setWear(w,false);else{dressFab();renderGardenProps()}updateCoinBtn();if(shOpen)renderShop()});
   sub("forest",s=>{forest=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.f=true;render()});
-  sub("garden",s=>{{const pm=s.docs.find(d=>d.id==="pomo");if(pm)pmApply(pm.data())}{const u=s.docs.find(d=>d.id==="ul");ulS=u?{...u.data()}:{};ulLd=true}const hm=s.docs.find(d=>d.id==="home");if(hm){const v=hm.data(),same=JSON.stringify(v.items||{})===JSON.stringify(homeS.items||{})&&JSON.stringify(v.off||[])===JSON.stringify(homeS.off||[]);homeS={items:v.items||{},off:v.off||[]};if(hmOpen&&!same)renderHome()}const ld=s.docs.find(d=>d.id==="land");if(ld)landPick={...(ld.data().years||{})};flCacheClear();const g=s.docs.find(d=>d.id==="current");if(g&&THEMES[g.data().theme])curTheme=g.data().theme;render()});
+  sub("garden",s=>{{const bd=s.docs.find(d=>d.id==="bc");bcS=bd?{...bd.data()}:{};bcLd=true}{const pm=s.docs.find(d=>d.id==="pomo");if(pm)pmApply(pm.data())}{const u=s.docs.find(d=>d.id==="ul");ulS=u?{...u.data()}:{};ulLd=true}const hm=s.docs.find(d=>d.id==="home");if(hm){const v=hm.data(),same=JSON.stringify(v.items||{})===JSON.stringify(homeS.items||{})&&JSON.stringify(v.off||[])===JSON.stringify(homeS.off||[]);homeS={items:v.items||{},off:v.off||[]};if(hmOpen&&!same)renderHome()}const ld=s.docs.find(d=>d.id==="land");if(ld)landPick={...(ld.data().years||{})};flCacheClear();const g=s.docs.find(d=>d.id==="current");if(g&&THEMES[g.data().theme])curTheme=g.data().theme;render()});
   sub("journal",s=>{const m={};s.docs.forEach(d=>{const x=d.data();m[x.date||d.id]=x});
     const el=document.activeElement; if(el&&el.dataset&&el.dataset.jnote&&m[el.dataset.jnote])m[el.dataset.jnote]={...m[el.dataset.jnote],note:el.value};
     if(el&&el.dataset&&el.dataset.jstep&&m[el.dataset.jstep])m[el.dataset.jstep]={...m[el.dataset.jstep],step:el.value};
