@@ -7286,7 +7286,7 @@ function renderTarot(){if(!trOpen)return;let pg=document.getElementById("tarotPa
 let trSub=(()=>{try{return localStorage.getItem("lifeos-trsub")||"list"}catch(_){return "list"}})(),bcS={},bcLd=false,bcYear=new Date().getFullYear(),bcSheet=null,bcF={d:"",y:new Date().getFullYear()},bcOpen=null,bcT=null;
 const bcDs=n=>String(n).split("").reduce((a,c)=>a+(+c||0),0);
 const bcRed=n=>{let x=bcDs(n);while(x>22)x=bcDs(x);return x===22?0:x};
-const bcSoul=p=>p===10?[1,0]:p===0?[4]:p>9?[bcDs(p)]:[p];
+const bcSoul=p=>p===0?[4]:p>9?[bcDs(p)]:[p];
 function bcCalc(bd,yr){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(bd||"");if(!m)return null;const Y=+m[1],M=+m[2],D=+m[3],P=bcRed(Y+M+D),y=yr||bcYear,A=bcRed(y+M+D);
   const sum=(a,b,c)=>{const t=a+b+c,d=bcDs(t);return `${a}+${b}+${c}=${t} → ${String(t).split("").join("+")}=${d}${d>22?` → ${String(d).split("").join("+")}=${bcDs(d)}`:""}`};
   const pn=P===0?22:P;return {P,S:bcSoul(P),A,y,pm:sum(Y,M,D),sm:pn>9?`${pn} → ${String(pn).split("").join("+")}=${bcDs(pn)}`:L("一位数，和性格牌是同一张","One digit: same card as personality"),am:sum(y,M,D)}}
