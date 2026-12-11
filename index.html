@@ -7346,7 +7346,7 @@ function bcClick(e){const b=e.target.closest("[data-bc]");if(!b)return;const a=b
   if(a==="bkopen"){const i=+b.dataset.v;bcOpen=bcOpen===i?null:i;renderTarot();return}
   if(a==="psave"){if(!bcCalc(bcF.d))return;const nm=((document.getElementById("bcFn")||{}).value||"").trim().slice(0,30),ps=[...(bcS.people||[])];
     if(bcF.pid){const k=ps.findIndex(x=>x.id===bcF.pid);if(k>=0)ps[k]={...ps[k],name:nm,bday:bcF.d}}else{bcF.pid=Math.random().toString(36).slice(2,9);ps.unshift({id:bcF.pid,name:nm,bday:bcF.d,at:Date.now()})}
-    bcF.n=nm;bcS.people=ps;bcSave();renderTarot();cheer(L("存好啦","Kept"),"happy");return}
+    bcS.people=ps;bcSave();bcF={d:"",y:bcYear,n:""};renderTarot();cheer(L(`${nm||"这个人"}存好啦，可以算下一个了`,`${nm||"Saved"}. Ready for the next one`),"happy");return}
   if(a==="pnew"){bcF={d:"",y:bcYear,n:""};renderTarot();setTimeout(()=>document.getElementById("bcFd")?.focus(),30);return}
   if(a==="popen"){const x=(bcS.people||[]).find(q=>q.id===b.dataset.id);if(!x)return;bcF={d:x.bday,y:bcYear,n:x.name||"",pid:x.id};renderTarot();document.querySelector(".bc-calc")?.scrollIntoView({behavior:"smooth",block:"start"});return}
   if(a==="pdel"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次删掉","Tap again to remove");return}bcS.people=(bcS.people||[]).filter(q=>q.id!==b.dataset.id);if(bcF.pid===b.dataset.id)bcF={d:"",y:bcYear,n:""};bcSave();renderTarot();return}}
