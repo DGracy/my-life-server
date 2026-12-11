@@ -4064,7 +4064,7 @@ function openSent(id){
 const FATE_HOME="https://dgracy.github.io/my-life-server/";
 const fateLink=id=>(/github\.io$/.test(location.hostname)?location.origin+location.pathname:FATE_HOME)+"?f="+id;
 function fateDoc(x){const c=bcCalc(x.bday);if(!c)return null;const d=x.bday.split("-").map(Number);
-  return {kind:"fate",name:x.name||"",md:[d[1],d[2]],y:x.showBd?d[0]:null,P:c.P,S:c.S[0],by:userName||"",mean:JSON.parse(JSON.stringify(bcS.mean||{})),openOn:"2000-01-01",openAt:firebase.firestore.Timestamp.fromMillis(946684800000),owner:cloudUser.uid,updatedAt:Date.now()}}
+  return {kind:"fate",name:"",md:[d[1],d[2]],y:x.showBd?d[0]:null,P:c.P,S:c.S[0],by:userName||"",mean:JSON.parse(JSON.stringify(bcS.mean||{})),openOn:"2000-01-01",openAt:firebase.firestore.Timestamp.fromMillis(946684800000),owner:cloudUser.uid,updatedAt:Date.now()}}
 async function fatePush(x){const doc=fateDoc(x);if(!doc)return;await fb.fs.collection("shared").doc(x.shareId).set(doc)}
 let fateT=null;function fateSyncSoon(){if(!shareApi.ok()||window.__shareMock)return;clearTimeout(fateT);fateT=setTimeout(()=>(bcS.people||[]).filter(x=>x.shareId).forEach(x=>fatePush(x).catch(()=>{})),1500)}
 async function fateView(id){document.body.classList.add("fsvmode");const v=document.createElement("div");v.className="fsv";document.body.appendChild(v);
@@ -4072,9 +4072,9 @@ async function fateView(id){document.body.classList.add("fsvmode");const v=docum
   let m=null;try{if(!fb)fb=await loadFirebase();const s=await fb.fs.collection("shared").doc(id).get();m=s.exists?s.data():null}catch(e){show(`<p class="fsv-msg">${L("没打开，检查一下网络再刷新试试。","Couldn't open it. Check your connection and refresh.")}</p>`);return}
   if(!m||m.kind!=="fate"){show(`<p class="fsv-msg">${L("这份分享找不到了，可能已经取消了。","This share can't be found. It may have been taken back.")}</p>`);return}
   const nm=m.name||L("你","You"),mean=m.mean||{},tx=(i,f)=>esc(((mean[i]||{})[f])||bcRef(i,f)),img=i=>`<img src="${TR_BASE}m${String(i).padStart(2,"0")}.jpg" alt="${esc(bcNm(i))}">`;
-  document.title=L(`${nm}的命运与流年`,`${nm}'s fate & year`);let Y=new Date().getFullYear();
+  document.title=L("你的命运与流年","Your fate & year");let Y=new Date().getFullYear();
   const draw=()=>{const A=bcRed(Y+m.md[0]+m.md[1]);
-    show(`<div class="fsv-top"><small>TAROT · ${L("命运与流年","FATE & YEAR")}</small><h1>${L(`${esc(nm)} 的命运与流年`,`${esc(nm)}'s fate & year`)}</h1>${m.y?`<div class="bd">${m.y}.${m.md[0]}.${m.md[1]} · ${L("公历生日","birthday")}</div>`:""}</div>
+    show(`<div class="fsv-top"><small>TAROT · ${L("命运与流年","FATE & YEAR")}</small><h1>${L("你的命运与流年","Your fate & year")}</h1>${m.y?`<div class="bd">${m.y}.${m.md[0]}.${m.md[1]} · ${L("公历生日","birthday")}</div>`:""}</div>
       <div class="fsv-sec"><h2>${L("命运","Fate")}</h2><div class="sub">${L("性格的底色，灵魂的课题","Who you are, and what you're here to learn")}</div><div class="two">
         ${[[L("性格牌","Personality"),m.P,"p"],[L("灵魂牌","Soul"),m.S,"s"]].map(([lb,i,f])=>`<div class="c"><span class="lb">${lb}</span>${img(i)}<b>${i} ${esc(bcNm(i))}</b><span class="kw">${esc(bcKw(i))}</span><p>${tx(i,f)}</p></div>`).join("")}</div></div>
       <div class="fsv-sec yr"><h2>${L("流年","Year")}<span class="nav"><button data-fy="-1" aria-label="${L("上一年","Previous year")}">‹</button><em>${Y}</em><button data-fy="1" aria-label="${L("下一年","Next year")}">›</button></span></h2><div class="sub">${L("每一年换一张，可以看看别的年份","A new card each year. Try other years")}</div>
