@@ -8115,6 +8115,7 @@ function crStSync(p,nw){const old=p.st||"w";const w=crBy("wip").find(x=>x.pid===
   if(w&&nw==="ok"){const s=crSetOf(p),ms=s?crMembers(s.id):[],i=ms.findIndex(x=>x.id===p.id),nx=i>=0?ms.slice(i+1).find(x=>x.st!=="ok"):null;
     if(nx){crSet(nx.id,{st:"d"});crSet(w.id,{pid:nx.id,seg:0,upd:Date.now()});cheer(L(`第 ${ms.indexOf(nx)+1} 集开始啦`,`Part ${ms.indexOf(nx)+1} started`),"happy");return null}
     crDel0(w.id);if(crWip===w.id)crWip=null;return {finish:{name:(s&&s.title)||w.name,pid:p.id}}}
+  if(!w&&nw==="ok"&&old!=="ok"){const s=crSetOf(p),ms=s?crMembers(s.id):[];if(!s||ms.filter(x=>x.id!==p.id).every(x=>x.st==="ok"))return {finish:{name:(s&&s.title)||p.title,pid:p.id}};return null}
   if(w&&nw==="w"){crDel0(w.id);if(crWip===w.id)crWip=null;return null}
   if(!w&&nw==="d"&&!crWipFor(p))crAdd({kind:"wip",name:(crSetOf(p)||{}).title||p.title,pid:p.id,part:1,row:0,upd:Date.now()});
   return null}
