@@ -1217,6 +1217,19 @@ body.pomo-open .snack{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
 .bc-fl{display:inline-block}.bc-yc>.bc-fl{flex:none;display:block;min-width:60px}.bc-fl.go{animation:bcFlip .55s ease both}@keyframes bcFlip{0%{transform:perspective(500px) rotateY(90deg);opacity:.2}100%{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.bc-fl.go{animation:none}}
 .bc-deck{display:flex;align-items:center;gap:14px;width:100%;border:0;font:inherit;color:var(--fg);text-align:left;cursor:pointer;background:var(--surface);border-radius:20px;padding:12px 14px;margin-bottom:12px}.bc-deck .tx{flex:1;display:flex;flex-direction:column}.bc-deck b{font-size:15px}.bc-deck small{color:var(--muted);font-size:12.5px}.bc-deck .ch{color:var(--muted);font-size:18px}
 .bc-stk{position:relative;width:52px;height:62px;flex:none}.bc-stk i{position:absolute;top:0;width:36px;height:62px;display:block}.bc-stk i:nth-child(1){left:0;transform:rotate(-10deg)}.bc-stk i:nth-child(2){left:8px;transform:rotate(-2deg)}.bc-stk i:nth-child(3){left:16px;transform:rotate(7deg)}
+.bc-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}.bc-two .bc-go{width:100%;margin:0}.bc-ps{border:0;border-radius:99px;padding:5px 10px;font:inherit;font-size:12px;background:var(--surface);color:#8b6cf0;cursor:pointer;white-space:nowrap}.bc-ps.on{background:#8b6cf0;color:#fff}
+.bc-tg{display:flex;align-items:center;gap:8px;font-size:14px}.bc-tg input{width:18px;height:18px;accent-color:#8b6cf0}
+.bc-link{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;font:inherit;font-size:12.5px;background:var(--surface-2);color:var(--fg)}
+.bc-unshare{border:0;background:none;font:inherit;font-size:13px;color:var(--danger);cursor:pointer;padding:6px}
+.fsvmode{background:#f7f1e6!important;background-image:none!important;padding:0!important;overflow:auto}.fsvmode>*:not(.fsv){display:none!important}.fsv{min-height:100vh;background:#f7f1e6;color:#2b2350;padding:0 max(16px,env(safe-area-inset-left,0px)) 40px}.fsv-in{max-width:460px;margin:0 auto}.fsv-msg{text-align:center;padding-top:30vh;color:#7a6f93}
+.fsv-top{text-align:center;padding:28px 0 18px}.fsv-top small{display:block;color:#7a6f93;letter-spacing:.2em;font-size:12px}.fsv-top h1{margin:6px 0 4px;font-size:26px;text-wrap:balance;color:#2b2350;font-family:inherit;font-weight:700}.fsv-top .bd{color:#7a6f93;font-size:13.5px}
+.fsv-sec{border-radius:24px;padding:18px 16px;margin-bottom:14px;color:#fff;background:linear-gradient(160deg,#2b2350,#3b2f6b)}.fsv-sec.yr{background:linear-gradient(160deg,#5a3d1e,#8a5a24)}
+.fsv-sec h2{margin:0 0 2px;font-size:18px;display:flex;align-items:center;gap:8px}.fsv-sec .sub{color:#d9d0ff;font-size:12.5px;margin-bottom:12px}.fsv-sec.yr .sub{color:#f3dcb2}
+.fsv .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fsv .c{background:rgba(255,255,255,.08);border-radius:18px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0}
+.fsv .c .lb{font-size:12px;color:#d9d0ff;letter-spacing:.08em}.fsv img{width:84px;border-radius:7px;box-shadow:0 4px 12px rgba(0,0,0,.35);flex:none}.fsv .c b{font-size:16px}.fsv .kw{font-size:12px;color:#d9d0ff}.fsv-sec.yr .kw{color:#f3dcb2}.fsv p{margin:4px 0 0;font-size:13px;line-height:1.6;text-align:left}
+.fsv .nav{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:15px}.fsv .nav em{font-style:normal}.fsv .nav button{border:0;background:rgba(255,255,255,.16);color:#fff;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer}
+.fsv .one{display:flex;gap:14px;align-items:flex-start}.fsv .one .tx{display:flex;flex-direction:column;gap:3px;min-width:0}.fsv .one b{font-size:18px}
+.fsv-foot{text-align:center;color:#7a6f93;font-size:12.5px;margin-top:18px}.fsv-foot b{color:#2b2350}
 .bc-bkb{margin-bottom:28px}.bc-bkb .ch{color:var(--muted);font-size:18px}
 .bc-ref{font-style:normal;font-size:10.5px;border-radius:99px;padding:0 6px;margin-right:5px;background:rgba(139,108,240,.16);color:#8b6cf0;vertical-align:1px}.bc-yc .bc-ref{background:rgba(255,255,255,.18);color:#fff}.bc-kw{font-size:12px;color:#8b6cf0}.bc-c .no{line-height:1.35}.bc-open .hd>span{display:flex;flex-direction:column}
 .bc-bk{display:flex;flex-direction:column;gap:8px}.bc-i{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:0;border-radius:14px;padding:8px 10px;font:inherit;color:var(--fg);text-align:left;cursor:pointer;width:100%}.bc-i .tx{flex:1;min-width:0}.bc-i b{font-size:14px}.bc-i small{display:block;font-size:12px;color:var(--muted)}
@@ -4046,6 +4059,28 @@ function openSent(id){
       const r=db.doc("letters/"+id);const patch={shareId:null,sealed:false};Object.assign(x,patch);queued(r.path,()=>r.update(patch));bg.remove();if(mbOpen)renderMailbox();cheer(L("收回来了，信变回了草稿","Taken back. It's a draft again"));return}});
   draw();document.body.appendChild(bg);
 }
+
+/* ---------- 命运与流年 shared with a friend: a public read-only copy in shared/{id} (kind "fate") ---------- */
+const FATE_HOME="https://dgracy.github.io/my-life-server/";
+const fateLink=id=>(/github\.io$/.test(location.hostname)?location.origin+location.pathname:FATE_HOME)+"?f="+id;
+function fateDoc(x){const c=bcCalc(x.bday);if(!c)return null;const d=x.bday.split("-").map(Number);
+  return {kind:"fate",name:x.name||"",md:[d[1],d[2]],y:x.showBd?d[0]:null,P:c.P,S:c.S[0],by:userName||"",mean:JSON.parse(JSON.stringify(bcS.mean||{})),openOn:"2000-01-01",openAt:firebase.firestore.Timestamp.fromMillis(946684800000),owner:cloudUser.uid,updatedAt:Date.now()}}
+async function fatePush(x){const doc=fateDoc(x);if(!doc)return;await fb.fs.collection("shared").doc(x.shareId).set(doc)}
+let fateT=null;function fateSyncSoon(){if(!shareApi.ok()||window.__shareMock)return;clearTimeout(fateT);fateT=setTimeout(()=>(bcS.people||[]).filter(x=>x.shareId).forEach(x=>fatePush(x).catch(()=>{})),1500)}
+async function fateView(id){document.body.classList.add("fsvmode");const v=document.createElement("div");v.className="fsv";document.body.appendChild(v);
+  const show=h=>{v.innerHTML=`<div class="fsv-in">${h}</div>`};show(`<p class="fsv-msg">${L("正在翻牌…","Turning the cards…")}</p>`);
+  let m=null;try{if(!fb)fb=await loadFirebase();const s=await fb.fs.collection("shared").doc(id).get();m=s.exists?s.data():null}catch(e){show(`<p class="fsv-msg">${L("没打开，检查一下网络再刷新试试。","Couldn't open it. Check your connection and refresh.")}</p>`);return}
+  if(!m||m.kind!=="fate"){show(`<p class="fsv-msg">${L("这份分享找不到了，可能已经取消了。","This share can't be found. It may have been taken back.")}</p>`);return}
+  const nm=m.name||L("你","You"),mean=m.mean||{},tx=(i,f)=>esc(((mean[i]||{})[f])||bcRef(i,f)),img=i=>`<img src="${TR_BASE}m${String(i).padStart(2,"0")}.jpg" alt="${esc(bcNm(i))}">`;
+  document.title=L(`${nm}的命运与流年`,`${nm}'s fate & year`);let Y=new Date().getFullYear();
+  const draw=()=>{const A=bcRed(Y+m.md[0]+m.md[1]);
+    show(`<div class="fsv-top"><small>TAROT · ${L("命运与流年","FATE & YEAR")}</small><h1>${L(`${esc(nm)} 的命运与流年`,`${esc(nm)}'s fate & year`)}</h1>${m.y?`<div class="bd">${m.y}.${m.md[0]}.${m.md[1]} · ${L("公历生日","birthday")}</div>`:""}</div>
+      <div class="fsv-sec"><h2>${L("命运","Fate")}</h2><div class="sub">${L("性格的底色，灵魂的课题","Who you are, and what you're here to learn")}</div><div class="two">
+        ${[[L("性格牌","Personality"),m.P,"p"],[L("灵魂牌","Soul"),m.S,"s"]].map(([lb,i,f])=>`<div class="c"><span class="lb">${lb}</span>${img(i)}<b>${i} ${esc(bcNm(i))}</b><span class="kw">${esc(bcKw(i))}</span><p>${tx(i,f)}</p></div>`).join("")}</div></div>
+      <div class="fsv-sec yr"><h2>${L("流年","Year")}<span class="nav"><button data-fy="-1" aria-label="${L("上一年","Previous year")}">‹</button><em>${Y}</em><button data-fy="1" aria-label="${L("下一年","Next year")}">›</button></span></h2><div class="sub">${L("每一年换一张，可以看看别的年份","A new card each year. Try other years")}</div>
+        <div class="one">${img(A)}<div class="tx"><b>${A} ${esc(bcNm(A))}</b><span class="kw">${esc(bcKw(A))}</span><p>${tx(A,"y")}</p></div></div></div>
+      <div class="fsv-foot">${m.by?L(`由 <b>${esc(m.by)}</b> 解读`,`Read by <b>${esc(m.by)}</b>`)+" · ":""}${L("人生服务器","Life server")}</div>`)};
+  v.addEventListener("click",e=>{const b=e.target.closest("[data-fy]");if(b){Y+=+b.dataset.fy;draw()}});draw()}
 async function friendView(id){
   document.body.classList.add("fvmode");
   const v=document.createElement("div");v.className="fv";document.body.appendChild(v);
@@ -7311,7 +7346,7 @@ const BC_BACK=`<svg viewBox="0 0 60 103" aria-hidden="true"><rect x="1" y="1" wi
 const bcKw=i=>L(BC_REF[i][0],BC_REF[i][1]);
 const bcRef=(i,f)=>{const j={p:2,s:4,y:6}[f];return L(BC_REF[i][j],BC_REF[i][j+1])};
 const bcTxt=(i,f)=>{const m=bcMean(i,f);return m?esc(m):`<i class="bc-ref">${L("参考","Ref")}</i>${esc(bcRef(i,f))}`};
-function bcSave(){const r=db.doc("garden/bc"),b=JSON.parse(JSON.stringify(bcS));queued(r.path,()=>r.set(b))}
+function bcSave(){const r=db.doc("garden/bc"),b=JSON.parse(JSON.stringify(bcS));queued(r.path,()=>r.set(b));try{fateSyncSoon()}catch(_){}}
 function bcHTML(){if(!tarotOn)return "";const c=bcCalc(bcS.bday);
   if(!c)return `<div class="bc-card"><div class="bc-hd"><b>${L("我的性格牌和灵魂牌","My personality & soul cards")}</b></div><small class="bc-sm">${L("填上公历生日就能算","Add your birthday (Gregorian) to see them")}</small><div class="bc-in dk"><input type="date" id="bcBd" aria-label="${L("公历生日","Birthday")}"><button data-bc="bdok">${L("算一算","Show me")}</button></div></div>`;
   const cell=(lb,ids,sub)=>`<button class="bc-c" data-bc="mean" data-v="${ids[0]}"><span class="lb">${lb}</span><span class="imgs">${ids.map(i=>trImg(bcK(i),ids.length>1?34:42)).join("")}</span><span class="nm">${ids.map(bcNm).join(" + ")}</span><span class="no">${sub}</span></button>`;
@@ -7327,7 +7362,7 @@ function bcMigrate(){if(!bcLd||!tarots.length)return;const old=tarots.filter(t=>
   tarots=tarots.filter(t=>!old.includes(t));bcS.people=ps;bcSave()}
 function bcFateHTML(){const n=Object.values(bcS.mean||{}).reduce((a,m)=>a+["p","s","y"].filter(f=>m&&m[f]).length,0);
   const ppl=(bcS.people||[]).map(x=>{const c=bcCalc(x.bday);if(!c)return "";const d=x.bday.split("-").map(Number);
-    return `<div class="bc-p${bcF.pid===x.id?" on":""}"><button class="bc-pb" data-bc="popen" data-id="${x.id}"><span class="tx"><b>${esc(x.name||L("没写名字","No name"))}</b><small>${d[0]}.${d[1]}.${d[2]}</small></span><span class="th">${[c.P,...c.S].map(i=>trImg(bcK(i),20)).join("")}</span></button><button class="bc-px" data-bc="pdel" data-id="${x.id}" aria-label="${L("删掉","Remove")}">×</button></div>`}).join("");
+    return `<div class="bc-p${bcF.pid===x.id?" on":""}"><button class="bc-pb" data-bc="popen" data-id="${x.id}"><span class="tx"><b>${esc(x.name||L("没写名字","No name"))}</b><small>${d[0]}.${d[1]}.${d[2]}</small></span><span class="th">${[c.P,...c.S].map(i=>trImg(bcK(i),20)).join("")}</span></button><button class="bc-ps${x.shareId?" on":""}" data-bc="pshare" data-id="${x.id}">${x.shareId?L("已分享","Shared"):L("分享","Share")}</button><button class="bc-px" data-bc="pdel" data-id="${x.id}" aria-label="${L("删掉","Remove")}">×</button></div>`}).join("");
   // folded by default, so nobody looking over your shoulder sees your cards or your friends'
   // the cards lie face down until you turn them over, so nobody looking over your shoulder sees yours or your friends'
   const backs=n=>`<span class="bc-backs">${Array.from({length:n},()=>`<i>${BC_BACK}</i>`).join("")}</span>`;
@@ -7354,6 +7389,13 @@ function bcSheetHTML(){if(!bcSheet||trDeck==="l")return "";let body="",t="";
   if(bcSheet==="bday"){t=L("改生日","Change birthday");body=`<label class="bc-lab">${L("你的公历生日","Your birthday (Gregorian)")}<input type="date" id="bcBd" value="${esc(bcS.bday||"")}"></label><button class="bc-go" data-bc="bdok">${L("好了","Done")}</button>`}
   if(bcSheet==="friend"){t=L("帮朋友算","For a friend");const c=bcCalc(bcF.d,+bcF.y||bcYear);
     body=`<label class="bc-lab">${L("朋友的公历生日","Their birthday (Gregorian)")}<input type="date" id="bcFd" value="${esc(bcF.d)}"></label><div id="bcFr">${bcFriendRes(c)}</div>`}
+  if(bcSheet&&bcSheet.share){const x=(bcS.people||[]).find(q=>q.id===bcSheet.share);if(!x)return "";t=L(`分享给 ${x.name||"他"}`,`Share with ${x.name||"them"}`);
+    body=shareApi.ok()?`<p class="bc-math">${L("对方打开链接，就能看到他的性格牌、灵魂牌和每一年的年度牌，不用登录。你改了牌义，他那边也会跟着变。","They open the link to see their personality, soul and any year's card, no sign-in needed. Edits to your notes show up there too.")}</p>
+      <label class="bc-tg"><input type="checkbox" id="bcSbd" ${x.showBd?"checked":""}><span>${L("在页面上显示生日","Show the birthday on the page")}</span></label>
+      ${x.shareId?`<input class="bc-link" readonly value="${esc(fateLink(x.shareId))}" aria-label="${L("链接","Link")}">`:""}
+      <button class="bc-go dk" data-bc="scopy">${x.shareId?L("复制链接","Copy link"):L("生成链接并复制","Make a link and copy it")}</button>
+      ${x.shareId?`<button class="bc-unshare" data-bc="sstop">${L("取消分享","Stop sharing")}</button>`:""}`
+      :`<p class="bc-math">${L("要先在设置里登录同步，才能生成分享链接。","Sign in to sync first, then you can make a link.")}</p>`}
   if(bcSheet==="book"){t=L("我的牌义本","My card notes");const n=Object.values(bcS.mean||{}).reduce((a,m)=>a+["p","s","y"].filter(f=>m&&m[f]).length,0);
     body=`<div class="bc-math">${L(`22 张大牌 · 已经写了 ${n} 段`,`22 major cards · ${n} notes written`)} · ${L("没写的地方先用参考牌义","Reference meanings fill the gaps")}</div><div class="bc-bk">${Array.from({length:22},(_,i)=>{const m=(bcS.mean||{})[i]||{},on=bcOpen===i;
       return on?`<div class="bc-open"><button class="hd" data-bc="bkopen" data-v="${i}">${trImg(bcK(i),36)}<span><b>${i} ${bcNm(i)}</b><small class="bc-kw">${bcKw(i)}</small></span></button>${[["p",L("当性格牌","As personality card")],["s",L("当灵魂牌","As soul card")],["y",L("当年度牌","As year card")]].map(([f,lb])=>`<label class="bc-lab">${lb}<textarea data-bcm="${i}" data-f="${f}" placeholder="${esc(L("参考：","Ref: ")+bcRef(i,f))}">${esc(m[f]||"")}</textarea></label>`).join("")}</div>`
@@ -7363,7 +7405,7 @@ function bcFriendRes(c){if(!c)return `<p class="bc-math">${L("填上生日就出
   return `<div class="bc-sec">${L("性格牌和灵魂牌","Personality & soul")}</div><div class="bc-res">${bcResHTML(c,false)}</div>
     <div class="bc-sec row"><span>${L("年度牌","Year card")}</span><label class="bc-lab yr">${L("看哪一年","Year")}<input type="number" id="bcFy" value="${c.y}" min="1900" max="2200"></label></div><div class="bc-res">${bcResHTML(c,true)}</div>
     <label class="bc-lab">${L("名字 · 可以不写","Name · optional")}<input id="bcFn" maxlength="30" value="${esc(bcF.n||"")}"></label>
-    <button class="bc-go dk" data-bc="psave">${bcF.pid?L("更新这个人","Update this person"):L("存进算过的人","Keep in my list")}</button>`}
+    <div class="bc-two"><button class="bc-go dk" data-bc="psave">${bcF.pid?L("更新这个人","Update this person"):L("存进算过的人","Keep in my list")}</button><button class="bc-go" data-bc="psharenow">${L("分享给他","Share with them")}</button></div>`}
 function bcClick(e){const b=e.target.closest("[data-bc]");if(!b)return;const a=b.dataset.bc;
   if(a==="sx"){if(b.classList.contains("tr-sheetbg")&&e.target!==b)return;bcSheet=null;bcOpen=null;renderTarot();return}
   if(a==="bdok"){const v=(document.getElementById("bcBd")||{}).value||"";if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;bcS.bday=v;bcSave();bcSheet=null;renderTarot();return}
@@ -7378,8 +7420,19 @@ function bcClick(e){const b=e.target.closest("[data-bc]");if(!b)return;const a=b
   if(a==="psave"){if(!bcCalc(bcF.d))return;const nm=((document.getElementById("bcFn")||{}).value||"").trim().slice(0,30),ps=[...(bcS.people||[])];
     if(bcF.pid){const k=ps.findIndex(x=>x.id===bcF.pid);if(k>=0)ps[k]={...ps[k],name:nm,bday:bcF.d}}else{bcF.pid=Math.random().toString(36).slice(2,9);ps.unshift({id:bcF.pid,name:nm,bday:bcF.d,at:Date.now()})}
     bcS.people=ps;bcSave();bcF={d:"",y:bcYear,n:""};renderTarot();cheer(L(`${nm||"这个人"}存好啦，可以算下一个了`,`${nm||"Saved"}. Ready for the next one`),"happy");return}
+  if(a==="psharenow"){if(!bcCalc(bcF.d))return;const nm=((document.getElementById("bcFn")||{}).value||"").trim().slice(0,30),ps=[...(bcS.people||[])];
+    if(bcF.pid){const k=ps.findIndex(x=>x.id===bcF.pid);if(k>=0)ps[k]={...ps[k],name:nm,bday:bcF.d}}else{bcF.pid=Math.random().toString(36).slice(2,9);ps.unshift({id:bcF.pid,name:nm,bday:bcF.d,at:Date.now()})}
+    bcS.people=ps;bcSave();const pid=bcF.pid;bcF={d:"",y:bcYear,n:""};bcSheet={share:pid};renderTarot();return}
   if(a==="pnew"){bcF={d:"",y:bcYear,n:""};renderTarot();setTimeout(()=>document.getElementById("bcFd")?.focus(),30);return}
   if(a==="popen"){const x=(bcS.people||[]).find(q=>q.id===b.dataset.id);if(!x)return;bcF={d:x.bday,y:bcYear,n:x.name||"",pid:x.id};renderTarot();document.querySelector(".bc-calc")?.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(a==="pshare"){bcSheet={share:b.dataset.id};renderTarot();return}
+  if(a==="scopy"||a==="sstop"){const ps=[...(bcS.people||[])],k=ps.findIndex(q=>q.id===bcSheet.share);if(k<0)return;const x={...ps[k]};
+    if(a==="sstop"){const sid=x.shareId;delete x.shareId;ps[k]=x;bcS.people=ps;bcSave();renderTarot();fb.fs.collection("shared").doc(sid).delete().catch(()=>{});cheer(L("取消分享啦，那条链接打不开了","Stopped. That link no longer opens"),"happy");return}
+    x.showBd=!!(document.getElementById("bcSbd")||{}).checked;if(!x.shareId)x.shareId=rid();ps[k]=x;
+    b.disabled=true;b.textContent=L("正在生成…","Making the link…");
+    fatePush(x).then(()=>{bcS.people=ps;bcSave();const link=fateLink(x.shareId);renderTarot();
+      (navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(()=>cheer(L("链接复制好啦，发给他吧","Link copied. Send it over"),"happy")).catch(()=>{const i=document.querySelector(".bc-link");if(i){i.focus();i.select()}cheer(L("长按上面的链接复制","Press and hold the link to copy"),"happy")})})
+    .catch(e=>{b.disabled=false;b.textContent=L("再试一次","Try again");cheer(/permission/i.test(String(e&&e.code||e))?L("Firebase 还没开分享权限，按说明加一段规则就好","Firebase needs a sharing rule first"):L("没生成成功，检查一下网络","Couldn't make it. Check your connection"),"sad")});return}
   if(a==="pdel"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次删掉","Tap again to remove");return}bcS.people=(bcS.people||[]).filter(q=>q.id!==b.dataset.id);if(bcF.pid===b.dataset.id)bcF={d:"",y:bcYear,n:""};bcSave();renderTarot();return}}
 function bcInput(e){const t=e.target;
   if(t.id==="bcFn"){bcF.n=t.value;return}
@@ -10968,6 +11021,7 @@ async function startCloud(){
   sample=null;
   {let sid=null;try{sid=new URLSearchParams(location.search).get("l")}catch(_){}
    if(sid&&(FIREBASE_CONFIG||window.__shareMock)&&/^[A-Za-z0-9]{8,40}$/.test(sid)){friendView(sid);return}}
+  {let fid=null;try{fid=new URLSearchParams(location.search).get("f")}catch(_){}if(fid&&FIREBASE_CONFIG&&/^[A-Za-z0-9]{8,40}$/.test(fid)){fateView(fid);return}}
   {let rc=null;try{rc=new URLSearchParams(location.search).get("room")}catch(_){}
    if(rc&&/^[A-Za-z0-9]{6}$/.test(rc)&&FIREBASE_CONFIG){srJoinCode=rc.toUpperCase();try{const u=new URL(location.href);u.searchParams.delete("room");history.replaceState(null,"",u.pathname+u.search+u.hash)}catch(_){}setTimeout(()=>{if(!srOpen)openRoom()},1500)}}
   localDB=makeLocalDB();
