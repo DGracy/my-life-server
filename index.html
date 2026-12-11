@@ -7534,7 +7534,7 @@ const hbCat=awake=>`<svg width="70" height="40" viewBox="0 0 70 40" aria-hidden=
 const HB_ROOMS=()=>[
  {k:"tarot",name:L("占卜小屋","Reading room"),c:"#8f7bd6",g:"linear-gradient(#3b2f6e,#6a56b8)",in:"linear-gradient(#2c2356,#5a48a8)",m:"#c8bdf0",icon:HB_SVG.moon,hang:HB_SVG.mobile,prop:HB_SVG.candle},
  {k:"crochet",name:L("钩织屋","Crochet room"),c:"#ef9bb0",g:"linear-gradient(#ffe0e8,#ffc2d2)",in:"linear-gradient(#ffe9ec,#f9cfd6)",m:"#f7c6d0",icon:HB_SVG.yarn,hang:HB_SVG.hoop,prop:HB_SVG.basket}];
-function hbMsgs(){const td=todayStr(),out=[];
+function hbMsgs(){try{crHeal()}catch(_){}const td=todayStr(),out=[];
   tarots.filter(t=>t.revisit&&t.revisit<=td&&!t.after).forEach(t=>out.push({a:[L("要不要去问问 ","Check in with "),t.who||L("那个人","them")],b:L("后来怎么样啦？","How did it go?"),go:()=>{hbOpenRoom("tarot",()=>{trId=t.id;trView="case";renderTarot()})}}));
   cros.filter(x=>x.kind==="wip").sort((a,b)=>(b.upd||0)-(a.upd||0)).slice(0,2).forEach(w=>out.push({a:[`${w.name||L("在勾的","Your project")}`,L(` 勾到第 ${w.row||0} 圈啦`,` is on row ${w.row||0}`)],b:L("今天要不要接着勾？","Carry on today?"),go:()=>{crTab="wip";crWip=w.id;hbOpenRoom("crochet")}}));
   return out}
@@ -10390,7 +10390,7 @@ function startData(store){
   sub("gacha",s=>{gachas=s.docs.map(d=>({id:d.id,...d.data()}));renderBuddy()});
   sub("lenorm",s=>{lens=s.docs.map(d=>({id:d.id,...d.data()}));{const c=lnCase();if(c)Object.assign(c,lnPend)}if(trOpen&&trDeck==="l"&&!document.activeElement?.closest?.("#tarotPage"))renderTarot()});
   sub("lennotes",s=>{lnNotes={};s.docs.forEach(d=>lnNotes[d.id]=d.data());if(trOpen&&trDeck==="l"&&!document.activeElement?.closest?.("#tarotPage"))renderTarot()});
-  sub("crochet",s=>{cros=s.docs.map(d=>({id:d.id,...d.data()}));{const w=crPendRow&&cros.find(x=>x.id===crPendRow.id);if(w)w.row=crPendRow.row}if(crOpen&&!document.activeElement?.closest?.("#crPage")&&!document.querySelector(".cr-sheet"))crRender();if(hbOpen&&!trOpen&&!crOpen)hbBubble()});
+  sub("crochet",s=>{cros=s.docs.map(d=>({id:d.id,...d.data()}));try{crHeal()}catch(_){}{const w=crPendRow&&cros.find(x=>x.id===crPendRow.id);if(w)w.row=crPendRow.row}if(crOpen&&!document.activeElement?.closest?.("#crPage")&&!document.querySelector(".cr-sheet"))crRender();if(hbOpen&&!trOpen&&!crOpen)hbBubble()});
   sub("tarot",s=>{tarots=s.docs.map(d=>({id:d.id,...d.data()}));{const c=trCase();if(c)Object.assign(c,trPend)}if(trOpen&&!document.activeElement?.closest?.("#tarotPage"))renderTarot();if(tab==="ov")render()});
   sub("stickies",s=>{stickies=s.docs.map(d=>({id:d.id,...d.data()}));if(!(document.activeElement&&(document.activeElement.id==="stEd")))stRender()});
   sub("diary",s=>{diary={};s.docs.forEach(d=>diary[d.id]=d.data());if(dyOpen)renderDiary()});
