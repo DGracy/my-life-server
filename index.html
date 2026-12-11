@@ -1205,6 +1205,9 @@ body.pomo-open .snack{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
 .bc-pl{display:flex;flex-direction:column;gap:6px;margin-top:6px}.bc-p{display:flex;align-items:center;gap:4px;background:var(--surface-2);border-radius:14px;padding:4px 4px 4px 0}.bc-p.on{box-shadow:inset 0 0 0 2px #8b6cf0}
 .bc-pb{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;font:inherit;color:var(--fg);text-align:left;padding:6px 10px;cursor:pointer}.bc-pb .tx{flex:1;min-width:0}.bc-pb b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bc-pb small{font-size:12px;color:var(--muted)}.bc-pb .th{display:flex;gap:3px;flex:none}.bc-pb .tr-img{border-radius:3px}
 .bc-px{border:0;background:none;color:var(--muted);font:inherit;font-size:16px;padding:6px 10px;cursor:pointer;white-space:nowrap}.bc-px.sure{font-size:12px;color:var(--danger)}
+.bc-fold{display:flex;align-items:center;gap:10px;width:100%;border:1.5px dashed var(--line);background:none;border-radius:18px;padding:12px 14px;margin-bottom:12px;font:inherit;color:var(--fg);text-align:left;cursor:pointer}.bc-fold span{flex:1;display:flex;flex-direction:column}.bc-fold b{font-size:15px}.bc-fold small{font-size:12.5px;color:var(--muted)}.bc-fold i{font-style:normal;font-size:18px;color:var(--muted)}
+.bc-meh{margin:0 2px 8px}.bc-meh b{font-size:15px}
+.bc-shut{margin-left:auto;border:0;border-radius:99px;padding:4px 11px;font:inherit;font-size:12.5px;background:var(--surface-2);color:var(--muted);cursor:pointer}
 .bc-bkb{margin-bottom:28px}.bc-bkb .ch{color:var(--muted);font-size:18px}
 .bc-ref{font-style:normal;font-size:10.5px;border-radius:99px;padding:0 6px;margin-right:5px;background:rgba(139,108,240,.16);color:#8b6cf0;vertical-align:1px}.bc-yc .bc-ref{background:rgba(255,255,255,.18);color:#fff}.bc-kw{font-size:12px;color:#8b6cf0}.bc-c .no{line-height:1.35}.bc-open .hd>span{display:flex;flex-direction:column}
 .bc-bk{display:flex;flex-direction:column;gap:8px}.bc-i{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:0;border-radius:14px;padding:8px 10px;font:inherit;color:var(--fg);text-align:left;cursor:pointer;width:100%}.bc-i .tx{flex:1;min-width:0}.bc-i b{font-size:14px}.bc-i small{display:block;font-size:12px;color:var(--muted)}
@@ -7226,7 +7229,7 @@ const CRYSTAL=`<svg viewBox="2 2 20 20" width="20" height="20" aria-hidden="true
 function setTarot(v,sync=true){tarotOn=!!v;try{localStorage.setItem("lifeos-tarot",tarotOn?"1":"0")}catch(_){}if(sync&&db&&db.meta)db.meta.set({tarot:tarotOn},{merge:true}).catch(()=>{});const b=document.getElementById("tarotBtn");if(b)b.hidden=!tarotOn;if(!tarotOn&&trOpen)closeTarot();if(!tarotOn&&crOpen)crClose();if(!tarotOn&&hbOpen)closeHobby()}
 try{const q=new URLSearchParams(location.search).get("tarot");if(q==="on"||q==="off")setTimeout(()=>setTarot(q==="on"),1500)}catch(_){}
 function openTarot(){if(!db||!tarotOn)return;trOpen=true;trView="list";lnView=lnView==="book"?"book":"list";trSheet=null;trZoom=null;document.body.classList.add("mb-on");renderTarot()}
-function closeTarot(){if(Object.keys(trPend).length)trSave({});if(Object.keys(lnPend).length)lnSave({});trCleanup();lnCleanup();lnSheet=null;lnZoom=null;lnCardN=null;trOpen=false;document.getElementById("tarotPage")?.remove();if(hbOpen)renderHobby("tarot");else if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen&&!crOpen)document.body.classList.remove("mb-on")}
+function closeTarot(){bcShowMe=bcShowPpl=false;if(typeof bcF!=="undefined")bcF={d:"",y:bcYear,n:""};if(Object.keys(trPend).length)trSave({});if(Object.keys(lnPend).length)lnSave({});trCleanup();lnCleanup();lnSheet=null;lnZoom=null;lnCardN=null;trOpen=false;document.getElementById("tarotPage")?.remove();if(hbOpen)renderHobby("tarot");else if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen&&!crOpen)document.body.classList.remove("mb-on")}
 function trCleanup(){const c=trCase();if(c&&!(c.cards||[]).length&&!c.who&&!c.q&&!c.read&&!c.advice&&!c.after){const r=db.doc("tarot/"+c.id);queued(r.path,()=>r.delete());tarots=tarots.filter(x=>x!==c)}}
 let trPend={};
 function trSave(patch){const c=trCase();if(!c)return;clearTimeout(trTimer);Object.assign(c,trPend,patch,{updatedAt:Date.now()});trPend={};const r=db.doc("tarot/"+c.id);const body={...c};delete body.id;queued(r.path,()=>r.set(body))}
@@ -7283,7 +7286,7 @@ function renderTarot(){if(!trOpen)return;let pg=document.getElementById("tarotPa
     if(trSub==="fate"){hd.querySelectorAll(".tr-srch,.tr-ppl").forEach(x=>x.remove());let n=hd.nextSibling;while(n){const x=n.nextSibling;n.remove();n=x}hd.insertAdjacentHTML("afterend",bcFateHTML())}}}pg.scrollTop=sc}
 
 /* ---------- 生日牌: 性格牌 / 灵魂牌 from the birthday, 年度牌 from a year + birth month and day (22 major arcana) ---------- */
-let trSub=(()=>{try{return localStorage.getItem("lifeos-trsub")||"list"}catch(_){return "list"}})(),bcS={},bcLd=false,bcYear=new Date().getFullYear(),bcSheet=null,bcF={d:"",y:new Date().getFullYear()},bcOpen=null,bcT=null;
+let bcShowMe=false,bcShowPpl=false,trSub=(()=>{try{return localStorage.getItem("lifeos-trsub")||"list"}catch(_){return "list"}})(),bcS={},bcLd=false,bcYear=new Date().getFullYear(),bcSheet=null,bcF={d:"",y:new Date().getFullYear()},bcOpen=null,bcT=null;
 const bcDs=n=>String(n).split("").reduce((a,c)=>a+(+c||0),0);
 const bcRed=n=>{let x=bcDs(n);while(x>22)x=bcDs(x);return x===22?0:x};
 const bcSoul=p=>p===0?[4]:p>9?[bcDs(p)]:[p];
@@ -7315,8 +7318,13 @@ function bcMigrate(){if(!bcLd||!tarots.length)return;const old=tarots.filter(t=>
 function bcFateHTML(){const n=Object.values(bcS.mean||{}).reduce((a,m)=>a+["p","s","y"].filter(f=>m&&m[f]).length,0);
   const ppl=(bcS.people||[]).map(x=>{const c=bcCalc(x.bday);if(!c)return "";const d=x.bday.split("-").map(Number);
     return `<div class="bc-p${bcF.pid===x.id?" on":""}"><button class="bc-pb" data-bc="popen" data-id="${x.id}"><span class="tx"><b>${esc(x.name||L("没写名字","No name"))}</b><small>${d[0]}.${d[1]}.${d[2]}</small></span><span class="th">${[c.P,...c.S].map(i=>trImg(bcK(i),20)).join("")}</span></button><button class="bc-px" data-bc="pdel" data-id="${x.id}" aria-label="${L("删掉","Remove")}">×</button></div>`}).join("");
-  return `${bcHTML()}<div class="bc-calc"><div class="bc-ch"><h4>${L("帮别人算","For someone else")}</h4>${bcF.d||bcF.pid?`<button class="bc-new" data-bc="pnew">＋ ${L("算新的人","New person")}</button>`:""}</div><label class="bc-lab">${L("公历生日","Birthday (Gregorian)")}<input type="date" id="bcFd" value="${esc(bcF.d)}"></label><div id="bcFr">${bcFriendRes(bcCalc(bcF.d,+bcF.y||bcYear))}</div></div>
-    ${ppl?`<div class="bc-calc"><h4>${L("算过的人","People I've done")}</h4><small class="bc-math">${L("小图是性格牌和灵魂牌 · 点开看任意一年的年度牌","Personality and soul · open to see any year")}</small><div class="bc-pl">${ppl}</div></div>`:""}
+  // folded by default, so nobody looking over your shoulder sees your cards or your friends'
+  const fold=(k,t,sub)=>`<button class="bc-fold" data-bc="fold" data-v="${k}" aria-expanded="false"><span><b>${t}</b><small>${sub}</small></span><i>›</i></button>`;
+  const shut=k=>`<button class="bc-shut" data-bc="fold" data-v="${k}" aria-expanded="true">${L("收起","Hide")} ⌃</button>`;
+  const me=!bcS.bday?bcHTML():bcShowMe?`<div class="bc-ch bc-meh"><b>${L("我的命运与流年","My fate & year")}</b>${shut("me")}</div>${bcHTML()}`:fold("me",L("我的命运与流年","My fate & year"),L("点开看","Tap to show"));
+  const pp=!ppl?"":bcShowPpl?`<div class="bc-calc"><div class="bc-ch"><h4>${L("算过的人","People I've done")}</h4>${shut("ppl")}</div><small class="bc-math">${L("小图是性格牌和灵魂牌 · 点开看任意一年的年度牌","Personality and soul · open to see any year")}</small><div class="bc-pl">${ppl}</div></div>`:fold("ppl",L("算过的人","People I've done"),L("点开看","Tap to show"));
+  return `${me}<div class="bc-calc"><div class="bc-ch"><h4>${L("帮别人算","For someone else")}</h4>${bcF.d||bcF.pid?`<button class="bc-new" data-bc="pnew">＋ ${L("算新的人","New person")}</button>`:""}</div><label class="bc-lab">${L("公历生日","Birthday (Gregorian)")}<input type="date" id="bcFd" value="${esc(bcF.d)}"></label><div id="bcFr">${bcFriendRes(bcCalc(bcF.d,+bcF.y||bcYear))}</div></div>
+    ${pp}
     <button class="bc-i bc-bkb" data-bc="book">${trImg(bcK(0),28)}<span class="tx"><b>${L("我的牌义本","My card notes")}</b><small>${L(`22 张大牌 · 已经写了 ${n} 段`,`22 major cards · ${n} notes written`)}</small></span><span class="ch">›</span></button>`}
 function bcResHTML(c,withYear){const r=(lb,ids,f,math)=>`<div class="bc-r"><span class="imgs">${ids.map(i=>trImg(bcK(i),40)).join("")}</span><span class="tx"><span class="lb">${lb}</span><b>${ids.map(i=>`${i} ${bcNm(i)}`).join(" + ")}</b><span class="bc-math">${math}</span><span class="bc-kw">${ids.map(bcKw).join(" / ")}</span>${ids.map(i=>`<p>${bcTxt(i,f)}</p>`).join("")}</span></div>`;
   return withYear?r(L(`年度牌 · ${c.y}`,`Year card · ${c.y}`),[c.A],"y",c.am):r(L("性格牌","Personality"),[c.P],"p",c.pm)+r(L("灵魂牌","Soul"),c.S,"s",c.sm)}
@@ -7339,7 +7347,8 @@ function bcClick(e){const b=e.target.closest("[data-bc]");if(!b)return;const a=b
   if(a==="bdok"){const v=(document.getElementById("bcBd")||{}).value||"";if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;bcS.bday=v;bcSave();bcSheet=null;renderTarot();return}
   if(a==="bday"){bcSheet="bday";renderTarot();return}
   if(a==="yr"){bcYear+=+b.dataset.v;renderTarot();return}
-  if(a==="sub"){trSub=b.dataset.v;try{localStorage.setItem("lifeos-trsub",trSub)}catch(_){}renderTarot();return}
+  if(a==="fold"){if(b.dataset.v==="me")bcShowMe=!bcShowMe;else bcShowPpl=!bcShowPpl;renderTarot();return}
+  if(a==="sub"){bcShowMe=bcShowPpl=false;trSub=b.dataset.v;try{localStorage.setItem("lifeos-trsub",trSub)}catch(_){}renderTarot();return}
   if(a==="friend"){bcSheet="friend";bcF={d:"",y:bcYear};renderTarot();return}
   if(a==="book"){bcSheet="book";bcOpen=null;renderTarot();return}
   if(a==="mean"){bcSheet="book";bcOpen=+b.dataset.v;renderTarot();return}
