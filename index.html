@@ -9672,7 +9672,10 @@ document.addEventListener("keydown",e=>{
 /* ---------- edit a line of text in place ---------- */
 let inlineEditing=false, renderPending=false;
 // Chinese/Japanese input: never redraw or autosave while a word is still being picked
-var imeOn=false;
+var imeOn=false,imeEnterAt=0;
+// Enter that only confirms a Chinese word must never submit / close anything
+window.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.isComposing||e.keyCode===229)){imeEnterAt=Date.now();e.stopImmediatePropagation();if(!e.isComposing)e.preventDefault()}},true);
+window.addEventListener("submit",e=>{if(Date.now()-imeEnterAt<80){e.preventDefault();e.stopImmediatePropagation()}},true);
 document.addEventListener("compositionstart",()=>{imeOn=true},true);
 document.addEventListener("compositionend",e=>{imeOn=false;const t=e.target;setTimeout(()=>{if(t&&t.isConnected)t.dispatchEvent(new Event("input",{bubbles:true}));if(renderPending&&!inlineEditing&&!dragLock){renderPending=false;render()}},0)},true);
 function inlineEdit(el,value,onSave){
