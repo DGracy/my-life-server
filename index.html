@@ -5874,9 +5874,9 @@ function ptSheetHTML(){const ws=ptOpenWk,days=ptWeek(ws),tot=ptMins(days),cur=pt
     <div class="ptx-pap"><div class="ptx-cap"><button data-act="ptwk" data-v="-7" aria-label="${L("上一周","Previous week")}"${ws<=w0?" disabled":""}>‹</button><span><b>${(()=>{const e=addDays(ws,6),[,m1,d1]=ws.split("-").map(Number),[,m2,d2]=e.split("-").map(Number);return L(`${m1}月${d1}日 – ${m2}月${d2}日`,`${d1} ${MON[m1-1]} – ${d2} ${MON[m2-1]}`)})()}</b>${ws===now?`<em>${L("这周","This week")}</em>`:ws===addDays(now,-7)?`<em>${L("上周","Last week")}</em>`:ws===addDays(now,7)?`<em>${L("下周","Next week")}</em>`:`<button class="back" data-act="ptwkgo" data-v="${now}">${L("回到这周","This week")}</button>`}</span><button data-act="ptwk" data-v="7" aria-label="${L("下一周","Next week")}"${ws>=wMax?" disabled":""}>›</button></div><table><thead><tr><th>${L("日期","Day")}</th><th>${L("开始","Start")}</th><th>${L("结束","Finish")}</th><th>${L("休息<br>（分钟）","Break<br>(min)")}</th><th>${L("合计","Total")}</th></tr></thead><tbody>${rows}</tbody>
       <tfoot><tr><td colspan="4">${L("本周","This week")}${ptRate()?` · ${L("约","about")} ${money(ptPay(tot),cur)}`:""}</td><td class="t">${hm(tot)}</td></tr></tfoot></table></div>
     ${ed}${dd?"":`<p class="ptx-tip">${L("点某一天就能补时间、改时间","Tap a day to add or change times")}</p>`}
-    <div class="ptx-act"><button data-act="ptcopy">${L("复制这周（填表用）","Copy this week")}</button><button class="go" data-act="ptclose">${L("好了","Done")}</button></div>${pop}</div>`}
+    <div class="ptx-act"><button class="go" data-act="ptclose">${L("好了","Done")}</button></div>${pop}</div>`}
 function ptSheetRender(){const bg=document.getElementById("ptBg");if(!bg)return;const y=bg.querySelector(".sheet")?.scrollTop||0,tx=bg.querySelector(".ptx-tabs")?.scrollLeft;bg.innerHTML=ptSheetHTML();const sh=bg.querySelector(".sheet");if(sh)sh.scrollTop=y;const t=bg.querySelector(".ptx-tabs");if(t){if(tx!=null)t.scrollLeft=tx;const on=t.querySelector(".on");if(on&&(on.offsetLeft<t.scrollLeft||on.offsetLeft+on.offsetWidth>t.scrollLeft+t.clientWidth))t.scrollLeft=on.offsetLeft-t.clientWidth+on.offsetWidth+8}}
-function ptOpen(ws){ptOpenWk=ws||weekStart(todayStr());ptDay=null;ptGear=!ptCfg.freq;document.getElementById("ptBg")?.remove();const bg=document.createElement("div");bg.className="sheet-bg";bg.id="ptBg";document.body.appendChild(bg);ptSheetRender();
+function ptOpen(ws){ptOpenWk=ws||weekStart(todayStr());ptDay=null;ptGear=!ptCfg.freq&&!(+ptCfg.rate)&&!ptCfg.name;document.getElementById("ptBg")?.remove();const bg=document.createElement("div");bg.className="sheet-bg";bg.id="ptBg";document.body.appendChild(bg);ptSheetRender();
   bg.addEventListener("click",e=>{e.stopPropagation();if(e.target===bg){ptClose();return}
     const row=e.target.closest("[data-ptday]");if(row){ptDay=ptDay===row.dataset.ptday?null:row.dataset.ptday;ptSheetRender();return}
     const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
@@ -5885,12 +5885,10 @@ function ptOpen(ws){ptOpenWk=ws||weekStart(todayStr());ptDay=null;ptGear=!ptCfg.
     if(a==="ptwkgo"){ptOpenWk=b.dataset.v;ptDay=null;ptSheetRender();return}
     if(a==="ptgear"){ptGear=!ptGear;ptSheetRender();return}
     if(a==="ptfreq"){ptCfg.freq=b.dataset.v;ptSave();ptSheetRender();return}
-    if(a==="ptgearok"){ptGear=false;ptSheetRender();render();return}
+    if(a==="ptgearok"){ptGear=false;if(!ptCfg.freq){ptCfg.freq=ptFreq();ptSave()}ptSheetRender();render();return}
     if(a==="ptaddseg"){const last=ptOnDay(ptDay).slice(-1)[0];const s=last?last.e:"09:00",e2=ptHM(Math.min(23*60+59,ptMin(s)+60));ptAdd(ptDay,s,e2);ptSheetRender();setTimeout(()=>{const i=[...bg.querySelectorAll("[data-pts]")].pop();i&&i.focus()},30);return}
     if(a==="ptdel"){const id=b.dataset.id;shifts=shifts.filter(x=>x.id!==id);const r=db.doc("shifts/"+id);queued(r.path,()=>r.delete());ptSheetRender();return}
-    if(a==="ptcopy"){const days=ptWeek(ptOpenWk);const z=n=>String(n).padStart(2,"0");
-      const t=days.map(d=>{const r=ptRow(d),[y,m,x]=d.split("-").map(Number),wd=new Date(d+"T12:00").getDay();return [`${WDEN[wd]} ${z(x)}/${z(m)}/${String(y).slice(2)}`,r?r.st:"",r?r.fi:"",r&&r.brk?r.brk:"",r?ptHM(r.work):""].join("\t")}).join("\n")+`\nTotal hours:\t\t\t\t${ptHM(ptMins(days))}`;
-      Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>cheer(L("复制好啦，照着填就行","Copied. Paste it into your timesheet"),"happy")).catch(()=>cheer(L("复制不了，换个浏览器试试","Couldn't copy here"),"think"));return}});
+});
   bg.addEventListener("change",e=>{const t=e.target,id=t.dataset.pts||t.dataset.pte;
     if(id){const x=shifts.find(s=>s.id===id);if(!x||!t.value)return;const k=t.dataset.pts?"s":"e";x[k]=t.value;if(x.e<x.s){const o=x.s;x.s=x.e;x.e=o}const r=db.doc("shifts/"+id);queued(r.path,()=>r.update({s:x.s,e:x.e}));ptSheetRender();return}
     if(t.id==="ptName"){ptCfg.name=t.value.trim().slice(0,40);ptSave();ptSheetRender();render();return}
