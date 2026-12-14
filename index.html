@@ -6112,9 +6112,10 @@ function snack(title,sub,btn,fn,btn2,fn2){
   snackT=setTimeout(()=>el.remove(),6500);
 }
 const dayLabel=d=>{const [,m,dd]=d.split("-").map(Number);return L(`${m}月${dd}日`,`${dd} ${MON[m-1]}`)};
-const tlDaySel=old=>{const d0=dayOf(+old),td=todayStr(),opts=[0,-1,-2].map(i=>addDays(d0,i));if(d0<td&&!opts.includes(addDays(d0,1)))opts.unshift(addDays(d0,1));
+const tlDaySel=old=>{const d0=dayOf(+old),td=todayStr(),opts=[...new Set([...[...Array(14)].map((_,i)=>addDays(td,-i)),addDays(d0,1),d0,addDays(d0,-1),addDays(d0,-2)])].filter(d=>d<=td).sort().reverse();
   const nm=d=>d===td?L("今天","Today"):d===addDays(td,-1)?L("昨天","Yesterday"):d===addDays(td,-2)?L("前天","2 days ago"):dayLabel(d);
-  return `<select id="st-d" aria-label="${L("哪一天","Which day")}">${opts.filter(d=>d<=td).map(d=>`<option value="${d}" ${d===d0?"selected":""}>${nm(d)}</option>`).join("")}</select>`};
+  return `<select id="st-d" aria-label="${L("哪一天","Which day")}">${opts.filter(d=>d<=td).map(d=>`<option value="${d}" ${d===d0?"selected":""}>${nm(d)}</option>`).join("")}<option value="pick">${L("更早…","Earlier…")}</option></select>`};
+document.addEventListener("change",e=>{const t=e.target;if(t.id!=="st-d"||t.tagName!=="SELECT"||t.value!=="pick")return;const i=document.createElement("input");i.type="date";i.id="st-d";i.max=todayStr();i.value=addDays(todayStr(),-14);i.setAttribute("aria-label",L("哪一天","Which day"));t.replaceWith(i);try{i.showPicker&&i.showPicker()}catch(_){}i.focus()});
 const tlDayApply=(bg,dt)=>{const v=bg.querySelector("#st-d")?.value;if(v){const [Y,M,D]=v.split("-").map(Number);dt.setFullYear(Y,M-1,D)}return dt};
 const noonOf=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd,12).getTime()};
 function openSlotTime(id,k){
