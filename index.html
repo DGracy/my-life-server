@@ -2185,6 +2185,7 @@ body.jz-on{overflow:hidden}
 
 
 .bk-imp{float:right;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:#4f8a4c!important;cursor:pointer;padding:0}
+.bk-wipe{display:flex;align-items:center;gap:10px;width:100%;border:0;background:color-mix(in srgb,#e0605a 8%,transparent);border-radius:12px;padding:10px 12px;margin:6px 0 4px;font:inherit;font-size:13.5px;color:var(--fg);text-align:left;cursor:pointer}.bk-wipe .ck{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid color-mix(in srgb,var(--fg) 30%,transparent);display:grid;place-items:center}.bk-wipe.on .ck{background:#d9534f;border-color:#d9534f}.bk-wipe.on .ck::after{content:"✓";color:#fff;font-size:12px}
 .bk-imp-pv{max-height:44vh;overflow-y:auto;margin-top:4px}
 .bk-imr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:9px 2px;border-top:1px solid color-mix(in srgb,var(--fg) 7%,transparent);font:inherit;color:var(--fg);cursor:pointer;opacity:.5}
 .bk-imr.on{opacity:1}.bk-imr .ck{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--fg) 25%,transparent);display:grid;place-items:center;font-size:12px;color:#fff}.bk-imr.on .ck{background:#5e9a5b;border-color:#5e9a5b}
@@ -8051,18 +8052,22 @@ async function bkLookup(q){if(bkLookCache.has(q))return bkLookCache.get(q);let o
 
 // paste a list, one book a line: 书名｜作者｜分类｜为什么想读 (any part after the title can be left out)
 const bkNorm=t=>String(t||"").toLowerCase().replace(/[《》<>「」“”"'\s\p{P}]/gu,"");
-function bkParseList(text){const mm=v=>{v=String(v||"").trim();return /轻松|light/i.test(v)?"light":/认真|deep|focus/i.test(v)?"deep":/睡前|bed/i.test(v)?"bed":null};const have=new Set(books.map(b=>bkNorm(b.title))),seen=new Set();
+function bkParseList(text,fresh){const mm=v=>{v=String(v||"").trim();return /轻松|light/i.test(v)?"light":/认真|deep|focus/i.test(v)?"deep":/睡前|bed/i.test(v)?"bed":null};const have=new Set(fresh?[]:books.map(b=>bkNorm(b.title))),seen=new Set();
   return String(text||"").split(/\n+/).map(l=>l.replace(/^\s*(?:[-*•·]|\d+[.、)）])\s*/,"").trim()).filter(Boolean).map(l=>{const p=l.split(/\s*[｜|]\s*/);let title=(p[0]||"").replace(/^《|》$/g,"").trim(),author="",mood="",why="",st="want",date="",link="",cover="",stSet=false;
     p.slice(1).forEach(x=>{if(!x)return;if(/^https?:\/\//.test(x)){if(/\.(jpe?g|png|webp)(\?|$)|parsecover|myqcloud\.com|cdn\.weread/i.test(x))cover=x;else link=x;return}if(/^\d{4}-\d{2}-\d{2}$/.test(x)){date=x;return}if(/^(读完了?|已读完|finished|done)$/i.test(x)){st="done";stSet=true;return}if(/^(在读|正在读|reading)$/i.test(x)){st="read";stSet=true;return}if(/^(想读|to read)$/i.test(x)){st="want";stSet=true;return}const m=mm(x);if(m&&!mood&&x.length<=6){mood=m;return}if(!author&&!why&&x.length<=24&&p.indexOf(x)===1){author=x;return}why=why?why+"，"+x:x});
     const k=bkNorm(title),dup=have.has(k)||seen.has(k);seen.add(k);return {title:title.slice(0,60),author:author.slice(0,40),mood,why:why.slice(0,60),st,stSet,date:date&&date<=todayStr()?date:"",link:link.slice(0,300),cover:cover.slice(0,300),dup:seen.size&&dup&&!have.has(k)?"twice":dup,on:!!title&&!(dup&&!have.has(k))}}).filter(x=>x.title)}
-function bkImport(){let rows=[];const mn=k=>(BK_MOODS().find(x=>x[0]===k)||[,L("没分类","Unsorted")])[1];
+function bkImport(){let rows=[],wipe=false;const mn=k=>(BK_MOODS().find(x=>x[0]===k)||[,L("没分类","Unsorted")])[1];
   const bg=crSheet(`<h3>${L("批量导入","Import a list")}</h3><p class="bk-sub">${L("一行一本书：书名｜作者｜分类｜为什么想读。后面几样可以不写，也可以写「在读」「读完」。","One book a line: title | author | mood | why. Only the title is needed.")}</p>
     <label class="field"><textarea id="bkImT" rows="6" placeholder="${L("夜晚的潜水艇｜陈春成｜轻松一下｜短篇，通勤读一篇刚好","Title | Author | Light | why")}"></textarea></label>
+    ${books.length?`<button type="button" class="bk-wipe" data-cs="wipe" aria-pressed="false"><span class="ck"></span>${L(`先清空书房，删掉现在的 ${books.length} 本再导入`,`Clear the ${books.length} books here first`)}</button>`:""}
     <div class="bk-imp-pv"></div>
-    <div class="sheet-actions"><button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary bk-pri" data-cs="go" disabled>${L("放进想读","Add to To read")}</button></div>`,(a,b,bg)=>{
+    <div class="sheet-actions">${books.length?`<button class="btn danger" data-cs="clear">${L("清空书房","Clear all")}</button><span class="tl-sp"></span>`:""}<button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary bk-pri" data-cs="go" disabled>${L("放进想读","Add to To read")}</button></div>`,(a,b,bg)=>{
       if(a==="close"){bg.remove();return}
       if(a==="tg"){const r=rows[+b.dataset.i];if(r){r.on=!r.on;draw()}return}
-      if(a==="go"){const add=rows.filter(r=>r.on);if(!add.length)return;add.forEach((r,i)=>{const ex=books.find(b=>bkNorm(b.title)===bkNorm(r.title));
+      if(a==="wipe"){wipe=!wipe;b.classList.toggle("on",wipe);b.setAttribute("aria-pressed",wipe);rows=bkParseList(bg.querySelector("#bkImT").value,wipe);draw();return}
+      if(a==="clear"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L(`再点一次，删掉全部 ${books.length} 本`,`Tap again to delete all ${books.length}`);return}
+        const n=books.length;books.map(x=>x.id).forEach(bkDel);bg.remove();bkDraw=null;bkRender();cheer(L(`书房清空了，删掉了 ${n} 本`,`Cleared ${n} books`),"happy");return}
+      if(a==="go"){const add=rows.filter(r=>r.on);if(!add.length)return;if(wipe)books.map(x=>x.id).forEach(bkDel);add.forEach((r,i)=>{const ex=books.find(b=>bkNorm(b.title)===bkNorm(r.title));
         if(ex){const v={upd:Date.now()+i};if(r.author&&!ex.author)v.author=r.author;if(r.mood)v.mood=r.mood;if(r.why&&!(r.st==="done"&&ex.st==="done"&&ex.feel))v[r.st==="done"?"feel":"why"]=r.why;if(r.link)v.link=r.link;if(r.cover)v.cover=r.cover;
           if(r.stSet&&r.st!==ex.st){v.st=r.st;if(r.st==="done"){v.done=r.date||ex.done||todayStr();v.imp=1}if(r.st==="read"&&!ex.start)v.start=todayStr()}else if(r.st==="done"&&r.date&&ex.imp)v.done=r.date;bkSet(ex.id,v);return}
         bkAdd({title:r.title,author:r.author,mood:r.mood||"",why:r.st==="done"?"":r.why,st:r.st,page:0,pages:0,link:r.link,cover:r.cover,intro:"",imp:1,upd:Date.now()+i,...(r.st==="done"?{done:r.date||todayStr(),feel:r.why}:{}),...(r.st==="read"?{start:todayStr()}:{})})});
@@ -8070,7 +8075,7 @@ function bkImport(){let rows=[];const mn=k=>(BK_MOODS().find(x=>x[0]===k)||[,L("
   const pv=bg.querySelector(".bk-imp-pv"),go=bg.querySelector('[data-cs="go"]');
   const draw=()=>{const n=rows.filter(r=>r.on).length;go.disabled=!n;go.textContent=n?L(`导入（${n} 本）`,`Import ${n}`):L("导入","Import");
     pv.innerHTML=rows.length?`<p class="bk-lab">${L(`认出了 ${rows.length} 本，点一下可以不要`,`Found ${rows.length}. Tap to skip one`)}</p>`+rows.map((r,i)=>`<button type="button" class="bk-imr${r.on?" on":""}" data-cs="tg" data-i="${i}" aria-pressed="${r.on}"><span class="ck">${r.on?"✓":""}</span><span class="tx"><b>${esc(r.title)}</b>${r.author?`<small>${esc(r.author)}</small>`:""}${r.why?`<em>${esc(r.why)}</em>`:""}</span><span class="mo">${r.dup==="twice"?L("重复了","Listed twice"):r.dup?L("更新这本","Update"):r.st==="done"?L("读完了","Finished"):r.st==="read"?L("在读","Reading"):esc(mn(r.mood))}</span></button>`).join(""):""};
-  bg.querySelector("#bkImT").addEventListener("input",e=>{const old=new Map(rows.map(r=>[bkNorm(r.title),r.on]));rows=bkParseList(e.target.value);rows.forEach(r=>{const k=bkNorm(r.title);if(old.has(k)&&!r.dup)r.on=old.get(k)});draw()});draw();setTimeout(()=>bg.querySelector("#bkImT").focus(),60)}
+  bg.querySelector("#bkImT").addEventListener("input",e=>{const old=new Map(rows.map(r=>[bkNorm(r.title),r.on]));rows=bkParseList(e.target.value,wipe);rows.forEach(r=>{const k=bkNorm(r.title);if(old.has(k)&&!r.dup)r.on=old.get(k)});draw()});draw();setTimeout(()=>bg.querySelector("#bkImT").focus(),60)}
 // the diary: a day when a book was finished
 const dyBooks=d=>typeof books!=="undefined"?books.filter(b=>b.st==="done"&&b.done===d&&!b.imp):[];
 function dyBookHTML(b){return `<div class="dy-bk1">${bkCover(b,"dy")}<div><b>《${esc(b.title)}》</b>${b.author?`<small>${esc(b.author)}</small>`:""}${b.rating?`<div class="bk-rs">${bkStars(b.rating,14)}</div>`:""}${b.feel?`<p>${esc(b.feel)}</p>`:""}${b.quote?`<q>${esc(b.quote)}</q>`:""}</div></div>`}
