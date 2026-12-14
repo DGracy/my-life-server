@@ -5179,7 +5179,7 @@ async function dyExifDate(file){try{const buf=await file.slice(0,262144).arrayBu
 const dyHasDay=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||dyBooks(d).length||dyTrips().some(w=>dayOf(w.doneAt)===d)||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||dyMsOn(d).length||dyTrees().some(t=>dayOf(t.grownAt)===d))};
 const dyDayWritten=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||dyBooks(d).length||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||dyMsOn(d).length)};
 // the pages of the book, oldest first
-function dyPages(){const days=new Set();Object.keys(journal).forEach(d=>days.add(d));milestones.forEach(m=>m.date&&days.add(m.date));dyTrees().forEach(t=>days.add(dayOf(t.grownAt)));dyTrips().forEach(w=>days.add(dayOf(w.doneAt)));if(typeof tarots!=="undefined")tarots.forEach(t=>days.add(dyTarotDay(t)));if(typeof books!=="undefined")books.forEach(b=>{if(b.st==="done"&&b.done)days.add(b.done)});
+function dyPages(){const days=new Set();Object.keys(journal).forEach(d=>days.add(d));milestones.forEach(m=>m.date&&days.add(m.date));dyTrees().forEach(t=>days.add(dayOf(t.grownAt)));dyTrips().forEach(w=>days.add(dayOf(w.doneAt)));if(typeof tarots!=="undefined")tarots.forEach(t=>days.add(dyTarotDay(t)));if(typeof books!=="undefined")books.forEach(b=>{if(b.st==="done"&&b.done&&!b.imp)days.add(b.done)});
   const list=[...days].filter(d=>d<=todayStr()&&dyHasDay(d)).sort();const out=[];let lastM=null;
   const forestAt=m=>{const ts=dyTrees().filter(t=>dayOf(t.grownAt).slice(0,7)<=m);return ts.length?{k:"forest",m,trees:ts}:null};
   list.forEach(d=>{const m=d.slice(0,7);
@@ -7988,7 +7988,7 @@ function bkFinish(x){let rating=x.rating||0,photo=x.photo||"";const today=todayS
       if(a==="close"){bg.remove();return}
       if(a==="star"){rating=+b.dataset.v===rating?0:+b.dataset.v;drawS(bg);return}
       if(a==="photo"){crPick(false,u=>{photo=u[0];drawP(bg)});return}
-      if(a==="save"){const d=bg.querySelector("#bfD").value||today;const v={st:"done",done:d>today?today:d,rating,feel:bg.querySelector("#bfF").value.trim().slice(0,60),quote:bg.querySelector("#bfQ").value.trim().slice(0,200),photo:photo||"",upd:Date.now()};if(x.pages&&!x.page)v.page=x.pages;else if(x.pages)v.page=x.pages;
+      if(a==="save"){const d=bg.querySelector("#bfD").value||today;const v={st:"done",imp:0,done:d>today?today:d,rating,feel:bg.querySelector("#bfF").value.trim().slice(0,60),quote:bg.querySelector("#bfQ").value.trim().slice(0,200),photo:photo||"",upd:Date.now()};if(x.pages&&!x.page)v.page=x.pages;else if(x.pages)v.page=x.pages;
         bkSet(x.id,v);bg.remove();bkTab="shelf";bkRender();cheer(L(`《${x.title}》放上书架啦`,`“${x.title}” is on the shelf`),"cheer");
         try{if(typeof dyLayCache!=="undefined")dyLayCache.clear()}catch(_){}}});drawS(bg);drawP(bg)}
 function bkDetail(x){const bg=crSheet(`<div class="bk-dt">${bkCover(x,"lg")}<div><h3>${esc(x.title)}</h3>${x.author?`<p class="bk-sub">${esc(x.author)}</p>`:""}${x.rating?`<div class="bk-rs">${bkStars(x.rating,18)}</div>`:""}
@@ -8046,24 +8046,24 @@ async function bkLookup(q){if(bkLookCache.has(q))return bkLookCache.get(q);let o
 // paste a list, one book a line: 书名｜作者｜分类｜为什么想读 (any part after the title can be left out)
 const bkNorm=t=>String(t||"").toLowerCase().replace(/[《》<>「」“”"'\s\p{P}]/gu,"");
 function bkParseList(text){const mm=v=>{v=String(v||"").trim();return /轻松|light/i.test(v)?"light":/认真|deep|focus/i.test(v)?"deep":/睡前|bed/i.test(v)?"bed":null};const have=new Set(books.map(b=>bkNorm(b.title))),seen=new Set();
-  return String(text||"").split(/\n+/).map(l=>l.replace(/^\s*(?:[-*•·]|\d+[.、)）])\s*/,"").trim()).filter(Boolean).map(l=>{const p=l.split(/\s*[｜|]\s*/);let title=(p[0]||"").replace(/^《|》$/g,"").trim(),author="",mood="",why="";
-    p.slice(1).forEach(x=>{if(!x)return;const m=mm(x);if(m&&!mood&&x.length<=6){mood=m;return}if(!author&&!why&&x.length<=24&&p.indexOf(x)===1){author=x;return}why=why?why+"，"+x:x});
-    const k=bkNorm(title),dup=have.has(k)||seen.has(k);seen.add(k);return {title:title.slice(0,60),author:author.slice(0,40),mood,why:why.slice(0,60),dup,on:!dup&&!!title}}).filter(x=>x.title)}
+  return String(text||"").split(/\n+/).map(l=>l.replace(/^\s*(?:[-*•·]|\d+[.、)）])\s*/,"").trim()).filter(Boolean).map(l=>{const p=l.split(/\s*[｜|]\s*/);let title=(p[0]||"").replace(/^《|》$/g,"").trim(),author="",mood="",why="",st="want",date="",link="";
+    p.slice(1).forEach(x=>{if(!x)return;if(/^https?:\/\//.test(x)){link=x;return}if(/^\d{4}-\d{2}-\d{2}$/.test(x)){date=x;return}if(/^(读完了?|已读完|finished|done)$/i.test(x)){st="done";return}if(/^(在读|正在读|reading)$/i.test(x)){st="read";return}if(/^(想读|to read)$/i.test(x)){st="want";return}const m=mm(x);if(m&&!mood&&x.length<=6){mood=m;return}if(!author&&!why&&x.length<=24&&p.indexOf(x)===1){author=x;return}why=why?why+"，"+x:x});
+    const k=bkNorm(title),dup=have.has(k)||seen.has(k);seen.add(k);return {title:title.slice(0,60),author:author.slice(0,40),mood,why:why.slice(0,60),st,date:date&&date<=todayStr()?date:"",link:link.slice(0,300),dup,on:!dup&&!!title}}).filter(x=>x.title)}
 function bkImport(){let rows=[];const mn=k=>(BK_MOODS().find(x=>x[0]===k)||[,L("没分类","Unsorted")])[1];
-  const bg=crSheet(`<h3>${L("批量导入","Import a list")}</h3><p class="bk-sub">${L("一行一本书：书名｜作者｜分类｜为什么想读。后面几样可以不写。","One book a line: title | author | mood | why. Only the title is needed.")}</p>
+  const bg=crSheet(`<h3>${L("批量导入","Import a list")}</h3><p class="bk-sub">${L("一行一本书：书名｜作者｜分类｜为什么想读。后面几样可以不写，也可以写「在读」「读完」。","One book a line: title | author | mood | why. Only the title is needed.")}</p>
     <label class="field"><textarea id="bkImT" rows="6" placeholder="${L("夜晚的潜水艇｜陈春成｜轻松一下｜短篇，通勤读一篇刚好","Title | Author | Light | why")}"></textarea></label>
     <div class="bk-imp-pv"></div>
     <div class="sheet-actions"><button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary bk-pri" data-cs="go" disabled>${L("放进想读","Add to To read")}</button></div>`,(a,b,bg)=>{
       if(a==="close"){bg.remove();return}
       if(a==="tg"){const r=rows[+b.dataset.i];if(r){r.on=!r.on;draw()}return}
-      if(a==="go"){const add=rows.filter(r=>r.on);if(!add.length)return;add.forEach((r,i)=>bkAdd({title:r.title,author:r.author,mood:r.mood||"",why:r.why,st:"want",page:0,pages:0,link:"",cover:"",intro:"",upd:Date.now()+i}));
-        bg.remove();bkTab="want";bkMood="any";bkDraw=null;bkRender();cheer(L(`放进了 ${add.length} 本书，去抽一本试试吧`,`${add.length} books added. Try drawing one`),"cheer")}});
+      if(a==="go"){const add=rows.filter(r=>r.on);if(!add.length)return;add.forEach((r,i)=>bkAdd({title:r.title,author:r.author,mood:r.mood||"",why:r.why,st:r.st,page:0,pages:0,link:r.link,cover:"",intro:"",imp:1,upd:Date.now()+i,...(r.st==="done"?{done:r.date||todayStr(),feel:r.why}:{}),...(r.st==="read"?{start:todayStr()}:{})}));
+        bg.remove();bkTab=add.some(r=>r.st==="want")?"want":add.some(r=>r.st==="read")?"read":"shelf";bkMood="any";bkDraw=null;bkRender();cheer(L(`放进了 ${add.length} 本书`,`${add.length} books added`),"cheer")}});
   const pv=bg.querySelector(".bk-imp-pv"),go=bg.querySelector('[data-cs="go"]');
-  const draw=()=>{const n=rows.filter(r=>r.on).length;go.disabled=!n;go.textContent=n?L(`放进想读（${n} 本）`,`Add ${n} to To read`):L("放进想读","Add to To read");
-    pv.innerHTML=rows.length?`<p class="bk-lab">${L(`认出了 ${rows.length} 本，点一下可以不要`,`Found ${rows.length}. Tap to skip one`)}</p>`+rows.map((r,i)=>`<button type="button" class="bk-imr${r.on?" on":""}" data-cs="tg" data-i="${i}" aria-pressed="${r.on}"><span class="ck">${r.on?"✓":""}</span><span class="tx"><b>${esc(r.title)}</b>${r.author?`<small>${esc(r.author)}</small>`:""}${r.why?`<em>${esc(r.why)}</em>`:""}</span><span class="mo">${r.dup?L("已经有了","Already here"):esc(mn(r.mood))}</span></button>`).join(""):""};
+  const draw=()=>{const n=rows.filter(r=>r.on).length;go.disabled=!n;go.textContent=n?L(`导入（${n} 本）`,`Import ${n}`):L("导入","Import");
+    pv.innerHTML=rows.length?`<p class="bk-lab">${L(`认出了 ${rows.length} 本，点一下可以不要`,`Found ${rows.length}. Tap to skip one`)}</p>`+rows.map((r,i)=>`<button type="button" class="bk-imr${r.on?" on":""}" data-cs="tg" data-i="${i}" aria-pressed="${r.on}"><span class="ck">${r.on?"✓":""}</span><span class="tx"><b>${esc(r.title)}</b>${r.author?`<small>${esc(r.author)}</small>`:""}${r.why?`<em>${esc(r.why)}</em>`:""}</span><span class="mo">${r.dup?L("已经有了","Already here"):r.st==="done"?L("读完了","Finished"):r.st==="read"?L("在读","Reading"):esc(mn(r.mood))}</span></button>`).join(""):""};
   bg.querySelector("#bkImT").addEventListener("input",e=>{const old=new Map(rows.map(r=>[bkNorm(r.title),r.on]));rows=bkParseList(e.target.value);rows.forEach(r=>{const k=bkNorm(r.title);if(old.has(k)&&!r.dup)r.on=old.get(k)});draw()});draw();setTimeout(()=>bg.querySelector("#bkImT").focus(),60)}
 // the diary: a day when a book was finished
-const dyBooks=d=>typeof books!=="undefined"?books.filter(b=>b.st==="done"&&b.done===d):[];
+const dyBooks=d=>typeof books!=="undefined"?books.filter(b=>b.st==="done"&&b.done===d&&!b.imp):[];
 function dyBookHTML(b){return `<div class="dy-bk1">${bkCover(b,"dy")}<div><b>《${esc(b.title)}》</b>${b.author?`<small>${esc(b.author)}</small>`:""}${b.rating?`<div class="bk-rs">${bkStars(b.rating,14)}</div>`:""}${b.feel?`<p>${esc(b.feel)}</p>`:""}${b.quote?`<q>${esc(b.quote)}</q>`:""}</div></div>`}
 // doors in the hobby hall: their order, and doors you've closed for now
 function hbRoomsSorted(){const rs=HB_ROOMS(),o=bkHbPref.order||[],hide=bkHbPref.hide||[];const idx=k=>{const i=o.indexOf(k);return i<0?99+rs.findIndex(r=>r.k===k):i};
