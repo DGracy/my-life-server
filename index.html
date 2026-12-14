@@ -2156,6 +2156,85 @@ body.jz-on{overflow:hidden}
 .cr-pol::before{content:"";position:absolute;top:-8px;left:50%;width:40px;height:14px;transform:translateX(-50%) rotate(-4deg);background:var(--t)}
 .cr-pol b{position:absolute;left:10px;right:10px;bottom:16px;font-size:13px;color:#4a3d30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cr-pol small{position:absolute;left:10px;right:10px;bottom:3px;font-size:11px;color:#7a6a5a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cr-fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));z-index:2;border:0;border-radius:999px;background:#bc4262;color:#fff;font:inherit;font-weight:600;padding:12px 18px;box-shadow:0 6px 16px rgba(217,96,125,.4);cursor:pointer;white-space:nowrap}
+.bk-fab{background:#5e9a5b!important;box-shadow:0 6px 16px rgba(94,154,91,.38)!important}
+.bk-page button{font:inherit;color:inherit}
+.bk-emp{display:flex;justify-content:center;margin-bottom:12px;opacity:.9}
+.bk-gw{margin-top:16px}
+.bk-sum{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 2px 2px}.bk-sum b{font-size:21px}.bk-sum span{font-size:13px;color:var(--muted)}
+.bk-yr{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:700;color:var(--muted);margin:18px 4px 6px;letter-spacing:.04em}.bk-yr small{font-weight:500;opacity:.8}
+.bk-shelf{display:flex;align-items:flex-end;gap:3px;padding:0 12px;min-height:118px}
+.bk-plank{height:12px;border-radius:4px;background:linear-gradient(#e7bb84,#d49f63);margin:0 0 6px;box-shadow:0 5px 0 -1px color-mix(in srgb,#7a5530 30%,transparent)}
+.bk-sp{position:relative;flex:none;border:0;border-radius:4px 4px 2px 2px;padding:12px 0 18px;cursor:pointer;display:flex;justify-content:center;box-shadow:inset -4px 0 0 rgba(0,0,0,.07),inset 0 6px 0 rgba(255,255,255,.35);color:#3d3226!important}
+.bk-sp::before,.bk-sp::after{content:"";position:absolute;left:0;right:0;height:2.5px;background:rgba(61,50,38,.22)}.bk-sp::before{top:7px}.bk-sp::after{bottom:9px}
+.bk-sp span{writing-mode:vertical-rl;font-size:12px;font-weight:600;letter-spacing:.06em;max-height:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-sp i{position:absolute;bottom:12px;left:0;right:0;font-style:normal;font-size:7px;letter-spacing:-1px;color:#c9921b;text-align:center;line-height:1;display:none}
+.bk-sp.lean{transform:rotate(-8deg);transform-origin:bottom left;margin-left:12px}
+.bk-sp:active{transform:translateY(-6px)}
+.bk-deco{margin-left:auto;align-self:flex-end;display:flex}
+.bk-cv{display:block;flex:none;width:62px;height:88px;border-radius:4px 8px 8px 4px;background:#eee center/cover no-repeat;box-shadow:inset 5px 0 0 rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.1)}
+.bk-cv.nb{display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;box-sizing:border-box;color:#3d3226;font-size:11px;line-height:1.3;overflow:hidden}
+.bk-cv.nb b{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.bk-cv.sm{width:42px;height:58px;font-size:8.5px}.bk-cv.xs{width:30px;height:42px}.bk-cv.lg{width:80px;height:112px;font-size:12px}.bk-cv.dy{width:44px;height:62px;font-size:8px}
+.bk-card{display:flex;gap:14px;background:var(--surface);border-radius:18px;padding:14px;margin-top:14px;box-shadow:0 2px 0 rgba(0,0,0,.04)}
+.bk-cvb,.bk-tt,.bk-pg,.bk-wb{border:0;background:none;padding:0;cursor:pointer;text-align:left}
+.bk-ci{flex:1;min-width:0}.bk-ci h4{margin:2px 0 3px;font-size:16px}.bk-ci small{color:var(--muted);font-size:12.5px}
+.bk-bar{height:9px;border-radius:9px;background:color-mix(in srgb,var(--fg) 8%,transparent);margin:12px 0 6px;overflow:hidden}.bk-bar i{display:block;height:100%;border-radius:9px;background:#8cc488}
+.bk-pg{font-size:12.5px;color:var(--muted)!important;margin-top:4px}
+.bk-time{display:inline-block;font-size:12px;background:color-mix(in srgb,#6fb06b 14%,transparent);color:#4f8a4c!important;border-radius:999px;padding:3px 10px;margin-top:8px;font-weight:600}
+.bk-row{display:flex;gap:8px;margin-top:12px}.bk-row button{flex:1;border:0;border-radius:999px;padding:9px 0;font-weight:600;cursor:pointer}
+.bk-go{background:#5e9a5b;color:#fff!important}.bk-b1{background:color-mix(in srgb,var(--fg) 7%,transparent)}
+.bk-q{font-size:15px;font-weight:700;margin-top:18px}
+.bk-mood{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.bk-mood button{border:1.5px solid color-mix(in srgb,var(--fg) 14%,transparent);background:transparent;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+.bk-mood button.on{background:#5e9a5b;border-color:#5e9a5b;color:#fff!important;font-weight:600}
+.bk-fan{position:relative;height:178px;margin:12px 0 8px}
+.bk-fc{position:absolute;top:16px;left:50%;width:100px;height:146px;margin-left:-50px;border:0;border-radius:12px;background:#9cc99a;box-shadow:0 4px 12px rgba(0,0,0,.1);box-sizing:border-box}
+.bk-fc::after{content:"";position:absolute;inset:7px;border:1.5px solid rgba(255,255,255,.55);border-radius:7px;pointer-events:none}
+.bk-fc.l{transform:translateX(-74px) rotate(-11deg);background:#b7d9b3}.bk-fc.r{transform:translateX(74px) rotate(11deg);background:#b7d9b3}
+.bk-fc.mid{display:grid;place-items:center;cursor:pointer}.bk-fc.mid svg{width:56px;height:56px}
+.bk-fc.up{background:#fffaf0;color:#3d3226;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center;transform:translateY(-10px) scale(1.07);z-index:2}
+.bk-fc.up::after{border-color:#e6d6bb}.bk-fc.up b{font-size:13.5px;line-height:1.3}.bk-fc.up small{font-size:11px;opacity:.75;line-height:1.35}
+.bk-fci{width:34px;height:48px;border-radius:3px;background:center/cover no-repeat}
+.bk-fc.flip{animation:bkFlip .55s ease}@keyframes bkFlip{0%{transform:translateY(-10px) scale(1.07) rotateY(90deg)}100%{transform:translateY(-10px) scale(1.07) rotateY(0)}}
+.bk-draw{display:block;margin:0 auto;border:0;border-radius:999px;background:#5e9a5b;color:#fff!important;font-weight:700;padding:11px 26px;cursor:pointer}
+.bk-again{display:block;margin:8px auto 0;border:0;background:none;font-size:13px;color:var(--muted)!important;cursor:pointer}
+.bk-none{text-align:center;color:var(--muted);padding:26px 0}
+.bk-wl{margin-top:14px}
+.bk-wi{display:flex;gap:10px;align-items:center;padding:10px 2px;border-top:1px solid color-mix(in srgb,var(--fg) 8%,transparent)}
+.bk-wb{flex:1;min-width:0;display:flex;gap:12px;align-items:flex-start}.bk-wb>span{min-width:0;display:flex;flex-direction:column}
+.bk-wb b{font-size:15px}.bk-wb em{font-style:normal;font-size:12.5px;color:var(--muted)}.bk-why{font-size:13px;opacity:.8;margin-top:3px}
+.bk-st{flex:none;border:0;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;background:color-mix(in srgb,#6fb06b 15%,transparent);color:#4f8a4c!important;cursor:pointer}
+.bk-sub{color:var(--muted);font-size:13px;margin:2px 0 10px}.bk-lab{font-size:13px;color:var(--muted);margin:12px 0 6px}
+.bk-step{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0}.bk-step button{width:46px;height:46px;border-radius:50%;border:0;background:color-mix(in srgb,var(--fg) 7%,transparent);font-size:22px;cursor:pointer}
+.sheet .bk-step input{flex:none;width:120px!important;min-width:0;border:0!important;background:none!important;box-shadow:none!important;font-size:32px!important;text-align:center;font-size:32px;font-weight:700;border:0;background:none;color:var(--fg);padding:4px 0}
+.bk-chips{display:flex;gap:8px;justify-content:center}.bk-chips button{border:0;border-radius:999px;padding:6px 14px;font-size:13px;background:color-mix(in srgb,var(--fg) 6%,transparent);cursor:pointer}
+.bk-pnote{text-align:center;color:var(--muted);font-size:13px;min-height:18px;margin:12px 0 4px}
+.bk-pri{background:#5e9a5b!important;border-color:#5e9a5b!important;color:#fff!important}
+.bk-stars{display:flex;gap:6px;margin:2px 0 6px}.bk-stars button{border:0;background:none;padding:0;cursor:pointer;color:var(--fg)}
+.bk-rs{display:flex;gap:2px;margin:4px 0;color:var(--fg)}
+.bk-dt{display:flex;gap:14px;align-items:flex-start}.bk-dt h3{margin:0 0 2px}
+.bk-feel{font-size:15px;margin:14px 0 6px}.bk-quote{margin:10px 0;padding:10px 14px;border-left:3px solid #a9d6a2;background:color-mix(in srgb,#a9d6a2 12%,transparent);border-radius:0 12px 12px 0;font-size:14px;line-height:1.6}
+.bk-photo{display:block;height:180px;border-radius:14px;background:center/cover no-repeat;margin:10px 0}
+.bk-intro{margin:10px 0;font-size:13.5px;color:var(--muted)}.bk-intro summary{cursor:pointer}.bk-intro p{line-height:1.6;margin:6px 0 0}
+.bk-look{display:flex;flex-direction:column;gap:6px;margin:-2px 0 8px}
+.bk-look button{display:flex;gap:10px;align-items:center;text-align:left;border:0;border-radius:12px;padding:8px 10px;background:color-mix(in srgb,var(--fg) 5%,transparent);cursor:pointer;font:inherit;color:var(--fg)}
+.bk-look button span{display:flex;flex-direction:column;min-width:0}.bk-look small{color:var(--muted);font-size:12px}.bk-lk{font-size:12px;color:var(--muted);margin:0}
+.bk-info{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin:-2px 0 10px;line-height:1.5}.bk-info p{margin:0}.bk-info em{font-style:normal;margin-left:6px;font-size:11px;border-radius:999px;padding:1px 7px;background:color-mix(in srgb,var(--fg) 7%,transparent)}
+.bk-seg{display:flex;gap:4px;background:color-mix(in srgb,var(--fg) 6%,transparent);border-radius:14px;padding:3px;margin:10px 0 4px}.bk-seg button{flex:1;border:0;background:none;border-radius:11px;padding:8px 0;font:inherit;color:var(--fg);cursor:pointer}.bk-seg button.on{background:var(--surface);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bk-two{display:flex;gap:10px;flex-wrap:wrap}
+h5.t-g{--tp:#cfe8c8}
+.dy-bk1{display:flex;gap:12px;align-items:flex-start;margin:4px 0 8px}.dy-bk1 b{font-size:15px}.dy-bk1 small{display:block;font-size:12px;opacity:.65}.dy-bk1 p{margin:4px 0 0;font-size:14px}.dy-bk1 q{display:block;margin-top:4px;font-size:13px;opacity:.75;font-style:italic}
+.hb-door{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hb-arr .hb-dw{animation:hbWig 1.1s ease-in-out infinite}.hb-arr .hb-unit:nth-child(4n) .hb-dw{animation-delay:-.5s}
+@keyframes hbWig{0%,100%{rotate:-1.2deg}50%{rotate:1.2deg}}
+.hb-arr .hb-unit.off .hb-dw{opacity:.4}
+.hb-arr .hb-bub,.hb-arr .hb-cat{display:none!important}
+.hb-ctl{position:absolute;left:50%;bottom:-46px;transform:translateX(-50%);display:flex;gap:6px;z-index:5;white-space:nowrap}
+.hb-ctl button{border:0;border-radius:999px;background:#fffaf0;color:#6b5236;font:inherit;font-size:13px;font-weight:600;padding:7px 11px;box-shadow:0 2px 6px rgba(90,60,30,.18);cursor:pointer}
+.hb-ctl button:disabled{opacity:.35}
+.hb-done{position:absolute;top:calc(14px + env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:6;border:0;border-radius:999px;background:#5e9a5b;color:#fff;font:inherit;font-weight:700;padding:9px 18px;box-shadow:0 4px 10px rgba(0,0,0,.15);cursor:pointer}
+.hb-tip{position:absolute;top:calc(20px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;font-size:13px;color:#6b5236;background:#fffaf0cc;padding:6px 12px;border-radius:999px}
+@media (max-width:420px){.hb-tip{display:none}}
+
 .cr-chips{display:flex;gap:6px;margin-top:14px;overflow-x:auto;scrollbar-width:none}.cr-chips button{flex:none;border:0;font:inherit;font-size:13px;border-radius:999px;padding:6px 13px;background:color-mix(in srgb,var(--fg) 6%,transparent);color:var(--muted);cursor:pointer}.cr-chips .on{background:#fde3e8;color:#a5405a;font-weight:600}
 .cr-pats{display:grid;gap:10px;margin-top:12px}
 .cr-shelf{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:18px;background:none;font:inherit;color:var(--fg);text-align:left;cursor:pointer}
@@ -4994,10 +5073,10 @@ const dyWallPh=()=>Object.entries(diary).filter(([k,v])=>k.startsWith("pw-")&&v&
 // the day a photo was taken, read from the camera's notes inside the file
 async function dyExifDate(file){try{const buf=await file.slice(0,262144).arrayBuffer(),s=new TextDecoder("latin1").decode(buf);let best=null;
   for(const m of s.matchAll(/(\d{4}):(\d{2}):(\d{2}) \d{2}:\d{2}:\d{2}/g)){const d=`${m[1]}-${m[2]}-${m[3]}`;if(+m[1]>1990&&+m[2]>=1&&+m[2]<=12&&+m[3]>=1&&+m[3]<=31&&d<=todayStr()&&(!best||d<best))best=d}return best}catch(_){return null}}
-const dyHasDay=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||dyTrips().some(w=>dayOf(w.doneAt)===d)||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||dyMsOn(d).length||dyTrees().some(t=>dayOf(t.grownAt)===d))};
-const dyDayWritten=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||dyMsOn(d).length)};
+const dyHasDay=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||dyBooks(d).length||dyTrips().some(w=>dayOf(w.doneAt)===d)||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||dyMsOn(d).length||dyTrees().some(t=>dayOf(t.grownAt)===d))};
+const dyDayWritten=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||dyBooks(d).length||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||dyMsOn(d).length)};
 // the pages of the book, oldest first
-function dyPages(){const days=new Set();Object.keys(journal).forEach(d=>days.add(d));milestones.forEach(m=>m.date&&days.add(m.date));dyTrees().forEach(t=>days.add(dayOf(t.grownAt)));dyTrips().forEach(w=>days.add(dayOf(w.doneAt)));if(typeof tarots!=="undefined")tarots.forEach(t=>days.add(dyTarotDay(t)));
+function dyPages(){const days=new Set();Object.keys(journal).forEach(d=>days.add(d));milestones.forEach(m=>m.date&&days.add(m.date));dyTrees().forEach(t=>days.add(dayOf(t.grownAt)));dyTrips().forEach(w=>days.add(dayOf(w.doneAt)));if(typeof tarots!=="undefined")tarots.forEach(t=>days.add(dyTarotDay(t)));if(typeof books!=="undefined")books.forEach(b=>{if(b.st==="done"&&b.done)days.add(b.done)});
   const list=[...days].filter(d=>d<=todayStr()&&dyHasDay(d)).sort();const out=[];let lastM=null;
   const forestAt=m=>{const ts=dyTrees().filter(t=>dayOf(t.grownAt).slice(0,7)<=m);return ts.length?{k:"forest",m,trees:ts}:null};
   list.forEach(d=>{const m=d.slice(0,7);
@@ -5021,6 +5100,7 @@ function dyDayBlocks(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,d
   if(note){const parts=note.split(/(?<=[。！？!?；;…\n])/).filter(x=>x.length);parts.forEach((t,i)=>B.push({g:"note",pre:i?"":`<h5 class="t-y">${L("今日感想","Reflection")}</h5>`,h:esc(t).replace(/\n/g,"<br>")}))}
   grat.forEach((t,i)=>B.push({g:"grat",n:i+1,pre:i?"":`<h5 class="t-p">${L("感恩的小事","Small thanks")}</h5>`,h:esc(t)}));
   ms.forEach((x,i)=>B.push({g:"tk",pre:i?"":`<h5 class="t-o">${L("值得记住","Worth remembering")}</h5>`,h:dyTicket(x,d)}));
+  dyBooks(d).forEach((b,i)=>B.push({g:"book",pre:i?"":`<h5 class="t-g">${L("读完的书","Finished reading")}</h5>`,h:dyBookHTML(b)}));
   dyTarots(d).forEach((t,i)=>{const cs=(t.cards||[]).filter(c=>!c.of);
     B.push({g:"tarot",pre:i?"":`<h5 class="t-v">${L("给自己抽的牌","My own reading")}</h5>`,h:`<div class="dy-tr">${t.q?`<p class="dy-trq"><span>${L("问","Q")}</span>${esc(t.q)}</p>`:""}<div class="dy-trc">${cs.map(c=>`<figure><span class="dy-trim${c.rv?" rv":""}">${trImg(c,58)}</span><figcaption>${esc(trName(c.k))}${c.rv?`<em>${L("逆位","Reversed")}</em>`:""}</figcaption></figure>`).join("")}</div></div>`});
     const rd=[t.read,t.advice].filter(x=>(x||"").trim()).join("\n").trim();
@@ -5593,7 +5673,8 @@ function switchTask(taskId,subI){
   P.taskId=t?t.id:null; P.space=t?t.space:P.space; P.subI=t&&t.subs&&t.subs.length?(subI!=null&&!isNaN(subI)?subI:t.subs.findIndex(x=>!x.done)):null; if(P.subI<0)P.subI=null;
   saveP();
 }
-function recordSession(){
+function recordSession(){const bid=P&&P.phase==="focus"&&P.bookId;const r=recordSession0();if(bid)try{bkLogTime(bid,r.mins,r.tomato)}catch(_){}return r}
+function recordSession0(){
   if(!P||P.phase!=="focus")return {tomato:false,mins:0};
   const cb=coinStats();setTimeout(()=>coinFloat(cb),60);
   const e=elapsed(); const segs=[...(P.segs||[]),{taskId:P.taskId,space:P.space,ms:e-(P.segAt||0)}].filter(s=>s.ms>=3e4);
@@ -5759,7 +5840,7 @@ function renderPomo(){
   const say=P.msg&&Date.now()-P.msg.at<6000?P.msg.t:brk?(P.long?L("已经 4 个番茄啦，好好休息 15 分钟～","That's 4 tomatoes! Take a proper 15-minute break～"):L("在垫子上伸展一下，深呼吸～","Have a stretch on the mat and take a deep breath～")):up?L("不赶时间，做完了点「做完了」就好～","No rush. Tap Done when you're finished～"):P.pausedAt?L("先停一下也没关系，准备好了再继续。","Pausing is fine. Carry on when you're ready."):L("我陪你一起专注，别分心哦。","I'm focusing with you. Stay with it!");
   const sub=t&&P.subI!=null&&t.subs&&t.subs[P.subI];
   const what=brk?(P.doneTask?`<div class="what ok"><span class="ckd">✓</span><div><b>${esc(P.doneTask.title)}</b><i>${P.tomato?L("已完成 · 任务 +1 滴水 · 番茄 +1 滴水","Done · task +1 drop · tomato +1 drop"):L("已完成 · +1 滴水","Done · +1 drop")}</i></div></div>`:`<div class="what center">${P.long?L("去走走、喝点水，回来再接着做","Go for a walk, drink some water, then come back"):L("起来动一动、喝口水～","Get up, move a little, have some water～")}</div>`)
-    :`<div class="what"><button class="wt" data-pm="pick">${TOM_ICON}<span><b>${sub?esc(sub.t):t?esc(t.title):L("单纯专注","Just focusing")}</b><i>${sub?L(`${esc(t.title)} · 第 ${P.subI+1} / ${t.subs.length} 步`,`${esc(t.title)} · step ${P.subI+1} of ${t.subs.length}`):(t?SPACE[t.space]+" · ":"")+L("点这里换一件事","Tap to switch")}</i></span></button>${t?`<button class="donebtn" data-pm="done">✓ ${L("做完了","Done")}</button>`:up?`<button class="donebtn" data-pm="stop">✓ ${L("做完了","Done")}</button>`:""}</div>`;
+    :`<div class="what"><button class="wt" data-pm="pick">${TOM_ICON}<span><b>${sub?esc(sub.t):t?esc(t.title):P.bookTitle?L(`读《${esc(P.bookTitle)}》`,`Reading “${esc(P.bookTitle)}”`):L("单纯专注","Just focusing")}</b><i>${sub?L(`${esc(t.title)} · 第 ${P.subI+1} / ${t.subs.length} 步`,`${esc(t.title)} · step ${P.subI+1} of ${t.subs.length}`):(t?SPACE[t.space]+" · ":"")+L("点这里换一件事","Tap to switch")}</i></span></button>${t?`<button class="donebtn" data-pm="done">✓ ${L("做完了","Done")}</button>`:up?`<button class="donebtn" data-pm="stop">✓ ${L("做完了","Done")}</button>`:""}</div>`;
   const pipBtn=pipOK()?`<button class="cbtn pipb${pipWin?" on":""}" data-pm="pip" aria-label="${L("小窗","Mini window")}" title="${L("变成一直浮在最上面的小窗","Pop out a window that stays on top")}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="11.5" y="11" width="7.5" height="6" rx="1.4" fill="currentColor"/></svg></button>`:"";
   const ctrls=brk?`<button class="cbtn" data-pm="stop" aria-label="${L("结束","Stop")}">■</button><button class="nextbtn" data-pm="next">▶ ${L("接着做","Keep going")}</button><button class="cbtn" data-pm="pause" aria-label="${P.pausedAt?L("继续","Resume"):L("暂停","Pause")}">${P.pausedAt?"▶":"❚❚"}</button>${pipBtn}`
     :`<button class="cbtn" data-pm="stop" aria-label="${L("结束","Stop")}">■</button><button class="cbtn main${up?" up":""}" data-pm="pause" aria-label="${P.pausedAt?L("继续","Resume"):L("暂停","Pause")}">${P.pausedAt?"▶":"❚❚"}</button><button class="cbtn" data-pm="restart" aria-label="${L("重新开始","Restart")}">↻</button>${pipBtn}`;
@@ -7631,10 +7712,12 @@ const HB_SVG={
 const hbCat=awake=>`<svg width="70" height="40" viewBox="0 0 70 40" aria-hidden="true"><path class="hb-tail" d="M10 30q-8-6 0-12" stroke="#f4c99a" stroke-width="6" fill="none" stroke-linecap="round"/><g class="hb-body"><ellipse cx="34" cy="28" rx="26" ry="11" fill="#f4c99a"/><path d="M24 24q4-3 8 0M30 30q4-3 8 0" stroke="#e3ac74" stroke-width="2" fill="none"/></g><circle cx="54" cy="22" r="10" fill="#f4c99a"/><path d="M47 15l2-8 5 6M58 13l4-6 1 9" fill="#f4c99a"/>${awake?`<circle cx="51" cy="22" r="1.8" fill="#6b5640"/><circle cx="58" cy="22" r="1.8" fill="#6b5640"/><path d="M53 26q1.5 1.5 3 0" stroke="#6b5640" stroke-width="1.1" fill="none"/>`:`<path d="M49 23q2 1 4 0M56 23q2 1 4 0" stroke="#6b5640" stroke-width="1.3" fill="none"/>`}</svg>`;
 const HB_ROOMS=()=>[
  {k:"tarot",name:L("占卜小屋","Reading room"),c:"#8f7bd6",g:"linear-gradient(#3b2f6e,#6a56b8)",in:"linear-gradient(#2c2356,#5a48a8)",m:"#c8bdf0",icon:HB_SVG.moon,hang:HB_SVG.mobile,prop:HB_SVG.candle},
- {k:"crochet",name:L("钩织屋","Crochet room"),c:"#ef9bb0",g:"linear-gradient(#ffe0e8,#ffc2d2)",in:"linear-gradient(#ffe9ec,#f9cfd6)",m:"#f7c6d0",icon:HB_SVG.yarn,hang:HB_SVG.hoop,prop:HB_SVG.basket}];
+ {k:"crochet",name:L("钩织屋","Crochet room"),c:"#ef9bb0",g:"linear-gradient(#ffe0e8,#ffc2d2)",in:"linear-gradient(#ffe9ec,#f9cfd6)",m:"#f7c6d0",icon:HB_SVG.yarn,hang:HB_SVG.hoop,prop:HB_SVG.basket},
+ {k:"book",name:L("书房","Reading room"),c:"#9cc79a",g:"linear-gradient(#eef7ea,#d3ebcc)",in:"linear-gradient(#f3faef,#d9eed3)",m:"#cfe6c6",icon:BK_SVG.book,hang:BK_SVG.sign,prop:BK_SVG.stack}];
 function hbMsgs(){try{crHeal()}catch(_){}const td=todayStr(),out=[];
   tarots.filter(t=>t.revisit&&t.revisit<=td&&!t.after).forEach(t=>out.push({a:[L("要不要去问问 ","Check in with "),t.who||L("那个人","them")],b:L("后来怎么样啦？","How did it go?"),go:()=>{hbOpenRoom("tarot",()=>{trId=t.id;trView="case";renderTarot()})}}));
   cros.filter(x=>x.kind==="wip").sort((a,b)=>(b.upd||0)-(a.upd||0)).slice(0,2).forEach(w=>out.push({a:[`${w.name||L("在勾的","Your project")}`,L(` 勾到第 ${w.row||0} 圈啦`,` is on row ${w.row||0}`)],b:L("今天要不要接着勾？","Carry on today?"),go:()=>{crTab="wip";crWip=w.id;hbOpenRoom("crochet")}}));
+  books.filter(b=>b.st==="read"&&!(b.days||{})[td]).sort((a,b)=>(b.upd||0)-(a.upd||0)).slice(0,1).forEach(b=>out.push({a:[`《${b.title}》`,b.page?L(` 读到第 ${b.page} 页啦`,` is on page ${b.page}`):L(" 在等你"," is waiting")],b:L("要不要读一会儿？","Read for a bit?"),go:()=>{bkTab="read";hbOpenRoom("book")}}));
   return out}
 function hbBubble(){const el=document.getElementById("hbBub"),cat=document.getElementById("hbCat");if(!el||!cat)return;const ms=hbMsgs();
   if(hbWake){el.innerHTML=`${HB_SVG.cloud}<p><span>${esc(hbWake)}</span></p><i class="t1"></i><i class="t2"></i>`;el.hidden=false;el.dataset.go="";cat.innerHTML=hbCat(true);cat.classList.remove("zz");return}
@@ -7645,34 +7728,227 @@ function hbLights(w){const seg=Math.max(2,Math.round(w/200)),n=Math.round(w/44),
   const d=Array.from({length:seg},(_,j)=>`M${(j*sw).toFixed(0)} 6 Q${((j+.5)*sw).toFixed(0)} 60 ${((j+1)*sw).toFixed(0)} 6`).join(" ");
   const pts=Array.from({length:n},(_,k)=>{const x=(k+.5)*w/n,t=(x%sw)/sw;const y=6+2*(1-t)*t*54;return `<i style="left:${x.toFixed(0)}px;top:${(y+4).toFixed(0)}px;--c:${cols[k%5]};animation-delay:${((k*.37)%2.4).toFixed(2)}s"></i>`}).join("");
   return `<div class="hb-lights" aria-hidden="true"><svg viewBox="0 0 ${w} 60" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#9b7d5a" stroke-width="1.5"/></svg>${pts}</div>`}
-function hbHTML(){const w=innerWidth,h=innerHeight,s=Math.max(.6,Math.min(w>=700?1.15:1,(h*.42)/310)),rooms=HB_ROOMS();
+function hbHTML(){const w=innerWidth,h=innerHeight,s=Math.max(.6,Math.min(w>=700?1.15:1,(h*.42)/310)),rooms=hbRoomsSorted();
   const sconce=`<div class="hb-sc" style="width:${Math.round(26*s)}px"><div class="hb-scin" style="transform:scale(${s})"><span class="halo"></span><span class="gl"></span><span class="br"></span></div></div>`;
   const door=r=>`<div class="hb-unit" style="width:${Math.round(168*s)}px"><div class="hb-dw" style="transform:scale(${s});--c:${r.c};--g:${r.g};--in:${r.in};--m:${r.m}" data-hbdoor="${r.k}">
      <div class="hb-hang">${r.hang}</div><div class="hb-frame"></div><div class="hb-inside"><div class="glow"></div></div>
      <button class="hb-door" data-hbgo="${r.k}" aria-label="${r.name}"><span class="hb-port">${r.icon}</span><span class="hb-knob"></span><span class="hb-catdoor"></span></button>
-     <span class="hb-name">${r.name}</span><div class="hb-prop">${r.prop}</div><div class="hb-mat"></div></div></div>`;
-  return `<button class="hb-back" data-hb="x" aria-label="${L("返回","Back")}">‹</button>${hbLights(w)}<div class="hb-wain"></div><div class="hb-planks"></div><div class="hb-rug"></div>
+     <span class="hb-name">${r.name}</span><div class="hb-prop">${r.prop}</div><div class="hb-mat"></div></div>${hbArr?hbCtl(r):""}</div>`;
+  const hbCtl=r=>{const ks=rooms.map(x=>x.k),i=ks.indexOf(r.k),off=(bkHbPref.hide||[]).includes(r.k);return `<div class="hb-ctl"><button data-hb="mv" data-k="${r.k}" data-d="-1"${i<=0?" disabled":""} aria-label="${L("往左","Move left")}">‹</button><button data-hb="hide" data-k="${r.k}">${off?L("打开","Show"):L("先关上","Hide")}</button><button data-hb="mv" data-k="${r.k}" data-d="1"${i>=ks.length-1?" disabled":""} aria-label="${L("往右","Move right")}">›</button></div>`};
+  return `${hbArr?`<button class="hb-done" data-hb="arrdone">${L("好了","Done")}</button><div class="hb-tip">${L("挪一挪门的位置","Rearrange the doors")}</div>`:`<button class="hb-back" data-hb="x" aria-label="${L("返回","Back")}">‹</button>`}${hbLights(w)}<div class="hb-wain"></div><div class="hb-planks"></div><div class="hb-rug"></div>
     <div class="hb-track" id="hbTrack">${sconce}${rooms.map(r=>door(r)+sconce).join("")}</div><div class="hb-dots" id="hbDots"></div>
     <div class="hb-bub" id="hbBub" hidden role="button" tabindex="0" aria-label="${L("小猫想说","The cat says")}"></div><button class="hb-cat zz" id="hbCat" aria-label="${L("小猫","Cat")}">${hbCat(false)}</button>`}
 function hbDots(){const t=document.getElementById("hbTrack"),d=document.getElementById("hbDots");if(!t||!d)return;const n=Math.ceil(t.scrollWidth/t.clientWidth-.05);if(n<2){d.innerHTML="";return}
   const i=Math.round(t.scrollLeft/(t.scrollWidth-t.clientWidth)*(n-1));d.innerHTML=Array.from({length:n},(_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}
 function renderHobby(back){if(!hbOpen)return;let pg=document.getElementById("hbPage");
-  if(!pg){pg=document.createElement("div");pg.id="hbPage";pg.className="mbpage hb-page";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("兴趣屋","Hobby rooms"));document.body.appendChild(pg);pg.addEventListener("click",hbClick)}
-  pg.innerHTML=hbHTML();const t=document.getElementById("hbTrack");t.addEventListener("scroll",hbDots,{passive:true});hbDots();hbBubble();
+  if(!pg){pg=document.createElement("div");pg.id="hbPage";pg.className="mbpage hb-page";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("兴趣屋","Hobby rooms"));document.body.appendChild(pg);pg.addEventListener("click",hbClick);hbLongPress(pg)}
+  pg.innerHTML=hbHTML();pg.classList.toggle("hb-arr",hbArr);if(hbArr)pg.querySelectorAll(".hb-unit").forEach(u=>{const k=u.querySelector("[data-hbdoor]")?.dataset.hbdoor;u.classList.toggle("off",(bkHbPref.hide||[]).includes(k))});const t=document.getElementById("hbTrack");t.addEventListener("scroll",hbDots,{passive:true});hbDots();hbBubble();
   if(back){const dw=pg.querySelector(`[data-hbdoor="${back}"]`);if(dw){dw.classList.add("open","noanim");{const tr=pg.querySelector("#hbTrack"),u=dw.closest(".hb-unit")||dw;if(tr)tr.scrollLeft=u.offsetLeft+u.offsetWidth/2-tr.clientWidth/2;pg.scrollLeft=0}requestAnimationFrame(()=>requestAnimationFrame(()=>{dw.classList.remove("noanim");dw.classList.remove("open")}))}}}
-function openHobby(){if(!db||!tarotOn)return;hbOpen=true;hbWake=null;document.body.classList.add("mb-on");renderHobby();clearInterval(hbMsgT);hbMsgT=setInterval(()=>{if(!document.getElementById("hbPage")||trOpen||crOpen)return;hbMsgI++;hbBubble()},7000)}
-function closeHobby(){hbOpen=false;clearInterval(hbMsgT);document.getElementById("hbPage")?.remove();if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen&&!trOpen&&!crOpen)document.body.classList.remove("mb-on")}
+function openHobby(){if(!db||!tarotOn)return;hbOpen=true;hbWake=null;document.body.classList.add("mb-on");renderHobby();clearInterval(hbMsgT);hbMsgT=setInterval(()=>{if(!document.getElementById("hbPage")||trOpen||crOpen||bkOpen)return;hbMsgI++;hbBubble()},7000)}
+function closeHobby(){hbOpen=false;hbArr=false;clearInterval(hbMsgT);document.getElementById("hbPage")?.remove();if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen&&!trOpen&&!crOpen&&!bkOpen)document.body.classList.remove("mb-on")}
 const hbReduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-function hbOpenRoom(k,then){if(hbBusy)return;const go=()=>{hbBusy=false;if(k==="tarot"){openTarot();then&&then()}else{crOpen=true;crRender();then&&then()}};
+function hbOpenRoom(k,then){if(hbBusy)return;const go=()=>{hbBusy=false;if(k==="tarot"){openTarot();then&&then()}else if(k==="book"){bkOpenRoom();then&&then()}else{crOpen=true;crRender();then&&then()}};
   const pg=document.getElementById("hbPage"),dw=pg&&pg.querySelector(`[data-hbdoor="${k}"]`);if(!dw||hbReduce()){go();return}
   hbBusy=true;dw.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});dw.classList.add("open");setTimeout(()=>pg.classList.add("zoom"),420);setTimeout(()=>{go();setTimeout(()=>{pg.classList.remove("zoom");dw.classList.add("noanim");dw.classList.remove("open");requestAnimationFrame(()=>dw.classList.remove("noanim"))},80)},760)}
+function hbLongPress(pg){const cancel=()=>{clearTimeout(hbLP);hbLP=null};let sx=0,sy=0;
+  pg.addEventListener("pointerdown",e=>{if(hbArr||!e.target.closest(".hb-door"))return;sx=e.clientX;sy=e.clientY;cancel();hbLP=setTimeout(()=>{hbLP=null;hbLPfired=true;hbArr=true;try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}renderHobby()},600)});
+  pg.addEventListener("pointermove",e=>{if(hbLP&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)cancel()});["pointerup","pointercancel","pointerleave"].forEach(t=>pg.addEventListener(t,cancel));
+  pg.addEventListener("contextmenu",e=>{if(e.target.closest(".hb-door"))e.preventDefault()})}
 function hbClick(e){const b=e.target.closest("[data-hb],[data-hbgo],#hbCat,#hbBub");if(!b)return;
+  if(hbLPfired){hbLPfired=false;if(b.dataset.hbgo)return}
+  if(b.dataset.hb==="arrdone"){hbArr=false;renderHobby();return}
+  if(b.dataset.hb==="mv"){hbMove(b.dataset.k,+b.dataset.d);return}
+  if(b.dataset.hb==="hide"){hbHide(b.dataset.k);return}
+  if(hbArr&&b.dataset.hbgo)return;
   if(b.dataset.hb==="x"){closeHobby();return}
   if(b.dataset.hbgo){hbOpenRoom(b.dataset.hbgo);return}
   if(b.id==="hbBub"){const g=b.dataset.go;if(g!==""){const m=hbMsgs()[+g];if(m)m.go()}return}
   if(b.id==="hbCat"){const ms=hbMsgs();if(ms.length){hbMsgI++;hbBubble();return}hbWake=[L("喵～ 今天也要开心哦","Meow, have a lovely day"),L("喵～","Meow~"),L("呼噜呼噜……","Purr…")][Math.floor(Math.random()*3)];hbBubble();b.classList.add("stretch");setTimeout(()=>{b.classList.remove("stretch");hbWake=null;hbBubble()},3200)}}
-addEventListener("resize",()=>{if(hbOpen&&!trOpen&&!crOpen&&document.getElementById("hbPage"))renderHobby()});
-document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".sheet-bg"))return;if(crZoom){crZoom=null;crRender();return}if(crSel){crSel=null;crRender();return}if(crOpen){crClose();return}if(hbOpen&&!trOpen)closeHobby()});
+addEventListener("resize",()=>{if(hbOpen&&!trOpen&&!crOpen&&!bkOpen&&document.getElementById("hbPage"))renderHobby()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".sheet-bg"))return;if(crZoom){crZoom=null;crRender();return}if(crSel){crSel=null;crRender();return}if(crOpen){crClose();return}if(bkOpen){bkClose();return}if(hbArr){hbArr=false;renderHobby();return}if(hbOpen&&!trOpen)closeHobby()});
+
+
+/* ---------- 书房: a bookshelf, the books being read, and the ones to read one day ---------- */
+const BK_SVG={
+ book:`<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M7 12c5-3 10-3 15 0v22c-5-3-10-3-15 0z" fill="#fffaf0"/><path d="M37 12c-5-3-10-3-15 0v22c5-3 10-3 15 0z" fill="#fff3dc"/><path d="M22 12v22" stroke="#c9a37a" stroke-width="1.6"/><path d="M10.5 17c3-1.2 5.8-1.2 8.5 0M10.5 21.5c3-1.2 5.8-1.2 8.5 0M25 17c3-1.2 5.8-1.2 8.5 0M25 21.5c3-1.2 5.8-1.2 8.5 0" stroke="#9cc0e0" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M30 26l1.2 2.4 2.6.3-1.9 1.8.5 2.6-2.4-1.3-2.3 1.3.5-2.6-1.9-1.8 2.6-.3z" fill="#f4b6c6"/></svg>`,
+ open:`<svg width="64" height="54" viewBox="0 0 64 54" aria-hidden="true"><path d="M6 14c9-5 17-5 26 0v32c-9-5-17-5-26 0z" fill="#fffaf0" stroke="#c9a37a" stroke-width="1.6"/><path d="M58 14c-9-5-17-5-26 0v32c9-5 17-5 26 0z" fill="#fff3dc" stroke="#c9a37a" stroke-width="1.6"/><path d="M11 22c5-2 10-2 15 0M11 28c5-2 10-2 15 0M38 22c5-2 10-2 15 0" stroke="#9cc0e0" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
+ stack:`<svg width="70" height="62" viewBox="0 0 70 62" aria-hidden="true"><rect x="8" y="48" width="54" height="11" rx="3" fill="#f4b6c6"/><rect x="12" y="37" width="48" height="11" rx="3" fill="#a9d6a2"/><rect x="6" y="26" width="50" height="11" rx="3" fill="#ffe08a"/><path d="M14 51h40M18 40h36M12 29h38" stroke="#fff" stroke-width="1.4" opacity=".7"/><path d="M34 26v-11" stroke="#6aa765" stroke-width="2.4" stroke-linecap="round"/><path d="M34 18c-7-8-12-3-11 1 4 3 8 2 11-1zM34 16c6-9 13-5 12 0-4 4-9 3-12 0z" fill="#9ad98d"/></svg>`,
+ pot:`<svg width="44" height="56" viewBox="0 0 46 58" aria-hidden="true"><path d="M8 56 L12 36 H34 L38 56Z" fill="#f2a07b"/><path d="M23 36V20" stroke="#5aa05a" stroke-width="3" stroke-linecap="round"/><path d="M23 26q-12 -12 -16 0q8 6 16 0zM23 22q12 -14 17 -2q-8 8 -17 2z" fill="#9adf8a"/></svg>`,
+ sign:`<svg width="62" height="64" viewBox="0 0 62 64" aria-hidden="true"><path d="M31 0v14" stroke="#b89a74" stroke-width="1.6"/><path d="M31 14l-17 10M31 14l17 10" stroke="#b89a74" stroke-width="1.4"/><rect x="8" y="22" width="46" height="30" rx="7" fill="#fffaf0"/><rect x="8" y="22" width="46" height="30" rx="7" fill="none" stroke="#c9a37a" stroke-width="1.6"/><path d="M18 30c4-2 8-2 13 0v14c-5-2-9-2-13 0zM44 30c-4-2-8-2-13 0v14c5-2 9-2 13 0z" fill="#a9d6a2"/></svg>`};
+let books=[],bkOpen=false,bkTab="",bkMood="any",bkDraw=null,bkHbPref={};
+const BK_COLORS=["#ffb3c7","#bfe6d0","#ffe08a","#c9b8f2","#b9d4f5","#f2b48f","#fff0d2","#a9d6a2","#f7c6d8","#cde3f7"];
+const BK_MOODS=()=>[["light",L("轻松一下","Something light")],["deep",L("认真读","Focused read")],["bed",L("睡前读","Bedtime")]];
+const bkBy=st=>books.filter(b=>b.st===st);
+const bkHash=s=>{let h=0;for(const c of String(s||""))h=(h*31+c.codePointAt(0))>>>0;return h};
+const bkCol=b=>b.color||BK_COLORS[bkHash(b.title)%BK_COLORS.length];
+const bkDays=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
+const bkMD=d=>{if(!d)return "";const [,m,dd]=d.split("-").map(Number);return L(`${m}/${dd}`,`${dd}/${m}`)};
+const bkMins=b=>Math.round(b.mins||0);
+const bkStar=(on,sz)=>`<svg width="${sz||22}" height="${sz||22}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="${on?"#ffcf4d":"none"}" stroke="${on?"#d9a520":"currentColor"}" stroke-width="1.6" stroke-linejoin="round" opacity="${on?1:.45}"/></svg>`;
+const bkStars=(n,sz)=>[1,2,3,4,5].map(i=>bkStar(i<=n,sz)).join("");
+function bkSet(id,patch){const x=books.find(y=>y.id===id);if(x)Object.assign(x,patch);const r=db.doc("books/"+id);queued(r.path,()=>r.update(patch))}
+function bkAdd(o){const ref=db.collection("books").doc(),x={...o,at:Date.now()};books.push({id:ref.id,...x});queued(ref.path,()=>ref.set(x));return ref.id}
+function bkDel(id){books=books.filter(x=>x.id!==id);const r=db.doc("books/"+id);queued(r.path,()=>r.delete())}
+// the little cover: the real one if we found it, otherwise a coloured block with the title
+const bkCover=(b,cls)=>b.cover?`<span class="bk-cv ${cls||""}" style="background-image:url(${esc(b.cover)})"></span>`:`<span class="bk-cv nb ${cls||""}" style="background:${bkCol(b)}"><b>${esc(b.title)}</b></span>`;
+function bkOpenRoom(){bkOpen=true;if(!bkTab)bkTab=bkBy("read").length?"read":bkBy("done").length?"shelf":"want";bkRender()}
+function bkClose(){bkOpen=false;bkDraw=null;document.getElementById("bkPage")?.remove();if(hbOpen){renderHobby("book")}else if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen)document.body.classList.remove("mb-on")}
+function bkRender(){if(!bkOpen)return;let pg=document.getElementById("bkPage");
+  if(!pg){pg=document.createElement("div");pg.id="bkPage";pg.className="mbpage cr-page bk-page";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("书房","Reading room"));document.body.appendChild(pg);pg.addEventListener("click",bkClick);document.body.classList.add("mb-on")}
+  const y=pg.scrollTop,tabs=[["shelf",L("书架","Shelf")],["read",L("在读","Reading")],["want",L("想读","To read")]];
+  pg.innerHTML=`<div class="cr-in"><div class="cr-top"><button class="cr-back" data-bk="x" aria-label="${L("返回","Back")}">‹</button><h2>${L("书房","Reading room")}</h2></div>
+    <div class="cr-tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${bkTab===k}" class="${bkTab===k?"on":""}" data-bk="tab" data-v="${k}">${t}</button>`).join("")}</div>
+    ${bkTab==="shelf"?bkShelfHTML():bkTab==="read"?bkReadHTML():bkWantHTML()}</div><button class="cr-fab bk-fab" data-bk="new">＋ ${L("记一本书","Add a book")}</button>`;pg.scrollTop=y}
+function bkShelfHTML(){const done=bkBy("done").sort((a,b)=>(a.done||"").localeCompare(b.done||"")||(a.at||0)-(b.at||0));
+  if(!done.length)return `<div class="cr-empty"><div class="bk-emp">${BK_SVG.stack}</div>${L("读完的书会一本本摆在这里","Books you finish will stand here")}</div>`;
+  const yr=todayStr().slice(0,4),n=done.filter(b=>(b.done||"").slice(0,4)===yr).length,years=[...new Set(done.map(b=>(b.done||"").slice(0,4)||"—"))].sort().reverse();
+  const per=Math.max(4,Math.floor((Math.min(innerWidth,760)-90)/40));let k=0;
+  const deco=()=>{k++;return k%2?`<span class="bk-deco">${spSVG("d31").replace("<svg",'<svg width="58" height="58"')}</span>`:`<span class="bk-deco">${BK_SVG.pot}</span>`};
+  const spine=b=>{const h=bkHash(b.title+(b.author||"")),ht=112+h%44,w=26+(h>>5)%14;return `<button class="bk-sp${h%7===3?" lean":""}" data-bk="open" data-id="${b.id}" style="height:${ht}px;width:${w}px;background:${bkCol(b)}" aria-label="${esc(b.title)}"><span>${esc(b.title)}</span>${b.rating?`<i>${"★".repeat(b.rating)}</i>`:""}</button>`};
+  return `<div class="bk-sum"><b>${n?L(`今年读完 ${n} 本`,`${n} finished this year`):L(`一共读完 ${done.length} 本`,`${done.length} finished`)}</b><span>${L("点一本书翻开看看","Tap a book to open it")}</span></div>`+
+    years.map(Y=>{const list=done.filter(b=>((b.done||"").slice(0,4)||"—")===Y).reverse(),rows=[];for(let i=0;i<list.length;i+=per)rows.push(list.slice(i,i+per));
+      return `<div class="bk-yr">${Y}<small>${L(`${list.length} 本`,`${list.length}`)}</small></div>`+rows.map(r=>`<div class="bk-shelf">${r.map(spine).join("")}${r.length<per?deco():""}</div><div class="bk-plank"></div>`).join("")}).join("")}
+function bkReadHTML(){const rs=bkBy("read").sort((a,b)=>(b.upd||b.at||0)-(a.upd||a.at||0));
+  if(!rs.length)return `<div class="cr-empty"><div class="bk-emp">${BK_SVG.open}</div>${L("正在读的书会在这里，读到哪页都记着","Books you're reading live here")}${bkBy("want").length?`<div><button class="btn primary bk-gw" data-bk="tab" data-v="want">${L("去想读里挑一本","Pick one from To read")}</button></div>`:""}</div>`;
+  return rs.map(b=>{const pct=b.pages?Math.min(100,Math.round((b.page||0)/b.pages*100)):0,m=bkMins(b),td=(b.days||{})[todayStr()]||0;
+    return `<div class="bk-card"><button class="bk-cvb" data-bk="edit" data-id="${b.id}" aria-label="${L("改","Edit")}">${bkCover(b)}</button><div class="bk-ci">
+      <button class="bk-tt" data-bk="edit" data-id="${b.id}"><h4>${esc(b.title)}</h4><small>${[b.author,b.start?L(`${bkMD(b.start)} 开始读`,`started ${bkMD(b.start)}`):""].filter(Boolean).map(esc).join(" · ")}</small></button>
+      ${b.pages?`<div class="bk-bar"><i style="width:${pct}%"></i></div>`:""}<button class="bk-pg" data-bk="pages" data-id="${b.id}">${b.pages?L(`读到 ${b.page||0} / ${b.pages} 页`,`Page ${b.page||0} of ${b.pages}`):b.page?L(`读到第 ${b.page} 页`,`On page ${b.page}`):L("记一下读到第几页","Note your page")} ›</button>
+      ${m?`<div><span class="bk-time">${L(`已经读了 ${fmtHM(m)}`,`Read for ${fmtHM(m)}`)}${b.tom?L(` · ${b.tom} 个番茄`,` · ${b.tom} tomatoes`):""}${td?L(` · 今天 ${Math.round(td)} 分钟`,` · ${Math.round(td)} min today`):""}</span></div>`:""}
+      <div class="bk-row"><button class="bk-go" data-bk="go" data-id="${b.id}">▶ ${L("读一会儿","Read a while")}</button><button class="bk-b1" data-bk="finish" data-id="${b.id}">${L("读完啦","Finished")}</button></div></div></div>`}).join("")}
+function bkWantHTML(){const ws=bkBy("want").sort((a,b)=>(b.at||0)-(a.at||0));
+  if(!ws.length)return `<div class="cr-empty"><div class="bk-emp">${BK_SVG.stack}</div>${L("在网上看到想读的书，先收在这里。写一句为什么想读，以后再看到会更想读。","Save books you'd like to read here, with a line about why.")}</div>`;
+  const pool=ws.filter(b=>bkMood==="any"||b.mood===bkMood||!b.mood);
+  const chips=`<div class="bk-q">${L("现在想读点什么样的？","What do you feel like reading?")}</div><div class="bk-mood">${[...BK_MOODS(),["any",L("都可以","Anything")]].map(([k,t])=>`<button class="${bkMood===k?"on":""}" data-bk="mood" data-v="${k}" aria-pressed="${bkMood===k}">${t}</button>`).join("")}</div>`;
+  const d=bkDraw&&ws.find(b=>b.id===bkDraw);
+  const fan=pool.length?`<div class="bk-fan">${pool.length>1||d?`<span class="bk-fc l"></span><span class="bk-fc r"></span>`:""}${d?`<div class="bk-fc up">${d.cover?`<span class="bk-fci" style="background-image:url(${esc(d.cover)})"></span>`:""}<b>${esc(d.title)}</b>${d.why?`<small>${L(`你 ${bkMD(dayOf(d.at))} 存的：`,`Saved ${bkMD(dayOf(d.at))}: `)}<br>“${esc(d.why)}”</small>`:d.author?`<small>${esc(d.author)}</small>`:""}</div>`:`<button class="bk-fc mid" data-bk="draw" aria-label="${L("抽一本","Draw one")}">${BK_SVG.book}</button>`}</div>
+    ${d?`<button class="bk-draw" data-bk="go10" data-id="${d.id}">${L("就读它 · 先读 10 分钟","This one · read 10 minutes")}</button><button class="bk-again" data-bk="draw">${L("换一本","Another one")}</button>`:`<button class="bk-draw" data-bk="draw">${L("抽一本","Draw one")}</button>`}`:`<div class="bk-none">${L("这一类还没有书","Nothing here yet")}</div>`;
+  const groups=[...BK_MOODS(),["",L("没分类","Unsorted")]].map(([k,t])=>[k,t,ws.filter(b=>(b.mood||"")===k)]).filter(g=>g[2].length);
+  return chips+fan+`<div class="bk-wl">${groups.map(([k,t,list])=>`<div class="bk-yr">${t}<small>${L(`${list.length} 本`,`${list.length}`)}</small></div>${list.map(b=>`<div class="bk-wi"><button class="bk-wb" data-bk="edit" data-id="${b.id}">${bkCover(b,"sm")}<span><b>${esc(b.title)}</b>${b.author?`<em>${esc(b.author)}</em>`:""}${b.why?`<span class="bk-why">${esc(b.why)}</span>`:""}</span></button><button class="bk-st" data-bk="start" data-id="${b.id}">${L("开始读","Start")}</button></div>`).join("")}`).join("")}</div>`}
+function bkClick(e){const b=e.target.closest("[data-bk]");if(!b)return;const a=b.dataset.bk,id=b.dataset.id,x=id&&books.find(y=>y.id===id);
+  if(a==="x"){bkClose();return}
+  if(a==="tab"){bkTab=b.dataset.v;bkDraw=null;bkRender();document.getElementById("bkPage").scrollTop=0;return}
+  if(a==="new"){bkForm(null);return}
+  if(a==="edit"&&x){bkForm(x);return}
+  if(a==="open"&&x){bkDetail(x);return}
+  if(a==="pages"&&x){bkPagesSheet(x,0);return}
+  if(a==="finish"&&x){bkFinish(x);return}
+  if(a==="go"&&x){bkGo(x,0);return}
+  if(a==="go10"&&x){bkSet(x.id,{st:"read",start:todayStr(),upd:Date.now()});bkDraw=null;bkTab="read";bkGo(x,10);return}
+  if(a==="start"&&x){bkSet(x.id,{st:"read",start:todayStr(),upd:Date.now()});bkTab="read";bkRender();cheer(L(`开始读《${x.title}》啦`,`Started “${x.title}”`),"happy");return}
+  if(a==="mood"){bkMood=b.dataset.v;bkDraw=null;bkRender();return}
+  if(a==="draw"){const ws=bkBy("want").filter(y=>bkMood==="any"||y.mood===bkMood||!y.mood);if(!ws.length)return;let pick=ws[Math.floor(Math.random()*ws.length)];if(ws.length>1)while(pick.id===bkDraw)pick=ws[Math.floor(Math.random()*ws.length)];bkDraw=pick.id;bkRender();
+    const up=document.querySelector("#bkPage .bk-fc.up");if(up&&!hbReduce()){up.classList.add("flip");setTimeout(()=>up.classList.remove("flip"),600)}return}}
+// start a reading tomato on this book; open it in WeChat Reading if a link was saved
+function bkGo(x,mins){if(P&&P.phase&&P.phase!=="pick"){const same=P.bookId===x.id;if(!same){cheer(L("现在有一个番茄正在进行，先把它结束再开始读书吧","A tomato is already running. Finish it first"),"think")}P.open=true;saveP();renderPomo();return}
+  startFocus(null);if(!P)return;P.bookId=x.id;P.bookTitle=x.title;if(mins&&P.mode!=="up")P.focusMin=mins;saveP();renderPomo();render();bkSet(x.id,{upd:Date.now()});
+  if(x.link){try{window.open(x.link,"_blank","noopener")}catch(_){}}}
+// a reading tomato finished: add the time to the book, tick the reading habit, then ask which page
+function bkLogTime(id,mins,tomato){const x=books.find(y=>y.id===id);if(!x||!(mins>=1))return;const d=todayStr(),days={...(x.days||{})};days[d]=Math.round(((days[d]||0)+mins)*10)/10;
+  const ks=Object.keys(days).sort();if(ks.length>400)ks.slice(0,ks.length-400).forEach(k=>delete days[k]);
+  bkSet(id,{days,mins:Math.round(((x.mins||0)+mins)*10)/10,tom:(x.tom||0)+(tomato?1:0),upd:Date.now()});
+  try{bkHabit()}catch(_){}setTimeout(()=>{if(!document.querySelector(".bk-pgs"))bkPagesSheet(books.find(y=>y.id===id),mins)},500)}
+const bkToday=()=>books.reduce((s,b)=>s+((b.days||{})[todayStr()]||0),0);
+function bkHabit(){if(typeof habits==="undefined")return;const h=habits.find(x=>!x.archived&&/阅读|读书|看书|\bread/i.test(x.name||""));if(!h)return;
+  const nm=h.name||"";let need=30;const hm=nm.match(/(\d+(?:\.\d+)?)\s*(小时|h|hour)/i),mm=nm.match(/(\d+)\s*(分钟|分|min)/i);if(/半(个)?小时/.test(nm))need=30;else if(mm)need=+mm[1];else if(hm)need=Math.round(+hm[1]*60);else if(/一(个)?小时/.test(nm))need=60;
+  const t=todayStr(),cur={...(checkins[t]||{})};if(cur[h.id]||bkToday()<need)return;const stamp=Date.now();cur[h.id]=stamp;checkins[t]=cur;
+  const n=typeof HT==="function"?HT(h):1;if(n>1)hparts[t]={...(hparts[t]||{}),[h.id]:"1".repeat(n)};
+  const ref=db.doc("checkins/"+t),extra=n>1?{part:{[h.id]:"1".repeat(n)}}:{};queued(ref.path,()=>db.mergeSet?ref.set({date:t,done:{[h.id]:stamp},...extra},{merge:true}):ref.set({date:t,done:cur,part:{...(hparts[t]||{})}}));
+  try{water(null,2)}catch(_){}cheer(L(`今天读够 ${need} 分钟啦，「${nm}」自动打好卡，+2 滴水`,`${need} minutes read today. “${nm}” is checked in, +2 drops`),"cheer");render()}
+function bkPagesSheet(x,mins){if(!x)return;let pg=x.page||0;const start=pg;
+  const draw=bg=>{bg.querySelector("#bkPv").value=pg;const dl=pg-start,left=x.pages?Math.max(0,x.pages-pg):null;bg.querySelector(".bk-pnote").textContent=[dl>0?L(`这次读了 ${dl} 页`,`${dl} pages this time`):"",left!=null?L(`还剩 ${left} 页`,`${left} to go`):""].filter(Boolean).join(" · ")};
+  const bg=crSheet(`<div class="bk-pgs"><h3>${mins?L(`读了 ${Math.round(mins)} 分钟，真棒`,`${Math.round(mins)} minutes of reading. Lovely`):L("读到第几页了？","Which page are you on?")}</h3><p class="bk-sub">《${esc(x.title)}》${start?L(` · 上次读到第 ${start} 页`,` · last time page ${start}`):""}</p>
+    ${mins?`<p class="bk-lab">${L("现在读到第几页了？","Which page are you on now?")}</p>`:""}
+    <div class="bk-step"><button data-cs="m">−</button><input id="bkPv" type="number" inputmode="numeric" min="0" max="${x.pages||99999}" value="${pg}" aria-label="${L("页数","Page")}"><button data-cs="p">＋</button></div>
+    <div class="bk-chips"><button data-cs="add" data-v="5">+5</button><button data-cs="add" data-v="10">+10</button><button data-cs="add" data-v="20">+20</button></div><p class="bk-pnote"></p>
+    <div class="sheet-actions"><button class="btn" data-cs="close">${mins?L("先不记","Skip"):L("取消","Cancel")}</button><button class="btn primary bk-pri" data-cs="save">${L("记下来","Save")}</button></div></div>`,(a,b,bg)=>{
+      const clamp=v=>Math.max(0,x.pages?Math.min(x.pages,v):v);
+      if(a==="close"){bg.remove();return}
+      if(a==="m"){pg=clamp(pg-1);draw(bg);return}if(a==="p"){pg=clamp(pg+1);draw(bg);return}
+      if(a==="add"){pg=clamp(pg+ +b.dataset.v);draw(bg);return}
+      if(a==="save"){bkSet(x.id,{page:pg,upd:Date.now()});bg.remove();bkRender();
+        if(x.pages&&pg>=x.pages)bkFinish(x);else if(pg>start)cheer(L(`读到第 ${pg} 页啦`,`On page ${pg} now`),"happy")}});
+  bg.style.zIndex="62";bg.querySelector("#bkPv").addEventListener("input",e=>{pg=Math.max(0,parseInt(e.target.value)||0);if(x.pages)pg=Math.min(pg,x.pages);const dl=pg-start,left=x.pages?Math.max(0,x.pages-pg):null;bg.querySelector(".bk-pnote").textContent=[dl>0?L(`这次读了 ${dl} 页`,`${dl} pages this time`):"",left!=null?L(`还剩 ${left} 页`,`${left} to go`):""].filter(Boolean).join(" · ")});draw(bg)}
+function bkFinish(x){let rating=x.rating||0,photo=x.photo||"";const today=todayStr();
+  const drawS=bg=>{bg.querySelector(".bk-stars").innerHTML=[1,2,3,4,5].map(i=>`<button data-cs="star" data-v="${i}" aria-label="${i}">${bkStar(i<=rating,34)}</button>`).join("")};
+  const drawP=bg=>{bg.querySelector(".cr-phpick").innerHTML=photo?`<i style="background-image:url(${photo})"></i><span>${L("换一张","Change")}</span>`:`<span class="add">＋ ${L("拍一张书","Snap the book")}</span>`};
+  const span=x.start?bkDays(x.start,today)+1:0;
+  const bg=crSheet(`<h3>${L(`读完《${esc(x.title)}》啦`,`Finished “${esc(x.title)}”`)}</h3><p class="bk-sub">${span>0?L(`读了 ${span} 天`,`${span} days`):""}${bkMins(x)?L(` · 一共 ${fmtHM(bkMins(x))}`,` · ${fmtHM(bkMins(x))} in all`):""}</p>
+    <p class="bk-lab">${L("喜欢吗","Did you like it?")}</p><div class="bk-stars"></div>
+    <label class="field"><span>${L("一句话感受 · 可以不写","In a line · optional")}</span><input id="bfF" maxlength="60" value="${esc(x.feel||"")}"></label>
+    <label class="field"><span>${L("摘一句喜欢的话 · 可以不写","A line you loved · optional")}</span><textarea id="bfQ" rows="2" maxlength="200">${esc(x.quote||"")}</textarea></label>
+    <label class="field"><span>${L("哪天读完的","Finished on")}</span><input id="bfD" type="date" max="${today}" value="${x.done||today}"></label>
+    <p class="bk-lab">${L("拍一张书 · 可以不写","A photo · optional")}</p><button class="cr-phpick" data-cs="photo"></button>
+    <div class="sheet-actions"><button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary bk-pri" data-cs="save">${L("放上书架","Put it on the shelf")}</button></div>`,(a,b,bg)=>{
+      if(a==="close"){bg.remove();return}
+      if(a==="star"){rating=+b.dataset.v===rating?0:+b.dataset.v;drawS(bg);return}
+      if(a==="photo"){crPick(false,u=>{photo=u[0];drawP(bg)});return}
+      if(a==="save"){const d=bg.querySelector("#bfD").value||today;const v={st:"done",done:d>today?today:d,rating,feel:bg.querySelector("#bfF").value.trim().slice(0,60),quote:bg.querySelector("#bfQ").value.trim().slice(0,200),photo:photo||"",upd:Date.now()};if(x.pages&&!x.page)v.page=x.pages;else if(x.pages)v.page=x.pages;
+        bkSet(x.id,v);bg.remove();bkTab="shelf";bkRender();cheer(L(`《${x.title}》放上书架啦`,`“${x.title}” is on the shelf`),"cheer");
+        try{if(typeof dyLayCache!=="undefined")dyLayCache.clear()}catch(_){}}});drawS(bg);drawP(bg)}
+function bkDetail(x){const bg=crSheet(`<div class="bk-dt">${bkCover(x,"lg")}<div><h3>${esc(x.title)}</h3>${x.author?`<p class="bk-sub">${esc(x.author)}</p>`:""}${x.rating?`<div class="bk-rs">${bkStars(x.rating,18)}</div>`:""}
+    <p class="bk-sub">${[x.start?L(`${bkMD(x.start)} 开始`,`from ${bkMD(x.start)}`):"",x.done?L(`${bkMD(x.done)} 读完`,`done ${bkMD(x.done)}`):"",bkMins(x)?fmtHM(bkMins(x)):""].filter(Boolean).join(" · ")}</p></div></div>
+    ${x.feel?`<p class="bk-feel">${esc(x.feel)}</p>`:""}${x.quote?`<blockquote class="bk-quote">${esc(x.quote).replace(/\n/g,"<br>")}</blockquote>`:""}
+    ${x.photo?`<i class="bk-photo" style="background-image:url(${x.photo})"></i>`:""}
+    ${x.intro?`<details class="bk-intro"><summary>${L("简介","About")}</summary><p>${esc(x.intro)}</p></details>`:""}
+    <div class="sheet-actions"><button class="btn" data-cs="again">${L("再读一遍","Read again")}</button><span class="tl-sp"></span><button class="btn" data-cs="edit">${L("改","Edit")}</button><button class="btn primary bk-pri" data-cs="feel">${L("写感受","My thoughts")}</button></div>`,(a,b,bg)=>{
+      if(a==="edit"){bg.remove();bkForm(x);return}
+      if(a==="feel"){bg.remove();bkFinish(x);return}
+      if(a==="again"){bkSet(x.id,{st:"read",start:todayStr(),page:0,upd:Date.now()});bg.remove();bkTab="read";bkRender();return}})}
+// add or edit a book. Typing the title looks the book up so the author, blurb and page count fill in
+function bkForm(x){let st=x?x.st:(bkTab==="read"?"read":bkTab==="shelf"?"done":"want"),mood=x?x.mood||"":(bkTab==="want"&&bkMood!=="any"?bkMood:""),info={cover:x?x.cover||"":"",intro:x?x.intro||"":""},lt=null,seq=0;
+  const sts=[["want",L("想读","To read")],["read",L("在读","Reading")],["done",L("读完了","Finished")]];
+  const drawSt=bg=>{bg.querySelectorAll("[data-cs=st]").forEach(b=>{const on=b.dataset.v===st;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});bg.querySelector(".bk-wantonly").hidden=st!=="want";bg.querySelector(".bk-readonly").hidden=st==="want"};
+  const drawM=bg=>bg.querySelectorAll("[data-cs=mood]").forEach(b=>{const on=b.dataset.v===mood;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  const drawI=bg=>{const el=bg.querySelector(".bk-info");el.innerHTML=info.intro||info.cover?`${info.cover?`<span class="bk-cv sm" style="background-image:url(${esc(info.cover)})"></span>`:""}<p>${esc((info.intro||"").slice(0,140))}${(info.intro||"").length>140?"…":""}${info.ai?`<em>${L("参考","Rough guide")}</em>`:""}</p>`:"";el.hidden=!(info.intro||info.cover)};
+  const bg=crSheet(`<h3>${x?L("这本书","This book"):L("记一本书","Add a book")}</h3>
+    <label class="field"><span>${L("书名","Title")}</span><input id="bkT" maxlength="60" value="${esc(x?x.title:"")}" placeholder="${L("比如：小王子","e.g. The Little Prince")}" autocomplete="off"></label>
+    <div class="bk-look" hidden></div>
+    <label class="field"><span>${L("作者 · 可以不写","Author · optional")}</span><input id="bkA" maxlength="40" value="${esc(x?x.author||"":"")}"></label>
+    <div class="bk-info" hidden></div>
+    <div class="bk-seg" role="group">${sts.map(([k,t])=>`<button type="button" data-cs="st" data-v="${k}">${t}</button>`).join("")}</div>
+    <div class="bk-wantonly"><p class="bk-lab">${L("什么时候想读 · 可以不选","When it suits · optional")}</p><div class="bk-mood">${BK_MOODS().map(([k,t])=>`<button type="button" data-cs="mood" data-v="${k}">${t}</button>`).join("")}</div>
+      <label class="field"><span>${L("为什么想读 · 可以不写","Why you want to read it · optional")}</span><input id="bkW" maxlength="60" value="${esc(x?x.why||"":"")}" placeholder="${L("比如：朋友说短篇很好读","e.g. a friend said it's an easy read")}"></label></div>
+    <div class="bk-two"><label class="field bk-readonly"><span>${L("总页数 · 可以不写","Pages · optional")}</span><input id="bkN" type="number" inputmode="numeric" min="0" value="${x&&x.pages?x.pages:""}"></label>
+      <label class="field"><span>${L("微信读书链接 · 可以不写","WeChat Reading link · optional")}</span><input id="bkL" maxlength="300" value="${esc(x?x.link||"":"")}" placeholder="${L("粘贴分享链接","Paste the share link")}"></label></div>
+    <div class="sheet-actions">${x?`<button class="btn danger" data-cs="del">${L("删掉","Delete")}</button><span class="tl-sp"></span>`:""}<button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary bk-pri" data-cs="save">${L("好了","Done")}</button></div>`,(a,b,bg)=>{
+      if(a==="close"){bg.remove();return}
+      if(a==="st"){st=b.dataset.v;drawSt(bg);return}
+      if(a==="mood"){mood=mood===b.dataset.v?"":b.dataset.v;drawM(bg);return}
+      if(a==="pick"){const r=(bg._look||[])[+b.dataset.i];if(!r)return;bg.querySelector("#bkT").value=r.title.slice(0,60);if(r.author)bg.querySelector("#bkA").value=r.author.slice(0,40);if(r.pages&&!bg.querySelector("#bkN").value)bg.querySelector("#bkN").value=r.pages;info={cover:r.cover||"",intro:r.intro||"",ai:r.ai};drawI(bg);bg.querySelector(".bk-look").hidden=true;return}
+      if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}bkDel(x.id);bg.remove();bkRender();return}
+      if(a==="save"){const t=bg.querySelector("#bkT").value.trim();if(!t){bg.querySelector("#bkT").focus();return}
+        let link=bg.querySelector("#bkL").value.trim();const lm=link.match(/https?:\/\/[^\s，。"'<>]+/);link=lm?lm[0]:"";
+        const v={title:t.slice(0,60),author:bg.querySelector("#bkA").value.trim().slice(0,40),pages:Math.max(0,parseInt(bg.querySelector("#bkN").value)||0),link,mood:st==="want"?mood:(x&&x.mood||""),why:st==="want"?bg.querySelector("#bkW").value.trim().slice(0,60):(x&&x.why||""),cover:info.cover||"",intro:(info.intro||"").slice(0,600),upd:Date.now()};
+        bg.remove();
+        if(x){const was=x.st;bkSet(x.id,{...v,st:st==="done"?was:st,...(st==="read"&&was!=="read"&&!x.start?{start:todayStr()}:{})});bkTab=st==="done"?bkTab:st;bkRender();if(st==="done"&&was!=="done")bkFinish(books.find(y=>y.id===x.id));return}
+        const id=bkAdd({...v,st:st==="done"?"read":st,page:0,...(st!=="want"?{start:todayStr()}:{})});bkTab=st==="done"?"shelf":st;bkRender();
+        if(st==="done")bkFinish(books.find(y=>y.id===id));else cheer(st==="read"?L(`开始读《${v.title}》啦`,`Started “${v.title}”`):L(`《${v.title}》收进想读啦`,`“${v.title}” saved for later`),"happy")}});
+  const ti=bg.querySelector("#bkT");
+  ti.addEventListener("input",()=>{clearTimeout(lt);const q=ti.value.trim();const box=bg.querySelector(".bk-look");if(q.length<2||imeOn){box.hidden=true;return}
+    lt=setTimeout(async()=>{const my=++seq;box.hidden=false;box.innerHTML=`<p class="bk-lk">${L("找找这本书…","Looking it up…")}</p>`;let rs=[];try{rs=await bkLookup(q)}catch(_){rs=[]}if(my!==seq||!bg.isConnected)return;
+      bg._look=rs;box.innerHTML=rs.length?rs.map((r,i)=>`<button type="button" data-cs="pick" data-i="${i}">${r.cover?`<span class="bk-cv xs" style="background-image:url(${esc(r.cover)})"></span>`:""}<span><b>${esc(r.title)}</b>${r.author?`<small>${esc(r.author)}${r.pages?L(` · ${r.pages} 页`,` · ${r.pages} pages`):""}</small>`:""}</span></button>`).join("")+`<p class="bk-lk">${L("点一本自动填好作者和简介","Tap one to fill in the details")}</p>`:`<p class="bk-lk">${L("没找到，自己填就好","Couldn't find it. Just fill it in")}</p>`},650)});
+  drawSt(bg);drawM(bg);drawI(bg);if(!x)setTimeout(()=>ti.focus(),60)}
+// look a title up: Google's public book data on the website; inside Claude, ask Claude
+const bkLookCache=new Map();
+async function bkLookup(q){if(bkLookCache.has(q))return bkLookCache.get(q);let out=[];
+  if(IS_WEB){const r=await fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=6&printType=books`);const j=await r.json();
+    out=(j.items||[]).map(it=>{const v=it.volumeInfo||{};return {title:[v.title,v.subtitle].filter(Boolean).join("："),author:(v.authors||[]).join("、"),pages:v.pageCount||0,intro:(v.description||"").replace(/<[^>]+>/g,"").trim(),cover:((v.imageLinks||{}).thumbnail||(v.imageLinks||{}).smallThumbnail||"").replace(/^http:/,"https:")}}).filter(x=>x.title).slice(0,4)}
+  else if(typeof sample!=="undefined"&&sample){const prompt=`用户想记录一本书，输入的书名是「${q}」。列出最可能是的 1 到 3 本真实存在的书。只返回 JSON 数组，每项 {"title":书名,"author":作者,"pages":大概页数(数字，不确定填0),"intro":"60 字以内的中文简介"}。不确定作者就留空字符串，不要编造。`;
+    try{const r=await sample.json(prompt,{modelTier:"quick"});out=(Array.isArray(r)?r:[]).filter(x=>x&&x.title).slice(0,3).map(x=>({title:String(x.title).slice(0,60),author:String(x.author||"").slice(0,40),pages:+x.pages||0,intro:String(x.intro||"").slice(0,200),cover:"",ai:1}))}catch(e){if(e&&e.code==="not_granted")sample=null}}
+  bkLookCache.set(q,out);return out}
+// the diary: a day when a book was finished
+const dyBooks=d=>typeof books!=="undefined"?books.filter(b=>b.st==="done"&&b.done===d):[];
+function dyBookHTML(b){return `<div class="dy-bk1">${bkCover(b,"dy")}<div><b>《${esc(b.title)}》</b>${b.author?`<small>${esc(b.author)}</small>`:""}${b.rating?`<div class="bk-rs">${bkStars(b.rating,14)}</div>`:""}${b.feel?`<p>${esc(b.feel)}</p>`:""}${b.quote?`<q>${esc(b.quote)}</q>`:""}</div></div>`}
+// doors in the hobby hall: their order, and doors you've closed for now
+function hbRoomsSorted(){const rs=HB_ROOMS(),o=bkHbPref.order||[],hide=bkHbPref.hide||[];const idx=k=>{const i=o.indexOf(k);return i<0?99+rs.findIndex(r=>r.k===k):i};
+  return rs.sort((a,b)=>idx(a.k)-idx(b.k)).filter(r=>hbArr||!hide.includes(r.k))}
+let hbArr=false,hbLP=null,hbLPfired=false;
+function hbPrefSave(){const r=db.doc("garden/hb");const v={order:bkHbPref.order||[],hide:bkHbPref.hide||[]};queued(r.path,()=>r.set(v))}
+function hbMove(k,d){const ks=HB_ROOMS().map(r=>r.k);let o=(bkHbPref.order||[]).filter(x=>ks.includes(x));ks.forEach(x=>{if(!o.includes(x))o.push(x)});o=hbRoomsSorted().map(r=>r.k);
+  const i=o.indexOf(k),j=i+d;if(i<0||j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];bkHbPref={...bkHbPref,order:o};hbPrefSave();renderHobby();
+  const dw=document.querySelector(`#hbPage [data-hbdoor="${k}"]`);if(dw){const tr=document.getElementById("hbTrack"),u=dw.closest(".hb-unit");if(tr&&u)tr.scrollLeft=u.offsetLeft+u.offsetWidth/2-tr.clientWidth/2}}
+function hbHide(k){const h=new Set(bkHbPref.hide||[]);if(h.has(k))h.delete(k);else{if(HB_ROOMS().length-h.size<=1){cheer(L("至少要留一扇门哦","Keep at least one door"),"think");return}h.add(k)}bkHbPref={...bkHbPref,hide:[...h]};hbPrefSave();renderHobby()}
 
 /* ---------- photo framing: choose which part of a photo shows in a square frame ---------- */
 // fr = {x,y: 0-100 position, z: zoom >=1, a: image width/height}
@@ -10420,7 +10696,7 @@ const FIREBASE_CONFIG={
   appId:"1:1053547899054:web:49caab221ae4f4171c253f"
 };
 const FB_VER="10.12.2";
-const COLS=["diary","deeps","joys","joylog","hgroups","gacha","tarot","lenorm","lennotes","stickies","letters","tasks","habits","checkins","shop","staples","trips","journal","forest","garden","milestones","weekly","yearly","wishes","wishfund","closet","moon","memos","yearlyDays","pomos","meals","rests","eats","fridge","tlog","courses","sleep","shifts","crochet"];
+const COLS=["diary","deeps","joys","joylog","hgroups","gacha","tarot","lenorm","lennotes","stickies","letters","tasks","habits","checkins","shop","staples","trips","journal","forest","garden","milestones","weekly","yearly","wishes","wishfund","closet","moon","memos","yearlyDays","pomos","meals","rests","eats","fridge","tlog","courses","sleep","shifts","crochet","books"];
 const CLOUD_KEY="lifeos-cloud-uid";
 let fb=null, cloudUser=null, cloudState=FIREBASE_CONFIG?"loading":"off"; // off | loading | unavailable | signedout | signedin
 let localDB=null, unsubs=[];
@@ -10463,7 +10739,7 @@ function makeCloudDB(uid){
 function startData(store){
   unsubs.forEach(u=>{try{u()}catch(_){}}); unsubs=[];
   db=store;
-  shifts=[];ptCfg={};ptRun=null;cros=[];ulS={};ulLd=false;closet={};letters=[];tasks=[];habits=[];checkins={};hparts={};hgroups=[];joys=[];joylog=[];deeps=[];shop=[];staples=[];trips=[];journal={};milestones=[];yearlyDays=[];pomos=[];meals=[];rests=[];eats=[];fridge=[];tlog=[];courses=[];sleeps={};weekly={};yearly={};wishes=[];memos=[];forest=[];curTheme="lemon";
+  shifts=[];ptCfg={};ptRun=null;cros=[];books=[];bkHbPref={};ulS={};ulLd=false;closet={};letters=[];tasks=[];habits=[];checkins={};hparts={};hgroups=[];joys=[];joylog=[];deeps=[];shop=[];staples=[];trips=[];journal={};milestones=[];yearlyDays=[];pomos=[];meals=[];rests=[];eats=[];fridge=[];tlog=[];courses=[];sleeps={};weekly={};yearly={};wishes=[];memos=[];forest=[];curTheme="lemon";
   for(const k in loaded)loaded[k]=false; recapChecked=false; lastStage=null; lastBuddy="";
   const fail=e=>{if(e&&e.code==="permission-denied")setStatus(L("没有权限读取数据，请重新登录。","No permission to read your data. Please sign in again."))};
   const sub=(c,fn,q)=>unsubs.push((q||db.collection(c)).onSnapshot(fn,fail));
@@ -10492,7 +10768,8 @@ function startData(store){
   sub("gacha",s=>{gachas=s.docs.map(d=>({id:d.id,...d.data()}));renderBuddy()});
   sub("lenorm",s=>{lens=s.docs.map(d=>({id:d.id,...d.data()}));{const c=lnCase();if(c)Object.assign(c,lnPend)}if(trOpen&&trDeck==="l"&&!document.activeElement?.closest?.("#tarotPage"))renderTarot()});
   sub("lennotes",s=>{lnNotes={};s.docs.forEach(d=>lnNotes[d.id]=d.data());if(trOpen&&trDeck==="l"&&!document.activeElement?.closest?.("#tarotPage"))renderTarot()});
-  sub("crochet",s=>{cros=s.docs.map(d=>({id:d.id,...d.data()}));try{crHeal()}catch(_){}{const w=crPendRow&&cros.find(x=>x.id===crPendRow.id);if(w)w.row=crPendRow.row}if(crOpen&&!document.activeElement?.closest?.("#crPage")&&!document.querySelector(".cr-sheet"))crRender();if(hbOpen&&!trOpen&&!crOpen)hbBubble()});
+  sub("books",s=>{books=s.docs.map(d=>({id:d.id,...d.data()}));if(bkOpen&&!document.querySelector(".sheet-bg"))bkRender();if(hbOpen&&!trOpen&&!crOpen&&!bkOpen)hbBubble()});
+  sub("crochet",s=>{cros=s.docs.map(d=>({id:d.id,...d.data()}));try{crHeal()}catch(_){}{const w=crPendRow&&cros.find(x=>x.id===crPendRow.id);if(w)w.row=crPendRow.row}if(crOpen&&!document.activeElement?.closest?.("#crPage")&&!document.querySelector(".cr-sheet"))crRender();if(hbOpen&&!trOpen&&!crOpen&&!bkOpen)hbBubble()});
   sub("tarot",s=>{tarots=s.docs.map(d=>({id:d.id,...d.data()}));{const c=trCase();if(c)Object.assign(c,trPend)}if(trOpen&&!document.activeElement?.closest?.("#tarotPage"))renderTarot();if(tab==="ov")render()});
   sub("stickies",s=>{stickies=s.docs.map(d=>({id:d.id,...d.data()}));if(!(document.activeElement&&(document.activeElement.id==="stEd")))stRender()});
   sub("diary",s=>{diary={};s.docs.forEach(d=>diary[d.id]=d.data());if(dyOpen)renderDiary()});
@@ -10501,7 +10778,7 @@ function startData(store){
   sub("wishes",s=>{wishes=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.wi=true;render();wishMsMigrate();wishMsSync()});
   sub("closet",s=>{const c={};let w=null;s.docs.forEach(d=>{if(d.id==="_wear"&&(+d.data().at||0)>=wearAt)w=d.data().wear;else c[d.id]=d.data()});closet=c;if(w&&typeof w==="object")setWear(w,false);else{dressFab();renderGardenProps()}updateCoinBtn();if(shOpen)renderShop()});
   sub("forest",s=>{forest=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.f=true;render()});
-  sub("garden",s=>{{const bd=s.docs.find(d=>d.id==="bc");bcS=bd?{...bd.data()}:{};bcLd=true;if(!window.__fateSynced&&(bcS.people||[]).some(x=>x.shareId)){window.__fateSynced=1;setTimeout(()=>{try{fateSyncSoon()}catch(_){}},3000)}}{const pm=s.docs.find(d=>d.id==="pomo");if(pm)pmApply(pm.data())}{const u=s.docs.find(d=>d.id==="ul");ulS=u?{...u.data()}:{};ulLd=true}const hm=s.docs.find(d=>d.id==="home");if(hm){const v=hm.data(),same=JSON.stringify(v.items||{})===JSON.stringify(homeS.items||{})&&JSON.stringify(v.off||[])===JSON.stringify(homeS.off||[]);homeS={items:v.items||{},off:v.off||[]};if(hmOpen&&!same)renderHome()}const ld=s.docs.find(d=>d.id==="land");if(ld)landPick={...(ld.data().years||{})};flCacheClear();const g=s.docs.find(d=>d.id==="current");if(g&&THEMES[g.data().theme])curTheme=g.data().theme;render()});
+  sub("garden",s=>{{const hb=s.docs.find(d=>d.id==="hb");bkHbPref=hb?{...hb.data()}:{}}{const bd=s.docs.find(d=>d.id==="bc");bcS=bd?{...bd.data()}:{};bcLd=true;if(!window.__fateSynced&&(bcS.people||[]).some(x=>x.shareId)){window.__fateSynced=1;setTimeout(()=>{try{fateSyncSoon()}catch(_){}},3000)}}{const pm=s.docs.find(d=>d.id==="pomo");if(pm)pmApply(pm.data())}{const u=s.docs.find(d=>d.id==="ul");ulS=u?{...u.data()}:{};ulLd=true}const hm=s.docs.find(d=>d.id==="home");if(hm){const v=hm.data(),same=JSON.stringify(v.items||{})===JSON.stringify(homeS.items||{})&&JSON.stringify(v.off||[])===JSON.stringify(homeS.off||[]);homeS={items:v.items||{},off:v.off||[]};if(hmOpen&&!same)renderHome()}const ld=s.docs.find(d=>d.id==="land");if(ld)landPick={...(ld.data().years||{})};flCacheClear();const g=s.docs.find(d=>d.id==="current");if(g&&THEMES[g.data().theme])curTheme=g.data().theme;render()});
   sub("journal",s=>{const m={};s.docs.forEach(d=>{const x=d.data();m[x.date||d.id]=x});
     const el=document.activeElement; if(el&&el.dataset&&el.dataset.jnote&&m[el.dataset.jnote])m[el.dataset.jnote]={...m[el.dataset.jnote],note:el.value};
     if(el&&el.dataset&&el.dataset.jstep&&m[el.dataset.jstep])m[el.dataset.jstep]={...m[el.dataset.jstep],step:el.value};
