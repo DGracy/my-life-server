@@ -2183,6 +2183,13 @@ body.jz-on{overflow:hidden}
 .pl-row .w{flex:1;min-width:0}.pl-row .w em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}.pl-row.free .w{color:var(--muted)}.pl-row.dl .dt{color:#c0443e}
 .pl-warn{color:#c0443e!important;margin-top:10px!important}
 
+
+.bk-imp{float:right;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:#4f8a4c!important;cursor:pointer;padding:0}
+.bk-imp-pv{max-height:44vh;overflow-y:auto;margin-top:4px}
+.bk-imr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:9px 2px;border-top:1px solid color-mix(in srgb,var(--fg) 7%,transparent);font:inherit;color:var(--fg);cursor:pointer;opacity:.5}
+.bk-imr.on{opacity:1}.bk-imr .ck{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--fg) 25%,transparent);display:grid;place-items:center;font-size:12px;color:#fff}.bk-imr.on .ck{background:#5e9a5b;border-color:#5e9a5b}
+.bk-imr .tx{flex:1;min-width:0;display:flex;flex-direction:column}.bk-imr small{font-size:12px;color:var(--muted)}.bk-imr em{font-style:normal;font-size:12px;color:var(--muted)}
+.bk-imr .mo{flex:none;font-size:12px;border-radius:999px;padding:2px 8px;background:color-mix(in srgb,#6fb06b 13%,transparent);color:#4f8a4c}
 .bk-fab{background:#5e9a5b!important;box-shadow:0 6px 16px rgba(94,154,91,.38)!important}
 .bk-page button{font:inherit;color:inherit}
 .bk-emp{display:flex;justify-content:center;margin-bottom:12px;opacity:.9}
@@ -7914,9 +7921,9 @@ function bkReadHTML(){const rs=bkBy("read").sort((a,b)=>(b.upd||b.at||0)-(a.upd|
       ${m?`<div><span class="bk-time">${L(`已经读了 ${fmtHM(m)}`,`Read for ${fmtHM(m)}`)}${b.tom?L(` · ${b.tom} 个番茄`,` · ${b.tom} tomatoes`):""}${td?L(` · 今天 ${Math.round(td)} 分钟`,` · ${Math.round(td)} min today`):""}</span></div>`:""}
       <div class="bk-row"><button class="bk-go" data-bk="go" data-id="${b.id}">▶ ${L("读一会儿","Read a while")}</button><button class="bk-b1" data-bk="finish" data-id="${b.id}">${L("读完啦","Finished")}</button></div></div></div>`}).join("")}
 function bkWantHTML(){const ws=bkBy("want").sort((a,b)=>(b.at||0)-(a.at||0));
-  if(!ws.length)return `<div class="cr-empty"><div class="bk-emp">${BK_SVG.stack}</div>${L("在网上看到想读的书，先收在这里。写一句为什么想读，以后再看到会更想读。","Save books you'd like to read here, with a line about why.")}</div>`;
+  if(!ws.length)return `<div class="cr-empty"><div class="bk-emp">${BK_SVG.stack}</div>${L("在网上看到想读的书，先收在这里。写一句为什么想读，以后再看到会更想读。","Save books you'd like to read here, with a line about why.")}<div><button class="btn bk-gw" data-bk="import">${L("批量导入一份书单","Import a list")}</button></div></div>`;
   const pool=ws.filter(b=>bkMood==="any"||b.mood===bkMood||!b.mood);
-  const chips=`<div class="bk-q">${L("现在想读点什么样的？","What do you feel like reading?")}</div><div class="bk-mood">${[...BK_MOODS(),["any",L("都可以","Anything")]].map(([k,t])=>`<button class="${bkMood===k?"on":""}" data-bk="mood" data-v="${k}" aria-pressed="${bkMood===k}">${t}</button>`).join("")}</div>`;
+  const chips=`<div class="bk-q">${L("现在想读点什么样的？","What do you feel like reading?")}<button class="bk-imp" data-bk="import">${L("批量导入","Import a list")}</button></div><div class="bk-mood">${[...BK_MOODS(),["any",L("都可以","Anything")]].map(([k,t])=>`<button class="${bkMood===k?"on":""}" data-bk="mood" data-v="${k}" aria-pressed="${bkMood===k}">${t}</button>`).join("")}</div>`;
   const d=bkDraw&&ws.find(b=>b.id===bkDraw);
   const fan=pool.length?`<div class="bk-fan">${pool.length>1||d?`<span class="bk-fc l"></span><span class="bk-fc r"></span>`:""}${d?`<div class="bk-fc up">${d.cover?`<span class="bk-fci" style="background-image:url(${esc(d.cover)})"></span>`:""}<b>${esc(d.title)}</b>${d.why?`<small>${L(`你 ${bkMD(dayOf(d.at))} 存的：`,`Saved ${bkMD(dayOf(d.at))}: `)}<br>“${esc(d.why)}”</small>`:d.author?`<small>${esc(d.author)}</small>`:""}</div>`:`<button class="bk-fc mid" data-bk="draw" aria-label="${L("抽一本","Draw one")}">${BK_SVG.book}</button>`}</div>
     ${d?`<button class="bk-draw" data-bk="go10" data-id="${d.id}">${L("就读它 · 先读 10 分钟","This one · read 10 minutes")}</button><button class="bk-again" data-bk="draw">${L("换一本","Another one")}</button>`:`<button class="bk-draw" data-bk="draw">${L("抽一本","Draw one")}</button>`}`:`<div class="bk-none">${L("这一类还没有书","Nothing here yet")}</div>`;
@@ -7926,6 +7933,7 @@ function bkClick(e){const b=e.target.closest("[data-bk]");if(!b)return;const a=b
   if(a==="x"){bkClose();return}
   if(a==="tab"){bkTab=b.dataset.v;bkDraw=null;bkRender();document.getElementById("bkPage").scrollTop=0;return}
   if(a==="new"){bkForm(null);return}
+  if(a==="import"){bkImport();return}
   if(a==="edit"&&x){bkForm(x);return}
   if(a==="open"&&x){bkDetail(x);return}
   if(a==="pages"&&x){bkPagesSheet(x,0);return}
@@ -8034,6 +8042,26 @@ async function bkLookup(q){if(bkLookCache.has(q))return bkLookCache.get(q);let o
   else if(typeof sample!=="undefined"&&sample){const prompt=`用户想记录一本书，输入的书名是「${q}」。列出最可能是的 1 到 3 本真实存在的书。只返回 JSON 数组，每项 {"title":书名,"author":作者,"pages":大概页数(数字，不确定填0),"intro":"60 字以内的中文简介"}。不确定作者就留空字符串，不要编造。`;
     try{const r=await sample.json(prompt,{modelTier:"quick"});out=(Array.isArray(r)?r:[]).filter(x=>x&&x.title).slice(0,3).map(x=>({title:String(x.title).slice(0,60),author:String(x.author||"").slice(0,40),pages:+x.pages||0,intro:String(x.intro||"").slice(0,200),cover:"",ai:1}))}catch(e){if(e&&e.code==="not_granted")sample=null}}
   bkLookCache.set(q,out);return out}
+
+// paste a list, one book a line: 书名｜作者｜分类｜为什么想读 (any part after the title can be left out)
+const bkNorm=t=>String(t||"").toLowerCase().replace(/[《》<>「」“”"'\s\p{P}]/gu,"");
+function bkParseList(text){const mm=v=>{v=String(v||"").trim();return /轻松|light/i.test(v)?"light":/认真|deep|focus/i.test(v)?"deep":/睡前|bed/i.test(v)?"bed":null};const have=new Set(books.map(b=>bkNorm(b.title))),seen=new Set();
+  return String(text||"").split(/\n+/).map(l=>l.replace(/^\s*(?:[-*•·]|\d+[.、)）])\s*/,"").trim()).filter(Boolean).map(l=>{const p=l.split(/\s*[｜|]\s*/);let title=(p[0]||"").replace(/^《|》$/g,"").trim(),author="",mood="",why="";
+    p.slice(1).forEach(x=>{if(!x)return;const m=mm(x);if(m&&!mood&&x.length<=6){mood=m;return}if(!author&&!why&&x.length<=24&&p.indexOf(x)===1){author=x;return}why=why?why+"，"+x:x});
+    const k=bkNorm(title),dup=have.has(k)||seen.has(k);seen.add(k);return {title:title.slice(0,60),author:author.slice(0,40),mood,why:why.slice(0,60),dup,on:!dup&&!!title}}).filter(x=>x.title)}
+function bkImport(){let rows=[];const mn=k=>(BK_MOODS().find(x=>x[0]===k)||[,L("没分类","Unsorted")])[1];
+  const bg=crSheet(`<h3>${L("批量导入","Import a list")}</h3><p class="bk-sub">${L("一行一本书：书名｜作者｜分类｜为什么想读。后面几样可以不写。","One book a line: title | author | mood | why. Only the title is needed.")}</p>
+    <label class="field"><textarea id="bkImT" rows="6" placeholder="${L("夜晚的潜水艇｜陈春成｜轻松一下｜短篇，通勤读一篇刚好","Title | Author | Light | why")}"></textarea></label>
+    <div class="bk-imp-pv"></div>
+    <div class="sheet-actions"><button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary bk-pri" data-cs="go" disabled>${L("放进想读","Add to To read")}</button></div>`,(a,b,bg)=>{
+      if(a==="close"){bg.remove();return}
+      if(a==="tg"){const r=rows[+b.dataset.i];if(r){r.on=!r.on;draw()}return}
+      if(a==="go"){const add=rows.filter(r=>r.on);if(!add.length)return;add.forEach((r,i)=>bkAdd({title:r.title,author:r.author,mood:r.mood||"",why:r.why,st:"want",page:0,pages:0,link:"",cover:"",intro:"",upd:Date.now()+i}));
+        bg.remove();bkTab="want";bkMood="any";bkDraw=null;bkRender();cheer(L(`放进了 ${add.length} 本书，去抽一本试试吧`,`${add.length} books added. Try drawing one`),"cheer")}});
+  const pv=bg.querySelector(".bk-imp-pv"),go=bg.querySelector('[data-cs="go"]');
+  const draw=()=>{const n=rows.filter(r=>r.on).length;go.disabled=!n;go.textContent=n?L(`放进想读（${n} 本）`,`Add ${n} to To read`):L("放进想读","Add to To read");
+    pv.innerHTML=rows.length?`<p class="bk-lab">${L(`认出了 ${rows.length} 本，点一下可以不要`,`Found ${rows.length}. Tap to skip one`)}</p>`+rows.map((r,i)=>`<button type="button" class="bk-imr${r.on?" on":""}" data-cs="tg" data-i="${i}" aria-pressed="${r.on}"><span class="ck">${r.on?"✓":""}</span><span class="tx"><b>${esc(r.title)}</b>${r.author?`<small>${esc(r.author)}</small>`:""}${r.why?`<em>${esc(r.why)}</em>`:""}</span><span class="mo">${r.dup?L("已经有了","Already here"):esc(mn(r.mood))}</span></button>`).join(""):""};
+  bg.querySelector("#bkImT").addEventListener("input",e=>{const old=new Map(rows.map(r=>[bkNorm(r.title),r.on]));rows=bkParseList(e.target.value);rows.forEach(r=>{const k=bkNorm(r.title);if(old.has(k)&&!r.dup)r.on=old.get(k)});draw()});draw();setTimeout(()=>bg.querySelector("#bkImT").focus(),60)}
 // the diary: a day when a book was finished
 const dyBooks=d=>typeof books!=="undefined"?books.filter(b=>b.st==="done"&&b.done===d):[];
 function dyBookHTML(b){return `<div class="dy-bk1">${bkCover(b,"dy")}<div><b>《${esc(b.title)}》</b>${b.author?`<small>${esc(b.author)}</small>`:""}${b.rating?`<div class="bk-rs">${bkStars(b.rating,14)}</div>`:""}${b.feel?`<p>${esc(b.feel)}</p>`:""}${b.quote?`<q>${esc(b.quote)}</q>`:""}</div></div>`}
