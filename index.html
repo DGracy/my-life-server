@@ -2156,6 +2156,33 @@ body.jz-on{overflow:hidden}
 .cr-pol::before{content:"";position:absolute;top:-8px;left:50%;width:40px;height:14px;transform:translateX(-50%) rotate(-4deg);background:var(--t)}
 .cr-pol b{position:absolute;left:10px;right:10px;bottom:16px;font-size:13px;color:#4a3d30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cr-pol small{position:absolute;left:10px;right:10px;bottom:3px;font-size:11px;color:#7a6a5a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cr-fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));z-index:2;border:0;border-radius:999px;background:#bc4262;color:#fff;font:inherit;font-weight:600;padding:12px 18px;box-shadow:0 6px 16px rgba(217,96,125,.4);cursor:pointer;white-space:nowrap}
+.pl-today{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;font-size:13px;background:color-mix(in srgb,var(--study) 10%,transparent);border-radius:12px;padding:6px 10px;color:var(--fg);text-align:left}
+.pl-today b{font-weight:700}.pl-today .tm{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.pl-meta{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;color:var(--muted)}
+.pl-chip{display:inline-block;font-size:11.5px;border-radius:999px;padding:2px 8px;font-weight:600;vertical-align:middle}
+.pl-chip.ok{background:color-mix(in srgb,#5fae5a 16%,transparent);color:#3f8a3b}.pl-chip.mid{background:color-mix(in srgb,#e9a23b 18%,transparent);color:#a86a10}.pl-chip.bad{background:color-mix(in srgb,#e0605a 16%,transparent);color:#c0443e}
+.due.pl-mk{border:0;cursor:pointer;font:inherit;background:color-mix(in srgb,var(--study) 14%,transparent);color:var(--study)}
+.pl-wk{background:var(--surface);border-radius:20px;padding:14px 14px 10px;margin:14px 0 4px;box-shadow:var(--shadow)}
+.pl-wh{display:flex;align-items:center;justify-content:space-between}.pl-wh h4{margin:0;font-size:15px}.pl-wh button{border:0;background:none;font:inherit;font-size:12px;color:var(--muted);cursor:pointer}
+.pl-wk p{margin:2px 0 10px;font-size:12.5px;color:var(--muted)}
+.pl-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end}
+.pl-d{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted)}.pl-d.on{font-weight:700;color:var(--fg)}
+.pl-col{width:100%;max-width:30px;height:64px;border-radius:8px;background:color-mix(in srgb,var(--fg) 5%,transparent);position:relative;overflow:hidden;display:flex;flex-direction:column-reverse}
+.pl-col i{display:block;flex:none}.pl-col i.a,.pl-key i.a{background:color-mix(in srgb,var(--study) 70%,#fff)}.pl-col i.b,.pl-key i.b{background:color-mix(in srgb,var(--study) 25%,transparent)}
+.pl-cap{position:absolute;left:0;right:0;border-top:2px dashed var(--study);opacity:.75;z-index:1}
+.pl-key{display:flex;gap:14px;justify-content:flex-end;font-size:11.5px;color:var(--muted);margin-top:8px}.pl-key span{display:flex;align-items:center;gap:5px}.pl-key i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.pl-wk0{display:block;border:0;background:none;font:inherit;font-size:13px;color:var(--muted);margin:12px 4px 0;cursor:pointer;padding:0}
+.pl-sheet{max-height:90vh;overflow-y:auto}
+.pl-cap2{background:color-mix(in srgb,var(--study) 9%,transparent);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6;margin-bottom:4px}
+.pl-lab{font-size:13px;color:var(--muted);margin:14px 0 4px}
+.pl-st{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 7%,transparent);font-size:14px}.pl-st.dn{opacity:.45;text-decoration:line-through}
+.pl-st .tm{margin-left:auto;display:flex;align-items:center;gap:6px;white-space:nowrap}.pl-st .tm b{min-width:16px;text-align:center}.pl-st .tm svg{width:16px;height:16px}
+.pl-st .tm button{width:26px;height:26px;border-radius:50%;border:0;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg);font:inherit;cursor:pointer}
+.pl-row{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed color-mix(in srgb,var(--fg) 9%,transparent);font-size:14px}
+.pl-row .dt{width:58px;flex:none;font-weight:700;font-size:13px}.pl-row .dt small{display:block;font-weight:500;color:var(--muted)}
+.pl-row .w{flex:1;min-width:0}.pl-row .w em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}.pl-row.free .w{color:var(--muted)}.pl-row.dl .dt{color:#c0443e}
+.pl-warn{color:#c0443e!important;margin-top:10px!important}
+
 .bk-fab{background:#5e9a5b!important;box-shadow:0 6px 16px rgba(94,154,91,.38)!important}
 .bk-page button{font:inherit;color:inherit}
 .bk-emp{display:flex;justify-content:center;margin-bottom:12px;opacity:.9}
@@ -3207,6 +3234,74 @@ function priIcon(p){
   return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6V2.4" stroke="var(--leaf-2)" stroke-width="1.5" stroke-linecap="round"/><path d="M12 3.4c-1.9 0-3-1-3-2.6 1.9 0 2.9 1 3 2.6z" fill="var(--leaf)"/><path d="M12 4.2c4.9 0 8.4 3.2 8.4 7.4s-3.5 7.2-8.4 7.2c-.9 0-1.8-.1-2.6-.3l-3.6 2.3.9-3.6C4.9 15.9 3.6 13.9 3.6 11.6 3.6 7.4 7.1 4.2 12 4.2z" fill="${c}"/>${mark}</svg>`;
 }
 const priLabel=p=>L(["","低优先级","中优先级","高优先级"][p],["","Low priority","Medium priority","High priority"][p]);
+/* ---------- 作业计划: spread a deadline's steps over the days that are left (trial) ---------- */
+const plTom=()=>{const l=pomoLen(pset.mode);return l&&l[0]||25};
+const plWd=d=>L("周"+"日一二三四五六"[new Date(d+"T12:00").getDay()],["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(d+"T12:00").getDay()]);
+const plWeekend=d=>{const g=new Date(d+"T12:00").getDay();return g===0||g===6};
+const plStudyOn=d=>pomos.filter(p=>p.day===d&&p.space==="study").reduce((s,p)=>s+(+p.mins||0),0);
+// how long a study day usually is, from the last two weeks of tomatoes
+function plCap(){const td=todayStr(),wd=[],we=[];for(let i=1;i<=14;i++){const d=addDays(td,-i),m=plStudyOn(d);if(m>=5)(plWeekend(d)?we:wd).push(m)}
+  const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0,all=[...wd,...we];
+  return {wd:avg(wd),we:avg(we),all:avg(all),n:all.length,nwd:wd.length,nwe:we.length}}
+const plDayCap=(c,d)=>{const base=plWeekend(d)?(c.nwe>=2?c.we:c.all):(c.nwd>=2?c.wd:c.all);return Math.max(plTom(),Math.round((base||plTom()*2)*.7))};
+const plSteps=t=>{const sb=t.subs||[],est=t.plEst||{};return sb.length?sb.map((s,i)=>({i,t:s.t,done:!!s.done,n:Math.max(1,+est[s.t]||2)})):[{i:-1,t:t.title,done:false,n:Math.max(1,+est._||4)}]};
+// every planned deadline together, earliest first: a day holds about 70% of a usual study day, the day before the deadline stays free if it can
+function plSchedule(over){const td=todayStr(),c=plCap(),tl=plTom();
+  const ts=tasks.filter(t=>!t.done&&!t.deleted&&t.due&&t.due>=td&&(over&&over.id===t.id?true:t.sched)).map(t=>over&&over.id===t.id?{...t,plEst:over.est}:t).sort((a,b)=>a.due.localeCompare(b.due)||(a.at||0)-(b.at||0));
+  if(!ts.length)return {};const last=ts[ts.length-1].due,cap={};for(let d=td;d<=last;d=addDays(d,1))cap[d]=plDayCap(c,d);cap[td]=Math.max(0,cap[td]-plStudyOn(td));
+  const out={},left={};ts.forEach(t=>{out[t.id]={items:[],st:"ok"};left[t.id]=plSteps(t).filter(s=>!s.done).map(s=>({...s}))});
+  const fill=(limit)=>{for(let d=td;d<=last;d=addDays(d,1))for(const t of ts){const lim=limit(t);if(d>lim)continue;const q=left[t.id];while(q.length&&cap[d]>=tl){const s=q[0],take=Math.min(s.n,Math.floor(cap[d]/tl));if(take<1)break;s.n-=take;cap[d]-=take*tl;const it=out[t.id].items,pv=it[it.length-1];if(pv&&pv.d===d&&pv.i===s.i)pv.n+=take;else it.push({d,i:s.i,t:s.t,n:take});if(!s.n)q.shift()}}};
+  fill(t=>{const b=addDays(t.due,-2);return b>=td?b:t.due});
+  ts.forEach(t=>{if(left[t.id].length)out[t.id].st="tight"});fill(t=>t.due);
+  ts.forEach(t=>{const q=left[t.id];if(q.length){out[t.id].st="over";q.forEach(s=>out[t.id].items.push({d:t.due,i:s.i,t:s.t,n:s.n,x:1}))}out[t.id].items.sort((a,b)=>a.d.localeCompare(b.d))});
+  return out}
+let plCache=null,plCacheK="";
+function plGet(){const k=todayStr()+"|"+tasks.length+"|"+pomos.length+"|"+tasks.filter(t=>t.sched).map(t=>t.id+(t.done?1:0)+JSON.stringify(t.plEst||{})+(t.subs||[]).map(s=>s.done?1:0).join("")+t.due).join(",");if(k!==plCacheK){plCacheK=k;plCache=plSchedule()}return plCache}
+const plLeft=t=>Math.round((new Date(t.due+"T12:00")-new Date(todayStr()+"T12:00"))/864e5);
+const plStatus=st=>st==="over"?`<span class="pl-chip bad">${L("排不下了","Won't fit")}</span>`:st==="tight"?`<span class="pl-chip mid">${L("有点赶","Tight")}</span>`:`<span class="pl-chip ok">${L("时间够","On track")}</span>`;
+// the line under a planned task: what to do today
+function plLine(t){if(t.space!=="study"||t.done||!t.due||t.due<todayStr())return "";
+  if(!t.sched)return "";const s=plGet()[t.id];if(!s)return "";const td=todayStr(),today=s.items.filter(x=>x.d===td),nx=s.items.find(x=>x.d>td),n=plLeft(t);
+  const what=today.length?`${L("今天","Today")} <b>${esc(today.map(x=>x.t).filter((v,i,a)=>a.indexOf(v)===i).join(" · "))}</b><span class="tm">${L(`约 ${today.reduce((a,x)=>a+x.n,0)} 个番茄`,`~${today.reduce((a,x)=>a+x.n,0)} tomatoes`)}</span>`:nx?`${Object.entries(plGet()).some(([k,v])=>k!==t.id&&v.items.some(x=>x.d===td))?L("今天先做别的作业","Other work first today"):L("今天歇一歇","Nothing today")}<span class="tm">${L(`${md2(nx.d)} 做「${esc(nx.t)}」`,`${md2(nx.d)}: ${esc(nx.t)}`)}</span>`:`${L("计划里的都做完啦","All planned steps done")}`;
+  return `<span class="pl-today" data-act="plan" data-id="${t.id}">${what}</span><span class="pl-meta" data-act="plan" data-id="${t.id}">${plStatus(s.st)}<span>${n?L(`还剩 ${n} 天`,`${n} days left`):L("今天截止","Due today")}</span></span>`}
+const plCanPlan=t=>t.space==="study"&&!t.done&&!t.deleted&&t.due&&t.due>=todayStr()&&!t.repeat;
+// this week's study: what you did, what's planned, and what a usual day holds
+function plWeek(){if(!tasks.some(t=>t.sched&&plCanPlan(t)))return "";let hide=false;try{hide=localStorage.getItem("lifeos-plwk")==="0"}catch(_){}
+  if(hide)return `<button class="pl-wk0" data-act="plwk">${L("这周的学习量","This week's study")} ›</button>`;
+  const td=todayStr(),ws=weekStart(td),c=plCap(),sc=plGet(),tl=plTom(),days=[...Array(7)].map((_,i)=>addDays(ws,i));
+  const plan=d=>Object.values(sc).reduce((s,x)=>s+x.items.filter(y=>y.d===d).reduce((a,y)=>a+y.n*tl,0),0);
+  const rows=days.map(d=>({d,done:d<=td?plStudyOn(d):0,pl:d>=td?plan(d):0,cap:plWeekend(d)?(c.nwe>=2?c.we:c.all):(c.nwd>=2?c.wd:c.all)}));
+  const mx=Math.max(60,...rows.map(r=>Math.max(r.done+r.pl,r.cap)))*1.1,H=64;
+  return `<div class="pl-wk"><div class="pl-wh"><h4>${L("这周的学习量","This week's study")}</h4><button data-act="plwk" aria-label="${L("收起","Hide")}">${L("收起","Hide")}</button></div>
+    <p>${c.n?L(`虚线是你平时一天能专注的量 · 学习的日子平均 ${fmtHM(c.all)}`,`Dashed line: a usual study day · about ${fmtHM(c.all)}`):L("多用几天番茄，这里会算出你一天大概能学多久","Use the timer for a few days and this learns how much a day holds")}</p>
+    <div class="pl-days">${rows.map(r=>`<div class="pl-d${r.d===td?" on":""}" title="${md2(r.d)} ${L(`做了 ${Math.round(r.done)} 分 · 计划 ${Math.round(r.pl)} 分`,`${Math.round(r.done)} min done · ${Math.round(r.pl)} planned`)}"><div class="pl-col">${c.n&&r.cap?`<span class="pl-cap" style="bottom:${(r.cap/mx*100).toFixed(1)}%"></span>`:""}<i class="a" style="height:${(r.done/mx*H).toFixed(1)}px"></i><i class="b" style="height:${(r.pl/mx*H).toFixed(1)}px"></i></div>${plWd(r.d).replace("周","")}</div>`).join("")}</div>
+    <div class="pl-key"><span><i class="a"></i>${L("做了","Done")}</span><span><i class="b"></i>${L("计划","Planned")}</span></div></div>`}
+function openPlan(id){const t=tasks.find(x=>x.id===id);if(!t)return;if(!t.due){cheer(L("先给这个作业设一个截止日期，才能排计划","Give it a due date first"),"think");openEditor(id);return}
+  const est={...(t.plEst||{})},steps0=plSteps(t);steps0.forEach(s=>{const k=s.i<0?"_":s.t;if(est[k]==null)est[k]=s.n});
+  const c=plCap(),tl=plTom(),bg=document.createElement("div");bg.className="sheet-bg";document.body.appendChild(bg);
+  const draw=()=>{const all=plSchedule({id,est}),sc=all[id]||{items:[],st:"ok"},busy=d=>Object.entries(all).some(([k,v])=>k!==id&&v.items.some(x=>x.d===d)),td=todayStr(),n=plLeft(t),buf=addDays(t.due,-1);
+    const capTxt=c.n?L(`看了你最近两周的番茄：${c.nwd&&c.nwe?`上学日平均专注 <b>${fmtHM(c.wd)}</b>，周末 <b>${fmtHM(c.we)}</b>`:`学习的日子平均专注 <b>${fmtHM(c.all)}</b>`}。计划按这个的七成来排，留点余地。`,`From your last two weeks: a study day averages <b>${fmtHM(c.all)}</b>. Plans use 70% of that.`):L(`还没有番茄记录，先按一天 <b>${fmtHM(plTom()*2*.7)}</b> 左右来排。多用几天番茄，就会按你自己的节奏排。`,`No tomatoes yet, so this assumes about <b>${fmtHM(plTom()*1.4)}</b> a day for now.`);
+    const days=[];for(let d=td;d<=t.due;d=addDays(d,1))days.push(d);
+    const rowFor=d=>{const it=sc.items.filter(x=>x.d===d);if(d===t.due)return `<div class="pl-row dl"><div class="dt">${md2(d)}<small>${plWd(d)}</small></div><div class="w">${it.length?`${it.map(x=>esc(x.t)).join(" · ")}<em>${L("只能挤到截止当天了","Squeezed into the due day")}</em>`:L("截止","Due")}</div></div>`;
+      if(!it.length)return d===buf&&d>td?`<div class="pl-row free"><div class="dt">${md2(d)}<small>${plWd(d)}</small></div><div class="w">${L("留一天缓冲","A spare day")}<em>${L("万一前面慢了","in case things slip")}</em></div></div>`:`<div class="pl-row free"><div class="dt">${d===td?L("今天","Today"):md2(d)}<small>${plWd(d)}</small></div><div class="w">—<em>${busy(d)?L("这天在做别的作业","Another deadline's day"):d===td?L("今天的量已经做完了","Today's share is done"):L("这天先空着","Free")}</em></div></div>`;
+      return `<div class="pl-row"><div class="dt">${d===td?L("今天","Today"):md2(d)}<small>${plWd(d)}</small></div><div class="w">${it.map(x=>esc(x.t)).join(" · ")}<em>${L(`${it.reduce((a,x)=>a+x.n,0)} 个番茄`,`${it.reduce((a,x)=>a+x.n,0)} tomatoes`)}</em></div></div>`};
+    const steps=plSteps({...t,plEst:est});
+    bg.innerHTML=`<div class="sheet pl-sheet" role="dialog" aria-label="${L("排个计划","Plan it")}"><h3>${L(`${esc(t.title)} 的计划`,`Plan for ${esc(t.title)}`)}</h3><p class="hint" style="margin:2px 0 12px">${L(`${md2(t.due)} 截止 · ${n?`还剩 ${n} 天`:"今天截止"}`,`Due ${md2(t.due)} · ${n} days left`)} ${plStatus(sc.st)}</p>
+      <div class="pl-cap2"><b>${L("一天大概能留多少时间？","How much fits in a day?")}</b><br>${capTxt}</div>
+      <p class="pl-lab">${L(`每一步大概要几个番茄（一个 ${tl} 分钟）`,`Tomatoes per step (${tl} min each)`)}</p>
+      ${steps.map(s=>{const k=s.i<0?"_":s.t;return `<div class="pl-st${s.done?" dn":""}"><span>${esc(s.t)}</span><span class="tm">${s.done?L("做完了","Done"):`<button data-pl="m" data-k="${esc(k)}" aria-label="${L("少一个","One fewer")}">−</button><b>${est[k]}</b>${TOM_ICON}<button data-pl="p" data-k="${esc(k)}" aria-label="${L("多一个","One more")}">＋</button>`}</span></div>`}).join("")}
+      ${!(t.subs||[]).length?`<p class="hint" style="margin:8px 0 0">${L("加几个子任务，就能一步一步排进每天","Add subtasks to plan it step by step")}</p>`:""}
+      <p class="pl-lab">${L("排进每一天","Day by day")}</p>${days.map(rowFor).join("")}
+      ${sc.st==="over"?`<p class="hint pl-warn">${L("按你平时的节奏排不下了：可以少估一点、多挤一点时间，或者把不重要的步骤删掉。","This doesn't fit your usual pace: trim estimates, find extra time, or drop a step.")}</p>`:""}
+      <div class="sheet-actions">${t.sched?`<button class="btn" data-pl="off">${L("不排了","Stop planning")}</button><span class="tl-sp"></span>`:""}<button class="btn" data-pl="close">${L("取消","Cancel")}</button><button class="btn primary" data-pl="save">${t.sched?L("改好了","Save"):L("就这样排","Plan it")}</button></div>
+      <p class="hint" style="text-align:center;margin:10px 0 0">${L("每做完一步、或者哪天没做完，会自动重新排","It re-plans itself as you go")}</p></div>`};
+  bg.addEventListener("click",e=>{if(e.target===bg){bg.remove();return}const b=e.target.closest("[data-pl]");if(!b)return;const a=b.dataset.pl;
+    if(a==="close"){bg.remove();return}
+    if(a==="m"||a==="p"){const k=b.dataset.k;est[k]=Math.max(1,Math.min(20,(est[k]||2)+(a==="p"?1:-1)));const y=bg.querySelector(".sheet").scrollTop;draw();bg.querySelector(".sheet").scrollTop=y;return}
+    if(a==="off"){t.sched=false;const r=db.doc("tasks/"+id);queued(r.path,()=>r.update({sched:false}));bg.remove();render();return}
+    if(a==="save"){const keep={};plSteps(t).forEach(s=>{const k=s.i<0?"_":s.t;keep[k]=est[k]});t.plEst=keep;t.sched=true;const r=db.doc("tasks/"+id);queued(r.path,()=>r.update({plEst:keep,sched:true}));bg.remove();render();cheer(L("排好啦，每天打开就知道今天做哪一步","Planned. Each day shows today's step"),"happy")}});
+  draw()}
+
 function taskRow(t){
   const wi=winInfo(t), d=wi&&wi.ph==="pre"?null:wi&&wi.ph==="live"?{cls:"live",txt:wi.txt}:dueLabel(t.due,t.done?null:t.dueTime), pr=+t.pri||0, pz=!t.done&&isPaused(t), sb=t.subs||[];
   const tags=[
@@ -3214,6 +3309,7 @@ function taskRow(t){
     !t.done&&t.plan&&!t.repeat?`<span class="due plan">${t.plan===todayStr()?L("今天做","Today"):t.plan<todayStr()?L(`${md2(t.plan)} 没做完`,`from ${md2(t.plan)}`):L(`${md2(t.plan)} 做`,`do ${md2(t.plan)}`)}</span>`:"",
     wi&&wi.ph==="pre"&&!t.due?`<span class="due" title="${esc(wi.rng)}">${wi.txt}</span>`:!wi&&!t.done&&t.start&&t.start>todayStr()?`<span class="due">${L(`${md2(t.start)} 开始`,`Starts ${md2(t.start)}`)}</span>`:"",
     sb.length&&!t.done?`<button class="prog fold${subOpen.has(t.id)?" open":""}" data-act="subopen" data-id="${t.id}" aria-label="${subOpen.has(t.id)?L("收起子任务","Hide subtasks"):L("展开子任务","Show subtasks")}">${sb.filter(x=>x.done).length}/${sb.length}<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 3.8 5 6.3l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:"",
+    plCanPlan(t)&&!t.sched?`<button class="due pl-mk" data-act="plan" data-id="${t.id}">${L("排个计划","Plan it")}</button>`:"",
     d?(isOver(t)?`<button class="due ${d.cls} odbtn" data-act="odmenu" data-id="${t.id}" title="${L("点一下：今天做 / 换个日子 / 放下","Tap: today / another day / let it go")}">${d.txt}</button>`:`<span class="due ${d.cls}">${d.txt}</span>`):""].filter(Boolean);
   const fm=(t.space==="study"||t.space==="work")?taskMins(t.id):0;
   if(fm>=1)tags.unshift(`<span class="fp">${TOM_ICON}${fmtMins(fm)}</span>`);
@@ -3229,7 +3325,7 @@ function taskRow(t){
     ${tt.length?`<span class="slots" style="--sc:var(--${t.space==="study"||t.space==="work"?t.space:"life"})">${tt.map(([k,n,sh])=>`<button class="slot${sd[k]?" on":""}" data-act="slot" data-id="${t.id}" data-v="${k}" aria-label="${n}${sd[k]?L(" · 已完成，点一下取消"," · done, tap to undo"):L(" · 点一下完成"," · tap when done")}" aria-pressed="${!!sd[k]}">${sd[k]?SLOT_CK:sh}</button>`).join("")}</span>`:`<button class="check${t.done?" on":""}" data-act="toggle" data-id="${t.id}" aria-label="${t.done?L("标记为未完成","Mark as not done"):L("标记为完成","Mark as done")}">${CHECK}</button>`}
     <button class="t-main${hasSub?" fold":""}" data-act="${hasSub?"subopen":"edit"}" data-id="${t.id}"${hasSub?` aria-expanded="${subOpen.has(t.id)}"`:""}>
       <span class="t-title"${hasSub?` data-act="edit" data-id="${t.id}"`:""}>${esc(t.title)}</span>${wi&&t.due?`<span class="t-note rng">${esc(wi.rng)}</span>`:""}${whenLine?`<span class="t-note">${whenLine}</span>`:""}
-      ${t.note?`<span class="t-note">${esc(t.note)}</span>`:""}
+      ${t.note?`<span class="t-note">${esc(t.note)}</span>`:""}${plLine(t)}
     </button>
     ${tags.length?`<span class="tagset">${tags.join("")}</span>`:"<span></span>"}
     ${pr?`<button class="pri p${pr}" data-act="pricycle" data-id="${t.id}" title="${priLabel(pr)}" aria-label="${priLabel(pr)}${L("，点一下换档",", tap to change")}">${priIcon(pr)}</button>`:"<span></span>"}
@@ -3315,7 +3411,7 @@ function taskBoard(k){
   }).join("");
   const done=mine.filter(t=>t.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)).slice(0,50);
   const doneBox=done.length?`<details class="done-box" data-keep="done-${k}"><summary>${L(`已完成 ${done.length} 件`,`${done.length} done`)}</summary><div class="list">${done.map(taskRow).join("")}</div></details>`:"";
-  return `<div class="board" data-k="${k}">${k==="life"?lifeSeg():""}${odTray(k)}${k==="study"&&on("classes")?courseCard():""}${k==="study"||k==="work"?focusBar(k):""}${nudgeCard(k)}${groups}${doneBox}${letGoBox(k)}</div>`;
+  return `<div class="board" data-k="${k}">${k==="life"?lifeSeg():""}${odTray(k)}${k==="study"&&on("classes")?courseCard():""}${k==="study"||k==="work"?focusBar(k):""}${k==="study"?plWeek():""}${nudgeCard(k)}${groups}${doneBox}${letGoBox(k)}</div>`;
 }
 function streakOf(id){
   const t=todayStr();const wh=habits.find(x=>x.id===id);
@@ -10330,6 +10426,8 @@ document.addEventListener("click",async e=>{
     const t=tasks.find(x=>x.id===id);if(!t)return;
     if(!t.done)completeTask(t,act);else uncompleteTask(t);
   }
+  if(act.dataset.act==="plan"){openPlan(id);return}
+  if(act.dataset.act==="plwk"){try{localStorage.setItem("lifeos-plwk",localStorage.getItem("lifeos-plwk")==="0"?"1":"0")}catch(_){}render();return}
   if(act.dataset.act==="edit")openEditor(id);
   if(act.dataset.act==="joyopen"){openJoy();return}
   if(act.dataset.act==="hedit"){openHabitEdit(id);return}
