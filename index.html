@@ -2206,7 +2206,9 @@ body.jz-on{overflow:hidden}
 .bk-sp:active{transform:translateY(-6px)}
 .bk-deco{margin-left:auto;align-self:flex-end;display:flex}
 .bk-cv{display:block;flex:none;width:62px;height:88px;border-radius:4px 8px 8px 4px;background:#eee center/cover no-repeat;box-shadow:inset 5px 0 0 rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.1)}
-.bk-cv.nb{display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;box-sizing:border-box;color:#3d3226;font-size:11px;line-height:1.3;overflow:hidden}
+.bk-cv.nb{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 7px;box-sizing:border-box;color:#3d3226;font-size:11px;line-height:1.35;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--bc) 70%,#fff),var(--bc))}
+.bk-cv.nb::before{content:"";position:absolute;inset:5px 5px 5px 9px;border:1.2px solid rgba(255,255,255,.75);border-radius:3px;pointer-events:none}
+.bk-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .bk-cv.nb b{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .bk-cv.sm{width:42px;height:58px;font-size:8.5px}.bk-cv.xs{width:30px;height:42px}.bk-cv.lg{width:80px;height:112px;font-size:12px}.bk-cv.dy{width:44px;height:62px;font-size:8px}
 .bk-card{display:flex;gap:14px;background:var(--surface);border-radius:18px;padding:14px;margin-top:14px;box-shadow:0 2px 0 rgba(0,0,0,.04)}
@@ -2227,7 +2229,7 @@ body.jz-on{overflow:hidden}
 .bk-fc.mid{display:grid;place-items:center;cursor:pointer}.bk-fc.mid svg{width:56px;height:56px}
 .bk-fc.up{background:#fffaf0;color:#3d3226;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center;transform:translateY(-10px) scale(1.07);z-index:2}
 .bk-fc.up::after{border-color:#e6d6bb}.bk-fc.up b{font-size:13.5px;line-height:1.3}.bk-fc.up small{font-size:11px;opacity:.75;line-height:1.35}
-.bk-fci{width:34px;height:48px;border-radius:3px;background:center/cover no-repeat}
+.bk-fci{width:46px;height:64px;border-radius:3px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,.15)}
 .bk-fc.flip{animation:bkFlip .55s ease}@keyframes bkFlip{0%{transform:translateY(-10px) scale(1.07) rotateY(90deg)}100%{transform:translateY(-10px) scale(1.07) rotateY(0)}}
 .bk-draw{display:block;margin:0 auto;border:0;border-radius:999px;background:#5e9a5b;color:#fff!important;font-weight:700;padding:11px 26px;cursor:pointer}
 .bk-again{display:block;margin:8px auto 0;border:0;background:none;font-size:13px;color:var(--muted)!important;cursor:pointer}
@@ -7894,7 +7896,11 @@ function bkSet(id,patch){const x=books.find(y=>y.id===id);if(x)Object.assign(x,p
 function bkAdd(o){const ref=db.collection("books").doc(),x={...o,at:Date.now()};books.push({id:ref.id,...x});queued(ref.path,()=>ref.set(x));return ref.id}
 function bkDel(id){books=books.filter(x=>x.id!==id);const r=db.doc("books/"+id);queued(r.path,()=>r.delete())}
 // the little cover: the real one if we found it, otherwise a coloured block with the title
-const bkCover=(b,cls)=>b.cover?`<span class="bk-cv ${cls||""}" style="background-image:url(${esc(b.cover)})"></span>`:`<span class="bk-cv nb ${cls||""}" style="background:${bkCol(b)}"><b>${esc(b.title)}</b></span>`;
+const bkCover=(b,cls)=>`<span class="bk-cv nb ${cls||""}" style="--bc:${bkCol(b)}"><b>${esc(b.title)}</b>${b.cover?`<img src="${esc(b.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span>`;
+function bkRepair(){books.forEach(b=>{if(!b.imp||b.st!=="want"||!b.why)return;const w=String(b.why),lm=w.match(/https?:\/\/\S+/),rest=w.replace(/[，,]?\s*https?:\/\/\S+/,"").trim();
+    let m=rest.match(/^(读完了?)[，,]\s*(\d{4}-\d{2}-\d{2})?\s*$/);if(m){bkSet(b.id,{st:"done",done:m[2]||todayStr(),why:"",...(lm?{link:lm[0]}:{})});return}
+    m=rest.match(/^在读[，,]\s*(.*)$/);if(m){bkSet(b.id,{st:"read",start:todayStr(),why:m[1].slice(0,60),...(lm?{link:lm[0]}:{})});return}
+    if(lm)bkSet(b.id,{why:rest.slice(0,60),link:lm[0]})})}
 function bkOpenRoom(){bkOpen=true;if(!bkTab)bkTab=bkBy("read").length?"read":bkBy("done").length?"shelf":"want";bkRender()}
 function bkClose(){bkOpen=false;bkDraw=null;document.getElementById("bkPage")?.remove();if(hbOpen){renderHobby("book")}else if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen)document.body.classList.remove("mb-on")}
 function bkRender(){if(!bkOpen)return;let pg=document.getElementById("bkPage");
@@ -7925,7 +7931,7 @@ function bkWantHTML(){const ws=bkBy("want").sort((a,b)=>(b.at||0)-(a.at||0));
   const pool=ws.filter(b=>bkMood==="any"||b.mood===bkMood||!b.mood);
   const chips=`<div class="bk-q">${L("现在想读点什么样的？","What do you feel like reading?")}<button class="bk-imp" data-bk="import">${L("批量导入","Import a list")}</button></div><div class="bk-mood">${[...BK_MOODS(),["any",L("都可以","Anything")]].map(([k,t])=>`<button class="${bkMood===k?"on":""}" data-bk="mood" data-v="${k}" aria-pressed="${bkMood===k}">${t}</button>`).join("")}</div>`;
   const d=bkDraw&&ws.find(b=>b.id===bkDraw);
-  const fan=pool.length?`<div class="bk-fan">${pool.length>1||d?`<span class="bk-fc l"></span><span class="bk-fc r"></span>`:""}${d?`<div class="bk-fc up">${d.cover?`<span class="bk-fci" style="background-image:url(${esc(d.cover)})"></span>`:""}<b>${esc(d.title)}</b>${d.why?`<small>${L(`你 ${bkMD(dayOf(d.at))} 存的：`,`Saved ${bkMD(dayOf(d.at))}: `)}<br>“${esc(d.why)}”</small>`:d.author?`<small>${esc(d.author)}</small>`:""}</div>`:`<button class="bk-fc mid" data-bk="draw" aria-label="${L("抽一本","Draw one")}">${BK_SVG.book}</button>`}</div>
+  const fan=pool.length?`<div class="bk-fan">${pool.length>1||d?`<span class="bk-fc l"></span><span class="bk-fc r"></span>`:""}${d?`<div class="bk-fc up">${d.cover?`<img class="bk-fci" src="${esc(d.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<b>${esc(d.title)}</b>${d.why?`<small>${L(`你 ${bkMD(dayOf(d.at))} 存的：`,`Saved ${bkMD(dayOf(d.at))}: `)}<br>“${esc(d.why)}”</small>`:d.author?`<small>${esc(d.author)}</small>`:""}</div>`:`<button class="bk-fc mid" data-bk="draw" aria-label="${L("抽一本","Draw one")}">${BK_SVG.book}</button>`}</div>
     ${d?`<button class="bk-draw" data-bk="go10" data-id="${d.id}">${L("就读它 · 先读 10 分钟","This one · read 10 minutes")}</button><button class="bk-again" data-bk="draw">${L("换一本","Another one")}</button>`:`<button class="bk-draw" data-bk="draw">${L("抽一本","Draw one")}</button>`}`:`<div class="bk-none">${L("这一类还没有书","Nothing here yet")}</div>`;
   const groups=[...BK_MOODS(),["",L("没分类","Unsorted")]].map(([k,t])=>[k,t,ws.filter(b=>(b.mood||"")===k)]).filter(g=>g[2].length);
   return chips+fan+`<div class="bk-wl">${groups.map(([k,t,list])=>`<div class="bk-yr">${t}<small>${L(`${list.length} 本`,`${list.length}`)}</small></div>${list.map(b=>`<div class="bk-wi"><button class="bk-wb" data-bk="edit" data-id="${b.id}">${bkCover(b,"sm")}<span><b>${esc(b.title)}</b>${b.author?`<em>${esc(b.author)}</em>`:""}${b.why?`<span class="bk-why">${esc(b.why)}</span>`:""}</span></button><button class="bk-st" data-bk="start" data-id="${b.id}">${L("开始读","Start")}</button></div>`).join("")}`).join("")}</div>`}
@@ -8046,9 +8052,9 @@ async function bkLookup(q){if(bkLookCache.has(q))return bkLookCache.get(q);let o
 // paste a list, one book a line: 书名｜作者｜分类｜为什么想读 (any part after the title can be left out)
 const bkNorm=t=>String(t||"").toLowerCase().replace(/[《》<>「」“”"'\s\p{P}]/gu,"");
 function bkParseList(text){const mm=v=>{v=String(v||"").trim();return /轻松|light/i.test(v)?"light":/认真|deep|focus/i.test(v)?"deep":/睡前|bed/i.test(v)?"bed":null};const have=new Set(books.map(b=>bkNorm(b.title))),seen=new Set();
-  return String(text||"").split(/\n+/).map(l=>l.replace(/^\s*(?:[-*•·]|\d+[.、)）])\s*/,"").trim()).filter(Boolean).map(l=>{const p=l.split(/\s*[｜|]\s*/);let title=(p[0]||"").replace(/^《|》$/g,"").trim(),author="",mood="",why="",st="want",date="",link="";
-    p.slice(1).forEach(x=>{if(!x)return;if(/^https?:\/\//.test(x)){link=x;return}if(/^\d{4}-\d{2}-\d{2}$/.test(x)){date=x;return}if(/^(读完了?|已读完|finished|done)$/i.test(x)){st="done";return}if(/^(在读|正在读|reading)$/i.test(x)){st="read";return}if(/^(想读|to read)$/i.test(x)){st="want";return}const m=mm(x);if(m&&!mood&&x.length<=6){mood=m;return}if(!author&&!why&&x.length<=24&&p.indexOf(x)===1){author=x;return}why=why?why+"，"+x:x});
-    const k=bkNorm(title),dup=have.has(k)||seen.has(k);seen.add(k);return {title:title.slice(0,60),author:author.slice(0,40),mood,why:why.slice(0,60),st,date:date&&date<=todayStr()?date:"",link:link.slice(0,300),dup,on:!dup&&!!title}}).filter(x=>x.title)}
+  return String(text||"").split(/\n+/).map(l=>l.replace(/^\s*(?:[-*•·]|\d+[.、)）])\s*/,"").trim()).filter(Boolean).map(l=>{const p=l.split(/\s*[｜|]\s*/);let title=(p[0]||"").replace(/^《|》$/g,"").trim(),author="",mood="",why="",st="want",date="",link="",cover="",stSet=false;
+    p.slice(1).forEach(x=>{if(!x)return;if(/^https?:\/\//.test(x)){if(/\.(jpe?g|png|webp)(\?|$)|parsecover|myqcloud\.com|cdn\.weread/i.test(x))cover=x;else link=x;return}if(/^\d{4}-\d{2}-\d{2}$/.test(x)){date=x;return}if(/^(读完了?|已读完|finished|done)$/i.test(x)){st="done";stSet=true;return}if(/^(在读|正在读|reading)$/i.test(x)){st="read";stSet=true;return}if(/^(想读|to read)$/i.test(x)){st="want";stSet=true;return}const m=mm(x);if(m&&!mood&&x.length<=6){mood=m;return}if(!author&&!why&&x.length<=24&&p.indexOf(x)===1){author=x;return}why=why?why+"，"+x:x});
+    const k=bkNorm(title),dup=have.has(k)||seen.has(k);seen.add(k);return {title:title.slice(0,60),author:author.slice(0,40),mood,why:why.slice(0,60),st,stSet,date:date&&date<=todayStr()?date:"",link:link.slice(0,300),cover:cover.slice(0,300),dup:seen.size&&dup&&!have.has(k)?"twice":dup,on:!!title&&!(dup&&!have.has(k))}}).filter(x=>x.title)}
 function bkImport(){let rows=[];const mn=k=>(BK_MOODS().find(x=>x[0]===k)||[,L("没分类","Unsorted")])[1];
   const bg=crSheet(`<h3>${L("批量导入","Import a list")}</h3><p class="bk-sub">${L("一行一本书：书名｜作者｜分类｜为什么想读。后面几样可以不写，也可以写「在读」「读完」。","One book a line: title | author | mood | why. Only the title is needed.")}</p>
     <label class="field"><textarea id="bkImT" rows="6" placeholder="${L("夜晚的潜水艇｜陈春成｜轻松一下｜短篇，通勤读一篇刚好","Title | Author | Light | why")}"></textarea></label>
@@ -8056,11 +8062,14 @@ function bkImport(){let rows=[];const mn=k=>(BK_MOODS().find(x=>x[0]===k)||[,L("
     <div class="sheet-actions"><button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary bk-pri" data-cs="go" disabled>${L("放进想读","Add to To read")}</button></div>`,(a,b,bg)=>{
       if(a==="close"){bg.remove();return}
       if(a==="tg"){const r=rows[+b.dataset.i];if(r){r.on=!r.on;draw()}return}
-      if(a==="go"){const add=rows.filter(r=>r.on);if(!add.length)return;add.forEach((r,i)=>bkAdd({title:r.title,author:r.author,mood:r.mood||"",why:r.why,st:r.st,page:0,pages:0,link:r.link,cover:"",intro:"",imp:1,upd:Date.now()+i,...(r.st==="done"?{done:r.date||todayStr(),feel:r.why}:{}),...(r.st==="read"?{start:todayStr()}:{})}));
+      if(a==="go"){const add=rows.filter(r=>r.on);if(!add.length)return;add.forEach((r,i)=>{const ex=books.find(b=>bkNorm(b.title)===bkNorm(r.title));
+        if(ex){const v={upd:Date.now()+i};if(r.author&&!ex.author)v.author=r.author;if(r.mood)v.mood=r.mood;if(r.why&&!(r.st==="done"&&ex.st==="done"&&ex.feel))v[r.st==="done"?"feel":"why"]=r.why;if(r.link)v.link=r.link;if(r.cover)v.cover=r.cover;
+          if(r.stSet&&r.st!==ex.st){v.st=r.st;if(r.st==="done"){v.done=r.date||ex.done||todayStr();v.imp=1}if(r.st==="read"&&!ex.start)v.start=todayStr()}else if(r.st==="done"&&r.date&&ex.imp)v.done=r.date;bkSet(ex.id,v);return}
+        bkAdd({title:r.title,author:r.author,mood:r.mood||"",why:r.st==="done"?"":r.why,st:r.st,page:0,pages:0,link:r.link,cover:r.cover,intro:"",imp:1,upd:Date.now()+i,...(r.st==="done"?{done:r.date||todayStr(),feel:r.why}:{}),...(r.st==="read"?{start:todayStr()}:{})})});
         bg.remove();bkTab=add.some(r=>r.st==="want")?"want":add.some(r=>r.st==="read")?"read":"shelf";bkMood="any";bkDraw=null;bkRender();cheer(L(`放进了 ${add.length} 本书`,`${add.length} books added`),"cheer")}});
   const pv=bg.querySelector(".bk-imp-pv"),go=bg.querySelector('[data-cs="go"]');
   const draw=()=>{const n=rows.filter(r=>r.on).length;go.disabled=!n;go.textContent=n?L(`导入（${n} 本）`,`Import ${n}`):L("导入","Import");
-    pv.innerHTML=rows.length?`<p class="bk-lab">${L(`认出了 ${rows.length} 本，点一下可以不要`,`Found ${rows.length}. Tap to skip one`)}</p>`+rows.map((r,i)=>`<button type="button" class="bk-imr${r.on?" on":""}" data-cs="tg" data-i="${i}" aria-pressed="${r.on}"><span class="ck">${r.on?"✓":""}</span><span class="tx"><b>${esc(r.title)}</b>${r.author?`<small>${esc(r.author)}</small>`:""}${r.why?`<em>${esc(r.why)}</em>`:""}</span><span class="mo">${r.dup?L("已经有了","Already here"):r.st==="done"?L("读完了","Finished"):r.st==="read"?L("在读","Reading"):esc(mn(r.mood))}</span></button>`).join(""):""};
+    pv.innerHTML=rows.length?`<p class="bk-lab">${L(`认出了 ${rows.length} 本，点一下可以不要`,`Found ${rows.length}. Tap to skip one`)}</p>`+rows.map((r,i)=>`<button type="button" class="bk-imr${r.on?" on":""}" data-cs="tg" data-i="${i}" aria-pressed="${r.on}"><span class="ck">${r.on?"✓":""}</span><span class="tx"><b>${esc(r.title)}</b>${r.author?`<small>${esc(r.author)}</small>`:""}${r.why?`<em>${esc(r.why)}</em>`:""}</span><span class="mo">${r.dup==="twice"?L("重复了","Listed twice"):r.dup?L("更新这本","Update"):r.st==="done"?L("读完了","Finished"):r.st==="read"?L("在读","Reading"):esc(mn(r.mood))}</span></button>`).join(""):""};
   bg.querySelector("#bkImT").addEventListener("input",e=>{const old=new Map(rows.map(r=>[bkNorm(r.title),r.on]));rows=bkParseList(e.target.value);rows.forEach(r=>{const k=bkNorm(r.title);if(old.has(k)&&!r.dup)r.on=old.get(k)});draw()});draw();setTimeout(()=>bg.querySelector("#bkImT").focus(),60)}
 // the diary: a day when a book was finished
 const dyBooks=d=>typeof books!=="undefined"?books.filter(b=>b.st==="done"&&b.done===d&&!b.imp):[];
@@ -10895,7 +10904,7 @@ function startData(store){
   sub("gacha",s=>{gachas=s.docs.map(d=>({id:d.id,...d.data()}));renderBuddy()});
   sub("lenorm",s=>{lens=s.docs.map(d=>({id:d.id,...d.data()}));{const c=lnCase();if(c)Object.assign(c,lnPend)}if(trOpen&&trDeck==="l"&&!document.activeElement?.closest?.("#tarotPage"))renderTarot()});
   sub("lennotes",s=>{lnNotes={};s.docs.forEach(d=>lnNotes[d.id]=d.data());if(trOpen&&trDeck==="l"&&!document.activeElement?.closest?.("#tarotPage"))renderTarot()});
-  sub("books",s=>{books=s.docs.map(d=>({id:d.id,...d.data()}));if(bkOpen&&!document.querySelector(".sheet-bg"))bkRender();if(hbOpen&&!trOpen&&!crOpen&&!bkOpen)hbBubble()});
+  sub("books",s=>{books=s.docs.map(d=>({id:d.id,...d.data()}));try{bkRepair()}catch(_){}if(bkOpen&&!document.querySelector(".sheet-bg"))bkRender();if(hbOpen&&!trOpen&&!crOpen&&!bkOpen)hbBubble()});
   sub("crochet",s=>{cros=s.docs.map(d=>({id:d.id,...d.data()}));try{crHeal()}catch(_){}{const w=crPendRow&&cros.find(x=>x.id===crPendRow.id);if(w)w.row=crPendRow.row}if(crOpen&&!document.activeElement?.closest?.("#crPage")&&!document.querySelector(".cr-sheet"))crRender();if(hbOpen&&!trOpen&&!crOpen&&!bkOpen)hbBubble()});
   sub("tarot",s=>{tarots=s.docs.map(d=>({id:d.id,...d.data()}));{const c=trCase();if(c)Object.assign(c,trPend)}if(trOpen&&!document.activeElement?.closest?.("#tarotPage"))renderTarot();if(tab==="ov")render()});
   sub("stickies",s=>{stickies=s.docs.map(d=>({id:d.id,...d.data()}));if(!(document.activeElement&&(document.activeElement.id==="stEd")))stRender()});
