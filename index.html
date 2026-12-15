@@ -7966,8 +7966,7 @@ function bkClick(e){const b=e.target.closest("[data-bk]");if(!b)return;const a=b
     const up=document.querySelector("#bkPage .bk-fc.up");if(up&&!hbReduce()){up.classList.add("flip");setTimeout(()=>up.classList.remove("flip"),600)}return}}
 // start a reading tomato on this book; open it in WeChat Reading if a link was saved
 function bkGo(x,mins){if(P&&P.phase&&P.phase!=="pick"){const same=P.bookId===x.id;if(!same){cheer(L("现在有一个番茄正在进行，先把它结束再开始读书吧","A tomato is already running. Finish it first"),"think")}P.open=true;saveP();renderPomo();return}
-  startFocus(null);if(!P)return;P.bookId=x.id;P.bookTitle=x.title;if(mins&&P.mode!=="up")P.focusMin=mins;saveP();renderPomo();render();bkSet(x.id,{upd:Date.now()});
-  if(x.link){try{window.open(x.link,"_blank","noopener")}catch(_){}}}
+  startFocus(null);if(!P)return;P.bookId=x.id;P.bookTitle=x.title;if(mins&&P.mode!=="up")P.focusMin=mins;saveP();renderPomo();render();bkSet(x.id,{upd:Date.now()})}
 // a reading tomato finished: add the time to the book, tick the reading habit, then ask which page
 function bkLogTime(id,mins,tomato){const x=books.find(y=>y.id===id);if(!x||!(mins>=1))return;const d=todayStr(),days={...(x.days||{})};days[d]=Math.round(((days[d]||0)+mins)*10)/10;
   const ks=Object.keys(days).sort();if(ks.length>400)ks.slice(0,ks.length-400).forEach(k=>delete days[k]);
