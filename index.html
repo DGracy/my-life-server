@@ -2287,6 +2287,7 @@ h5.t-g{--tp:#cfe8c8}
 .cr-empty{text-align:center;color:var(--muted);padding:50px 20px}.cr-empty svg{width:64px;opacity:.8}.cr-empty p{margin:10px 0 18px;font-size:14px}
 .cr-go{border:0;border-radius:999px;background:#bc4262;color:#fff;font:inherit;font-weight:600;padding:11px 20px;cursor:pointer}.cr-go.sm{display:block;margin:16px auto 0;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg);font-weight:500}
 .cr-cnt{margin-top:16px;background:var(--surface);border-radius:24px;padding:16px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.04)}
+#crRow i{font-style:normal;font-size:.55em;margin-right:2px;opacity:.85}
 .cr-gotime{display:block;margin:12px auto 0;border:0;border-radius:999px;padding:9px 20px;font:inherit;font-size:14px;font-weight:600;background:#5e9a5b;color:#fff;cursor:pointer}
 .cr-cnt .nm{display:flex;align-items:center;gap:12px;text-align:left}.cr-cnt .nm .th{width:48px;height:48px}.cr-cnt .nm b{display:block}.cr-cnt .nm small{color:var(--muted);font-size:12px}
 .cr-big{width:180px;height:180px;margin:20px auto 8px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffc6d3,#e9839d);color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 0 #c9637c;cursor:pointer;transition:transform .08s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -8408,7 +8409,7 @@ function crWipHTML(){const ws=crBy("wip").sort((a,b)=>(b.upd||b.at||0)-(a.upd||a
     <div class="cr-cnt"><div class="nm">${crPh(w.snap||(im&&im.img),"th")}<div><b>${esc(w.name||L("在勾的","Project"))}</b><small>${p&&crSetOf(p)?`${L(`第 ${crMembers(p.sid).indexOf(p)+1} / ${crMembers(p.sid).length} 集`,`Part ${crMembers(p.sid).indexOf(p)+1} of ${crMembers(p.sid).length}`)}${crPartRange(p)?` · ${crRangeTxt(crPartRange(p))}`:""}${crStepOf(p.title).step?` · ${esc(crStepOf(p.title).step)}`:""} · `:p?`${L("图纸：","Pattern: ")}${esc(p.title||"")} · `:""}${L(`第 ${w.part||1} 片`,`Piece ${w.part||1}`)}</small></div></div>
     <button class="cr-gotime" data-cr="crgo">▶ ${L("钩一会儿","Crochet a while")}</button>
     ${crPartOver(w,p)?`<button class="cr-big cr-pdone" data-cr="partdone"><b>${L(`第 ${crMembers(p.sid).indexOf(p)+1} 集勾完啦`,`Part ${crMembers(p.sid).indexOf(p)+1} done`)}</b><span>${L(`点一下接着勾第 ${crMembers(p.sid).indexOf(crNextPart(p))+1} 集`,`Tap for part ${crMembers(p.sid).indexOf(crNextPart(p))+1}`)}</span></button>`:""}
-    ${crPartOver(w,p)?"":(rc=>rc?rc.split("<!--steps-->")[0]:null)(crRecipeHTML(w,p))||`<button class="cr-big" data-cr="plus" aria-label="${L("加一圈","Add a row")}"><b id="crRow">${w.row||0}</b><span>${L("第几圈 · 点一下 +1","Row · tap to add one")}</span></button>
+    ${crPartOver(w,p)?"":(rc=>rc?rc.split("<!--steps-->")[0]:null)(crRecipeHTML(w,p))||`<button class="cr-big" data-cr="plus" aria-label="${L("加一圈","Add a row")}"><b id="crRow"><i>R</i>${(w.row||0)+1}</b><span>${L("钩完这圈点一下","Tap when this round is done")}</span></button>
     <div class="cr-sub"><label>${L("这圈","This row")} <input id="crSts" type="number" min="0" inputmode="numeric" value="${w.sts||""}" placeholder="—"> ${L("针","sts")}</label></div>`}
     <div class="cr-btns"><button data-cr="undo">${L("织错了","Undo")}</button><button data-cr="part">${L("换一片","Next piece")}</button>${crNextPart(p)?`<button data-cr="partdone" aria-label="${L("这集勾好了，接着勾下一集","This part is done, carry on with the next")}">${L("这集好了","Part done")}</button>`:`<button data-cr="wipdone">${L("勾好了","Finished")}</button>`}</div>
     ${crPartOver(w,p)?"":(crRecipeHTML(w,p)||"").split("<!--steps-->")[1]||""}${crRowsTableHTML(w,p)}
@@ -8466,7 +8467,7 @@ function crClick(e){const b=e.target.closest("[data-cr]");if(crSel&&!e.target.cl
   if(a==="wipnew"){crWipSheet();return}
   if(a==="wipsel"){crFlush();crWip=id;crRender();return}
   const w=crBy("wip").find(x=>x.id===crWip);if(!w)return;
-  if(a==="plus"||a==="minus"){w.row=Math.max(0,(w.row||0)+(a==="plus"?1:-1));w.upd=Date.now();const el=document.getElementById("crRow");if(el){el.textContent=w.row;el.parentElement.classList.remove("bump");void el.offsetWidth;el.parentElement.classList.add("bump")}
+  if(a==="plus"||a==="minus"){w.row=Math.max(0,(w.row||0)+(a==="plus"?1:-1));w.upd=Date.now();const el=document.getElementById("crRow");if(el){el.innerHTML="<i>R</i>"+(w.row+1);el.parentElement.classList.remove("bump");void el.offsetWidth;el.parentElement.classList.add("bump")}
     try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}crPendRow={id:w.id,row:w.row};clearTimeout(crT.r);crT.r=setTimeout(crFlush,700);
     {const pp=cros.find(x=>x.id===w.pid),rg=crPartRange(pp);if(a==="plus"&&rg&&w.row>=rg.b&&crNextPart(pp)){crFlush();crRender();crPartDoneSheet(crBy("wip").find(x=>x.id===w.id)||w)}
       else if(crRowAt(crRowsFor(w,pp),Math.max(1,w.row))){crFlush();crRender()}}return}
