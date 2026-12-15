@@ -2287,6 +2287,7 @@ h5.t-g{--tp:#cfe8c8}
 .cr-empty{text-align:center;color:var(--muted);padding:50px 20px}.cr-empty svg{width:64px;opacity:.8}.cr-empty p{margin:10px 0 18px;font-size:14px}
 .cr-go{border:0;border-radius:999px;background:#bc4262;color:#fff;font:inherit;font-weight:600;padding:11px 20px;cursor:pointer}.cr-go.sm{display:block;margin:16px auto 0;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg);font-weight:500}
 .cr-cnt{margin-top:16px;background:var(--surface);border-radius:24px;padding:16px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.04)}
+.cr-gotime{display:block;margin:12px auto 0;border:0;border-radius:999px;padding:9px 20px;font:inherit;font-size:14px;font-weight:600;background:#5e9a5b;color:#fff;cursor:pointer}
 .cr-cnt .nm{display:flex;align-items:center;gap:12px;text-align:left}.cr-cnt .nm .th{width:48px;height:48px}.cr-cnt .nm b{display:block}.cr-cnt .nm small{color:var(--muted);font-size:12px}
 .cr-big{width:180px;height:180px;margin:20px auto 8px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffc6d3,#e9839d);color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 0 #c9637c;cursor:pointer;transition:transform .08s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .cr-big:active{transform:translateY(4px);box-shadow:0 4px 0 #c9637c}.cr-big b{font-size:60px;line-height:1;text-shadow:0 2px 0 rgba(150,40,70,.25)}.cr-big span{font-size:13px;margin-top:4px;color:#fff}
@@ -5779,7 +5780,7 @@ function switchTask(taskId,subI){
   P.taskId=t?t.id:null; P.space=t?t.space:P.space; P.subI=t&&t.subs&&t.subs.length?(subI!=null&&!isNaN(subI)?subI:t.subs.findIndex(x=>!x.done)):null; if(P.subI<0)P.subI=null;
   saveP();
 }
-function recordSession(){const bid=P&&P.phase==="focus"&&P.bookId;const r=recordSession0();if(bid)try{bkLogTime(bid,r.mins,r.tomato)}catch(_){}return r}
+function recordSession(){const bid=P&&P.phase==="focus"&&P.bookId,cid=P&&P.phase==="focus"&&P.croId;const r=recordSession0();if(bid)try{bkLogTime(bid,r.mins,r.tomato)}catch(_){}if(cid)try{crLogTime(cid,r.mins)}catch(_){}return r}
 function recordSession0(){
   if(!P||P.phase!=="focus")return {tomato:false,mins:0};
   const cb=coinStats();setTimeout(()=>coinFloat(cb),60);
@@ -5946,7 +5947,7 @@ function renderPomo(){
   const say=P.msg&&Date.now()-P.msg.at<6000?P.msg.t:brk?(P.long?L("已经 4 个番茄啦，好好休息 15 分钟～","That's 4 tomatoes! Take a proper 15-minute break～"):L("在垫子上伸展一下，深呼吸～","Have a stretch on the mat and take a deep breath～")):up?L("不赶时间，做完了点「做完了」就好～","No rush. Tap Done when you're finished～"):P.pausedAt?L("先停一下也没关系，准备好了再继续。","Pausing is fine. Carry on when you're ready."):L("我陪你一起专注，别分心哦。","I'm focusing with you. Stay with it!");
   const sub=t&&P.subI!=null&&t.subs&&t.subs[P.subI];
   const what=brk?(P.doneTask?`<div class="what ok"><span class="ckd">✓</span><div><b>${esc(P.doneTask.title)}</b><i>${P.tomato?L("已完成 · 任务 +1 滴水 · 番茄 +1 滴水","Done · task +1 drop · tomato +1 drop"):L("已完成 · +1 滴水","Done · +1 drop")}</i></div></div>`:`<div class="what center">${P.long?L("去走走、喝点水，回来再接着做","Go for a walk, drink some water, then come back"):L("起来动一动、喝口水～","Get up, move a little, have some water～")}</div>`)
-    :`<div class="what"><button class="wt" data-pm="pick">${TOM_ICON}<span><b>${sub?esc(sub.t):t?esc(t.title):P.bookTitle?L(`读《${esc(P.bookTitle)}》`,`Reading “${esc(P.bookTitle)}”`):L("单纯专注","Just focusing")}</b><i>${sub?L(`${esc(t.title)} · 第 ${P.subI+1} / ${t.subs.length} 步`,`${esc(t.title)} · step ${P.subI+1} of ${t.subs.length}`):(t?SPACE[t.space]+" · ":"")+L("点这里换一件事","Tap to switch")}</i></span></button>${t?`<button class="donebtn" data-pm="done">✓ ${L("做完了","Done")}</button>`:up?`<button class="donebtn" data-pm="stop">✓ ${L("做完了","Done")}</button>`:""}</div>`;
+    :`<div class="what"><button class="wt" data-pm="pick">${TOM_ICON}<span><b>${sub?esc(sub.t):t?esc(t.title):P.bookTitle?L(`读《${esc(P.bookTitle)}》`,`Reading “${esc(P.bookTitle)}”`):P.croTitle?L(`钩「${esc(P.croTitle)}」`,`Crocheting “${esc(P.croTitle)}”`):L("单纯专注","Just focusing")}</b><i>${sub?L(`${esc(t.title)} · 第 ${P.subI+1} / ${t.subs.length} 步`,`${esc(t.title)} · step ${P.subI+1} of ${t.subs.length}`):(t?SPACE[t.space]+" · ":"")+L("点这里换一件事","Tap to switch")}</i></span></button>${t?`<button class="donebtn" data-pm="done">✓ ${L("做完了","Done")}</button>`:up?`<button class="donebtn" data-pm="stop">✓ ${L("做完了","Done")}</button>`:""}</div>`;
   const pipBtn=pipOK()?`<button class="cbtn pipb${pipWin?" on":""}" data-pm="pip" aria-label="${L("小窗","Mini window")}" title="${L("变成一直浮在最上面的小窗","Pop out a window that stays on top")}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="11.5" y="11" width="7.5" height="6" rx="1.4" fill="currentColor"/></svg></button>`:"";
   const ctrls=brk?`<button class="cbtn" data-pm="stop" aria-label="${L("结束","Stop")}">■</button><button class="nextbtn" data-pm="next">▶ ${L("接着做","Keep going")}</button><button class="cbtn" data-pm="pause" aria-label="${P.pausedAt?L("继续","Resume"):L("暂停","Pause")}">${P.pausedAt?"▶":"❚❚"}</button>${pipBtn}`
     :`<button class="cbtn" data-pm="stop" aria-label="${L("结束","Stop")}">■</button><button class="cbtn main${up?" up":""}" data-pm="pause" aria-label="${P.pausedAt?L("继续","Resume"):L("暂停","Pause")}">${P.pausedAt?"▶":"❚❚"}</button><button class="cbtn" data-pm="restart" aria-label="${L("重新开始","Restart")}">↻</button>${pipBtn}`;
@@ -7312,14 +7313,16 @@ document.addEventListener("click",e=>{const p=e.target.closest("#bpal");if(!p)re
 // the focus page sprout (reading with headphones) wears hats, glasses, scarves and headphones too
 function petFocus(){
   const w=wornSet(null),Ly=wornLayers(w);
-  if(!Ly.over)return PET_FOCUS;
+  if(!Ly.over)return petCro(PET_FOCUS);
   const own=!!w.phones;
   let s=PET_FOCUS;
   if(Ly.cover)s=s.replace(/<path d="M80 70C78 56[\s\S]*?<circle cx="80" cy="33" r="5" fill="#5cc98f"\/>/,"");
   if(own)s=s.replace(/<path d="M40 104q0-34 40-34t40 34"[\s\S]*?<rect x="115" y="96" width="14" height="22" rx="7" fill="#7f8db0"\/>/,"");
   const i=s.indexOf('<rect x="56" y="124"');
-  return s.slice(0,i)+`<g transform="translate(80 104) scale(.9) translate(-60 -68)">${Ly.over}</g>`+s.slice(i);
+  return petCro(s.slice(0,i)+`<g transform="translate(80 104) scale(.9) translate(-60 -68)">${Ly.over}</g>`+s.slice(i));
 }
+const PET_YARN=`<path d="M78 133q10 6 20-3" stroke="#f08fae" stroke-width="1.8" fill="none"/><circle cx="68" cy="134" r="12" fill="#f4a3bd"/><path d="M58 129q10-4 20 3M57 136q11-5 22 3M61 143q8-6 17-2M63 124q6 8 4 21" stroke="#e07a9c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M92 146l14-24" stroke="#d6b06a" stroke-width="3.2" stroke-linecap="round"/><path d="M106 122q3-4 0-6" stroke="#d6b06a" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+function petCro(s){return P&&P.croId?s.replace(/<rect x="56" y="124"[\s\S]*?opacity="\.7"\/>(?=<\/svg>)/,PET_YARN):s}
 // background effects (focus page; later the study room)
 const FX_KEYS=["fly","petal"];
 function fxLayer(k,n=22){
@@ -8169,7 +8172,7 @@ const crPh=(x,cls,fr)=>x?`<i class="${cls||""}" style="${phBg(x,fr)}"></i>`:`<i 
 const crDay=d=>{if(!d)return "";const [,m,dd]=d.split("-").map(Number);return `${m}.${dd}`};
 function crWorksHTML(){const ws=crBy("work").sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.at||0)-(a.at||0));
   if(!ws.length)return `<div class="cr-empty">${HB_SVG.yarn}<p>${L("勾好的小东西会挂在这里","Finished pieces hang here")}</p></div>`;
-  return `<div class="cr-wall">${ws.map((w,i)=>`<div class="cr-pw ${w.sz||"m"}${crSel===w.id?" sel":""}"><button class="cr-pol" data-cr="work" data-id="${w.id}" aria-expanded="${crSel===w.id}" style="--r:${CR_TILT[i%6]}deg;--t:${CR_TAPE[i%4]}">${crPh(w.photo,"",w.fr)}<b>${esc(w.name||L("小作品","A piece"))}</b><small>${[crDay(w.date),w.note].filter(Boolean).map(esc).join(" · ")}</small></button>${crSel===w.id?`<div class="cr-tb" role="toolbar" aria-label="${L("照片","Photo")}">${[["s",L("小","S")],["m",L("中","M")],["l",L("大","L")]].map(([k,t])=>`<button data-cr="wsz" data-id="${w.id}" data-v="${k}" class="${(w.sz||"m")===k?"on":""}" aria-pressed="${(w.sz||"m")===k}">${t}</button>`).join("")}<i></i>${w.photo?`<button data-cr="wfr" data-id="${w.id}">${L("调位置","Frame")}</button>`:""}<button data-cr="wedit" data-id="${w.id}">✎ ${L("编辑","Edit")}</button></div>`:""}</div>`).join("")}</div>`}
+  return `<div class="cr-wall">${ws.map((w,i)=>`<div class="cr-pw ${w.sz||"m"}${crSel===w.id?" sel":""}"><button class="cr-pol" data-cr="work" data-id="${w.id}" aria-expanded="${crSel===w.id}" style="--r:${CR_TILT[i%6]}deg;--t:${CR_TAPE[i%4]}">${crPh(w.photo,"",w.fr)}<b>${esc(w.name||L("小作品","A piece"))}</b><small>${[crDay(w.date),w.mins>=1?L(`勾了 ${fmtHM(w.mins)}`,`${fmtHM(w.mins)} of work`):"",w.note].filter(Boolean).map(esc).join(" · ")}</small></button>${crSel===w.id?`<div class="cr-tb" role="toolbar" aria-label="${L("照片","Photo")}">${[["s",L("小","S")],["m",L("中","M")],["l",L("大","L")]].map(([k,t])=>`<button data-cr="wsz" data-id="${w.id}" data-v="${k}" class="${(w.sz||"m")===k?"on":""}" aria-pressed="${(w.sz||"m")===k}">${t}</button>`).join("")}<i></i>${w.photo?`<button data-cr="wfr" data-id="${w.id}">${L("调位置","Frame")}</button>`:""}<button data-cr="wedit" data-id="${w.id}">✎ ${L("编辑","Edit")}</button></div>`:""}</div>`).join("")}</div>`}
 /* ---------- 钩织屋: 合集 — a tutorial posted in several notes, kept together as steps ---------- */
 const CR_CN={一:1,二:2,两:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10,上:1,中:2,下:3};
 const CR_STEP_RE=[/[（(【\[]\s*(\d{1,2}|[一二两三四五六七八九十])\s*[)）】\]]/,/第\s*(\d{1,2}|[一二两三四五六七八九十])\s*(?:步|集|篇|部分|节|期|章|弹|课|讲|回|p|P)/,/(?:^|[^a-z])(?:p|part)\s*\.?\s*(\d{1,2})(?![0-9])/i,/(\d{1,2})\s*\/\s*\d{1,2}(?![0-9])/,/[（(]?\s*([上中下])\s*(?:篇|集)\s*[)）]?/];
@@ -8395,11 +8398,15 @@ function crRowsSheet(w,p,onDone){const tgt=p||w;w=w||{};const keys=["X","V","A",
     bg.querySelector("#crRP").innerHTML=rows.length?`<div class="cr-gl">${L("认出来了","Recognised")}</div><div class="cr-rtab">${rows.map(x=>{const raw=crSegs(x.nodes).filter(k=>k.t==="raw");return `<div class="cr-rr"><b>R${x.a}${x.b>x.a?`–${x.b}`:""}</b><span>${esc(crDescNodes(x.nodes))}${raw.length?`<i class="bad">${L("认不出：","Unknown: ")}${esc([...new Set(raw.map(k=>k.s))].join(" "))}</i>`:""}</span><em>${crTotal(x.nodes)?L(`${crTotal(x.nodes)} 针`,`${crTotal(x.nodes)} sts`):""}</em></div>`}).join("")}</div>`:"";};
   t.addEventListener("paste",()=>setTimeout(()=>{const ex=crRowsExtract(t.value);if(ex&&ex!==t.value.trim()){t.value=ex;cheer(L(`挑出了 ${ex.split("\n").length} 行勾法`,`Picked out ${ex.split("\n").length} rows`),"happy")}prev()},0));
   t.addEventListener("input",prev);prev()}
+function crGo(w){if(!w)return;if(P&&P.phase&&P.phase!=="pick"){if(P.croId!==w.id)cheer(L("现在有一个番茄正在进行，先把它结束再开始勾吧","A tomato is already running. Finish it first"),"think");P.open=true;saveP();renderPomo();return}
+  startFocus(null);if(!P)return;P.croId=w.id;P.croTitle=w.name||L("在勾的","Project");saveP();renderPomo();render()}
+function crLogTime(id,mins){const w=cros.find(x=>x.id===id);if(!w||!(mins>=1))return;crSet(id,{mins:Math.round(((+w.mins||0)+mins)*10)/10})}
 function crWipHTML(){const ws=crBy("wip").sort((a,b)=>(b.upd||b.at||0)-(a.upd||a.at||0));
   if(!ws.length)return `<div class="cr-empty">${HB_SVG.yarn}<p>${L("开始勾一个，就能在这里数圈数","Start a project to count rows here")}</p><button class="cr-go" data-cr="wipnew">＋ ${L("开始勾一个新的","Start a new one")}</button></div>`;
   if(!ws.some(w=>w.id===crWip))crWip=ws[0].id;const w=ws.find(x=>x.id===crWip),p=w.pid&&cros.find(x=>x.id===w.pid),im=crCov(p)||crCov(p&&crSetOf(p)&&crMembers(p.sid)[0]);
   return `${ws.length>1?`<div class="cr-chips">${ws.map(x=>`<button class="${x.id===crWip?"on":""}" data-cr="wipsel" data-id="${x.id}">${esc(x.name||L("在勾的","Project"))}</button>`).join("")}</div>`:""}
     <div class="cr-cnt"><div class="nm">${crPh(w.snap||(im&&im.img),"th")}<div><b>${esc(w.name||L("在勾的","Project"))}</b><small>${p&&crSetOf(p)?`${L(`第 ${crMembers(p.sid).indexOf(p)+1} / ${crMembers(p.sid).length} 集`,`Part ${crMembers(p.sid).indexOf(p)+1} of ${crMembers(p.sid).length}`)}${crPartRange(p)?` · ${crRangeTxt(crPartRange(p))}`:""}${crStepOf(p.title).step?` · ${esc(crStepOf(p.title).step)}`:""} · `:p?`${L("图纸：","Pattern: ")}${esc(p.title||"")} · `:""}${L(`第 ${w.part||1} 片`,`Piece ${w.part||1}`)}</small></div></div>
+    <button class="cr-gotime" data-cr="crgo">▶ ${L("钩一会儿","Crochet a while")}</button>
     ${crPartOver(w,p)?`<button class="cr-big cr-pdone" data-cr="partdone"><b>${L(`第 ${crMembers(p.sid).indexOf(p)+1} 集勾完啦`,`Part ${crMembers(p.sid).indexOf(p)+1} done`)}</b><span>${L(`点一下接着勾第 ${crMembers(p.sid).indexOf(crNextPart(p))+1} 集`,`Tap for part ${crMembers(p.sid).indexOf(crNextPart(p))+1}`)}</span></button>`:""}
     ${crPartOver(w,p)?"":(rc=>rc?rc.split("<!--steps-->")[0]:null)(crRecipeHTML(w,p))||`<button class="cr-big" data-cr="plus" aria-label="${L("加一圈","Add a row")}"><b id="crRow">${w.row||0}</b><span>${L("第几圈 · 点一下 +1","Row · tap to add one")}</span></button>
     <div class="cr-sub"><label>${L("这圈","This row")} <input id="crSts" type="number" min="0" inputmode="numeric" value="${w.sts||""}" placeholder="—"> ${L("针","sts")}</label></div>`}
@@ -8465,6 +8472,7 @@ function crClick(e){const b=e.target.closest("[data-cr]");if(crSel&&!e.target.cl
       else if(crRowAt(crRowsFor(w,pp),Math.max(1,w.row))){crFlush();crRender()}}return}
   if(a==="part"){crFlush();const parts=[...(w.parts||[]),{part:w.part||1,row:w.row||0}].slice(-30);crSet(w.id,{part:(w.part||1)+1,row:0,parts,upd:Date.now()});crRender();cheer(L(`第 ${w.part} 片开始啦`,`Piece ${w.part} started`),"happy");return}
   if(a==="wipdel"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认删除","Tap again to delete");return}crDel(w.id);crWip=null;{const p=cros.find(x=>x.id===w.pid);if(p&&p.st==="d"&&!crBy("wip").some(x=>x.pid===p.id))crSet(p.id,{st:"w"})}crRender();return}
+  if(a==="crgo"){crFlush();crGo(w);return}
   if(a==="wipdone"){crFlush();const p=cros.find(x=>x.id===w.pid),st=p&&crSetOf(p);crWorkSheet(null,{name:(st&&st.title)||w.name,pid:w.pid,wip:w.id});return}}
 function crSheet(html,on){const bg=document.createElement("div");bg.className="sheet-bg";bg.innerHTML=`<div class="sheet cr-sheet" role="dialog">${html}</div>`;document.body.appendChild(bg);
   bg.addEventListener("click",e=>{if(e.target===bg){bg.remove();return}const b=e.target.closest("[data-cs]");if(b)on(b.dataset.cs,b,bg)});return bg}
@@ -8508,7 +8516,7 @@ function crWorkSheet(w,pre){pre=pre||{};let photo=w?w.photo||"":"";const pats=cr
         crRowsSheet(null,cros.find(x=>x.id===pid),()=>{bg.querySelector("#cwRw").innerHTML=crPatRowsHTML(cros.find(x=>x.id===pid));const sel=bg.querySelector("#cwP");if(sel&&![...sel.options].some(o=>o.value===pid))sel.insertAdjacentHTML("beforeend",`<option value="${pid}" selected>${esc((cros.find(x=>x.id===pid)||{}).title||"")}</option>`);else if(sel)sel.value=pid});return}
       if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}crDel(w.id);bg.remove();crRender();return}
       if(a==="save"){const v={name:bg.querySelector("#cwN").value.trim().slice(0,30),date:bg.querySelector("#cwD").value||today,note:bg.querySelector("#cwT").value.trim().slice(0,40),pid:bg.querySelector("#cwP")?.value||"",photo:photo||""};if(w&&photo!==(w.photo||""))v.fr=null;
-        if(w)crSet(w.id,v);else{crAdd({kind:"work",...v});if(pre.wip)crDel(pre.wip);if(v.pid){const p=cros.find(x=>x.id===v.pid);(p&&p.sid?crMembers(p.sid):[p]).forEach(q=>{if(q&&q.st!=="ok")crSet(q.id,{st:"ok"})})}crTab="works";cheer(L(`「${v.name||"新作品"}」挂上墙啦`,`“${v.name||"New piece"}” is on the wall`),"happy")}
+        if(w)crSet(w.id,v);else{const wm=pre.wip&&+(cros.find(x=>x.id===pre.wip)||{}).mins;crAdd({kind:"work",...v,...(wm>=1?{mins:wm}:{})});if(pre.wip)crDel(pre.wip);if(v.pid){const p=cros.find(x=>x.id===v.pid);(p&&p.sid?crMembers(p.sid):[p]).forEach(q=>{if(q&&q.st!=="ok")crSet(q.id,{st:"ok"})})}crTab="works";cheer(L(`「${v.name||"新作品"}」挂上墙啦`,`“${v.name||"New piece"}” is on the wall`),"happy")}
         bg.remove();crRender()}});draw(bg)}
 function crImportSheet(pre){pre=pre||{};let imgs=[],cov="";const sp=pre.sid?{m:"set",id:pre.sid,decided:1}:{m:"none",decided:0};const draw=bg=>{const p=crParse(bg.querySelector("#ciT").value);const tEl=bg.querySelector("#ciN");if(p.title&&!tEl.dataset.touched)tEl.value=p.title;
     bg.querySelector("#ciLk").textContent=p.link?`${p.link.replace(/^https?:\/\//,"").slice(0,40)} · ${L("已认出链接","link found")}`:"";bg.querySelector("#ciLk").hidden=!p.link;bg.querySelector("#ciGot").classList.toggle("ok",!!p.link);
