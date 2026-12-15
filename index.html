@@ -6178,7 +6178,8 @@ function normRepeat(r,due){
   return o;
 }
 function spawnNext(t,nx){
-  const ref=db.collection("tasks").doc();
+  // one id per series + day, so two devices rolling the same round write the same task instead of two
+  const ref=db.doc("tasks/"+String(t.series||t.id).replace(/[^\w-]/g,"")+"_r"+nx.replace(/-/g,""));
   const body={...(t.dueTime?{dueTime:t.dueTime}:{}),title:t.title,space:t.space,horizon:t.horizon||"week",due:nx,note:t.note||"",pri:+t.pri||0,done:false,createdAt:Date.now(),repeat:{...t.repeat},series:t.series||t.id};
   if(t.subs&&t.subs.length)body.subs=t.subs.map(s=>({t:s.t,done:false}));
   queued(ref.path,()=>ref.set(body));
@@ -6458,7 +6459,12 @@ function midPromote(){if(!loaded.t||!db||tasksStale())return;const td=todayStr()
   if(moved.length){render();setTimeout(()=>cheer(L(`「${moved[0]}」${moved.length>1?` 等 ${moved.length} 件`:""}一周内就到期啦，我帮你挪到近期了～`,`“${moved[0]}”${moved.length>1?` and ${moved.length-1} more`:""} ${moved.length>1?"are":"is"} due within a week, so I moved ${moved.length>1?"them":"it"} to This week～`),"think"),600)}}
 // a repeat round that was missed just moves on to its next day (today, for a daily one) instead of sitting there overdue
 let tasksFresh=false;const tasksStale=()=>!!(db&&db.cloud&&!tasksFresh);
-function repRoll(){if(!loaded.t||!db||tasksStale())return;const td=todayStr(),y=addDays(td,-1);
+function repDedupe(){const keep={};
+  tasks.filter(t=>!t.done&&!t.deleted&&t.repeat&&t.due).forEach(t=>{const k=(t.series||t.id)+"|"+t.due,o=keep[k];
+    if(!o){keep[k]=t;return}
+    const sc=x=>Object.values(x.slotDone||{}).filter(Boolean).length,win=sc(t)>sc(o)||(sc(t)===sc(o)&&(+t.createdAt||0)<(+o.createdAt||0))?t:o,lose=win===t?o:t;keep[k]=win;
+    tasks=tasks.filter(x=>x!==lose);const r=db.doc("tasks/"+lose.id);queued(r.path,()=>r.delete())})}
+function repRoll(){if(!loaded.t||!db||tasksStale())return;repDedupe();const td=todayStr(),y=addDays(td,-1);
   tasks.filter(t=>!t.done&&!t.deleted&&t.repeat&&t.repeat.freq&&t.due&&(t.plan||t.due)<td).forEach(t=>{
     const r=t.repeat;let after=y;if(r.pause&&r.pause>after)after=r.pause;const nx=repNext(r,after);
     const ser=t.series||t.id,later=tasks.some(x=>x!==t&&!x.done&&!x.deleted&&(x.series||x.id)===ser&&x.due>t.due);
