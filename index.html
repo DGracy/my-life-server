@@ -6470,6 +6470,8 @@ function repRoll(){if(!loaded.t||!db||tasksStale())return;repDedupe();const td=t
   tasks.filter(t=>!t.done&&!t.deleted&&t.repeat&&t.repeat.freq&&t.due&&(t.plan||t.due)<td).forEach(t=>{
     const r=t.repeat;let after=y;if(r.pause&&r.pause>after)after=r.pause;const nx=repNext(r,after);
     const ser=t.series||t.id,later=tasks.some(x=>x!==t&&!x.done&&!x.deleted&&(x.series||x.id)===ser&&x.due>t.due);
+    // still this round (a Monday task is fine on Tuesday): only roll once the next date has come
+    {const nd=repNext(r,t.due);if(!later&&nd&&nd>td&&!(r.pause&&r.pause>=td))return}
     const ref=db.doc("tasks/"+t.id),sd=t.slotDone||{},ticks=Object.values(sd).filter(Boolean);
     if(ticks.length){const p={done:true,doneAt:Math.max(...ticks),missed:true};if(!later&&nx&&!(r.until&&nx>r.until))p.nextId=spawnNext(t,nx);Object.assign(t,p);queued(ref.path,()=>ref.update(p));return}
     if(later){tasks=tasks.filter(x=>x!==t);queued(ref.path,()=>ref.delete());return}
