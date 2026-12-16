@@ -8111,11 +8111,13 @@ function hbHide(k){const h=new Set(bkHbPref.hide||[]);if(h.has(k))h.delete(k);el
 
 /* ---------- photo framing: choose which part of a photo shows in a square frame ---------- */
 // fr = {x,y: 0-100 position, z: zoom >=1, a: image width/height}
-function phBg(src,fr){if(!fr||!fr.a)return `background-image:url(${src})`;const z=Math.max(1,Math.min(4,fr.z||1)),w=Math.max(100,fr.a*100)*z;
+// smallest zoom: the whole photo fits in the square, with a little room around it
+const phZmin=a=>+(Math.min(1,a||1,1/(a||1))*.8).toFixed(2);
+function phBg(src,fr){if(!fr||!fr.a)return `background-image:url(${src})`;const z=Math.max(phZmin(fr.a),Math.min(4,fr.z||1)),w=Math.max(100,fr.a*100)*z;
   return `background-image:url(${src});background-size:${w.toFixed(2)}% auto;background-position:${(+fr.x||0).toFixed(1)}% ${(+fr.y||0).toFixed(1)}%`}
 function phFrameSheet(src,fr0,onSave){const im=new Image();im.onload=()=>{const a=im.naturalWidth/im.naturalHeight||1;let f={x:50,y:50,z:1,...(fr0||{}),a};
   const bg=crSheet(`<h3>${L("调一下照片","Frame the photo")}</h3><div class="phf-box"><i class="phf" id="phfI"></i><span class="phf-hint">${L("拖动照片","Drag to move")}</span></div>
-    <label class="phf-z"><span>${L("缩小","Smaller")}</span><input type="range" id="phfZ" min="1" max="3" step="0.01" value="${f.z}" aria-label="${L("放大缩小","Zoom")}"><span>${L("放大","Bigger")}</span></label>
+    <label class="phf-z"><span>${L("缩小","Smaller")}</span><input type="range" id="phfZ" min="${phZmin(a)}" max="3" step="0.01" value="${f.z}" aria-label="${L("放大缩小","Zoom")}"><span>${L("放大","Bigger")}</span></label>
     <div class="sheet-actions"><button class="btn" data-cs="reset">${L("还原","Reset")}</button><span class="tl-sp"></span><button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary" data-cs="ok">${L("好了","Done")}</button></div>`,(k,b,bg)=>{
       if(k==="close"){bg.remove();return}if(k==="reset"){f={x:50,y:50,z:1,a};bg.querySelector("#phfZ").value=1;draw();return}
       if(k==="ok"){bg.remove();onSave({x:+f.x.toFixed(1),y:+f.y.toFixed(1),z:+(+f.z).toFixed(2),a:+a.toFixed(4)})}});
@@ -8124,9 +8126,9 @@ function phFrameSheet(src,fr0,onSave){const im=new Image();im.onload=()=>{const 
     bg.querySelector("#phfZ").addEventListener("input",e=>{f.z=+e.target.value;draw()});
     let st=null;el.addEventListener("pointerdown",e=>{e.preventDefault();el.setPointerCapture(e.pointerId);st={px:e.clientX,py:e.clientY,x:f.x,y:f.y};bg.querySelector(".phf-hint")?.remove()});
     el.addEventListener("pointermove",e=>{if(!st)return;const W=el.clientWidth,bw=Math.max(1,a)*f.z*W,bh=bw/a,ox=bw-W,oy=bh-W;
-      if(ox>0.5)f.x=Math.max(0,Math.min(100,st.x-(e.clientX-st.px)/ox*100));if(oy>0.5)f.y=Math.max(0,Math.min(100,st.y-(e.clientY-st.py)/oy*100));draw()});
+      if(Math.abs(ox)>0.5)f.x=Math.max(0,Math.min(100,st.x-(e.clientX-st.px)/ox*100));if(Math.abs(oy)>0.5)f.y=Math.max(0,Math.min(100,st.y-(e.clientY-st.py)/oy*100));draw()});
     const end=()=>{st=null};el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
-    el.addEventListener("wheel",e=>{e.preventDefault();f.z=Math.max(1,Math.min(3,f.z*(e.deltaY<0?1.08:1/1.08)));bg.querySelector("#phfZ").value=f.z;draw()},{passive:false})};
+    el.addEventListener("wheel",e=>{e.preventDefault();f.z=Math.max(phZmin(a),Math.min(3,f.z*(e.deltaY<0?1.08:1/1.08)));bg.querySelector("#phfZ").value=f.z;draw()},{passive:false})};
   im.onerror=()=>cheer(L("照片打不开","Couldn't open that photo"),"think");im.src=src}
 /* ---------- 钩织屋: finished pieces, saved patterns, and a row counter ---------- */
 let crSel=null,cros=[],crOpen=false,crTab="works",crCat="",crWip=null,crZoom=null,crT={};
