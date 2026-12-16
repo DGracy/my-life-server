@@ -5806,6 +5806,8 @@ function toBreak(doneTask){
   if(r.tomato){tflash([L("🎉 番茄完成啦","🎉 Tomato done!")],8000);notify(L("一个番茄完成啦","A tomato done!"),L(`休息 ${P.breakMin} 分钟，起来喝口水。`,`Take ${P.breakMin} minutes. Get up and have some water.`),"pomo");buzz();ding()}
   renderPomo(); render();
 }
+// finishing the thing the timer is on (a book, a crochet piece, a task) ends the timer and keeps the time
+function pomoEndFor(k,id){if(!P||!id||P[k]!==id)return;if(P.phase==="focus"){const r=recordSession();endPomo(r.mins>=1?L(`专注了 ${fmtHM(r.mins)}${r.tomato?"，+1 个番茄":""}`,`Focused ${fmtHM(r.mins)}${r.tomato?", +1 tomato":""}`):null)}else endPomo()}
 function endPomo(msg){P=null;saveP();wakeOff();stopFlash();document.title=BASE_TITLE();renderPomo();render();if(msg)cheer(msg)}
 function toPick(ended){
   const keepSub=P&&P.subI!=null&&P.taskId&&tasks.find(t=>t.id===P.taskId&&!t.done);
@@ -8001,7 +8003,7 @@ function bkPagesSheet(x,mins){if(!x)return;let pg=x.page||0;const start=pg;
       if(a==="save"){bkSet(x.id,{page:pg,upd:Date.now()});bg.remove();bkRender();
         if(x.pages&&pg>=x.pages)bkFinish(x);else if(pg>start)cheer(L(`读到第 ${pg} 页啦`,`On page ${pg} now`),"happy")}});
   bg.style.zIndex="62";bg.querySelector("#bkPv").addEventListener("input",e=>{pg=Math.max(0,parseInt(e.target.value)||0);if(x.pages)pg=Math.min(pg,x.pages);const dl=pg-start,left=x.pages?Math.max(0,x.pages-pg):null;bg.querySelector(".bk-pnote").textContent=[dl>0?L(`这次读了 ${dl} 页`,`${dl} pages this time`):"",left!=null?L(`还剩 ${left} 页`,`${left} to go`):""].filter(Boolean).join(" · ")});draw(bg)}
-function bkFinish(x){let rating=x.rating||0,photo=x.photo||"";const today=todayStr();
+function bkFinish(x){pomoEndFor("bookId",x&&x.id);let rating=x.rating||0,photo=x.photo||"";const today=todayStr();
   const drawS=bg=>{bg.querySelector(".bk-stars").innerHTML=[1,2,3,4,5].map(i=>`<button data-cs="star" data-v="${i}" aria-label="${i}">${bkStar(i<=rating,34)}</button>`).join("")};
   const drawP=bg=>{bg.querySelector(".cr-phpick").innerHTML=photo?`<i style="background-image:url(${photo})"></i><span>${L("换一张","Change")}</span>`:`<span class="add">＋ ${L("拍一张书","Snap the book")}</span>`};
   const span=x.start?bkDays(x.start,today)+1:0;
@@ -8487,7 +8489,7 @@ function crClick(e){const b=e.target.closest("[data-cr]");if(crSel&&!e.target.cl
   if(a==="part"){crFlush();const parts=[...(w.parts||[]),{part:w.part||1,row:w.row||0}].slice(-30);crSet(w.id,{part:(w.part||1)+1,row:0,parts,upd:Date.now()});crRender();cheer(L(`第 ${w.part} 片开始啦`,`Piece ${w.part} started`),"happy");return}
   if(a==="wipdel"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认删除","Tap again to delete");return}crDel(w.id);crWip=null;{const p=cros.find(x=>x.id===w.pid);if(p&&p.st==="d"&&!crBy("wip").some(x=>x.pid===p.id))crSet(p.id,{st:"w"})}crRender();return}
   if(a==="crgo"){crFlush();crGo(w);return}
-  if(a==="wipdone"){crFlush();const p=cros.find(x=>x.id===w.pid),st=p&&crSetOf(p);crWorkSheet(null,{name:(st&&st.title)||w.name,pid:w.pid,wip:w.id});return}}
+  if(a==="wipdone"){crFlush();pomoEndFor("croId",w.id);const p=cros.find(x=>x.id===w.pid),st=p&&crSetOf(p);crWorkSheet(null,{name:(st&&st.title)||w.name,pid:w.pid,wip:w.id});return}}
 function crSheet(html,on){const bg=document.createElement("div");bg.className="sheet-bg";bg.innerHTML=`<div class="sheet cr-sheet" role="dialog">${html}</div>`;document.body.appendChild(bg);
   bg.addEventListener("click",e=>{if(e.target===bg){bg.remove();return}const b=e.target.closest("[data-cs]");if(b)on(b.dataset.cs,b,bg)});return bg}
 // a tutorial in several parts: finishing one part is not a finished piece — snap how it looks (if you like) and carry on, rows keep counting
