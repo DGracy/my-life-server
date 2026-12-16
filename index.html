@@ -6268,9 +6268,9 @@ function completeTask(t,el){
   queued(ref.path,()=>ref.update(patch));
   const undo=()=>{const p2={done:false,doneAt:null,nextId:null};if(patch.nextId){const r2=db.doc("tasks/"+patch.nextId);queued(r2.path,()=>r2.delete())}queued(ref.path,()=>ref.update(p2))};
   if(t.slotDone&&todOf(t.repeat).length){snack(L("今天的都做完啦！咕嘟喝了 1 滴水","All done for today! Glug, 1 drop of water"),nx?L(`下一次：${mdw(nx)}`,`Next: ${mdw(nx)}`):L("这是最后一次啦","That was the last one"),L("撤销","Undo"),()=>{uncompleteTask(t)},L("改时间","Change time"),()=>{const sd=t.slotDone||{};const last=Object.keys(sd).sort((a,b)=>sd[b]-sd[a])[0];if(last)openSlotTime(t.id,last)});return}
-  if(t.repeat&&t.due&&t.due>today)snack(L("提前完成啦！咕嘟喝了 1 滴水","Done early! Glug, 1 drop of water"),nx?L(`下一次：${mdw(nx)}`,`Next: ${mdw(nx)}`):L("这是最后一次啦","That was the last one"),L("撤销","Undo"),undo);
-  else snack(L("完成啦！咕嘟喝了 1 滴水","Done! Glug, 1 drop of water"),L(`记在今天 · ${dayLabel(today)}`,`Logged today · ${dayLabel(today)}`)+(nx?L(` · 下一次 ${md2(nx)}`,` · next ${md2(nx)}`):""),L("是昨天做的","I did it yesterday"),()=>{
-    const y=addDays(today,-1);queued(ref.path,()=>ref.update({doneAt:noonOf(y)}));cheer(L(`改好啦，记在昨天 · ${dayLabel(y)}`,`Fixed. Logged for yesterday, ${dayLabel(y)}`))});
+  const toY=()=>{const y=addDays(today,-1),p={doneAt:noonOf(y)};Object.assign(t,p);queued(ref.path,()=>ref.update(p));render();cheer(L(`改好啦，记在昨天 · ${dayLabel(y)}`,`Fixed. Logged for yesterday, ${dayLabel(y)}`))};
+  if(t.repeat&&t.due&&t.due>today)snack(L("提前完成啦！咕嘟喝了 1 滴水","Done early! Glug, 1 drop of water"),nx?L(`下一次：${mdw(nx)}`,`Next: ${mdw(nx)}`):L("这是最后一次啦","That was the last one"),L("撤销","Undo"),undo,L("是昨天做的","I did it yesterday"),toY);
+  else snack(L("完成啦！咕嘟喝了 1 滴水","Done! Glug, 1 drop of water"),L(`记在今天 · ${dayLabel(today)}`,`Logged today · ${dayLabel(today)}`)+(nx?L(` · 下一次 ${md2(nx)}`,` · next ${md2(nx)}`):""),L("是昨天做的","I did it yesterday"),toY);
 }
 function uncompleteTask(t){
   const ref=db.doc("tasks/"+t.id);
