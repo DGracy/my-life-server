@@ -9543,6 +9543,20 @@ ${text}`;
     if(e&&e.code==="not_granted"){sample=null;$("#parseBtn").hidden=true}
   }finally{thinking=false;btn.disabled=false;btn.textContent="✨ 自动分拣";renderBuddy()}
 }
+const taskNorm=t=>String(t||"").toLowerCase().replace(/[\s\p{P}\p{S}]/gu,"");
+// same title, either still on the list or already done inside this round (today / this week / these two weeks / this month)
+function taskCycleStart(r){const td=todayStr(),f=r&&r.freq;if(f==="day")return td;if(f==="2week")return addDays(weekStart(td),-7);if(f==="month")return td.slice(0,8)+"01";return weekStart(td)}
+function taskDupOf(title,rp){const k=taskNorm(title);if(!k)return null;const same=tasks.filter(x=>!x.deleted&&taskNorm(x.title)===k);if(!same.length)return null;
+  const open=same.filter(x=>!x.done).sort((a,b)=>(+b.createdAt||0)-(+a.createdAt||0))[0]||null,cyc=rp||(open&&open.repeat)||same.find(x=>x.repeat)?.repeat||null,from=taskCycleStart(cyc);
+  const done=same.filter(x=>x.done&&!x.missed&&x.doneAt&&dayOf(x.doneAt)>=from).sort((a,b)=>(+b.doneAt||0)-(+a.doneAt||0))[0]||null;
+  if(!open&&!done)return null;return {open,done,cyc,title:(done||open).title}}
+function taskDupText(d){const cw=f=>L({day:"今天",week:"这周","2week":"这两周",month:"这个月"}[f]||"这周",{day:"today",week:"this week","2week":"these two weeks",month:"this month"}[f]||"this week");
+  if(d.done){const nx=d.open&&d.open.due?L(`，下一次是 ${dayLabel(d.open.due)}`,`; next one ${dayLabel(d.open.due)}`):"";
+    return [L(`${cw(d.cyc&&d.cyc.freq)}已经做过「${d.title}」了`,`You already did “${d.title}” ${cw(d.cyc&&d.cyc.freq)}`),L(`${dayLabel(dayOf(d.done.doneAt))} 做完的`,`Done on ${dayLabel(dayOf(d.done.doneAt))}`)+nx]}
+  return [L(`已经有一条「${d.title}」了`,`“${d.title}” is already on your list`),taskDupWhere(d.open)]}
+function taskDupWhere(x){const at=+x.createdAt?L(`上一次是 ${dayLabel(ymd(new Date(+x.createdAt)))} 加的`,`Added on ${dayLabel(ymd(new Date(+x.createdAt)))}`):"",
+  wh=x.repeat?L(`${repLabel(x.repeat)}，下一次是 ${x.due?dayLabel(x.due):"—"}`,`${repLabel(x.repeat)}, next on ${x.due?dayLabel(x.due):"—"}`):x.due?L(`在${SPACE[x.space]||""}，${dayLabel(x.due)}`,`In ${SPACE[x.space]||""}, ${dayLabel(x.due)}`):L(`在${SPACE[x.space]||""}的「${HZNAME[x.horizon]||""}」`,`In ${SPACE[x.space]||""} · ${HZNAME[x.horizon]||""}`);
+  return [at,wh].filter(Boolean).join(L("，现在","; "))}
 async function addTask(t){
   const ref=db.collection("tasks").doc();
   const body={title:t.title,space:t.space,horizon:t.horizon,due:t.due||null,...(t.plan&&!t.repeat?{plan:t.plan}:{}),...(t.dueTime&&t.due?{dueTime:t.dueTime}:{}),...(t.tmode&&!t.repeat?{tmode:t.tmode}:{}),...(t.start&&!t.repeat?{start:t.start}:{}),...(t.startTime&&t.start&&!t.repeat?{startTime:t.startTime}:{}),note:t.note||"",pri:+t.pri||0,done:false,createdAt:Date.now()};
@@ -10285,6 +10299,7 @@ function openEditor(id,preset){
       const md=rp?"due":draft.tmode,TF={tmode:md==="due"?null:md,start:md==="win"&&draft.start?draft.start:null,startTime:md==="win"&&draft.start&&draft.startTime?draft.startTime:null,plan:md==="due"&&!rp&&draft.plan?draft.plan:null};
       if(md==="win"&&draft.start&&draft.due&&(draft.due+(draft.dueTime||"23:59"))<(draft.start+(draft.startTime||"00:00"))){const x=bg.querySelector("#ed-d");x&&x.focus();return}
       if(isNew){const title=draft.title.trim();if(!title){bg.querySelector("#ed-title").focus();return}
+        if(!pv&&!draft.dupOk){const dup=taskDupOf(title,rp);if(dup){const [h,sb]=taskDupText(dup);askChoice(esc(h),esc(sb),[[L("不加了","Don't add it")],[L("还是再加一条","Add it anyway")]]).then(c=>{if(c===0)bg.remove();else if(c===1){draft.dupOk=1;b.click()}});return}}
         if(pv){bg.remove();preset.onSave({title:title.slice(0,200),space:draft.space,horizon:draft.horizon,due:draft.due||null,dueTime:draft.due&&draft.dueTime?draft.dueTime:"",note:draft.note.slice(0,2000),pri:draft.pri,repeat:rp,tmode:md,start:TF.start||"",startTime:TF.startTime||"",plan:TF.plan||""});return}
         bg.remove();addTask({title:title.slice(0,200),space:draft.space,horizon:draft.horizon,due:draft.due||null,dueTime:draft.due&&draft.dueTime?draft.dueTime:null,note:draft.note.slice(0,2000),pri:draft.pri,repeat:rp,...TF});cheer(rp?L(`记好啦，${repLabel(rp)}都会出现～`,`Saved. It'll show up ${repLabel(rp).toLowerCase()}～`):L(`加进${SPACE[draft.space]}的「${HZNAME[draft.horizon]}」了～`,`Added to ${SPACE[draft.space]} · ${HZNAME[draft.horizon]}～`));return}
       bg.remove();
