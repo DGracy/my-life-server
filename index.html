@@ -2289,6 +2289,7 @@ h5.t-g{--tp:#cfe8c8}
 .cr-go{border:0;border-radius:999px;background:#bc4262;color:#fff;font:inherit;font-weight:600;padding:11px 20px;cursor:pointer}.cr-go.sm{display:block;margin:16px auto 0;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg);font-weight:500}
 .cr-cnt{margin-top:16px;background:var(--surface);border-radius:24px;padding:16px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.04)}
 .cr-rraw{text-align:left;line-height:1.6;display:block}.cr-rraw .cr-rlb{margin-right:6px}.cr-ri{font-style:normal;font-size:.55em;margin-right:2px;opacity:.85}
+.bk-chips .bk-pdone{background:rgba(95,154,91,.2);color:#6aa866;font-weight:600}
 #crRow i{font-style:normal;font-size:.55em;margin-right:2px;opacity:.85}
 .cr-gotime{display:block;margin:12px auto 0;border:0;border-radius:999px;padding:9px 20px;font:inherit;font-size:14px;font-weight:600;background:#5e9a5b;color:#fff;cursor:pointer}
 .cr-cnt .nm{display:flex;align-items:center;gap:12px;text-align:left}.cr-cnt .nm .th{width:48px;height:48px}.cr-cnt .nm b{display:block}.cr-cnt .nm small{color:var(--muted);font-size:12px}
@@ -7995,12 +7996,13 @@ function bkPagesSheet(x,mins){if(!x)return;let pg=x.page||0;const start=pg;
   const bg=crSheet(`<div class="bk-pgs"><h3>${mins?L(`读了 ${Math.round(mins)} 分钟，真棒`,`${Math.round(mins)} minutes of reading. Lovely`):L("读到第几页了？","Which page are you on?")}</h3><p class="bk-sub">《${esc(x.title)}》${start?L(` · 上次读到第 ${start} 页`,` · last time page ${start}`):""}</p>
     ${mins?`<p class="bk-lab">${L("现在读到第几页了？","Which page are you on now?")}</p>`:""}
     <div class="bk-step"><button data-cs="m">−</button><input id="bkPv" type="number" inputmode="numeric" min="0" max="${x.pages||99999}" value="${pg}" aria-label="${L("页数","Page")}"><button data-cs="p">＋</button></div>
-    <div class="bk-chips"><button data-cs="add" data-v="5">+5</button><button data-cs="add" data-v="10">+10</button><button data-cs="add" data-v="20">+20</button></div><p class="bk-pnote"></p>
+    <div class="bk-chips"><button data-cs="add" data-v="5">+5</button><button data-cs="add" data-v="10">+10</button><button data-cs="add" data-v="20">+20</button><button class="bk-pdone" data-cs="done">${L("读完啦","Finished it")}</button></div><p class="bk-pnote"></p>
     <div class="sheet-actions"><button class="btn" data-cs="close">${mins?L("先不记","Skip"):L("取消","Cancel")}</button><button class="btn primary bk-pri" data-cs="save">${L("记下来","Save")}</button></div></div>`,(a,b,bg)=>{
       const clamp=v=>Math.max(0,x.pages?Math.min(x.pages,v):v);
       if(a==="close"){bg.remove();return}
       if(a==="m"){pg=clamp(pg-1);draw(bg);return}if(a==="p"){pg=clamp(pg+1);draw(bg);return}
       if(a==="add"){pg=clamp(pg+ +b.dataset.v);draw(bg);return}
+      if(a==="done"){bg.remove();if(x.pages)bkSet(x.id,{page:x.pages,upd:Date.now()});bkRender();bkFinish(x);return}
       if(a==="save"){bkSet(x.id,{page:pg,upd:Date.now()});bg.remove();bkRender();
         if(x.pages&&pg>=x.pages)bkFinish(x);else if(pg>start)cheer(L(`读到第 ${pg} 页啦`,`On page ${pg} now`),"happy")}});
   bg.style.zIndex="62";bg.querySelector("#bkPv").addEventListener("input",e=>{pg=Math.max(0,parseInt(e.target.value)||0);if(x.pages)pg=Math.min(pg,x.pages);const dl=pg-start,left=x.pages?Math.max(0,x.pages-pg):null;bg.querySelector(".bk-pnote").textContent=[dl>0?L(`这次读了 ${dl} 页`,`${dl} pages this time`):"",left!=null?L(`还剩 ${left} 页`,`${left} to go`):""].filter(Boolean).join(" · ")});draw(bg)}
