@@ -2089,6 +2089,7 @@ body.jz-on{overflow:hidden}
 .ptx-pay{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(380px,calc(100% - 32px));background:var(--surface);border-radius:20px;box-shadow:0 14px 40px rgba(60,50,30,.25);padding:16px 18px;z-index:60;box-sizing:border-box;color:var(--fg)}
 .ptx-pay p{margin:0 0 4px;font-size:15px}.ptx-pay p b{color:color-mix(in srgb,#b5762a 85%,var(--fg))}.ptx-pay small{color:var(--muted);font-size:12.5px}
 .ptx-pay .row{display:flex;gap:8px;margin-top:12px}.ptx-pay .row button{flex:1;border:0;border-radius:999px;font:inherit;font-size:13.5px;padding:9px;cursor:pointer}
+.ptx-pay .yw{display:block;width:100%;margin-top:8px;border:0;border-radius:999px;font:inherit;font-size:13.5px;padding:9px;cursor:pointer}
 .ptx-pay .y{background:#f0aa45;color:#4a2c05;font-weight:600}.ptx-pay .q{background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg)}
 .dtrow.tl-dt3{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}.dtrow.tl-dt3 select{min-width:0}
 .shop-pv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 2px 0;font-size:13px;color:var(--muted)}.shop-pv i{font-style:normal;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--life,#5aa469) 14%,transparent);color:var(--fg)}
@@ -6114,11 +6115,12 @@ function ptPayPrompt(){const due=ptPayDue(),old=document.getElementById("ptPay")
   else if(due.fq==="m"){const [y,m]=due.per.split("-").map(Number);what=L(`${m} 月的工资`,`${MON[m-1]} pay`);range=L(`${y} 年 ${m} 月`,`${MON[m-1]} ${y}`)}
   else{const lag=ptCfg.payLag??1;what=lag?L("上周的工资","Last week's pay"):L("这周的工资","This week's pay");range=`${md(due.wk)} – ${md(addDays(due.wk,6))}`}
   const el=document.createElement("div");el.className="ptx-pay";el.id="ptPay";el.dataset.k=id;el.setAttribute("role","dialog");el.setAttribute("aria-label",L("工资到账了吗","Payday"));
-  el.innerHTML=`<p>${what} <b>${money(due.pay,cur)}</b> ${L("到账了吗？","in yet?")}</p><small>${range} · ${ptHr(due.mins)}</small><div class="row"><button class="q" data-p="no">${L("还没","Not yet")}</button><button class="y" data-p="yes">${L("到了，放进愿望基金","Yes, into the wish fund")}</button></div>`;
+  el.innerHTML=`<p>${what} <b>${money(due.pay,cur)}</b> ${L("到账了吗？","in yet?")}</p><small>${range} · ${ptHr(due.mins)}</small><div class="row"><button class="q" data-p="no">${L("还没到","Not yet")}</button><button class="q" data-p="done">${L("到了，我自己放过了","In. I've logged it")}</button></div><button class="y yw" data-p="yes">${L("到了，帮我放进愿望基金","In. Add it to the wish fund")}</button>`;
   document.body.appendChild(el);
   el.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;
     if(b.dataset.p==="no"){ptCfg.snooze={...(ptCfg.snooze||{}),[due.snz]:todayStr()};ptSave();el.remove();return}
     const p={...(ptCfg.paid||{})};due.keys.forEach(k=>p[k]=true);ptCfg.paid=Object.fromEntries(Object.keys(p).sort().slice(-200).map(k=>[k,true]));ptSave();el.remove();
+    if(b.dataset.p==="done")return;
     openFund(false,{wage:due.pay,amt:due.pay,src:ptName()})})}
 
 function focusBar(k){
