@@ -966,7 +966,7 @@ button.due.odbtn{border:none;font:inherit;cursor:pointer}
 .sub-of{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .say2{display:flex;gap:8px;align-items:center;background:var(--bg-2);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.5}.say2>svg{width:34px;height:34px;flex:none}
 .wdots{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.wdot{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--surface);font:inherit;font-size:13px;color:var(--muted);padding:0}.wdot.on{background:var(--study);border-color:var(--study);color:#fff;font-weight:600}
-.until-row{display:flex;gap:8px;align-items:center}.until-row input{flex:1;min-width:0}
+.until-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.until-row input{flex-basis:150px}.until-row input{flex:1;min-width:0}
 .rep-acts{display:flex;gap:8px;flex-wrap:wrap}.rep-acts .btn{display:inline-flex;align-items:center;gap:4px}
 .sheet .opt{display:flex;flex-direction:column;gap:2px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--surface);text-align:left;font:inherit;width:100%;color:var(--fg)}.sheet .opt b{font-size:15px}.sheet .opt small{color:var(--muted);font-size:12.5px}.sheet .opt:hover{border-color:var(--study)}
 .plist{display:flex;flex-direction:column;gap:6px}.plist label{display:flex;gap:10px;align-items:center;background:var(--bg-2);border-radius:12px;padding:9px 12px;font-size:14px}.plist input{width:18px;height:18px;accent-color:var(--study);flex:none}.plist small{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
@@ -10253,7 +10253,7 @@ function openEditor(id,preset){
     ${r&&(r.freq==="week"||r.freq==="2week")?`<div class="wdots">${[1,2,3,4,5,6,0].map(d=>`<button class="wdot${(r.days||[]).includes(d)?" on":""}" data-ed="wd" data-v="${d}" aria-pressed="${(r.days||[]).includes(d)}">${L(WD[d],WDEN[d].slice(0,2))}</button>`).join("")}</div>`:""}
     ${r&&r.freq==="month"?`<span class="hint">${r.nth?L(`每月${NTH[r.nth]}周${WD[r.wd]}`,`${NTH_EN[r.nth]} ${WDEN[r.wd]} of each month`):L(`每月 ${+base.slice(8)} 号（跟着上面的日期）`,`Day ${+base.slice(8)} of each month (follows the date above)`)}</span>`:""}
     </div>${r?`<div class="field"><span>${L("何时做此事（可多选）","When (pick any)")}</span><div class="chips">${TOD().map(([k,n])=>`<button class="chip hz${(r.times||[]).includes(k)?" on":""}" data-ed="tod" data-v="${k}" aria-pressed="${(r.times||[]).includes(k)}">${n}</button>`).join("")}</div><span class="hint">${(r.times||[]).length?L("每一次单独打勾，都勾完了才算这次做完","Tick each one. It's done when they're all ticked"):L("不选就是一次，什么时候做都行","Leave empty for once, any time")}</span></div>
-    <div class="field"><span>${L("结束日期","Ends")}</span><div class="until-row"><input type="date" id="ed-until" value="${esc(r.until||"")}" min="${base}"><button class="chip hz${r.until?"":" on"}" data-ed="nountil">${L("不设结束","Never")}</button></div></div>
+    <div class="field"><span>${L("结束日期","Ends")}</span><div class="until-row"><input type="date" id="ed-until" value="${esc(r.until||"")}"><button class="chip hz${r.until?"":" on"}" data-ed="nountil">${L("不设结束","Never")}</button>${draft.due?`<button class="chip hz${r.until&&r.until===draft.due?" on":""}" data-ed="untilnow">${L("这次之后就结束","End after this one")}</button>`:""}</div></div>
     ${!isNew&&!t.done?`<div class="rep-acts">${isPaused(t)?`<button class="btn" data-ed="resume">${L("恢复","Resume")}</button>`:`<button class="btn" data-ed="pause">${PAUSE_SVG} ${L("暂停一阵子","Pause for a while")}</button>`}<button class="btn" data-ed="skip">${L("跳过这次","Skip this one")}</button></div>`:""}`:""}`};
   const doneBlock=()=>{if(isNew||!t.done)return "";const td=todayStr(),y1=addDays(td,-1),y2=addDays(td,-2),dd=draft.doneDay||td;const other=![td,y1,y2].includes(dd);
     return `<div class="field"><span>${L("什么时候做完的","When did you finish it?")}</span><div class="chips">
@@ -10298,6 +10298,7 @@ function openEditor(id,preset){
     if(a==="freq"){const v=b.dataset.v;if(!v)draft.repeat=null;else{const bw=new Date((draft.due||todayStr())+"T12:00:00").getDay();draft.repeat={...(draft.repeat||{}),freq:v};if((v==="week"||v==="2week")&&!(draft.repeat.days||[]).length)draft.repeat.days=[bw];if(v!=="month"){delete draft.repeat.nth;delete draft.repeat.mday}}draw();return}
     if(a==="wd"){const d=+b.dataset.v,ds=new Set(draft.repeat.days||[]);ds.has(d)?ds.delete(d):ds.add(d);if(ds.size)draft.repeat.days=[...ds];draw();return}
     if(a==="nountil"){delete draft.repeat.until;draw();return}
+    if(a==="untilnow"){draft.repeat.until=draft.due||todayStr();draw();return}
     if(a==="tod"){const v=b.dataset.v,ts=new Set(draft.repeat.times||[]);ts.has(v)?ts.delete(v):ts.add(v);draft.repeat.times=[...ts];draw();return}
     if(a==="pause"){bg.remove();openPause(id);return}
     if(a==="resume"){bg.remove();resumeTask(t);return}
@@ -10321,7 +10322,12 @@ function openEditor(id,preset){
       if(isNew){const title=draft.title.trim();if(!title){bg.querySelector("#ed-title").focus();return}
         if(!pv&&!draft.dupOk){const dup=taskDupOf(title,rp);if(dup){const [h,sb]=taskDupText(dup);askChoice(esc(h),esc(sb),[[L("不加了","Don't add it")],[L("还是再加一条","Add it anyway")]]).then(c=>{if(c===0)bg.remove();else if(c===1){draft.dupOk=1;b.click()}});return}}
         if(pv){bg.remove();preset.onSave({title:title.slice(0,200),space:draft.space,horizon:draft.horizon,due:draft.due||null,dueTime:draft.due&&draft.dueTime?draft.dueTime:"",note:draft.note.slice(0,2000),pri:draft.pri,repeat:rp,tmode:md,start:TF.start||"",startTime:TF.startTime||"",plan:TF.plan||""});return}
-        bg.remove();addTask({title:title.slice(0,200),space:draft.space,horizon:draft.horizon,due:draft.due||null,dueTime:draft.due&&draft.dueTime?draft.dueTime:null,note:draft.note.slice(0,2000),pri:draft.pri,repeat:rp,...TF});cheer(rp?L(`记好啦，${repLabel(rp)}都会出现～`,`Saved. It'll show up ${repLabel(rp).toLowerCase()}～`):L(`加进${SPACE[draft.space]}的「${HZNAME[draft.horizon]}」了～`,`Added to ${SPACE[draft.space]} · ${HZNAME[draft.horizon]}～`));return}
+        if(rp&&rp.until&&draft.due&&rp.until<draft.due)rp.until=draft.due;bg.remove();addTask({title:title.slice(0,200),space:draft.space,horizon:draft.horizon,due:draft.due||null,dueTime:draft.due&&draft.dueTime?draft.dueTime:null,note:draft.note.slice(0,2000),pri:draft.pri,repeat:rp,...TF});cheer(rp?L(`记好啦，${repLabel(rp)}都会出现～`,`Saved. It'll show up ${repLabel(rp).toLowerCase()}～`):L(`加进${SPACE[draft.space]}的「${HZNAME[draft.horizon]}」了～`,`Added to ${SPACE[draft.space]} · ${HZNAME[draft.horizon]}～`));return}
+      // the end date is before this round: the series is over
+      if(rp&&rp.until&&!t.done&&draft.due&&rp.until<draft.due&&!draft.untilOk){askChoice(esc(L(`这个循环到 ${dayLabel(rp.until)} 就结束了`,`This repeat ends on ${dayLabel(rp.until)}`)),esc(L(`那 ${dayLabel(draft.due)} 这一次还要吗？`,`Keep the one on ${dayLabel(draft.due)}?`)),[[L("不要了，循环到此结束","No, end it here")],[L("这一次还要做，做完再结束","Keep this last one")]]).then(c=>{
+          if(c===0){bg.remove();const ref=db.doc("tasks/"+id);queued(ref.path,()=>ref.delete());cheer(L("这个循环结束啦","That repeat has ended"))}
+          else if(c===1){draft.repeat.until=draft.due;draft.untilOk=1;b.click()}});return}
+      if(rp&&rp.until&&draft.due&&rp.until<draft.due)rp.until=draft.due;
       bg.remove();
       const ref=db.doc("tasks/"+id);
       const patch={title:(draft.title.trim()||L("未命名","Untitled")).slice(0,200),space:draft.space,horizon:draft.horizon,due:draft.due||null,...TF,dueTime:draft.due&&draft.dueTime?draft.dueTime:null,note:draft.note.slice(0,2000),pri:draft.pri,repeat:rp};
