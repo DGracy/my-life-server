@@ -2302,6 +2302,7 @@ h5.t-g{--tp:#cfe8c8}
 .cr-gof{font-style:normal;font-size:.42em;opacity:.85}.cr-gq{font-size:24px!important}
 .cr-grpin{font:700 18px ui-monospace,"SF Mono",Menlo,monospace}
 .cr-gn{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.cr-gn b{font-size:22px;min-width:28px;text-align:center}.cr-gn small{color:var(--muted)}
+.trcs{display:flex;flex-wrap:wrap;gap:6px}.trh{display:block;margin-top:6px;color:var(--muted);font-size:12.5px}
 .cr-gotime{display:block;margin:12px auto 0;border:0;border-radius:999px;padding:9px 20px;font:inherit;font-size:14px;font-weight:600;background:#5e9a5b;color:#fff;cursor:pointer}
 .cr-cnt .nm{display:flex;align-items:center;gap:12px;text-align:left}.cr-cnt .nm .th{width:48px;height:48px}.cr-cnt .nm b{display:block}.cr-cnt .nm small{color:var(--muted);font-size:12px}
 .cr-big{width:180px;height:180px;margin:20px auto 8px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffc6d3,#e9839d);color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 0 #c9637c;cursor:pointer;transition:transform .08s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -4070,6 +4071,29 @@ function fridgeFromShop(x){if(!x||NONFOOD.test(x.name))return;const nm=x.name.tr
   const sr=db.doc("shop/"+x.id);queued(sr.path,()=>sr.update({fz}));x.fz=fz;fzBuf.push(x);clearTimeout(fzT);
   fzT=setTimeout(()=>{const got=fzBuf.splice(0);if(!got.length)return;const ns=[...new Set(got.map(y=>y.name))];
     snack(L(`放进冰箱了：${ns.slice(0,3).join("、")}${ns.length>3?" 等":""}`,`In the fridge: ${ns.slice(0,3).join(", ")}${ns.length>3?"…":""}`),L("日期记成今天","Dated today"),L("撤回","Undo"),()=>{got.forEach(y=>fridgeTake(shop.find(z=>z.id===y.id)||y));cheer(L("拿出来啦","Taken back out"))})},900)}
+// which bought things go in the fridge: food by default, remembered per name
+let fzPref={};
+const PANTRY=/意面|意大利面|面条|挂面|方便面|泡面|米$|大米|面粉|燕麦|麦片|饼干|薯片|零食|巧克力|糖|盐|酱油|醋|油$|橄榄油|调料|罐头|咖啡|茶叶|茶包|坚果|面包|pasta|noodle|rice|flour|oat|cereal|biscuit|crisps|chips|snack|chocolate|sugar|salt|sauce|vinegar|oil|tin|can|coffee|tea|nuts|bread/i;
+function fzDefault(n){const k=norm(n);if((fzPref.yes||[]).includes(k))return true;if((fzPref.no||[]).includes(k))return false;return !NONFOOD.test(n)&&!PANTRY.test(n)}
+function fzRemember(on,off){const y=new Set(fzPref.yes||[]),n=new Set(fzPref.no||[]);on.forEach(k=>{y.add(k);n.delete(k)});off.forEach(k=>{n.add(k);y.delete(k)});
+  fzPref={yes:[...y].slice(-300),no:[...n].slice(-300)};const r=db.doc("garden/fzp");queued(r.path,()=>r.set(fzPref))}
+function tripSheet(btn){const need=shop.filter(x=>!x.bought),got=shop.filter(x=>x.bought&&!x.fz);if(!shop.some(x=>x.bought))return;
+  const extra=new Set(),pick=new Set(got.filter(x=>fzDefault(x.name)).map(x=>x.id));
+  const chip=(x,on,k)=>`<button type="button" class="chip hz trc${on?" on":""}" data-cs="${k}" data-id="${x.id}">${esc(x.name)}</button>`;
+  const html=()=>`<h3>${L("这趟买完了？","All done?")}</h3>
+    ${need.length?`<div class="field"><span>${L(`还有 ${need.length} 样没勾，买到了吗？点一下就算买了`,`${need.length} not ticked. Got any? Tap to count them`)}</span><div class="trcs">${need.map(x=>chip(x,extra.has(x.id),"ex")).join("")}</div></div>`:""}
+    ${(()=>{const all=[...got,...need.filter(x=>extra.has(x.id))];return all.length?`<div class="field"><span>${L("哪些放进冰箱？","Which go in the fridge?")}</span><div class="trcs">${all.map(x=>chip(x,pick.has(x.id),"fz")).join("")}</div><small class="trh">${L("没选的就不进冰箱，下次买同样的东西会记得你的选择","Unpicked ones stay out. I'll remember next time")}</small></div>`:""})()}
+    <div class="sheet-actions"><span></span><span style="display:flex;gap:8px"><button class="btn" data-cs="close">${L("再逛逛","Keep shopping")}</button><button class="btn primary" data-cs="ok">${L("买完了","Done")}</button></span></div>`;
+  const bg=crSheet(html(),async(a,b,bg)=>{
+    if(a==="close"){bg.remove();return}
+    if(a==="ex"||a==="fz"){const id=b.dataset.id,set=a==="ex"?extra:pick;if(set.has(id))set.delete(id);else{set.add(id);if(a==="ex"){const x=shop.find(y=>y.id===id);if(x&&fzDefault(x.name))pick.add(id)}}if(a==="ex"&&!extra.has(id))pick.delete(id);bg.querySelector(".sheet").innerHTML=html();return}
+    if(a==="ok"){bg.remove();
+      for(const id of extra){const r=db.doc("shop/"+id);const x=shop.find(y=>y.id===id);if(x){x.bought=true;x.boughtAt=Date.now()}await queued(r.path,()=>r.update({bought:true,boughtAt:Date.now()}))}
+      const all=[...got,...need.filter(x=>extra.has(x.id))],inF=all.filter(x=>pick.has(x.id)),outF=all.filter(x=>!pick.has(x.id));
+      if(inF.length)addFridge(inF.map(x=>x.name));
+      fzRemember(inF.filter(x=>!fzDefault(x.name)||NONFOOD.test(x.name)||PANTRY.test(x.name)).map(x=>norm(x.name)),outF.filter(x=>fzDefault(x.name)).map(x=>norm(x.name)));
+      if(inF.length)setTimeout(()=>cheer(L(`放进冰箱了：${inF.slice(0,3).map(x=>x.name).join("、")}${inF.length>3?" 等":""}`,`In the fridge: ${inF.slice(0,3).map(x=>x.name).join(", ")}`),"happy"),1600);
+      const nb=document.querySelector('[data-act="tripdone"]')||btn;nb.dataset.ok="1";nb.click();delete nb.dataset.ok}})}
 function noteBought(name){
   if(NONFOOD.test(name))return;
   boughtBuf.push(name); clearTimeout(boughtT);
@@ -10552,12 +10576,18 @@ document.addEventListener("click",async e=>{
   if(act.dataset.act==="shopfold"){const f={...stores.fold};const k=act.dataset.id;if(f[k])delete f[k];else f[k]=true;setStores({...stores,fold:f});return}
   if(act.dataset.act==="storemgr"){openStores();return}
   if(act.dataset.act==="shopmv"){const x=shop.find(y=>y.id===id);if(!x)return;pickStore(x);return}
-  if(act.dataset.act==="shopbuy"){const x=shop.find(y=>y.id===id);if(!x)return;const ref=db.doc("shop/"+id);const nb=!x.bought;queued(ref.path,()=>ref.update({bought:nb,boughtAt:nb?Date.now():null}));if(nb)fridgeFromShop(x);else if(x.fz)fridgeTake(x);return}
+  if(act.dataset.act==="shopbuy"){const x=shop.find(y=>y.id===id);if(!x)return;const ref=db.doc("shop/"+id);const nb=!x.bought;queued(ref.path,()=>ref.update({bought:nb,boughtAt:nb?Date.now():null}));if(!nb&&x.fz)fridgeTake(x);return}
   if(act.dataset.act==="shopdel"){const ref=db.doc("shop/"+id);queued(ref.path,()=>ref.delete());return}
   if(act.dataset.act==="shopstar"){const x=shop.find(y=>y.id===id);if(!x)return;const st=staples.find(y=>norm(y.name)===norm(x.name));
     if(st){const ref=db.doc("staples/"+st.id);queued(ref.path,()=>ref.delete())}else{await addStaple(x.name);cheer(L(`「${x.name}」加进常买了`,`“${x.name}” saved as a staple`))}return}
+  if(act.dataset.act==="tripdone"&&!act.dataset.ok){tripSheet(act);return}
   if(act.dataset.act==="tripdone"){
     const got=shop.filter(x=>x.bought);
+    // ticked a few more after the last trip today: add them to that trip instead of logging another
+    {const td0=todayStr(),last=trips.filter(t=>t.date===td0&&Date.now()-(+t.createdAt||0)<6*36e5).sort((a,b)=>(+b.createdAt||0)-(+a.createdAt||0))[0];
+     if(last&&got.length){const r=db.doc("trips/"+last.id),nm=[...(last.names||[]),...got.map(x=>x.name)].slice(0,60);queued(r.path,()=>r.update({items:(+last.items||0)+got.length,names:nm}));
+       for(const x of got){const ref=db.doc("shop/"+x.id);await queued(ref.path,()=>ref.delete())}
+       cheer(L(`补进了刚才那趟：${got.slice(0,3).map(x=>x.name).join("、")}${got.length>3?" 等":""}`,`Added to your earlier trip: ${got.slice(0,3).map(x=>x.name).join(", ")}`),"happy");return}}
     const tr=db.collection("trips").doc(); const td=todayStr(); await queued(tr.path,()=>tr.set({date:td,items:got.length,names:got.map(x=>x.name).slice(0,60),createdAt:Date.now()}));
     const saved=got.map(x=>({...x}));
     for(const x of got){const ref=db.doc("shop/"+x.id);await queued(ref.path,()=>ref.delete())}
@@ -11034,7 +11064,7 @@ function startData(store){
   sub("wishes",s=>{wishes=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.wi=true;render();wishMsMigrate();wishMsSync()});
   sub("closet",s=>{const c={};let w=null;s.docs.forEach(d=>{if(d.id==="_wear"&&(+d.data().at||0)>=wearAt)w=d.data().wear;else c[d.id]=d.data()});closet=c;if(w&&typeof w==="object")setWear(w,false);else{dressFab();renderGardenProps()}updateCoinBtn();if(shOpen)renderShop()});
   sub("forest",s=>{forest=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.f=true;render()});
-  sub("garden",s=>{{const hb=s.docs.find(d=>d.id==="hb");bkHbPref=hb?{...hb.data()}:{}}{const bd=s.docs.find(d=>d.id==="bc");bcS=bd?{...bd.data()}:{};bcLd=true;if(!window.__fateSynced&&(bcS.people||[]).some(x=>x.shareId)){window.__fateSynced=1;setTimeout(()=>{try{fateSyncSoon()}catch(_){}},3000)}}{const pm=s.docs.find(d=>d.id==="pomo");if(pm)pmApply(pm.data())}{const u=s.docs.find(d=>d.id==="ul");ulS=u?{...u.data()}:{};ulLd=true}const hm=s.docs.find(d=>d.id==="home");if(hm){const v=hm.data(),same=JSON.stringify(v.items||{})===JSON.stringify(homeS.items||{})&&JSON.stringify(v.off||[])===JSON.stringify(homeS.off||[]);homeS={items:v.items||{},off:v.off||[]};if(hmOpen&&!same)renderHome()}const ld=s.docs.find(d=>d.id==="land");if(ld)landPick={...(ld.data().years||{})};flCacheClear();const g=s.docs.find(d=>d.id==="current");if(g&&THEMES[g.data().theme])curTheme=g.data().theme;render()});
+  sub("garden",s=>{{const hb=s.docs.find(d=>d.id==="hb");bkHbPref=hb?{...hb.data()}:{}}{const fp=s.docs.find(d=>d.id==="fzp");fzPref=fp?{...fp.data()}:{}}{const bd=s.docs.find(d=>d.id==="bc");bcS=bd?{...bd.data()}:{};bcLd=true;if(!window.__fateSynced&&(bcS.people||[]).some(x=>x.shareId)){window.__fateSynced=1;setTimeout(()=>{try{fateSyncSoon()}catch(_){}},3000)}}{const pm=s.docs.find(d=>d.id==="pomo");if(pm)pmApply(pm.data())}{const u=s.docs.find(d=>d.id==="ul");ulS=u?{...u.data()}:{};ulLd=true}const hm=s.docs.find(d=>d.id==="home");if(hm){const v=hm.data(),same=JSON.stringify(v.items||{})===JSON.stringify(homeS.items||{})&&JSON.stringify(v.off||[])===JSON.stringify(homeS.off||[]);homeS={items:v.items||{},off:v.off||[]};if(hmOpen&&!same)renderHome()}const ld=s.docs.find(d=>d.id==="land");if(ld)landPick={...(ld.data().years||{})};flCacheClear();const g=s.docs.find(d=>d.id==="current");if(g&&THEMES[g.data().theme])curTheme=g.data().theme;render()});
   sub("journal",s=>{const m={};s.docs.forEach(d=>{const x=d.data();m[x.date||d.id]=x});
     const el=document.activeElement; if(el&&el.dataset&&el.dataset.jnote&&m[el.dataset.jnote])m[el.dataset.jnote]={...m[el.dataset.jnote],note:el.value};
     if(el&&el.dataset&&el.dataset.jstep&&m[el.dataset.jstep])m[el.dataset.jstep]={...m[el.dataset.jstep],step:el.value};
