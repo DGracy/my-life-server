@@ -8102,7 +8102,7 @@ function bkForm(x){let st=x?x.st:(bkTab==="read"?"read":bkTab==="shelf"?"done":"
   const drawM=bg=>bg.querySelectorAll("[data-cs=mood]").forEach(b=>{const on=b.dataset.v===mood;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
   const drawI=bg=>{const el=bg.querySelector(".bk-info");el.innerHTML=info.intro||info.cover?`${info.cover?`<span class="bk-cv sm" style="background-image:url(${esc(info.cover)})"></span>`:""}<p>${esc((info.intro||"").slice(0,140))}${(info.intro||"").length>140?"…":""}${info.ai?`<em>${L("参考","Rough guide")}</em>`:""}</p>`:"";el.hidden=!(info.intro||info.cover)};
   const bg=crSheet(`<h3>${x?L("这本书","This book"):L("记一本书","Add a book")}</h3>
-    <label class="field"><span>${L("书名","Title")}</span><input id="bkT" maxlength="60" value="${esc(x?x.title:"")}" placeholder="${L("比如：小王子","e.g. The Little Prince")}" autocomplete="off"></label>
+    <label class="field"><span>${L("书名","Title")}</span><input id="bkT" maxlength="400" value="${esc(x?x.title:"")}" placeholder="${L("比如：小王子","e.g. The Little Prince")}" autocomplete="off"></label>
     <div class="bk-look" hidden></div>
     <label class="field"><span>${L("作者 · 可以不写","Author · optional")}</span><input id="bkA" maxlength="40" value="${esc(x?x.author||"":"")}"></label>
     <div class="bk-info" hidden></div>
@@ -8126,13 +8126,18 @@ function bkForm(x){let st=x?x.st:(bkTab==="read"?"read":bkTab==="shelf"?"done":"
         const id=bkAdd({...v,st:st==="done"?"read":st,page:0,...(st!=="want"?{start:todayStr()}:{})});bkTab=st==="done"?"shelf":st;bkRender();
         if(st==="done")bkFinish(books.find(y=>y.id===id));else cheer(st==="read"?L(`开始读《${v.title}》啦`,`Started “${v.title}”`):L(`《${v.title}》收进想读啦`,`“${v.title}” saved for later`),"happy")}});
   const ti=bg.querySelector("#bkT");
-  ti.addEventListener("input",()=>{clearTimeout(lt);const q=ti.value.trim();const box=bg.querySelector(".bk-look");if(q.length<2||imeOn){box.hidden=true;return}
+  // a WeChat Reading share ("《书名》作者 |微信读书 https://…") pasted into either box: split it into title, author and link
+  const fromShare=v=>{const sh=bkShare(v);if(!sh)return false;ti.value=sh.title;const au=bg.querySelector("#bkA");if(sh.author&&au&&!au.value.trim())au.value=sh.author;if(sh.link)bg.querySelector("#bkL").value=sh.link;else if(bg.querySelector("#bkL").value===v)bg.querySelector("#bkL").value="";ti.dispatchEvent(new Event("input"));return true};
+  bg.querySelector("#bkL").addEventListener("input",e=>{const v=e.target.value;if(/《/.test(v))fromShare(v)});
+  ti.addEventListener("input",()=>{if(/《.+》/.test(ti.value)&&fromShare(ti.value))return;clearTimeout(lt);const q=ti.value.trim();const box=bg.querySelector(".bk-look");if(q.length<2||imeOn){box.hidden=true;return}
     lt=setTimeout(async()=>{const my=++seq;box.hidden=false;box.innerHTML=`<p class="bk-lk">${L("找找这本书…","Looking it up…")}</p>`;let rs=[];try{rs=await bkLookup(q)}catch(_){rs=[]}if(my!==seq||!bg.isConnected)return;
       const mine=x?[]:bkMine(q);
       bg._look=rs;box.innerHTML=(mine.length?`<p class="bk-lk">${L("书房里已经有了","Already in your room")}</p>`+mine.map(b=>`<button type="button" data-cs="mine" data-id="${b.id}">${b.cover?`<span class="bk-cv xs" style="background-image:url(${esc(b.cover)})"></span>`:""}<span><b>${esc(b.title)}</b><small>${esc([b.author,{want:L("想读","Want"),read:L("在读","Reading"),done:L("读完了","Read")}[b.st]].filter(Boolean).join(" · "))}</small></span></button>`).join(""):"")+(rs.length?rs.map((r,i)=>`<button type="button" data-cs="pick" data-i="${i}">${r.cover?`<span class="bk-cv xs" style="background-image:url(${esc(r.cover)})"></span>`:""}<span><b>${esc(r.title)}</b>${r.author?`<small>${esc(r.author)}${r.pages?L(` · ${r.pages} 页`,` · ${r.pages} pages`):""}</small>`:""}</span></button>`).join("")+`<p class="bk-lk">${L("点一本自动填好作者和简介","Tap one to fill in the details")}</p>`:(mine.length?"":`<p class="bk-lk">${L("没找到，自己填就好","Couldn't find it. Just fill it in")}</p>`))},650)});
   drawSt(bg);drawM(bg);drawI(bg);if(!x)setTimeout(()=>ti.focus(),60)}
 // look a title up: Google's public book data on the website; inside Claude, ask Claude
 const bkLookCache=new Map();
+function bkShare(v){const m=String(v||"").match(/《([^》]{1,60})》\s*([^|｜\n]{0,40}?)\s*(?:[|｜]\s*微信读书)?(?:\s|$)/);if(!m)return null;const lm=String(v).match(/https?:\/\/[^\s，。"'<>]+/);
+  return {title:m[1].trim(),author:(m[2]||"").replace(/[|｜].*$/,"").trim(),link:lm?lm[0]:""}}
 function bkMine(q){const k=q.toLowerCase().replace(/\s+/g,"");return books.filter(b=>(b.title||"").toLowerCase().replace(/\s+/g,"").includes(k)).slice(0,3)}
 async function bkLookup(q){if(bkLookCache.has(q))return bkLookCache.get(q);let out=[];
   if(IS_WEB){
