@@ -8115,6 +8115,7 @@ function bkForm(x){let st=x?x.st:(bkTab==="read"?"read":bkTab==="shelf"?"done":"
       if(a==="close"){bg.remove();return}
       if(a==="st"){st=b.dataset.v;drawSt(bg);return}
       if(a==="mood"){mood=mood===b.dataset.v?"":b.dataset.v;drawM(bg);return}
+      if(a==="mine"){const y=books.find(z=>z.id===b.dataset.id);if(y){bg.remove();bkDetail(y)}return}
       if(a==="pick"){const r=(bg._look||[])[+b.dataset.i];if(!r)return;bg.querySelector("#bkT").value=r.title.slice(0,60);if(r.author)bg.querySelector("#bkA").value=r.author.slice(0,40);if(r.pages&&!bg.querySelector("#bkN").value)bg.querySelector("#bkN").value=r.pages;info={cover:r.cover||"",intro:r.intro||"",ai:r.ai};drawI(bg);bg.querySelector(".bk-look").hidden=true;return}
       if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}bkDel(x.id);bg.remove();bkRender();return}
       if(a==="save"){const t=bg.querySelector("#bkT").value.trim();if(!t){bg.querySelector("#bkT").focus();return}
@@ -8127,13 +8128,20 @@ function bkForm(x){let st=x?x.st:(bkTab==="read"?"read":bkTab==="shelf"?"done":"
   const ti=bg.querySelector("#bkT");
   ti.addEventListener("input",()=>{clearTimeout(lt);const q=ti.value.trim();const box=bg.querySelector(".bk-look");if(q.length<2||imeOn){box.hidden=true;return}
     lt=setTimeout(async()=>{const my=++seq;box.hidden=false;box.innerHTML=`<p class="bk-lk">${L("找找这本书…","Looking it up…")}</p>`;let rs=[];try{rs=await bkLookup(q)}catch(_){rs=[]}if(my!==seq||!bg.isConnected)return;
-      bg._look=rs;box.innerHTML=rs.length?rs.map((r,i)=>`<button type="button" data-cs="pick" data-i="${i}">${r.cover?`<span class="bk-cv xs" style="background-image:url(${esc(r.cover)})"></span>`:""}<span><b>${esc(r.title)}</b>${r.author?`<small>${esc(r.author)}${r.pages?L(` · ${r.pages} 页`,` · ${r.pages} pages`):""}</small>`:""}</span></button>`).join("")+`<p class="bk-lk">${L("点一本自动填好作者和简介","Tap one to fill in the details")}</p>`:`<p class="bk-lk">${L("没找到，自己填就好","Couldn't find it. Just fill it in")}</p>`},650)});
+      const mine=x?[]:bkMine(q);
+      bg._look=rs;box.innerHTML=(mine.length?`<p class="bk-lk">${L("书房里已经有了","Already in your room")}</p>`+mine.map(b=>`<button type="button" data-cs="mine" data-id="${b.id}">${b.cover?`<span class="bk-cv xs" style="background-image:url(${esc(b.cover)})"></span>`:""}<span><b>${esc(b.title)}</b><small>${esc([b.author,{want:L("想读","Want"),read:L("在读","Reading"),done:L("读完了","Read")}[b.st]].filter(Boolean).join(" · "))}</small></span></button>`).join(""):"")+(rs.length?rs.map((r,i)=>`<button type="button" data-cs="pick" data-i="${i}">${r.cover?`<span class="bk-cv xs" style="background-image:url(${esc(r.cover)})"></span>`:""}<span><b>${esc(r.title)}</b>${r.author?`<small>${esc(r.author)}${r.pages?L(` · ${r.pages} 页`,` · ${r.pages} pages`):""}</small>`:""}</span></button>`).join("")+`<p class="bk-lk">${L("点一本自动填好作者和简介","Tap one to fill in the details")}</p>`:(mine.length?"":`<p class="bk-lk">${L("没找到，自己填就好","Couldn't find it. Just fill it in")}</p>`))},650)});
   drawSt(bg);drawM(bg);drawI(bg);if(!x)setTimeout(()=>ti.focus(),60)}
 // look a title up: Google's public book data on the website; inside Claude, ask Claude
 const bkLookCache=new Map();
+function bkMine(q){const k=q.toLowerCase().replace(/\s+/g,"");return books.filter(b=>(b.title||"").toLowerCase().replace(/\s+/g,"").includes(k)).slice(0,3)}
 async function bkLookup(q){if(bkLookCache.has(q))return bkLookCache.get(q);let out=[];
-  if(IS_WEB){const r=await fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=6&printType=books`);const j=await r.json();
-    out=(j.items||[]).map(it=>{const v=it.volumeInfo||{};return {title:[v.title,v.subtitle].filter(Boolean).join("："),author:(v.authors||[]).join("、"),pages:v.pageCount||0,intro:(v.description||"").replace(/<[^>]+>/g,"").trim(),cover:((v.imageLinks||{}).thumbnail||(v.imageLinks||{}).smallThumbnail||"").replace(/^http:/,"https:")}}).filter(x=>x.title).slice(0,4)}
+  if(IS_WEB){
+    // two sources at once: Google Books (title search + plain search) and Open Library; books with a cover first
+    const gb=u=>fetch(u).then(r=>r.json()).then(j=>(j.items||[]).map(it=>{const v=it.volumeInfo||{};return {title:[v.title,v.subtitle].filter(Boolean).join("："),author:(v.authors||[]).join("、"),pages:v.pageCount||0,intro:(v.description||"").replace(/<[^>]+>/g,"").trim(),cover:((v.imageLinks||{}).thumbnail||(v.imageLinks||{}).smallThumbnail||"").replace(/^http:/,"https:").replace(/&edge=curl/,"")}})).catch(()=>[]);
+    const ol=fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=6&fields=title,author_name,number_of_pages_median,cover_i`).then(r=>r.json()).then(j=>(j.docs||[]).map(d=>({title:d.title||"",author:(d.author_name||[]).slice(0,2).join("、"),pages:d.number_of_pages_median||0,intro:"",cover:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg`:""}))).catch(()=>[]);
+    const e=encodeURIComponent(q),[a,b,c]=await Promise.all([gb(`https://www.googleapis.com/books/v1/volumes?q=intitle:${e}&maxResults=10&printType=books`),gb(`https://www.googleapis.com/books/v1/volumes?q=${e}&maxResults=10&printType=books`),ol]);
+    const k=q.toLowerCase().replace(/\s+/g,""),seen=new Set();
+    out=[...a,...b,...c].filter(x=>x.title).map(x=>({...x,_s:(x.cover?4:0)+(x.title.toLowerCase().replace(/\s+/g,"").includes(k)?3:0)+(x.intro?1:0)})).sort((p,q2)=>q2._s-p._s).filter(x=>{const t=x.title.toLowerCase().replace(/\s+/g,"");if(seen.has(t))return false;seen.add(t);return true}).slice(0,5).map(({_s,...x})=>x)}
   else if(typeof sample!=="undefined"&&sample){const prompt=`用户想记录一本书，输入的书名是「${q}」。列出最可能是的 1 到 3 本真实存在的书。只返回 JSON 数组，每项 {"title":书名,"author":作者,"pages":大概页数(数字，不确定填0),"intro":"60 字以内的中文简介"}。不确定作者就留空字符串，不要编造。`;
     try{const r=await sample.json(prompt,{modelTier:"quick"});out=(Array.isArray(r)?r:[]).filter(x=>x&&x.title).slice(0,3).map(x=>({title:String(x.title).slice(0,60),author:String(x.author||"").slice(0,40),pages:+x.pages||0,intro:String(x.intro||"").slice(0,200),cover:"",ai:1}))}catch(e){if(e&&e.code==="not_granted")sample=null}}
   bkLookCache.set(q,out);return out}
