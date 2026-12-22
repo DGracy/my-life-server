@@ -2303,6 +2303,15 @@ h5.t-g{--tp:#cfe8c8}
 .cr-grpin{font:700 18px ui-monospace,"SF Mono",Menlo,monospace}
 .cr-gn{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.cr-gn b{font-size:22px;min-width:28px;text-align:center}.cr-gn small{color:var(--muted)}
 .trcs{display:flex;flex-wrap:wrap;gap:6px}.trh{display:block;margin-top:6px;color:var(--muted);font-size:12.5px}
+.lg{text-align:center;padding:6px 0 2px}
+.lg .hd{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 22px}.lg .pet{width:52px;height:52px;flex:0 0 52px;margin-top:-8px}.lg .pet svg{width:52px;height:52px}
+.lg h3{margin:0;font-size:24px;font-weight:700}
+.lg .tr{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:24px}
+.lg .tm{position:relative;border-radius:16px;padding:8px 14px;background:color-mix(in srgb,var(--fg) 6%,transparent);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--fg);cursor:pointer}
+.lg .tm input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;cursor:pointer}
+.lg .dash{width:22px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--fg) 25%,transparent);flex:0 1 22px}
+.lg .dur{white-space:nowrap;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,#5e9a5b 16%,transparent);color:#5e9a5b;font-weight:600;font-size:14px}
+.lg .go{width:100%;padding:13px;font-size:16px}
 .cr-gotime{display:block;margin:12px auto 0;border:0;border-radius:999px;padding:9px 20px;font:inherit;font-size:14px;font-weight:600;background:#5e9a5b;color:#fff;cursor:pointer}
 .cr-cnt .nm{display:flex;align-items:center;gap:12px;text-align:left}.cr-cnt .nm .th{width:48px;height:48px}.cr-cnt .nm b{display:block}.cr-cnt .nm small{color:var(--muted);font-size:12px}
 .cr-big{width:180px;height:180px;margin:20px auto 8px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffc6d3,#e9839d);color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 0 #c9637c;cursor:pointer;transition:transform .08s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -5824,13 +5833,31 @@ function recordSession(){const bid=P&&P.phase==="focus"&&P.bookId,cid=P&&P.phase
 function recordSession0(){
   if(!P||P.phase!=="focus")return {tomato:false,mins:0};
   const cb=coinStats();setTimeout(()=>coinFloat(cb),60);
-  const e=elapsed(); const segs=[...(P.segs||[]),{taskId:P.taskId,space:P.space,ms:e-(P.segAt||0)}].filter(s=>s.ms>=3e4);
+  // a countdown can't run longer than it was set for (a sleeping laptop shouldn't record hours)
+  const e=P.focusMin&&P.mode!=="up"?Math.min(elapsed(),P.focusMin*6e4+6e4):elapsed(); const segs=[...(P.segs||[]),{taskId:P.taskId,space:P.space,ms:e-(P.segAt||0)}].filter(s=>s.ms>=3e4);
   const total=e/6e4, tomato=total>=10, day=dayOf(P.startAt);
   segs.forEach((s,i)=>{const ref=db.collection("pomos").doc("s"+P.startAt+"_"+i);const doc={taskId:s.taskId||null,space:s.space||null,start:P.startAt,end:Date.now(),mins:Math.round(s.ms/6e3)/10,day,mode:P.mode,tomato:tomato&&i===segs.length-1};
     if(!pomos.some(x=>x.id===ref.id))pomos.push({id:ref.id,...doc});queued(ref.path,()=>ref.set(doc))});
   if(tomato&&!segs.length){const ref=db.collection("pomos").doc("s"+P.startAt+"_t");const doc={taskId:null,space:P.space||null,start:P.startAt,end:Date.now(),mins:Math.round(total*10)/10,day,mode:P.mode,tomato:true};pomos.push({id:ref.id,...doc});queued(ref.path,()=>ref.set(doc))}
   return {tomato,mins:total};
 }
+function pomoStopNow(){if(!P)return;const r=recordSession();if(r.tomato)water($("#buddy"),1);endPomo(r.mins>=1?L(`专注了 ${fmtHM(r.mins)}${r.tomato?"，+1 个番茄":""}`,`Focused ${fmtHM(r.mins)}${r.tomato?", +1 tomato":""}`):null)}
+// a timer left running for hours: ask roughly when it started and stopped, then record just that
+function pomoLongGate(go){if(!P||P.phase!=="focus")return false;const e=elapsed();if(e<2*36e5)return false;
+  let st=P.startAt,en=Date.now();
+  const atDay=(base,hm)=>{const d=new Date(base),[h,m]=hm.split(":").map(Number);d.setHours(h,m,0,0);return d.getTime()};
+  const durTxt=()=>{const m=Math.max(0,Math.round((en-st)/6e4));return fmtHM(m)};
+  const bg=crSheet(`<div class="lg"><div class="hd"><div class="pet">${petFocus()}</div><h3>${L("忘了关计时？","Forgot the timer?")}</h3></div>
+    <div class="tr"><label class="tm"><span id="lgS">${hhmm(st)}</span><input type="time" id="lgSi" value="${hhmm(st)}" aria-label="${L("开始","Start")}"></label><span class="dash"></span><span class="dur" id="lgD">${durTxt()}</span><span class="dash"></span><label class="tm"><span id="lgE">${hhmm(en)}</span><input type="time" id="lgEi" value="${hhmm(en)}" aria-label="${L("结束","End")}"></label></div>
+    <button class="btn primary go" data-cs="ok">${L("记下来","Save")}</button></div>`,(a,b,bg)=>{
+      if(a==="ok"){bg.remove();if(!P||P.phase!=="focus")return;const segs=P.segs||[];P.startAt=st;P.pausedAt=en;P.pausedTotal=0;if(segs.length&&segs.reduce((x,y)=>x+y.ms,0)>en-st){P.segs=[];P.segAt=0}saveP();go()}});
+  bg.style.zIndex="70";
+  const sync=()=>{const sv=bg.querySelector("#lgSi").value,ev=bg.querySelector("#lgEi").value;
+    if(sv)st=Math.min(atDay(P.startAt,sv),Date.now());if(ev){en=atDay(st,ev);if(en<=st)en+=864e5;if(en>Date.now())en=Date.now()}
+    bg.querySelector("#lgS").textContent=hhmm(st);bg.querySelector("#lgE").textContent=hhmm(en);bg.querySelector("#lgD").textContent=durTxt()};
+  bg.querySelectorAll(".lg input[type=time]").forEach(i=>{i.addEventListener("input",sync);i.addEventListener("change",sync);
+    i.addEventListener("click",()=>{try{i.showPicker()}catch(_){}})});
+  return true}
 function toBreak(doneTask){
   const r=recordSession();
   if(r.tomato){water($("#pomoPage .ringwrap")||null,1)}
@@ -5925,7 +5952,7 @@ async function openPip(){
     if(a==="pick"){startFocus(b.dataset.id);pipBig=false;drawPip(true);pipFit();return}
     if(!P)return;
     if(a==="pause"){if(P.pausedAt){P.pausedTotal+=Date.now()-P.pausedAt;P.pausedAt=null;if(P.phase==="focus")wakeOn()}else{P.pausedAt=Date.now();wakeOff()}saveP();renderPomo();drawPip(true);pipArm(4000);return}
-    if(a==="stop"){if(P.phase==="focus"){const r=recordSession();if(r.tomato)water($("#buddy"),1);endPomo(r.mins>=1?L(`专注了 ${fmtHM(r.mins)}${r.tomato?"，+1 个番茄":""}`,`Focused ${fmtHM(r.mins)}${r.tomato?", +1 tomato":""}`):null)}else endPomo();return}
+    if(a==="stop"){if(P.phase==="focus"){if(!pomoLongGate(pomoStopNow))pomoStopNow()}else endPomo();return}
     if(a==="next"){toPick(false);pipBig=true;drawPip(true);setTimeout(pipFit,30);return}
     if(a==="sub"){const t=curTask(),i=+b.dataset.i;if(!t||!t.subs||!t.subs[i])return;const subs=t.subs.map(x=>({...x}));subs[i].done=!subs[i].done;if(subs[i].done)subs[i].at=Date.now();else delete subs[i].at;
       if(subs.every(x=>x.done)){t.subs=subs;completeTask(t,null);toBreak(t);pipBig=true;drawPip(true);setTimeout(pipFit,30);return}
@@ -5975,7 +6002,7 @@ function renderPomo(){
   if(!pill){pill=document.createElement("button");pill.id="pomoPill";pill.hidden=true;document.body.appendChild(pill)}
   const active=P&&!P.deep&&(P.phase==="focus"||P.phase==="break");
   pill.hidden=!(active&&!P.open);
-  if(!pill.hidden){pill.className=P.phase==="break"?"brk":"";pill.innerHTML=`${P.phase==="break"?SF.happy:SF.focus}<span>${P.phase==="break"?L("休息中","Break"):P.pausedAt?L("暂停中","Paused"):L("专注中","Focusing")}</span><b>${P.phase==="break"?mmss(remain()):P.mode==="up"?mmss(elapsed()):mmss(remain())}</b><span class="bk">${L("回去","Open")} ›</span>`}
+  if(!pill.hidden){pill.className=P.phase==="break"?"brk":"";pill.innerHTML=`${P.phase==="break"?SF.happy:SF.focus}<span>${P.phase==="break"?L("休息中","Break"):P.pausedAt?L("暂停中","Paused"):P.mode==="up"&&elapsed()>90*6e4?L("还在专注吗？","Still going?"):L("专注中","Focusing")}</span><b>${P.phase==="break"?mmss(remain()):P.mode==="up"?mmss(elapsed()):mmss(remain())}</b><span class="bk">${L("回去","Open")} ›</span>`}
   pg.hidden=!(active&&P.open);
   document.body.classList.toggle("pomo-open",!pg.hidden);
   pomoTick(); if(pipWin)drawPip();
@@ -6037,7 +6064,7 @@ document.addEventListener("click",e=>{
   if(a==="pick"){openTaskPicker();return}
   if(a==="pause"){if(P.pausedAt){P.pausedTotal+=Date.now()-P.pausedAt;P.pausedAt=null;if(P.phase==="focus")wakeOn()}else{P.pausedAt=Date.now();wakeOff()}saveP();renderPomo();return}
   if(a==="restart"){P.startAt=Date.now();P.pausedAt=null;P.pausedTotal=0;P.segs=[];P.segAt=0;saveP();renderPomo();return}
-  if(a==="stop"){if(P.phase==="focus"){const r=recordSession();if(r.tomato)water($("#buddy"),1);endPomo(r.mins>=1?L(`专注了 ${fmtHM(r.mins)}${r.tomato?"，+1 个番茄":""}`,`Focused ${fmtHM(r.mins)}${r.tomato?", +1 tomato":""}`):null)}else endPomo();return}
+  if(a==="stop"){if(P.phase==="focus"){if(!pomoLongGate(pomoStopNow))pomoStopNow()}else endPomo();return}
   if(a==="next"){toPick(false);return}
   if(a==="done"){const t=curTask();if(!t)return;
     if(P.subI!=null&&t.subs&&t.subs[P.subI]){const subs=t.subs.map(x=>({...x}));subs[P.subI].done=true;const nx=subs.findIndex(x=>!x.done);
