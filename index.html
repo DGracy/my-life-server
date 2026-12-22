@@ -2312,6 +2312,41 @@ h5.t-g{--tp:#cfe8c8}
 .lg .dash{width:22px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--fg) 25%,transparent);flex:0 1 22px}
 .lg .dur{white-space:nowrap;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,#5e9a5b 16%,transparent);color:#5e9a5b;font-weight:600;font-size:14px}
 .lg .go{width:100%;padding:13px;font-size:16px}
+.mv-q{font-weight:700;margin:4px 2px 10px}
+.mv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.mv-chips button{padding:7px 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--fg) 14%,transparent);background:none;font:inherit;font-size:14px;color:var(--fg);cursor:pointer}
+.mv-chips button.on{background:#2f3a5c;color:#fff;border-color:#2f3a5c}
+.mv-pick{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:linear-gradient(135deg,#2f3a5c,#4a3f6b);color:#fff;border-radius:20px;padding:16px 18px;margin-bottom:22px;font:inherit;cursor:pointer}
+.mv-pick:disabled{opacity:.55;cursor:default}.mv-pick svg{flex:0 0 44px}.mv-pick b{font-size:18px;display:block}.mv-pick small{opacity:.75}
+.mv-h{margin:18px 2px 10px;font-size:14px;color:var(--muted);font-weight:600}
+.mv-big{font-size:22px;font-weight:700;margin:6px 2px 0}
+.mv-tk{display:flex;align-items:stretch;width:100%;text-align:left;border:0;font:inherit;color:var(--fg);background:var(--card,#fff);border-radius:14px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.06);overflow:hidden;position:relative;cursor:pointer;padding:0}
+.mv-tk:before,.mv-tk:after{content:"";position:absolute;left:49px;width:14px;height:14px;border-radius:50%;background:var(--bg)}.mv-tk:before{top:-7px}.mv-tk:after{bottom:-7px}
+.mv-tk .bd{flex:1;padding:12px 14px;min-width:0}.mv-tk .bd b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mv-tk .bd small{color:var(--muted);font-size:13px;display:block;min-height:1em}
+.mv-tk .tag,.mv-tag{align-self:center;margin-right:12px;font-size:12px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--muted);white-space:nowrap}
+.mv-tag{display:inline-block;margin:6px 0 0}
+.mv-stub{position:relative;width:56px;flex:0 0 56px;min-height:64px;display:flex;align-items:center;justify-content:center;background:var(--mc);color:#fff;overflow:hidden}
+.mv-stub b{font-size:22px;font-weight:800}.mv-stub img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mv-tk .mv-stub:after{content:"";position:absolute;right:-1px;top:6px;bottom:6px;border-right:2px dashed rgba(255,255,255,.75);z-index:1}
+.mv-stub.lg{width:110px;flex:0 0 110px;height:160px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.16)}.mv-stub.lg b{font-size:44px}
+.mv-stub.dy{width:44px;flex:0 0 44px;min-height:0;height:62px;border-radius:6px}
+.mv-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mv-st{position:relative;border:0;font:inherit;text-align:left;cursor:pointer;border-radius:14px;padding:12px;color:#fff;background:var(--mc);min-height:104px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.mv-st:after{content:"";position:absolute;right:-10px;top:50%;width:20px;height:20px;border-radius:50%;background:var(--bg);transform:translateY(-50%);z-index:2}
+.mv-st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mv-st.ph:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.62));z-index:1}
+.mv-st .tx,.mv-st .ft{position:relative;z-index:1}.mv-st b{font-size:16px;line-height:1.3;display:block}.mv-st i{font-style:normal;font-size:12px;opacity:.92;display:block;margin-top:4px}
+.mv-st .mv-sr{font-size:12px;letter-spacing:1px;display:block}.mv-st small{opacity:.9;font-size:12px}
+.mv-pk{text-align:center}.mv-pk .mv-stub{margin:0 auto 12px}.mv-pk h3{margin:2px 0 6px}.mv-sub{color:var(--muted);margin:0;font-size:14px}.mv-why{color:var(--muted);margin:6px 0 0;font-size:14px}
+.mv-dt{display:flex;gap:16px;align-items:flex-start}.mv-dt h3{margin:4px 0 0}
+.mv-posts{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 6px}
+.mv-posts button{flex:0 0 86px;border:2px solid transparent;border-radius:10px;padding:0;background:none;cursor:pointer;font:inherit;color:var(--fg)}
+.mv-posts img{width:86px;height:124px;object-fit:cover;border-radius:8px;display:block}.mv-posts small{display:block;font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-chosen{display:flex;align-items:center;gap:12px;margin:4px 0 8px}.mv-chosen img{width:60px;height:86px;object-fit:cover;border-radius:8px}
+.mv-chosen button{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.mv-fab,.btn.mv-pri{background:#2f3a5c!important;color:#fff!important}
+.bk-cvrow{display:flex;align-items:center;gap:12px;margin:4px 0 10px}.bk-cvrow .bk-cv{flex:0 0 auto}
+.bk-cvrow button{border:0;background:none;font:inherit;font-size:13px;color:#5e9a5b;font-weight:600;cursor:pointer}.bk-cvrow button.rm{color:var(--muted);font-weight:400}
 .cr-gotime{display:block;margin:12px auto 0;border:0;border-radius:999px;padding:9px 20px;font:inherit;font-size:14px;font-weight:600;background:#5e9a5b;color:#fff;cursor:pointer}
 .cr-cnt .nm{display:flex;align-items:center;gap:12px;text-align:left}.cr-cnt .nm .th{width:48px;height:48px}.cr-cnt .nm b{display:block}.cr-cnt .nm small{color:var(--muted);font-size:12px}
 .cr-big{width:180px;height:180px;margin:20px auto 8px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffc6d3,#e9839d);color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 0 #c9637c;cursor:pointer;transition:transform .08s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -5229,8 +5264,8 @@ const dyWallPh=()=>Object.entries(diary).filter(([k,v])=>k.startsWith("pw-")&&v&
 // the day a photo was taken, read from the camera's notes inside the file
 async function dyExifDate(file){try{const buf=await file.slice(0,262144).arrayBuffer(),s=new TextDecoder("latin1").decode(buf);let best=null;
   for(const m of s.matchAll(/(\d{4}):(\d{2}):(\d{2}) \d{2}:\d{2}:\d{2}/g)){const d=`${m[1]}-${m[2]}-${m[3]}`;if(+m[1]>1990&&+m[2]>=1&&+m[2]<=12&&+m[3]>=1&&+m[3]<=31&&d<=todayStr()&&(!best||d<best))best=d}return best}catch(_){return null}}
-const dyHasDay=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||dyBooks(d).length||dyTrips().some(w=>dayOf(w.doneAt)===d)||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||dyMsOn(d).length||dyTrees().some(t=>dayOf(t.grownAt)===d))};
-const dyDayWritten=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||dyBooks(d).length||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||dyMsOn(d).length)};
+const dyHasDay=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||dyBooks(d).length||dyMovies(d).length||dyTrips().some(w=>dayOf(w.doneAt)===d)||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||dyMsOn(d).length||dyTrees().some(t=>dayOf(t.grownAt)===d))};
+const dyDayWritten=d=>{const J=journal[d]||{};return !!(dyTarots(d).length||dyBooks(d).length||dyMovies(d).length||(J.note||"").trim()||(J.grat||[]).some(x=>(x||"").trim())||J.mood||dyMsOn(d).length)};
 // the pages of the book, oldest first
 function dyPages(){const days=new Set();Object.keys(journal).forEach(d=>days.add(d));milestones.forEach(m=>m.date&&days.add(m.date));dyTrees().forEach(t=>days.add(dayOf(t.grownAt)));dyTrips().forEach(w=>days.add(dayOf(w.doneAt)));if(typeof tarots!=="undefined")tarots.forEach(t=>days.add(dyTarotDay(t)));if(typeof books!=="undefined")books.forEach(b=>{if(b.st==="done"&&b.done&&!b.imp)days.add(b.done)});
   const list=[...days].filter(d=>d<=todayStr()&&dyHasDay(d)).sort();const out=[];let lastM=null;
@@ -5257,6 +5292,7 @@ function dyDayBlocks(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,d
   grat.forEach((t,i)=>B.push({g:"grat",n:i+1,pre:i?"":`<h5 class="t-p">${L("感恩的小事","Small thanks")}</h5>`,h:esc(t)}));
   ms.forEach((x,i)=>B.push({g:"tk",pre:i?"":`<h5 class="t-o">${L("值得记住","Worth remembering")}</h5>`,h:dyTicket(x,d)}));
   dyBooks(d).forEach((b,i)=>B.push({g:"book",pre:i?"":`<h5 class="t-g">${L("读完的书","Finished reading")}</h5>`,h:dyBookHTML(b)}));
+  dyMovies(d).forEach((m,i)=>B.push({g:"movie",pre:i?"":`<h5 class="t-g">${L("看的电影","Films watched")}</h5>`,h:dyMovieHTML(m)}));
   dyTarots(d).forEach((t,i)=>{const cs=(t.cards||[]).filter(c=>!c.of);
     B.push({g:"tarot",pre:i?"":`<h5 class="t-v">${L("给自己抽的牌","My own reading")}</h5>`,h:`<div class="dy-tr">${t.q?`<p class="dy-trq"><span>${L("问","Q")}</span>${esc(t.q)}</p>`:""}<div class="dy-trc">${cs.map(c=>`<figure><span class="dy-trim${c.rv?" rv":""}">${trImg(c,58)}</span><figcaption>${esc(trName(c.k))}${c.rv?`<em>${L("逆位","Reversed")}</em>`:""}</figcaption></figure>`).join("")}</div></div>`});
     const rd=[t.read,t.advice].filter(x=>(x||"").trim()).join("\n").trim();
@@ -7901,7 +7937,8 @@ const hbCat=awake=>`<svg width="70" height="40" viewBox="0 0 70 40" aria-hidden=
 const HB_ROOMS=()=>[
  {k:"tarot",name:L("占卜小屋","Reading room"),c:"#8f7bd6",g:"linear-gradient(#3b2f6e,#6a56b8)",in:"linear-gradient(#2c2356,#5a48a8)",m:"#c8bdf0",icon:HB_SVG.moon,hang:HB_SVG.mobile,prop:HB_SVG.candle},
  {k:"crochet",name:L("钩织屋","Crochet room"),c:"#ef9bb0",g:"linear-gradient(#ffe0e8,#ffc2d2)",in:"linear-gradient(#ffe9ec,#f9cfd6)",m:"#f7c6d0",icon:HB_SVG.yarn,hang:HB_SVG.hoop,prop:HB_SVG.basket},
- {k:"book",name:L("书房","Reading room"),c:"#9cc79a",g:"linear-gradient(#eef7ea,#d3ebcc)",in:"linear-gradient(#f3faef,#d9eed3)",m:"#cfe6c6",icon:BK_SVG.book,hang:BK_SVG.sign,prop:BK_SVG.stack}];
+ {k:"book",name:L("书房","Reading room"),c:"#9cc79a",g:"linear-gradient(#eef7ea,#d3ebcc)",in:"linear-gradient(#f3faef,#d9eed3)",m:"#cfe6c6",icon:BK_SVG.book,hang:BK_SVG.sign,prop:BK_SVG.stack},
+ {k:"movie",name:L("电影小屋","Movie room"),c:"#7b86c9",g:"linear-gradient(#3a4470,#5a4c86)",in:"linear-gradient(#2c3458,#4a3f6b)",m:"#c3c8ec",icon:MV_SVG.door,hang:MV_SVG.sign,prop:MV_SVG.pop}];
 function hbMsgs(){try{crHeal()}catch(_){}const td=todayStr(),out=[];
   tarots.filter(t=>t.revisit&&t.revisit<=td&&!t.after).forEach(t=>out.push({a:[L("要不要去问问 ","Check in with "),t.who||L("那个人","them")],b:L("后来怎么样啦？","How did it go?"),go:()=>{hbOpenRoom("tarot",()=>{trId=t.id;trView="case";renderTarot()})}}));
   cros.filter(x=>x.kind==="wip").sort((a,b)=>(b.upd||0)-(a.upd||0)).slice(0,2).forEach(w=>out.push({a:[`${w.name||L("在勾的","Your project")}`,L(` 勾到第 ${w.row||0} 圈啦`,` is on row ${w.row||0}`)],b:L("今天要不要接着勾？","Carry on today?"),go:()=>{crTab="wip";crWip=w.id;hbOpenRoom("crochet")}}));
@@ -7933,9 +7970,9 @@ function renderHobby(back){if(!hbOpen)return;let pg=document.getElementById("hbP
   pg.innerHTML=hbHTML();pg.classList.toggle("hb-arr",hbArr);if(hbArr)pg.querySelectorAll(".hb-unit").forEach(u=>{const k=u.querySelector("[data-hbdoor]")?.dataset.hbdoor;u.classList.toggle("off",(bkHbPref.hide||[]).includes(k))});const t=document.getElementById("hbTrack");t.addEventListener("scroll",hbDots,{passive:true});hbDots();hbBubble();
   if(back){const dw=pg.querySelector(`[data-hbdoor="${back}"]`);if(dw){dw.classList.add("open","noanim");{const tr=pg.querySelector("#hbTrack"),u=dw.closest(".hb-unit")||dw;if(tr)tr.scrollLeft=u.offsetLeft+u.offsetWidth/2-tr.clientWidth/2;pg.scrollLeft=0}requestAnimationFrame(()=>requestAnimationFrame(()=>{dw.classList.remove("noanim");dw.classList.remove("open")}))}}}
 function openHobby(){if(!db||!tarotOn)return;hbOpen=true;hbWake=null;document.body.classList.add("mb-on");renderHobby();clearInterval(hbMsgT);hbMsgT=setInterval(()=>{if(!document.getElementById("hbPage")||trOpen||crOpen||bkOpen)return;hbMsgI++;hbBubble()},7000)}
-function closeHobby(){hbOpen=false;hbArr=false;clearInterval(hbMsgT);document.getElementById("hbPage")?.remove();if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen&&!trOpen&&!crOpen&&!bkOpen)document.body.classList.remove("mb-on")}
+function closeHobby(){hbOpen=false;hbArr=false;clearInterval(hbMsgT);document.getElementById("hbPage")?.remove();if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen&&!trOpen&&!crOpen&&!bkOpen&&!mvOpen)document.body.classList.remove("mb-on")}
 const hbReduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-function hbOpenRoom(k,then){if(hbBusy)return;const go=()=>{hbBusy=false;if(k==="tarot"){openTarot();then&&then()}else if(k==="book"){bkOpenRoom();then&&then()}else{crOpen=true;crRender();then&&then()}};
+function hbOpenRoom(k,then){if(hbBusy)return;const go=()=>{hbBusy=false;if(k==="tarot"){openTarot();then&&then()}else if(k==="book"){bkOpenRoom();then&&then()}else if(k==="movie"){mvOpenRoom();then&&then()}else{crOpen=true;crRender();then&&then()}};
   const pg=document.getElementById("hbPage"),dw=pg&&pg.querySelector(`[data-hbdoor="${k}"]`);if(!dw||hbReduce()){go();return}
   hbBusy=true;dw.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});dw.classList.add("open");setTimeout(()=>pg.classList.add("zoom"),420);setTimeout(()=>{go();setTimeout(()=>{pg.classList.remove("zoom");dw.classList.add("noanim");dw.classList.remove("open");requestAnimationFrame(()=>dw.classList.remove("noanim"))},80)},760)}
 function hbLongPress(pg){const cancel=()=>{clearTimeout(hbLP);hbLP=null};let sx=0,sy=0;
@@ -7952,8 +7989,8 @@ function hbClick(e){const b=e.target.closest("[data-hb],[data-hbgo],#hbCat,#hbBu
   if(b.dataset.hbgo){hbOpenRoom(b.dataset.hbgo);return}
   if(b.id==="hbBub"){const g=b.dataset.go;if(g!==""){const m=hbMsgs()[+g];if(m)m.go()}return}
   if(b.id==="hbCat"){const ms=hbMsgs();if(ms.length){hbMsgI++;hbBubble();return}hbWake=[L("喵～ 今天也要开心哦","Meow, have a lovely day"),L("喵～","Meow~"),L("呼噜呼噜……","Purr…")][Math.floor(Math.random()*3)];hbBubble();b.classList.add("stretch");setTimeout(()=>{b.classList.remove("stretch");hbWake=null;hbBubble()},3200)}}
-addEventListener("resize",()=>{if(hbOpen&&!trOpen&&!crOpen&&!bkOpen&&document.getElementById("hbPage"))renderHobby()});
-document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".sheet-bg"))return;if(crZoom){crZoom=null;crRender();return}if(crSel){crSel=null;crRender();return}if(crOpen){crClose();return}if(bkOpen){bkClose();return}if(hbArr){hbArr=false;renderHobby();return}if(hbOpen&&!trOpen)closeHobby()});
+addEventListener("resize",()=>{if(hbOpen&&!trOpen&&!crOpen&&!bkOpen&&!mvOpen&&document.getElementById("hbPage"))renderHobby()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector(".sheet-bg"))return;if(crZoom){crZoom=null;crRender();return}if(crSel){crSel=null;crRender();return}if(crOpen){crClose();return}if(bkOpen){bkClose();return}if(mvOpen){mvClose();return}if(hbArr){hbArr=false;renderHobby();return}if(hbOpen&&!trOpen)closeHobby()});
 
 
 /* ---------- 书房: a bookshelf, the books being read, and the ones to read one day ---------- */
@@ -7992,7 +8029,7 @@ function bkRepair(){books.forEach(b=>{if(!b.imp||b.st!=="want"||!b.why)return;co
     if(lm)bkSet(b.id,{why:rest.slice(0,60),link:lm[0]})})}
 function bkOpenRoom(){bkOpen=true;if(!bkTab)bkTab=bkBy("read").length?"read":bkBy("done").length?"shelf":"want";bkRender()}
 function bkClose(){bkOpen=false;bkDraw=null;document.getElementById("bkPage")?.remove();if(hbOpen){renderHobby("book")}else if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen)document.body.classList.remove("mb-on")}
-function bkRender(){if(!bkOpen)return;let pg=document.getElementById("bkPage");
+function bkRender(){if(!bkOpen&&!mvOpen)return;let pg=document.getElementById("bkPage");
   if(!pg){pg=document.createElement("div");pg.id="bkPage";pg.className="mbpage cr-page bk-page";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("书房","Reading room"));document.body.appendChild(pg);pg.addEventListener("click",bkClick);document.body.classList.add("mb-on")}
   const y=pg.scrollTop,tabs=[["shelf",L("书架","Shelf")],["read",L("在读","Reading")],["want",L("想读","To read")]];
   pg.innerHTML=`<div class="cr-in"><div class="cr-top"><button class="cr-back" data-bk="x" aria-label="${L("返回","Back")}">‹</button><h2>${L("书房","Reading room")}</h2></div>
@@ -8100,12 +8137,14 @@ function bkForm(x){let st=x?x.st:(bkTab==="read"?"read":bkTab==="shelf"?"done":"
   const sts=[["want",L("想读","To read")],["read",L("在读","Reading")],["done",L("读完了","Finished")]];
   const drawSt=bg=>{bg.querySelectorAll("[data-cs=st]").forEach(b=>{const on=b.dataset.v===st;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});bg.querySelector(".bk-wantonly").hidden=st!=="want";bg.querySelector(".bk-readonly").hidden=st==="want"};
   const drawM=bg=>bg.querySelectorAll("[data-cs=mood]").forEach(b=>{const on=b.dataset.v===mood;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  const drawCv=bg=>{const el=bg.querySelector(".bk-cvrow"),t=bg.querySelector("#bkT")?.value.trim()||(x&&x.title)||"";el.innerHTML=`${bkCover({title:t||"?",cover:info.cover,color:x&&x.color},"sm")}<button type="button" data-cs="cvpick">${info.cover?L("换封面","Change cover"):L("放一张封面 · 可以截图","Add a cover · a screenshot works")}</button>${info.cover?`<button type="button" class="rm" data-cs="cvdel">${L("去掉","Remove")}</button>`:""}`};
   const drawI=bg=>{const el=bg.querySelector(".bk-info");el.innerHTML=info.intro||info.cover?`${info.cover?`<span class="bk-cv sm" style="background-image:url(${esc(info.cover)})"></span>`:""}<p>${esc((info.intro||"").slice(0,140))}${(info.intro||"").length>140?"…":""}${info.ai?`<em>${L("参考","Rough guide")}</em>`:""}</p>`:"";el.hidden=!(info.intro||info.cover)};
   const bg=crSheet(`<h3>${x?L("这本书","This book"):L("记一本书","Add a book")}</h3>
     <label class="field"><span>${L("书名","Title")}</span><input id="bkT" maxlength="400" value="${esc(x?x.title:"")}" placeholder="${L("比如：小王子","e.g. The Little Prince")}" autocomplete="off"></label>
     <div class="bk-look" hidden></div>
     <label class="field"><span>${L("作者 · 可以不写","Author · optional")}</span><input id="bkA" maxlength="40" value="${esc(x?x.author||"":"")}"></label>
     <div class="bk-info" hidden></div>
+    <div class="bk-cvrow"></div>
     <div class="bk-seg" role="group">${sts.map(([k,t])=>`<button type="button" data-cs="st" data-v="${k}">${t}</button>`).join("")}</div>
     <div class="bk-wantonly"><p class="bk-lab">${L("什么时候想读 · 可以不选","When it suits · optional")}</p><div class="bk-mood">${BK_MOODS().map(([k,t])=>`<button type="button" data-cs="mood" data-v="${k}">${t}</button>`).join("")}</div>
       <label class="field"><span>${L("为什么想读 · 可以不写","Why you want to read it · optional")}</span><input id="bkW" maxlength="60" value="${esc(x?x.why||"":"")}" placeholder="${L("比如：朋友说短篇很好读","e.g. a friend said it's an easy read")}"></label></div>
@@ -8116,7 +8155,9 @@ function bkForm(x){let st=x?x.st:(bkTab==="read"?"read":bkTab==="shelf"?"done":"
       if(a==="st"){st=b.dataset.v;drawSt(bg);return}
       if(a==="mood"){mood=mood===b.dataset.v?"":b.dataset.v;drawM(bg);return}
       if(a==="mine"){const y=books.find(z=>z.id===b.dataset.id);if(y){bg.remove();bkDetail(y)}return}
-      if(a==="pick"){const r=(bg._look||[])[+b.dataset.i];if(!r)return;bg.querySelector("#bkT").value=r.title.slice(0,60);if(r.author)bg.querySelector("#bkA").value=r.author.slice(0,40);if(r.pages&&!bg.querySelector("#bkN").value)bg.querySelector("#bkN").value=r.pages;info={cover:r.cover||"",intro:r.intro||"",ai:r.ai};drawI(bg);bg.querySelector(".bk-look").hidden=true;return}
+      if(a==="cvpick"){crPick(false,u=>{info={...info,cover:u[0]};drawCv(bg);drawI(bg)});return}
+      if(a==="cvdel"){info={...info,cover:""};drawCv(bg);drawI(bg);return}
+      if(a==="pick"){const r=(bg._look||[])[+b.dataset.i];if(!r)return;bg.querySelector("#bkT").value=r.title.slice(0,60);if(r.author)bg.querySelector("#bkA").value=r.author.slice(0,40);if(r.pages&&!bg.querySelector("#bkN").value)bg.querySelector("#bkN").value=r.pages;info={cover:r.cover||"",intro:r.intro||"",ai:r.ai};drawI(bg);drawCv(bg);bg.querySelector(".bk-look").hidden=true;return}
       if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}bkDel(x.id);bg.remove();bkRender();return}
       if(a==="save"){const t=bg.querySelector("#bkT").value.trim();if(!t){bg.querySelector("#bkT").focus();return}
         let link=bg.querySelector("#bkL").value.trim();const lm=link.match(/https?:\/\/[^\s，。"'<>]+/);link=lm?lm[0]:"";
@@ -8133,7 +8174,8 @@ function bkForm(x){let st=x?x.st:(bkTab==="read"?"read":bkTab==="shelf"?"done":"
     lt=setTimeout(async()=>{const my=++seq;box.hidden=false;box.innerHTML=`<p class="bk-lk">${L("找找这本书…","Looking it up…")}</p>`;let rs=[];try{rs=await bkLookup(q)}catch(_){rs=[]}if(my!==seq||!bg.isConnected)return;
       const mine=x?[]:bkMine(q);
       bg._look=rs;box.innerHTML=(mine.length?`<p class="bk-lk">${L("书房里已经有了","Already in your room")}</p>`+mine.map(b=>`<button type="button" data-cs="mine" data-id="${b.id}">${b.cover?`<span class="bk-cv xs" style="background-image:url(${esc(b.cover)})"></span>`:""}<span><b>${esc(b.title)}</b><small>${esc([b.author,{want:L("想读","Want"),read:L("在读","Reading"),done:L("读完了","Read")}[b.st]].filter(Boolean).join(" · "))}</small></span></button>`).join(""):"")+(rs.length?rs.map((r,i)=>`<button type="button" data-cs="pick" data-i="${i}">${r.cover?`<span class="bk-cv xs" style="background-image:url(${esc(r.cover)})"></span>`:""}<span><b>${esc(r.title)}</b>${r.author?`<small>${esc(r.author)}${r.pages?L(` · ${r.pages} 页`,` · ${r.pages} pages`):""}</small>`:""}</span></button>`).join("")+`<p class="bk-lk">${L("点一本自动填好作者和简介","Tap one to fill in the details")}</p>`:(mine.length?"":`<p class="bk-lk">${L("没找到，自己填就好","Couldn't find it. Just fill it in")}</p>`))},650)});
-  drawSt(bg);drawM(bg);drawI(bg);if(!x)setTimeout(()=>ti.focus(),60)}
+  ti.addEventListener("input",()=>{if(!info.cover)drawCv(bg)});
+  drawSt(bg);drawM(bg);drawI(bg);drawCv(bg);if(!x)setTimeout(()=>ti.focus(),60)}
 // look a title up: Google's public book data on the website; inside Claude, ask Claude
 const bkLookCache=new Map();
 function bkShare(v){const m=String(v||"").match(/《([^》]{1,60})》\s*([^|｜\n]{0,40}?)\s*(?:[|｜]\s*微信读书)?(?:\s|$)/);if(!m)return null;const lm=String(v).match(/https?:\/\/[^\s，。"'<>]+/);
@@ -8180,6 +8222,113 @@ function bkImport(){let rows=[],wipe=false;const mn=k=>(BK_MOODS().find(x=>x[0]=
 // the diary: a day when a book was finished
 const dyBooks=d=>typeof books!=="undefined"?books.filter(b=>b.st==="done"&&b.done===d&&!b.imp):[];
 function dyBookHTML(b){return `<div class="dy-bk1">${bkCover(b,"dy")}<div><b>《${esc(b.title)}》</b>${b.author?`<small>${esc(b.author)}</small>`:""}${b.rating?`<div class="bk-rs">${bkStars(b.rating,14)}</div>`:""}${b.feel?`<p>${esc(b.feel)}</p>`:""}${b.quote?`<q>${esc(b.quote)}</q>`:""}</div></div>`}
+/* ---------- 电影小屋: films to watch, tonight's pick, a wall of ticket stubs ---------- */
+let movies=[],mvOpen=false,mvTab="want",mvMood="any";
+const MV_MOODS=()=>[["light",L("轻松下饭","Easy watch")],["cry",L("想哭一场","A good cry")],["brain",L("烧脑","Mind-bender")],["together",L("一起看","Watch together")]];
+const MV_COLORS=["#e98a8a","#e7a65b","#7fae6f","#6f9fd1","#9a85d6","#d78ab8","#5fb3a8"];
+const mvCol=m=>MV_COLORS[bkHash(m.title||"")%MV_COLORS.length];
+function mvSet(id,patch){const x=movies.find(y=>y.id===id);if(x)Object.assign(x,patch);const r=db.doc("movies/"+id);queued(r.path,()=>r.update(patch))}
+function mvAdd(o){const ref=db.collection("movies").doc(),x={...o,at:Date.now()};movies.push({id:ref.id,...x});queued(ref.path,()=>ref.set(x));return ref.id}
+function mvDel(id){movies=movies.filter(x=>x.id!==id);const r=db.doc("movies/"+id);queued(r.path,()=>r.delete())}
+const mvMoodName=k=>(MV_MOODS().find(m=>m[0]===k)||[])[1]||"";
+const mvStub=(m,cls)=>`<span class="mv-stub ${cls||""}" style="--mc:${mvCol(m)}"><b>${esc((m.title||"?").slice(0,1))}</b>${m.poster?`<img src="${esc(m.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span>`;
+const MV_REEL=`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#fff" opacity=".95"/><circle cx="22" cy="22" r="4" fill="#4a3f6b"/>${[0,72,144,216,288].map(a=>`<circle cx="${(22+11*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(22+11*Math.sin(a*Math.PI/180)).toFixed(1)}" r="4.5" fill="#4a3f6b"/>`).join("")}</svg>`;
+const MV_SVG={
+  door:`<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect x="6" y="14" width="36" height="24" rx="4" fill="#fff"/><path d="M6 20h36M6 32h36" stroke="#4a3f6b" stroke-width="2"/>${[10,18,26,34].map(x=>`<rect x="${x}" y="15.5" width="4" height="3" rx="1" fill="#4a3f6b"/><rect x="${x}" y="33.5" width="4" height="3" rx="1" fill="#4a3f6b"/>`).join("")}<path d="M21 22.5v7l6-3.5z" fill="#e98a8a"/></svg>`,
+  sign:`<svg viewBox="0 0 90 34" width="90" height="34" aria-hidden="true"><path d="M30 0v6M60 0v6" stroke="#9b7d5a" stroke-width="1.5"/><rect x="6" y="6" width="78" height="24" rx="6" fill="#2f3a5c"/>${[12,22,32,42,52,62,72,78].map(x=>`<circle cx="${x}" cy="9.5" r="1.6" fill="#ffd56b"/><circle cx="${x}" cy="26.5" r="1.6" fill="#ffd56b"/>`).join("")}<text x="45" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#ffd56b" font-family="sans-serif">CINEMA</text></svg>`,
+  pop:`<svg viewBox="0 0 40 44" width="40" height="44" aria-hidden="true"><circle cx="13" cy="12" r="6" fill="#fff6dc"/><circle cx="20" cy="9" r="6.5" fill="#fffaf0"/><circle cx="27" cy="12" r="6" fill="#fff6dc"/><circle cx="17" cy="15" r="5" fill="#ffe9a8"/><path d="M8 16h24l-3 26H11z" fill="#fff"/><path d="M12 16l2 26M20 16v26M28 16l-2 26" stroke="#e98a8a" stroke-width="3"/></svg>`};
+function mvOpenRoom(){mvOpen=true;if(!movies.some(m=>m.st!=="done")&&movies.some(m=>m.st==="done"))mvTab="seen";mvRender()}
+function mvClose(){mvOpen=false;document.getElementById("mvPage")?.remove();if(hbOpen){renderHobby("movie")}else if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen)document.body.classList.remove("mb-on")}
+function mvRender(){if(!mvOpen)return;let pg=document.getElementById("mvPage");
+  if(!pg){pg=document.createElement("div");pg.id="mvPage";pg.className="mbpage cr-page mv-page";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("电影小屋","Movie room"));document.body.appendChild(pg);pg.addEventListener("click",mvClick);document.body.classList.add("mb-on")}
+  const y=pg.scrollTop,tabs=[["want",L("想看","To watch")],["seen",L("看过的","Watched")]];
+  pg.innerHTML=`<div class="cr-in"><div class="cr-top"><button class="cr-back" data-mv="x" aria-label="${L("返回","Back")}">‹</button><h2>${L("电影小屋","Movie room")}</h2></div>
+    <div class="cr-tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${mvTab===k}" class="${mvTab===k?"on":""}" data-mv="tab" data-v="${k}">${t}</button>`).join("")}</div>
+    ${mvTab==="seen"?mvSeenHTML():mvWantHTML()}</div><button class="cr-fab mv-fab" data-mv="new">＋ ${L("记一部","Add a film")}</button>`;pg.scrollTop=y}
+function mvWantHTML(){const ws=movies.filter(m=>m.st!=="done").sort((a,b)=>(b.at||0)-(a.at||0));
+  if(!ws.length)return `<div class="cr-empty">${MV_SVG.pop}<p>${L("想看的电影记在这里，到时候就不会忘啦","Films you want to see go here, so you won't forget")}</p></div>`;
+  const pool=ws.filter(m=>mvMood==="any"||m.mood===mvMood);
+  return `<p class="mv-q">${L("今晚想看什么样的？","What are you in the mood for?")}</p>
+    <div class="mv-chips">${[...MV_MOODS(),["any",L("都可以","Anything")]].map(([k,t])=>`<button class="${mvMood===k?"on":""}" data-mv="mood" data-v="${k}">${t}</button>`).join("")}</div>
+    <button class="mv-pick" data-mv="pick"${pool.length?"":" disabled"}>${MV_REEL}<span><b>${L("今晚看什么","What to watch tonight")}</b><small>${pool.length?L(`从 ${pool.length} 部里帮你抽一部`,`Pick one of ${pool.length}`):L("这个心情还没有记电影","Nothing for this mood yet")}</small></span></button>
+    <h4 class="mv-h">${L(`想看 · ${ws.length} 部`,`To watch · ${ws.length}`)}</h4>
+    ${ws.map(m=>`<button class="mv-tk" data-mv="open" data-id="${m.id}">${mvStub(m)}<span class="bd"><b>${esc(m.title)}</b><small>${esc(m.why||"")}</small></span>${m.mood?`<span class="tag">${esc(mvMoodName(m.mood))}</span>`:""}</button>`).join("")}`}
+function mvSeenHTML(){const ds=movies.filter(m=>m.st==="done").sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.at||0)-(a.at||0));
+  if(!ds.length)return `<div class="cr-empty">${MV_SVG.pop}<p>${L("看完一部点「看完了」，票根会贴在这里","Mark a film watched and its ticket stub lands here")}</p></div>`;
+  const yr=todayStr().slice(0,4),n=ds.filter(m=>(m.date||"").startsWith(yr)).length,groups=[];
+  ds.forEach(m=>{const k=(m.date||"").slice(0,7)||"—";let g=groups.find(x=>x.k===k);if(!g)groups.push(g={k,ms:[]});g.ms.push(m)});
+  const mon=k=>k==="—"?L("没写日期","No date"):k.slice(0,4)===yr?L(`${+k.slice(5,7)} 月`,new Date(k+"-01").toLocaleString("en",{month:"long"})):L(`${k.slice(0,4)} 年 ${+k.slice(5,7)} 月`,k);
+  return `<p class="mv-big">${L(`今年看了 ${n} 部`,`${n} watched this year`)}</p>${groups.map(g=>`<h4 class="mv-h">${mon(g.k)}</h4><div class="mv-wall">${g.ms.map(m=>`<button class="mv-st${m.poster?" ph":""}" style="--mc:${mvCol(m)}" data-mv="open" data-id="${m.id}">${m.poster?`<img src="${esc(m.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('ph');this.remove()">`:""}<span class="tx"><b>${esc(m.title)}</b>${m.feel?`<i>「${esc(m.feel)}」</i>`:""}</span><span class="ft">${m.rating?`<span class="mv-sr">${"★".repeat(m.rating)}${"☆".repeat(5-m.rating)}</span>`:""}<small>${m.date?bkMD(m.date):""}</small></span></button>`).join("")}</div>`).join("")}`}
+function mvClick(e){const b=e.target.closest("[data-mv]");if(!b)return;const a=b.dataset.mv;
+  if(a==="x"){mvClose();return}
+  if(a==="tab"){mvTab=b.dataset.v;mvRender();return}
+  if(a==="mood"){mvMood=b.dataset.v;mvRender();return}
+  if(a==="new"){mvForm(null);return}
+  if(a==="pick"){mvPick();return}
+  if(a==="open"){const m=movies.find(x=>x.id===b.dataset.id);if(m)mvDetail(m);return}}
+function mvPick(last){const pool=movies.filter(m=>m.st!=="done"&&(mvMood==="any"||m.mood===mvMood));if(!pool.length)return;
+  const pick=pool.length>1?pool.filter(m=>m.id!==last)[Math.floor(Math.random()*(pool.length-1))]:pool[0];
+  const bg=crSheet(`<div class="mv-pk">${mvStub(pick,"lg")}<p class="mv-sub">${L("今晚就看","Tonight it's")}</p><h3>${esc(pick.title)}</h3>${pick.why?`<p class="mv-why">${esc(pick.why)}</p>`:""}</div>
+    <div class="sheet-actions">${pool.length>1?`<button class="btn" data-cs="again">${L("换一部","Another")}</button>`:"<span></span>"}<button class="btn primary mv-pri" data-cs="ok">${L("就看这部","This one")}</button></div>`,(a,b,bg)=>{
+      if(a==="again"){bg.remove();mvPick(pick.id);return}
+      if(a==="ok"){bg.remove();cheer(L(`今晚看《${pick.title}》，看完记得回来贴票根`,`“${pick.title}” it is. Come back to stick the stub`),"happy")}})}
+function mvDetail(m){const done=m.st==="done";
+  const bg=crSheet(`<div class="mv-dt">${mvStub(m,"lg")}<div><h3>${esc(m.title)}</h3>${m.mood?`<span class="mv-tag">${esc(mvMoodName(m.mood))}</span>`:""}
+      ${done&&m.rating?`<div class="bk-rs">${bkStars(m.rating,18)}</div>`:""}${done&&m.date?`<p class="mv-sub">${L(`${bkMD(m.date)} 看的`,`Watched ${bkMD(m.date)}`)}</p>`:""}</div></div>
+    ${m.why?`<p class="mv-why">${L("为什么想看：","Why: ")}${esc(m.why)}</p>`:""}${done&&m.feel?`<p class="bk-feel">${esc(m.feel)}</p>`:""}
+    <div class="sheet-actions"><button class="btn" data-cs="edit">${L("改","Edit")}</button><span class="tl-sp"></span>${done?`<button class="btn" data-cs="again">${L("想再看一遍","Watch again")}</button><button class="btn primary mv-pri" data-cs="feel">${L("写感受","My thoughts")}</button>`:`<button class="btn primary mv-pri" data-cs="done">${L("看完了","Watched it")}</button>`}</div>`,(a,b,bg)=>{
+      if(a==="edit"){bg.remove();mvForm(m);return}
+      if(a==="done"||a==="feel"){bg.remove();mvFinish(m);return}
+      if(a==="again"){mvSet(m.id,{st:"want"});bg.remove();mvTab="want";mvRender();return}})}
+function mvFinish(m){let rating=m.rating||0;const today=todayStr();
+  const drawS=bg=>{bg.querySelector(".bk-stars").innerHTML=[1,2,3,4,5].map(i=>`<button data-cs="star" data-v="${i}" aria-label="${i}">${bkStar(i<=rating,34)}</button>`).join("")};
+  const bg=crSheet(`<h3>${L(`看完《${esc(m.title)}》啦`,`Watched “${esc(m.title)}”`)}</h3>
+    <p class="bk-lab">${L("喜欢吗","Did you like it?")}</p><div class="bk-stars"></div>
+    <label class="field"><span>${L("一句话感受 · 可以不写","In a line · optional")}</span><input id="mfF" maxlength="60" value="${esc(m.feel||"")}"></label>
+    <label class="field"><span>${L("哪天看的","Watched on")}</span><input id="mfD" type="date" max="${today}" value="${m.date||today}"></label>
+    <div class="sheet-actions"><button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary mv-pri" data-cs="save">${L("贴上票根","Stick the stub")}</button></div>`,(a,b,bg)=>{
+      if(a==="close"){bg.remove();return}
+      if(a==="star"){rating=+b.dataset.v===rating?0:+b.dataset.v;drawS(bg);return}
+      if(a==="save"){const d=bg.querySelector("#mfD").value||today;mvSet(m.id,{st:"done",rating,feel:bg.querySelector("#mfF").value.trim().slice(0,60),date:d>today?today:d});bg.remove();mvTab="seen";mvRender();
+        cheer(L(`《${m.title}》的票根贴上啦`,`“${m.title}” is on the wall`),"cheer");try{if(typeof dyLayCache!=="undefined")dyLayCache.clear()}catch(_){}}});drawS(bg)}
+// posters: the film's English Wikipedia page (found through the Chinese one) has the poster
+const mvLookCache=new Map();
+async function mvLookup(q){if(mvLookCache.has(q))return mvLookCache.get(q);let out=[];
+  try{const J=async u=>(await fetch(u)).json();
+    const j=await J(`https://zh.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=6&prop=langlinks|description&lllang=en&format=json&origin=*`);
+    let ps=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index).filter(p=>p.langlinks);
+    const film=ps.filter(p=>/电影|電影|影片|动画|動畫|纪录片|紀錄片/.test(p.description||""));ps=[...film,...ps.filter(p=>!film.includes(p))].slice(0,3);
+    out=(await Promise.all(ps.map(async p=>{const en=p.langlinks[0]["*"];
+      const j2=await J(`https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(en)}&prop=pageprops&ppprop=page_image&redirects=1&format=json&origin=*`);
+      const f=(Object.values(j2.query.pages)[0].pageprops||{}).page_image;if(!f)return null;
+      const j3=await J(`https://en.wikipedia.org/w/api.php?action=query&titles=File:${encodeURIComponent(f)}&prop=imageinfo&iiprop=url&iiurlwidth=300&format=json&origin=*`);
+      const ii=((Object.values(j3.query.pages)[0].imageinfo)||[])[0];return ii&&ii.thumburl?{title:p.title.replace(/\s*[(（].*[)）]$/,""),desc:p.description||"",poster:ii.thumburl.replace(/\?.*$/,"")}:null}))).filter(Boolean)}catch(_){out=[]}
+  mvLookCache.set(q,out);return out}
+function mvForm(m){let mood=m?m.mood||"":(mvMood!=="any"?mvMood:""),poster=m?m.poster||"":"",lt=null,seq=0;
+  const drawM=bg=>bg.querySelectorAll("[data-cs=mood]").forEach(b=>b.classList.toggle("on",b.dataset.v===mood));
+  const drawP=bg=>{const el=bg.querySelector(".mv-chosen");el.innerHTML=poster?`<img src="${esc(poster)}" alt="" referrerpolicy="no-referrer"><button type="button" data-cs="nopost">${L("不要海报","No poster")}</button>`:"";el.hidden=!poster};
+  const bg=crSheet(`<h3>${m?L("这部电影","This film"):L("记一部电影","Add a film")}</h3>
+    <label class="field"><span>${L("片名","Title")}</span><input id="mvT" maxlength="60" value="${esc(m?m.title:"")}" placeholder="${L("比如：千与千寻","e.g. Spirited Away")}" autocomplete="off"></label>
+    <div class="mv-look" hidden></div><div class="mv-chosen" hidden></div>
+    <p class="bk-lab">${L("什么心情看 · 可以不选","Mood · optional")}</p><div class="bk-mood">${MV_MOODS().map(([k,t])=>`<button type="button" data-cs="mood" data-v="${k}">${t}</button>`).join("")}</div>
+    <label class="field"><span>${L("为什么想看 · 可以不写","Why · optional")}</span><input id="mvW" maxlength="60" value="${esc(m?m.why||"":"")}" placeholder="${L("比如：室友推荐的","e.g. a friend recommended it")}"></label>
+    <div class="sheet-actions">${m?`<button class="btn danger" data-cs="del">${L("删掉","Delete")}</button><span class="tl-sp"></span>`:""}<button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary mv-pri" data-cs="save">${L("好了","Done")}</button></div>`,(a,b,bg)=>{
+      if(a==="close"){bg.remove();return}
+      if(a==="mood"){mood=mood===b.dataset.v?"":b.dataset.v;drawM(bg);return}
+      if(a==="post"){const r=(bg._look||[])[+b.dataset.i];if(!r)return;poster=r.poster;bg.querySelector(".mv-look").hidden=true;drawP(bg);return}
+      if(a==="nopost"){poster="";drawP(bg);return}
+      if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}mvDel(m.id);bg.remove();mvRender();return}
+      if(a==="save"){const t=bg.querySelector("#mvT").value.trim().slice(0,60);if(!t){bg.querySelector("#mvT").focus();return}
+        const v={title:t,why:bg.querySelector("#mvW").value.trim().slice(0,60),mood,poster:poster||""};bg.remove();
+        if(m){mvSet(m.id,v);mvRender();return}
+        mvAdd({...v,st:"want"});mvTab="want";mvRender();cheer(L(`《${t}》记下啦，想看的时候来这里找`,`“${t}” saved for later`),"happy")}});
+  const ti=bg.querySelector("#mvT");
+  ti.addEventListener("input",()=>{clearTimeout(lt);const q=ti.value.trim(),box=bg.querySelector(".mv-look");if(q.length<2||imeOn||!IS_WEB){box.hidden=true;return}
+    lt=setTimeout(async()=>{const my=++seq;box.hidden=false;box.innerHTML=`<p class="bk-lk">${L("找找海报…","Looking for posters…")}</p>`;const rs=await mvLookup(q);if(my!==seq||!bg.isConnected)return;
+      bg._look=rs;box.innerHTML=rs.length?`<div class="mv-posts">${rs.map((r,i)=>`<button type="button" data-cs="post" data-i="${i}"><img src="${esc(r.poster)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><small>${esc(r.title)}</small></button>`).join("")}</div><p class="bk-lk">${L("点对的那张，都不对就不用管","Tap the right one, or skip")}</p>`:`<p class="bk-lk">${L("没找到海报，会用彩色票根","No poster found. It'll get a coloured stub")}</p>`},700)});
+  drawM(bg);drawP(bg);if(!m)setTimeout(()=>ti.focus(),60)}
+const dyMovies=d=>typeof movies!=="undefined"?movies.filter(m=>m.st==="done"&&m.date===d):[];
+function dyMovieHTML(m){return `<div class="dy-bk1">${mvStub(m,"dy")}<div><b>《${esc(m.title)}》</b>${m.rating?`<div class="bk-rs">${bkStars(m.rating,14)}</div>`:""}${m.feel?`<p>${esc(m.feel)}</p>`:""}</div></div>`}
 // doors in the hobby hall: their order, and doors you've closed for now
 function hbRoomsSorted(){const rs=HB_ROOMS(),o=bkHbPref.order||[],hide=bkHbPref.hide||[];const idx=k=>{const i=o.indexOf(k);return i<0?99+rs.findIndex(r=>r.k===k):i};
   return rs.sort((a,b)=>idx(a.k)-idx(b.k)).filter(r=>hbArr||!hide.includes(r.k))}
@@ -11094,8 +11243,9 @@ function startData(store){
   sub("gacha",s=>{gachas=s.docs.map(d=>({id:d.id,...d.data()}));renderBuddy()});
   sub("lenorm",s=>{lens=s.docs.map(d=>({id:d.id,...d.data()}));{const c=lnCase();if(c)Object.assign(c,lnPend)}if(trOpen&&trDeck==="l"&&!document.activeElement?.closest?.("#tarotPage"))renderTarot()});
   sub("lennotes",s=>{lnNotes={};s.docs.forEach(d=>lnNotes[d.id]=d.data());if(trOpen&&trDeck==="l"&&!document.activeElement?.closest?.("#tarotPage"))renderTarot()});
-  sub("books",s=>{books=s.docs.map(d=>({id:d.id,...d.data()}));try{bkRepair()}catch(_){}if(bkOpen&&!document.querySelector(".sheet-bg"))bkRender();if(hbOpen&&!trOpen&&!crOpen&&!bkOpen)hbBubble()});
-  sub("crochet",s=>{cros=s.docs.map(d=>({id:d.id,...d.data()}));try{crHeal()}catch(_){}{const w=crPendRow&&cros.find(x=>x.id===crPendRow.id);if(w)w.row=crPendRow.row}if(crOpen&&!document.activeElement?.closest?.("#crPage")&&!document.querySelector(".cr-sheet"))crRender();if(hbOpen&&!trOpen&&!crOpen&&!bkOpen)hbBubble()});
+  sub("books",s=>{books=s.docs.map(d=>({id:d.id,...d.data()}));try{bkRepair()}catch(_){}if(bkOpen&&!document.querySelector(".sheet-bg"))bkRender();if(hbOpen&&!trOpen&&!crOpen&&!bkOpen&&!mvOpen)hbBubble()});
+  sub("movies",s=>{movies=s.docs.map(d=>({id:d.id,...d.data()}));if(mvOpen&&!document.querySelector(".sheet-bg"))mvRender()});
+  sub("crochet",s=>{cros=s.docs.map(d=>({id:d.id,...d.data()}));try{crHeal()}catch(_){}{const w=crPendRow&&cros.find(x=>x.id===crPendRow.id);if(w)w.row=crPendRow.row}if(crOpen&&!document.activeElement?.closest?.("#crPage")&&!document.querySelector(".cr-sheet"))crRender();if(hbOpen&&!trOpen&&!crOpen&&!bkOpen&&!mvOpen)hbBubble()});
   sub("tarot",s=>{tarots=s.docs.map(d=>({id:d.id,...d.data()}));{const c=trCase();if(c)Object.assign(c,trPend)}if(trOpen&&!document.activeElement?.closest?.("#tarotPage"))renderTarot();if(tab==="ov")render()});
   sub("stickies",s=>{stickies=s.docs.map(d=>({id:d.id,...d.data()}));if(!(document.activeElement&&(document.activeElement.id==="stEd")))stRender()});
   sub("diary",s=>{diary={};s.docs.forEach(d=>diary[d.id]=d.data());if(dyOpen)renderDiary()});
