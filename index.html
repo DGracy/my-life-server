@@ -8029,7 +8029,7 @@ function bkRepair(){books.forEach(b=>{if(!b.imp||b.st!=="want"||!b.why)return;co
     if(lm)bkSet(b.id,{why:rest.slice(0,60),link:lm[0]})})}
 function bkOpenRoom(){bkOpen=true;if(!bkTab)bkTab=bkBy("read").length?"read":bkBy("done").length?"shelf":"want";bkRender()}
 function bkClose(){bkOpen=false;bkDraw=null;document.getElementById("bkPage")?.remove();if(hbOpen){renderHobby("book")}else if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen)document.body.classList.remove("mb-on")}
-function bkRender(){if(!bkOpen&&!mvOpen)return;let pg=document.getElementById("bkPage");
+function bkRender(){if(!bkOpen)return;let pg=document.getElementById("bkPage");
   if(!pg){pg=document.createElement("div");pg.id="bkPage";pg.className="mbpage cr-page bk-page";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("书房","Reading room"));document.body.appendChild(pg);pg.addEventListener("click",bkClick);document.body.classList.add("mb-on")}
   const y=pg.scrollTop,tabs=[["shelf",L("书架","Shelf")],["read",L("在读","Reading")],["want",L("想读","To read")]];
   pg.innerHTML=`<div class="cr-in"><div class="cr-top"><button class="cr-back" data-bk="x" aria-label="${L("返回","Back")}">‹</button><h2>${L("书房","Reading room")}</h2></div>
