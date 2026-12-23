@@ -171,7 +171,9 @@ nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:v
 .ov-hc{border:none;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;background:var(--surface-2);color:var(--fg);cursor:pointer;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--habit) 45%,transparent)}.ov-hc.on{background:color-mix(in srgb,var(--habit) 22%,var(--surface));color:color-mix(in srgb,var(--habit) 60%,var(--fg));box-shadow:none}
 .ov-it.ovstep .ov-ck{border-style:dashed}.ov-t small{display:block;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ov-tag.late{color:var(--danger)}
 .ov-chip.ovstep{background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 55%,transparent)}.ov-chip em{font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:9em}
-.sday{border:none;border-radius:999px;padding:2px 9px;font:inherit;font-size:11.5px;background:var(--surface-2);color:var(--muted);cursor:pointer;white-space:nowrap;flex:none}.sday.set{background:color-mix(in srgb,var(--brand) 15%,var(--surface));color:var(--brand)}
+.sday{border:none;border-radius:999px;padding:2px 9px;font:inherit;font-size:11.5px;background:var(--surface-2);color:var(--muted);cursor:pointer;white-space:nowrap;flex:none}.sub .smin{margin-left:8px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sub:not(:hover):not(:focus-within) .sday:not(.set){opacity:0}
+.sday.set{background:color-mix(in srgb,var(--brand) 15%,var(--surface));color:var(--brand)}
 .ov-loose{border:1.5px dashed var(--line);border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.ov-lc{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted)}.ov-loose .ov-dh small{font-size:12px}
 .ov-lr{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:12px;padding:8px 10px}.ov-lr>*:not(.ov-t){flex:none}.ov-lr .ov-ck{width:20px;height:20px}
 .ov-put{border:none;border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;background:color-mix(in srgb,var(--brand) 14%,var(--surface));color:var(--brand);cursor:pointer;white-space:nowrap}
@@ -2343,6 +2345,7 @@ h5.t-g{--tp:#cfe8c8}
 .mv-posts button{flex:0 0 86px;border:2px solid transparent;border-radius:10px;padding:0;background:none;cursor:pointer;font:inherit;color:var(--fg)}
 .mv-posts img{width:86px;height:124px;object-fit:cover;border-radius:8px;display:block}.mv-posts small{display:block;font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mv-chosen{display:flex;align-items:center;gap:12px;margin:4px 0 8px}.mv-chosen img{width:60px;height:86px;object-fit:cover;border-radius:8px}
+.mv-chosen .mv-own{color:#5e9a5b;text-decoration:none;font-weight:600}
 .mv-chosen button{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .mv-fab,.btn.mv-pri{background:#2f3a5c!important;color:#fff!important}
 .bk-cvrow{display:flex;align-items:center;gap:12px;margin:4px 0 10px}.bk-cvrow .bk-cv{flex:0 0 auto}
@@ -5851,7 +5854,7 @@ function startFocus(taskId,subI){
   const t=taskId?tasks.find(x=>x.id===taskId):null;
   if(P&&P.phase==="focus"){
     if(taskId!==undefined&&taskId!==P.taskId)switchTask(taskId,subI);
-    else if(subI!=null&&!isNaN(subI))P.subI=subI;
+    else if(subI!=null&&!isNaN(subI))subSwitch(subI);
     P.open=true;saveP();renderPomo();return}
   const len=pomoLen(pset.mode);
   P={phase:"focus",mode:pset.mode,focusMin:len?len[0]:null,breakMin:len?len[1]:0,taskId:t?t.id:null,space:t?t.space:(tab==="study"||tab==="work"?tab:null),subI:t&&subI!=null&&!isNaN(subI)?subI:(t&&t.subs&&t.subs.length?t.subs.findIndex(x=>!x.done):null),
@@ -5859,8 +5862,10 @@ function startFocus(taskId,subI){
   if(P.subI!=null&&P.subI<0)P.subI=null;
   saveP(); askNotify(); wakeOn(); renderPomo(); render();
 }
+const pSubT=()=>{const t=P&&P.taskId&&tasks.find(x=>x.id===P.taskId);return t&&P.subI!=null&&t.subs&&t.subs[P.subI]?t.subs[P.subI].t:null};
+function subSwitch(ni){if(!P||P.subI===ni)return;if(P.phase==="focus"){const e=elapsed();P.segs.push({taskId:P.taskId,space:P.space,st:pSubT(),ms:e-(P.segAt||0)});P.segAt=e}P.subI=ni}
 function switchTask(taskId,subI){
-  const e=elapsed(); P.segs.push({taskId:P.taskId,space:P.space,ms:e-P.segAt}); P.segAt=e;
+  const e=elapsed(); P.segs.push({taskId:P.taskId,space:P.space,st:pSubT(),ms:e-P.segAt}); P.segAt=e;
   const t=taskId?tasks.find(x=>x.id===taskId):null;
   P.taskId=t?t.id:null; P.space=t?t.space:P.space; P.subI=t&&t.subs&&t.subs.length?(subI!=null&&!isNaN(subI)?subI:t.subs.findIndex(x=>!x.done)):null; if(P.subI<0)P.subI=null;
   saveP();
@@ -5870,9 +5875,9 @@ function recordSession0(){
   if(!P||P.phase!=="focus")return {tomato:false,mins:0};
   const cb=coinStats();setTimeout(()=>coinFloat(cb),60);
   // a countdown can't run longer than it was set for (a sleeping laptop shouldn't record hours)
-  const e=P.focusMin&&P.mode!=="up"?Math.min(elapsed(),P.focusMin*6e4+6e4):elapsed(); const segs=[...(P.segs||[]),{taskId:P.taskId,space:P.space,ms:e-(P.segAt||0)}].filter(s=>s.ms>=3e4);
+  const e=P.focusMin&&P.mode!=="up"?Math.min(elapsed(),P.focusMin*6e4+6e4):elapsed(); const segs=[...(P.segs||[]),{taskId:P.taskId,space:P.space,st:pSubT(),ms:e-(P.segAt||0)}].filter(s=>s.ms>=3e4);
   const total=e/6e4, tomato=total>=10, day=dayOf(P.startAt);
-  segs.forEach((s,i)=>{const ref=db.collection("pomos").doc("s"+P.startAt+"_"+i);const doc={taskId:s.taskId||null,space:s.space||null,start:P.startAt,end:Date.now(),mins:Math.round(s.ms/6e3)/10,day,mode:P.mode,tomato:tomato&&i===segs.length-1};
+  segs.forEach((s,i)=>{const ref=db.collection("pomos").doc("s"+P.startAt+"_"+i);const doc={taskId:s.taskId||null,space:s.space||null,...(s.st?{st:String(s.st).slice(0,120)}:{}),start:P.startAt,end:Date.now(),mins:Math.round(s.ms/6e3)/10,day,mode:P.mode,tomato:tomato&&i===segs.length-1};
     if(!pomos.some(x=>x.id===ref.id))pomos.push({id:ref.id,...doc});queued(ref.path,()=>ref.set(doc))});
   if(tomato&&!segs.length){const ref=db.collection("pomos").doc("s"+P.startAt+"_t");const doc={taskId:null,space:P.space||null,start:P.startAt,end:Date.now(),mins:Math.round(total*10)/10,day,mode:P.mode,tomato:true};pomos.push({id:ref.id,...doc});queued(ref.path,()=>ref.set(doc))}
   return {tomato,mins:total};
@@ -5992,7 +5997,7 @@ async function openPip(){
     if(a==="next"){toPick(false);pipBig=true;drawPip(true);setTimeout(pipFit,30);return}
     if(a==="sub"){const t=curTask(),i=+b.dataset.i;if(!t||!t.subs||!t.subs[i])return;const subs=t.subs.map(x=>({...x}));subs[i].done=!subs[i].done;if(subs[i].done)subs[i].at=Date.now();else delete subs[i].at;
       if(subs.every(x=>x.done)){t.subs=subs;completeTask(t,null);toBreak(t);pipBig=true;drawPip(true);setTimeout(pipFit,30);return}
-      setSubs(t,subs);if(subs[i].done&&P.subI===i){const nx=subs.findIndex(x=>!x.done);P.subI=nx>=0?nx:null;saveP()}renderPomo();drawPip(true);pipArm(4000);return}
+      setSubs(t,subs);if(subs[i].done&&P.subI===i){const nx=subs.findIndex(x=>!x.done);subSwitch(nx>=0?nx:null);saveP()}renderPomo();drawPip(true);pipArm(4000);return}
     if(a==="done"){const t=curTask();if(!t)return;completeTask(t,null);toBreak(t);pipBig=true;drawPip(true);setTimeout(pipFit,30);return}});
   pipWin.addEventListener("pagehide",()=>{pipWin=null;clearTimeout(pipT);renderPomo()});
   drawPip(true);renderPomo();setTimeout(pipFit,60);
@@ -6104,7 +6109,7 @@ document.addEventListener("click",e=>{
   if(a==="next"){toPick(false);return}
   if(a==="done"){const t=curTask();if(!t)return;
     if(P.subI!=null&&t.subs&&t.subs[P.subI]){const subs=t.subs.map(x=>({...x}));subs[P.subI].done=true;const nx=subs.findIndex(x=>!x.done);
-      if(nx>=0){setSubs(t,subs);P.subI=nx;P.msg={t:L("上一步做完啦！接着下一步，计时不停～","Step done! On to the next one, timer keeps going～"),at:Date.now()};saveP();renderPomo();return}
+      if(nx>=0){setSubs(t,subs);subSwitch(nx);P.msg={t:L("上一步做完啦！接着下一步，计时不停～","Step done! On to the next one, timer keeps going～"),at:Date.now()};saveP();renderPomo();return}
       t.subs=subs}
     completeTask(t,b);toBreak(t);return}
 });
@@ -6435,9 +6440,9 @@ function subsBlock(t){
   const next=s.findIndex(x=>!x.done);
   const open=!s.length||subOpen.has(t.id)||subAdding===t.id||!!(subEditing&&subEditing.id===t.id);
   if(!open)return "";
-  const rows=[]; let hidden=0;
+  const rows=[]; let hidden=0;const sm={};pomos.forEach(p=>{if(p.taskId===t.id&&p.st)sm[p.st]=(sm[p.st]||0)+(+p.mins||0)});
   s.forEach((x,i)=>{
-    rows.push(`<div class="sub${x.done?" d":""}${i===next?" nx":""}"><button class="c" data-act="subtoggle" data-id="${t.id}" data-i="${i}" aria-label="${x.done?L("标记为没做完","Mark as not done"):L("这一步做完了","Mark step done")}">${x.done?"✓":""}</button><span class="tx">${subEditing&&subEditing.id===t.id&&subEditing.i===i?`<input class="subin subed" id="subed-${t.id}-${i}" data-subedit="${t.id}" data-i="${i}" maxlength="120" value="${esc(x.t)}">`:`<span class="subt" data-act="subedit" data-id="${t.id}" data-i="${i}" title="${L("点一下改这一步","Tap to edit")}">${esc(x.t)}</span>`}${i===next?`<em>${L("下一步","Next")}</em>`:""}</span>${x.done?"":`<button class="sday${x.day?" set":""}" data-act="ovsubday" data-id="${t.id}" data-i="${i}" title="${L("这一步哪天做","Which day for this step")}">${x.day?ovShort(x.day):L("哪天做","Which day")}</button>`}${!x.done&&typeof startFocus==="function"?(i===next?`<button class="go" data-act="substart" data-id="${t.id}" data-i="${i}">▶ ${L("开始","Start")}</button>`:`<button class="go gsm" data-act="substart" data-id="${t.id}" data-i="${i}" aria-label="${L("先做这一步","Do this step now")}">▶</button>`):""}</div>`)});
+    rows.push(`<div class="sub${x.done?" d":""}${i===next?" nx":""}"><button class="c" data-act="subtoggle" data-id="${t.id}" data-i="${i}" aria-label="${x.done?L("标记为没做完","Mark as not done"):L("这一步做完了","Mark step done")}">${x.done?"✓":""}</button><span class="tx">${subEditing&&subEditing.id===t.id&&subEditing.i===i?`<input class="subin subed" id="subed-${t.id}-${i}" data-subedit="${t.id}" data-i="${i}" maxlength="120" value="${esc(x.t)}">`:`<span class="subt" data-act="subedit" data-id="${t.id}" data-i="${i}" title="${L("点一下改这一步","Tap to edit")}">${esc(x.t)}</span>`}${i===next?`<em>${L("下一步","Next")}</em>`:""}${sm[x.t]>=1?`<small class="smin">${fmtHM(Math.round(sm[x.t]))}</small>`:""}</span>${x.done?"":`<button class="sday${x.day?" set":""}" data-act="ovsubday" data-id="${t.id}" data-i="${i}" title="${L("这一步哪天做","Which day for this step")}">${x.day?ovShort(x.day):L("哪天做","Which day")}</button>`}${!x.done&&typeof startFocus==="function"?(i===next?`<button class="go" data-act="substart" data-id="${t.id}" data-i="${i}">▶ ${L("开始","Start")}</button>`:`<button class="go gsm" data-act="substart" data-id="${t.id}" data-i="${i}" aria-label="${L("先做这一步","Do this step now")}">▶</button>`):""}</div>`)});
   return `<div class="subwrap">${rows.join("")}
     ${subAdding===t.id?`<input class="subin" id="subin-${t.id}" data-subadd="${t.id}" maxlength="120" placeholder="${L("加一步，回车保存","Add a step, press Enter")}">`:`<button class="addsub" data-act="subadd" data-id="${t.id}">＋ ${L("加子任务","Add subtask")}</button>`}</div>`;
 }
@@ -8306,7 +8311,7 @@ async function mvLookup(q){if(mvLookCache.has(q))return mvLookCache.get(q);let o
   mvLookCache.set(q,out);return out}
 function mvForm(m){let mood=m?m.mood||"":(mvMood!=="any"?mvMood:""),poster=m?m.poster||"":"",lt=null,seq=0;
   const drawM=bg=>bg.querySelectorAll("[data-cs=mood]").forEach(b=>b.classList.toggle("on",b.dataset.v===mood));
-  const drawP=bg=>{const el=bg.querySelector(".mv-chosen");el.innerHTML=poster?`<img src="${esc(poster)}" alt="" referrerpolicy="no-referrer"><button type="button" data-cs="nopost">${L("不要海报","No poster")}</button>`:"";el.hidden=!poster};
+  const drawP=bg=>{const el=bg.querySelector(".mv-chosen");el.innerHTML=poster?`<img src="${esc(poster)}" alt="" referrerpolicy="no-referrer"><button type="button" class="mv-own" data-cs="ownpost">${L("换一张","Change")}</button><button type="button" data-cs="nopost">${L("不要海报","No poster")}</button>`:`<button type="button" class="mv-own" data-cs="ownpost">${L("放一张海报 · 可以截图","Add a poster · a screenshot works")}</button>`;el.hidden=false};
   const bg=crSheet(`<h3>${m?L("这部电影","This film"):L("记一部电影","Add a film")}</h3>
     <label class="field"><span>${L("片名","Title")}</span><input id="mvT" maxlength="60" value="${esc(m?m.title:"")}" placeholder="${L("比如：千与千寻","e.g. Spirited Away")}" autocomplete="off"></label>
     <div class="mv-look" hidden></div><div class="mv-chosen" hidden></div>
@@ -8317,6 +8322,7 @@ function mvForm(m){let mood=m?m.mood||"":(mvMood!=="any"?mvMood:""),poster=m?m.p
       if(a==="mood"){mood=mood===b.dataset.v?"":b.dataset.v;drawM(bg);return}
       if(a==="post"){const r=(bg._look||[])[+b.dataset.i];if(!r)return;poster=r.poster;bg.querySelector(".mv-look").hidden=true;drawP(bg);return}
       if(a==="nopost"){poster="";drawP(bg);return}
+      if(a==="ownpost"){crPick(false,u=>{poster=u[0];bg.querySelector(".mv-look").hidden=true;drawP(bg)});return}
       if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}mvDel(m.id);bg.remove();mvRender();return}
       if(a==="save"){const t=bg.querySelector("#mvT").value.trim().slice(0,60);if(!t){bg.querySelector("#mvT").focus();return}
         const v={title:t,why:bg.querySelector("#mvW").value.trim().slice(0,60),mood,poster:poster||""};bg.remove();
