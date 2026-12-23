@@ -2348,6 +2348,63 @@ h5.t-g{--tp:#cfe8c8}
 .mv-chosen .mv-own{color:#5e9a5b;text-decoration:none;font-weight:600}
 .mv-chosen button{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .mv-fab,.btn.mv-pri{background:#2f3a5c!important;color:#fff!important}
+/* 放映厅: one look in both themes — a dark plum cinema */
+.mv-cin{--fg:#f3ecff;--muted:#b9acd8;--bg:#15101f;--surface:#2a2140;background:radial-gradient(120% 50% at 50% 0%,#3a2a4f 0%,#1c1530 55%,#15101f 100%) fixed;color:var(--fg);color-scheme:dark}
+.mv-cin .cr-back{background:rgba(255,255,255,.1);box-shadow:none}
+.mv-cin .cr-top h2{letter-spacing:2px}
+.mv-marq{margin-left:auto;display:flex;gap:5px}.mv-marq i{width:6px;height:6px;border-radius:50%;background:#ffd56b;box-shadow:0 0 6px #ffd56b;animation:mvBlink 1.6s infinite}.mv-marq i:nth-child(2n){animation-delay:.8s}
+@keyframes mvBlink{50%{opacity:.35}}
+.mv-stage{position:relative;margin:16px calc(-1*max(16px,env(safe-area-inset-left))) 0;padding:14px 46px 0;overflow:hidden}
+.mv-val{position:absolute;left:0;right:0;top:0;height:16px;background:radial-gradient(circle at 12px -2px,#b02a43 0 13px,transparent 14px) 0 0/24px 16px;z-index:3}
+.mv-cl,.mv-cr{position:absolute;top:0;bottom:0;width:40px;background:repeating-linear-gradient(90deg,#8e1f33 0 8px,#b02a43 8px 16px);z-index:2}
+.mv-cl{left:0;border-radius:0 0 22px 0;box-shadow:inset -6px 0 10px rgba(0,0,0,.35)}.mv-cr{right:0;border-radius:0 0 0 22px;box-shadow:inset 6px 0 10px rgba(0,0,0,.35)}
+.mv-curt .mv-cl,.mv-curt .mv-cr{animation:mvCurt 1.2s cubic-bezier(.5,0,.2,1) both}
+@keyframes mvCurt{0%,15%{width:51%}100%{width:40px}}
+.mv-scr{position:relative;border-radius:10px;background:linear-gradient(180deg,#f4efe6,#ddd4c6);color:#2a2238;padding:14px;box-shadow:0 0 40px rgba(255,236,200,.3),0 10px 30px rgba(0,0,0,.4);display:flex;gap:14px;align-items:center;max-width:460px;margin:0 auto}
+.mv-scr.empty{flex-direction:column;gap:2px;padding:30px 14px;text-align:center}.mv-scr.empty b{font-size:17px}.mv-scr small{color:#6b6378;font-size:13px}
+.mv-scr .pst{border:0;padding:0;background:none;cursor:pointer;flex:0 0 66px}
+.mv-stub.sc{width:66px;flex:0 0 66px;height:94px;min-height:0;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.2)}.mv-stub.sc b{font-size:28px}
+.mv-scr .bd{flex:1;min-width:0}.mv-scr .now{font-size:11px;font-weight:700;letter-spacing:1.5px;color:#b02a43}
+.mv-scr .bd>b{display:block;font-size:19px;margin:2px 0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv-scr .ep{display:flex;align-items:center;gap:10px;margin-top:8px}.mv-scr .bar{flex:1;height:6px;border-radius:3px;background:rgba(0,0,0,.1);overflow:hidden}.mv-scr .bar i{display:block;height:100%;background:#7fae6f;border-radius:3px}.mv-scr .sp{flex:1}
+.mv-scr .ep button{border:0;border-radius:999px;padding:7px 14px;background:#2f2340;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.mv-scr .dots{position:absolute;left:0;right:0;bottom:-18px;display:flex;justify-content:center;gap:6px}.mv-scr .dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}.mv-scr .dots button.on{background:#ffd56b}
+.mv-beam{display:block;height:26px;margin:0 60px 4px;background:linear-gradient(180deg,rgba(255,236,200,.16),transparent);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}
+.mv-hall{margin:8px 0 14px}.mv-hall h4{margin:0 2px 8px;font-size:14px;font-weight:600;color:#cbbde6;display:flex;align-items:center;gap:8px}
+.mv-hall h4 span{font-size:12px;padding:2px 8px;border-radius:6px;background:rgba(255,213,107,.15);color:#ffd56b}
+.mv-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.mv-row::-webkit-scrollbar{display:none}
+.mv-seat{position:relative;flex:0 0 100px;height:98px;border:0;padding:0;background:none;cursor:pointer;font:inherit}
+.mv-seat .sb{position:absolute;left:6px;right:6px;top:0;height:64px;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#c43c55,#8e1f33);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.mv-seat .cu{position:absolute;left:0;right:0;top:58px;height:28px;border-radius:8px;background:#a62c44}
+.mv-seat .al,.mv-seat .ar{position:absolute;top:46px;width:10px;height:42px;border-radius:5px;background:#5a1625;z-index:1}.mv-seat .al{left:-2px}.mv-seat .ar{right:-2px}
+.mv-seat .tg{position:absolute;left:12px;right:12px;top:9px;z-index:2;background:#fff8ea;color:#2a2238;border-radius:4px;padding:5px 6px;font-size:12px;font-weight:700;line-height:1.25;text-align:left;box-shadow:0 2px 4px rgba(0,0,0,.25);transform:rotate(-3deg);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+.mv-seat:nth-child(2n) .tg{transform:rotate(2deg)}
+.mv-seat .tg small{display:block;font-weight:500;font-size:10.5px;color:#8a7f97;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-seat em,.mv-st em{font-style:normal;font-size:10px;font-weight:800;background:#b02a43;color:#fff;border-radius:4px;padding:0 4px;margin-right:4px;vertical-align:1px}
+.mv-seat.empty .sb{background:linear-gradient(180deg,#4a3a5e,#35294a)}.mv-seat.empty .cu{background:#3d3052}.mv-seat.empty .al,.mv-seat.empty .ar{background:#271d35}
+.mv-seat .plus{position:absolute;left:0;right:0;top:18px;text-align:center;color:#cbbde6;font-size:22px;z-index:2}
+.mv-seat:active .sb{filter:brightness(1.1)}
+.mv-kiosk{display:flex;align-items:center;gap:14px;width:100%;border:0;text-align:left;font:inherit;cursor:pointer;margin-top:10px;background:linear-gradient(180deg,#ffd56b,#f0b84a);color:#3a2a10;border-radius:18px;padding:14px 16px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.mv-kiosk:disabled{opacity:.55;cursor:default}.mv-kiosk b{font-size:17px;display:block}.mv-kiosk small{opacity:.8;font-size:13px}
+.mv-kiosk .mach{position:relative;width:50px;height:56px;border-radius:10px;background:#3a2a4f;flex:0 0 50px}
+.mv-kiosk .mach i{position:absolute;left:9px;right:9px;top:8px;height:15px;border-radius:4px;background:#7fd0ff;box-shadow:0 0 8px #7fd0ff}
+.mv-kiosk .mach u{position:absolute;left:14px;bottom:-8px;width:22px;height:16px;background:#fff8ea;border-radius:2px;transform:rotate(6deg)}
+.mv-kiosk:not(:disabled):active .mach u{animation:mvTk .4s}@keyframes mvTk{from{transform:translateY(-10px) rotate(6deg)}}
+.mv-book{display:flex;align-items:center;gap:10px;width:100%;border:0;font:inherit;text-align:left;cursor:pointer;margin-top:12px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.07);color:#cbbde6;font-size:14px}
+.mv-book span{flex:1}.mv-book b{color:#fff;font-size:18px}
+.mv-cin .mv-fab{background:#fff8ea!important;color:#2a2238!important;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.mv-cin .mv-st{box-shadow:0 4px 10px rgba(0,0,0,.35)}.mv-cin .mv-wall .mv-st:nth-child(4n+1){transform:rotate(-2deg)}.mv-cin .mv-wall .mv-st:nth-child(4n+2){transform:rotate(1.5deg)}.mv-cin .mv-wall .mv-st:nth-child(4n+3){transform:rotate(1deg)}.mv-cin .mv-wall .mv-st:nth-child(4n){transform:rotate(-1.5deg)}
+.mv-cin .mv-pg{background:rgba(255,248,234,.05);border-radius:16px;padding:4px 12px 14px;margin-top:12px}
+.mv-tix{background:#fff8ea;color:#2a2238;border-radius:14px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.25);transform:rotate(-1.5deg);margin:4px 4px 16px;animation:mvTix .5s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes mvTix{from{transform:translateY(40px) rotate(-1.5deg);opacity:0}}
+.mv-tix .h{background:#b02a43;color:#fff;padding:9px 14px;font-weight:800;letter-spacing:1.5px;display:flex;justify-content:space-between;font-size:13px}
+.mv-tix .bd{padding:14px;display:flex;gap:14px;align-items:center}.mv-tix .bd>div{min-width:0}.mv-tix b{font-size:19px;display:block;margin-bottom:6px}.mv-tix .meta{font-size:13px;color:#6b6378;line-height:1.7}
+.mv-stub.tk{width:70px;flex:0 0 70px;height:100px;min-height:0;border-radius:8px}.mv-stub.tk b{font-size:30px}
+.mv-tix .perf{display:block;border-top:2px dashed #e0d5c2;margin:0 12px 12px}
+.mv-kind{display:flex;background:color-mix(in srgb,var(--fg) 7%,transparent);border-radius:999px;padding:3px;margin:0 0 12px;width:max-content}
+.mv-kind button{border:0;background:none;font:inherit;font-size:14px;color:var(--fg);padding:6px 16px;border-radius:999px;cursor:pointer}.mv-kind button.on{background:#2f3a5c;color:#fff;font-weight:600}
+.mv-kind.sm button{font-size:13px;padding:5px 12px}
+.mv-nums{display:flex;gap:10px;align-items:flex-end}.mv-nums .field span{font-size:12.5px}.mv-nums .field{flex:1;min-width:0}.mv-nums input{width:100%}
 .bk-cvrow{display:flex;align-items:center;gap:12px;margin:4px 0 10px}.bk-cvrow .bk-cv{flex:0 0 auto}
 .bk-cvrow button{border:0;background:none;font:inherit;font-size:13px;color:#5e9a5b;font-weight:600;cursor:pointer}.bk-cvrow button.rm{color:var(--muted);font-weight:400}
 .cr-gotime{display:block;margin:12px auto 0;border:0;border-radius:999px;padding:9px 20px;font:inherit;font-size:14px;font-weight:600;background:#5e9a5b;color:#fff;cursor:pointer}
@@ -5295,7 +5352,7 @@ function dyDayBlocks(d){const J=journal[d]||{},dt=new Date(d+"T12:00:00"),[y,m,d
   grat.forEach((t,i)=>B.push({g:"grat",n:i+1,pre:i?"":`<h5 class="t-p">${L("感恩的小事","Small thanks")}</h5>`,h:esc(t)}));
   ms.forEach((x,i)=>B.push({g:"tk",pre:i?"":`<h5 class="t-o">${L("值得记住","Worth remembering")}</h5>`,h:dyTicket(x,d)}));
   dyBooks(d).forEach((b,i)=>B.push({g:"book",pre:i?"":`<h5 class="t-g">${L("读完的书","Finished reading")}</h5>`,h:dyBookHTML(b)}));
-  dyMovies(d).forEach((m,i)=>B.push({g:"movie",pre:i?"":`<h5 class="t-g">${L("看的电影","Films watched")}</h5>`,h:dyMovieHTML(m)}));
+  dyMovies(d).forEach((m,i)=>B.push({g:"movie",pre:i?"":`<h5 class="t-g">${L("看的片子","Watched")}</h5>`,h:dyMovieHTML(m)}));
   dyTarots(d).forEach((t,i)=>{const cs=(t.cards||[]).filter(c=>!c.of);
     B.push({g:"tarot",pre:i?"":`<h5 class="t-v">${L("给自己抽的牌","My own reading")}</h5>`,h:`<div class="dy-tr">${t.q?`<p class="dy-trq"><span>${L("问","Q")}</span>${esc(t.q)}</p>`:""}<div class="dy-trc">${cs.map(c=>`<figure><span class="dy-trim${c.rv?" rv":""}">${trImg(c,58)}</span><figcaption>${esc(trName(c.k))}${c.rv?`<em>${L("逆位","Reversed")}</em>`:""}</figcaption></figure>`).join("")}</div></div>`});
     const rd=[t.read,t.advice].filter(x=>(x||"").trim()).join("\n").trim();
@@ -7943,7 +8000,7 @@ const HB_ROOMS=()=>[
  {k:"tarot",name:L("占卜小屋","Reading room"),c:"#8f7bd6",g:"linear-gradient(#3b2f6e,#6a56b8)",in:"linear-gradient(#2c2356,#5a48a8)",m:"#c8bdf0",icon:HB_SVG.moon,hang:HB_SVG.mobile,prop:HB_SVG.candle},
  {k:"crochet",name:L("钩织屋","Crochet room"),c:"#ef9bb0",g:"linear-gradient(#ffe0e8,#ffc2d2)",in:"linear-gradient(#ffe9ec,#f9cfd6)",m:"#f7c6d0",icon:HB_SVG.yarn,hang:HB_SVG.hoop,prop:HB_SVG.basket},
  {k:"book",name:L("书房","Reading room"),c:"#9cc79a",g:"linear-gradient(#eef7ea,#d3ebcc)",in:"linear-gradient(#f3faef,#d9eed3)",m:"#cfe6c6",icon:BK_SVG.book,hang:BK_SVG.sign,prop:BK_SVG.stack},
- {k:"movie",name:L("电影小屋","Movie room"),c:"#7b86c9",g:"linear-gradient(#3a4470,#5a4c86)",in:"linear-gradient(#2c3458,#4a3f6b)",m:"#c3c8ec",icon:MV_SVG.door,hang:MV_SVG.sign,prop:MV_SVG.pop}];
+ {k:"movie",name:L("放映厅","Cinema"),c:"#7b86c9",g:"linear-gradient(#3a4470,#5a4c86)",in:"linear-gradient(#2c3458,#4a3f6b)",m:"#c3c8ec",icon:MV_SVG.door,hang:MV_SVG.sign,prop:MV_SVG.pop}];
 function hbMsgs(){try{crHeal()}catch(_){}const td=todayStr(),out=[];
   tarots.filter(t=>t.revisit&&t.revisit<=td&&!t.after).forEach(t=>out.push({a:[L("要不要去问问 ","Check in with "),t.who||L("那个人","them")],b:L("后来怎么样啦？","How did it go?"),go:()=>{hbOpenRoom("tarot",()=>{trId=t.id;trView="case";renderTarot()})}}));
   cros.filter(x=>x.kind==="wip").sort((a,b)=>(b.upd||0)-(a.upd||0)).slice(0,2).forEach(w=>out.push({a:[`${w.name||L("在勾的","Your project")}`,L(` 勾到第 ${w.row||0} 圈啦`,` is on row ${w.row||0}`)],b:L("今天要不要接着勾？","Carry on today?"),go:()=>{crTab="wip";crWip=w.id;hbOpenRoom("crochet")}}));
@@ -8227,8 +8284,8 @@ function bkImport(){let rows=[],wipe=false;const mn=k=>(BK_MOODS().find(x=>x[0]=
 // the diary: a day when a book was finished
 const dyBooks=d=>typeof books!=="undefined"?books.filter(b=>b.st==="done"&&b.done===d&&!b.imp):[];
 function dyBookHTML(b){return `<div class="dy-bk1">${bkCover(b,"dy")}<div><b>《${esc(b.title)}》</b>${b.author?`<small>${esc(b.author)}</small>`:""}${b.rating?`<div class="bk-rs">${bkStars(b.rating,14)}</div>`:""}${b.feel?`<p>${esc(b.feel)}</p>`:""}${b.quote?`<q>${esc(b.quote)}</q>`:""}</div></div>`}
-/* ---------- 电影小屋: films to watch, tonight's pick, a wall of ticket stubs ---------- */
-let movies=[],mvOpen=false,mvTab="want",mvMood="any";
+/* ---------- 放映厅: a little cinema. Screen = now showing, seats = to watch, ticket machine = tonight's pick, stub book = watched ---------- */
+let movies=[],mvOpen=false,mvTab="hall",mvScr=0,mvCurt=false;
 const MV_MOODS=()=>[["light",L("轻松下饭","Easy watch")],["cry",L("想哭一场","A good cry")],["brain",L("烧脑","Mind-bender")],["together",L("一起看","Watch together")]];
 const MV_COLORS=["#e98a8a","#e7a65b","#7fae6f","#6f9fd1","#9a85d6","#d78ab8","#5fb3a8"];
 const mvCol=m=>MV_COLORS[bkHash(m.title||"")%MV_COLORS.length];
@@ -8236,105 +8293,146 @@ function mvSet(id,patch){const x=movies.find(y=>y.id===id);if(x)Object.assign(x,
 function mvAdd(o){const ref=db.collection("movies").doc(),x={...o,at:Date.now()};movies.push({id:ref.id,...x});queued(ref.path,()=>ref.set(x));return ref.id}
 function mvDel(id){movies=movies.filter(x=>x.id!==id);const r=db.doc("movies/"+id);queued(r.path,()=>r.delete())}
 const mvMoodName=k=>(MV_MOODS().find(m=>m[0]===k)||[])[1]||"";
+const mvTV=m=>m.kind==="tv";
 const mvStub=(m,cls)=>`<span class="mv-stub ${cls||""}" style="--mc:${mvCol(m)}"><b>${esc((m.title||"?").slice(0,1))}</b>${m.poster?`<img src="${esc(m.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span>`;
-const MV_REEL=`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#fff" opacity=".95"/><circle cx="22" cy="22" r="4" fill="#4a3f6b"/>${[0,72,144,216,288].map(a=>`<circle cx="${(22+11*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(22+11*Math.sin(a*Math.PI/180)).toFixed(1)}" r="4.5" fill="#4a3f6b"/>`).join("")}</svg>`;
+const mvEpTxt=m=>(m.ss?L(`第 ${m.ss} 季 · `,`S${m.ss} · `):"")+(m.ep?L(`看到第 ${m.ep} 集`,`Up to ep ${m.ep}`):L("还没开始看","Not started"))+(m.eps?L(` / 共 ${m.eps} 集`,` of ${m.eps}`):"");
+const mvNightGet=()=>{try{const o=JSON.parse(localStorage.getItem("lifeos-mvNight")||"null");return o&&o.d===todayStr()?movies.find(m=>m.id===o.id&&m.st==="want")||null:null}catch(_){return null}};
+const mvNightSet=id=>{try{id?localStorage.setItem("lifeos-mvNight",JSON.stringify({d:todayStr(),id})):localStorage.removeItem("lifeos-mvNight")}catch(_){}};
 const MV_SVG={
   door:`<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect x="6" y="14" width="36" height="24" rx="4" fill="#fff"/><path d="M6 20h36M6 32h36" stroke="#4a3f6b" stroke-width="2"/>${[10,18,26,34].map(x=>`<rect x="${x}" y="15.5" width="4" height="3" rx="1" fill="#4a3f6b"/><rect x="${x}" y="33.5" width="4" height="3" rx="1" fill="#4a3f6b"/>`).join("")}<path d="M21 22.5v7l6-3.5z" fill="#e98a8a"/></svg>`,
   sign:`<svg viewBox="0 0 90 34" width="90" height="34" aria-hidden="true"><path d="M30 0v6M60 0v6" stroke="#9b7d5a" stroke-width="1.5"/><rect x="6" y="6" width="78" height="24" rx="6" fill="#2f3a5c"/>${[12,22,32,42,52,62,72,78].map(x=>`<circle cx="${x}" cy="9.5" r="1.6" fill="#ffd56b"/><circle cx="${x}" cy="26.5" r="1.6" fill="#ffd56b"/>`).join("")}<text x="45" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#ffd56b" font-family="sans-serif">CINEMA</text></svg>`,
-  pop:`<svg viewBox="0 0 40 44" width="40" height="44" aria-hidden="true"><circle cx="13" cy="12" r="6" fill="#fff6dc"/><circle cx="20" cy="9" r="6.5" fill="#fffaf0"/><circle cx="27" cy="12" r="6" fill="#fff6dc"/><circle cx="17" cy="15" r="5" fill="#ffe9a8"/><path d="M8 16h24l-3 26H11z" fill="#fff"/><path d="M12 16l2 26M20 16v26M28 16l-2 26" stroke="#e98a8a" stroke-width="3"/></svg>`};
-function mvOpenRoom(){mvOpen=true;if(!movies.some(m=>m.st!=="done")&&movies.some(m=>m.st==="done"))mvTab="seen";mvRender()}
+  pop:`<svg viewBox="0 0 40 44" width="40" height="44" aria-hidden="true"><circle cx="13" cy="12" r="6" fill="#fff6dc"/><circle cx="20" cy="9" r="6.5" fill="#fffaf0"/><circle cx="27" cy="12" r="6" fill="#fff6dc"/><circle cx="17" cy="15" r="5" fill="#ffe9a8"/><path d="M8 16h24l-3 26H11z" fill="#fff"/><path d="M12 16l2 26M20 16v26M28 16l-2 26" stroke="#e98a8a" stroke-width="3"/></svg>`,
+  tix:`<svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path d="M2 3h24v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4z" fill="#ffd56b"/><path d="M18 4v12" stroke="#a8781e" stroke-width="1.4" stroke-dasharray="2 2"/></svg>`};
+function mvOpenRoom(){mvOpen=true;mvTab="hall";mvCurt=true;mvRender()}
 function mvClose(){mvOpen=false;document.getElementById("mvPage")?.remove();if(hbOpen){renderHobby("movie")}else if(!mbOpen&&!idOpen&&!shOpen&&!hmOpen)document.body.classList.remove("mb-on")}
 function mvRender(){if(!mvOpen)return;let pg=document.getElementById("mvPage");
-  if(!pg){pg=document.createElement("div");pg.id="mvPage";pg.className="mbpage cr-page mv-page";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("电影小屋","Movie room"));document.body.appendChild(pg);pg.addEventListener("click",mvClick);document.body.classList.add("mb-on")}
-  const y=pg.scrollTop,tabs=[["want",L("想看","To watch")],["seen",L("看过的","Watched")]];
-  pg.innerHTML=`<div class="cr-in"><div class="cr-top"><button class="cr-back" data-mv="x" aria-label="${L("返回","Back")}">‹</button><h2>${L("电影小屋","Movie room")}</h2></div>
-    <div class="cr-tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${mvTab===k}" class="${mvTab===k?"on":""}" data-mv="tab" data-v="${k}">${t}</button>`).join("")}</div>
-    ${mvTab==="seen"?mvSeenHTML():mvWantHTML()}</div><button class="cr-fab mv-fab" data-mv="new">＋ ${L("记一部","Add a film")}</button>`;pg.scrollTop=y}
-function mvWantHTML(){const ws=movies.filter(m=>m.st!=="done").sort((a,b)=>(b.at||0)-(a.at||0));
-  if(!ws.length)return `<div class="cr-empty">${MV_SVG.pop}<p>${L("想看的电影记在这里，到时候就不会忘啦","Films you want to see go here, so you won't forget")}</p></div>`;
-  const pool=ws.filter(m=>mvMood==="any"||m.mood===mvMood);
-  return `<p class="mv-q">${L("今晚想看什么样的？","What are you in the mood for?")}</p>
-    <div class="mv-chips">${[...MV_MOODS(),["any",L("都可以","Anything")]].map(([k,t])=>`<button class="${mvMood===k?"on":""}" data-mv="mood" data-v="${k}">${t}</button>`).join("")}</div>
-    <button class="mv-pick" data-mv="pick"${pool.length?"":" disabled"}>${MV_REEL}<span><b>${L("今晚看什么","What to watch tonight")}</b><small>${pool.length?L(`从 ${pool.length} 部里帮你抽一部`,`Pick one of ${pool.length}`):L("这个心情还没有记电影","Nothing for this mood yet")}</small></span></button>
-    <h4 class="mv-h">${L(`想看 · ${ws.length} 部`,`To watch · ${ws.length}`)}</h4>
-    ${ws.map(m=>`<button class="mv-tk" data-mv="open" data-id="${m.id}">${mvStub(m)}<span class="bd"><b>${esc(m.title)}</b><small>${esc(m.why||"")}</small></span>${m.mood?`<span class="tag">${esc(mvMoodName(m.mood))}</span>`:""}</button>`).join("")}`}
+  if(!pg){pg=document.createElement("div");pg.id="mvPage";pg.className="mbpage cr-page mv-cin";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("放映厅","Cinema"));document.body.appendChild(pg);pg.addEventListener("click",mvClick);document.body.classList.add("mb-on")}
+  const y=pg.scrollTop;pg.innerHTML=mvTab==="stubs"?mvStubsHTML():mvHallHTML();
+  if(mvCurt){mvCurt=false;pg.classList.add("mv-curt");setTimeout(()=>pg.classList.remove("mv-curt"),1400)}
+  pg.scrollTop=y}
+function mvScreenList(){const n=mvNightGet(),on=movies.filter(m=>m.st==="on").sort((a,b)=>(b.upd||b.at||0)-(a.upd||a.at||0));return n?[n,...on]:on}
+function mvScreenHTML(){const ls=mvScreenList();
+  if(!ls.length)return `<div class="mv-scr empty"><b>${L("银幕还空着","The screen is empty")}</b><small>${L("去下面取一张今晚的票","Grab tonight's ticket below")}</small></div>`;
+  if(mvScr>=ls.length)mvScr=0;const m=ls[mvScr],tv=m.st==="on",pr=tv&&m.eps?Math.min(100,Math.round((m.ep||0)/m.eps*100)):0;
+  return `<div class="mv-scr"><button class="pst" data-mv="open" data-id="${m.id}">${mvStub(m,"sc")}</button><div class="bd"><span class="now">● ${tv?L("正在追","Watching"):L("今晚放映","Tonight")}</span><b>${esc(m.title)}</b><small>${tv?mvEpTxt(m):esc(m.why||mvMoodName(m.mood)||"")}</small>
+    <div class="ep">${pr||tv&&m.eps?`<span class="bar"><i style="width:${pr}%"></i></span>`:`<span class="sp"></span>`}${tv?`<button data-mv="ep1" data-id="${m.id}">${L("+1 集","+1 ep")}</button>`:`<button data-mv="fin" data-id="${m.id}">${L("看完了","Watched")}</button>`}</div></div>
+    ${ls.length>1?`<div class="dots">${ls.map((_,i)=>`<button class="${i===mvScr?"on":""}" data-mv="scr" data-v="${i}" aria-label="${i+1}"></button>`).join("")}</div>`:""}</div>`}
+function mvHalls(){const ws=movies.filter(m=>m.st==="want").sort((a,b)=>(a.at||0)-(b.at||0)),ks=MV_MOODS().map(x=>x[0]);
+  const gs=MV_MOODS().map(([k,t])=>({k,t,ms:ws.filter(m=>m.mood===k)})).filter(g=>g.ms.length),rest=ws.filter(m=>!ks.includes(m.mood));
+  if(rest.length||!gs.length)gs.push({k:"",t:gs.length?L("随便看看","Anything"):"",ms:rest});return gs}
+const mvSeatIn=`<i class="sb"></i><i class="al"></i><i class="ar"></i><i class="cu"></i>`;
+function mvHallsHTML(){return mvHalls().map((g,i)=>`<div class="mv-hall"><h4><span>${L(`${i+1} 号厅`,`Screen ${i+1}`)}</span>${esc(g.t)}</h4><div class="mv-row">${g.ms.map(m=>`<button class="mv-seat" data-mv="open" data-id="${m.id}">${mvSeatIn}<span class="tg">${mvTV(m)?`<em>${L("剧","TV")}</em>`:""}${esc(m.title)}${m.why?`<small>${esc(m.why)}</small>`:""}</span></button>`).join("")}<button class="mv-seat empty" data-mv="new" data-v="${g.k}" aria-label="${L("记一部","Add one")}">${mvSeatIn}<span class="plus">＋</span></button></div></div>`).join("")}
+function mvHallHTML(){const pool=movies.filter(m=>m.st==="want").length,ds=movies.filter(m=>m.st==="done"),yr=todayStr().slice(0,4),n=ds.filter(m=>(m.date||"").startsWith(yr)).length;
+  return `<div class="cr-in"><div class="cr-top"><button class="cr-back" data-mv="x" aria-label="${L("返回","Back")}">‹</button><h2>${L("放映厅","Cinema")}</h2><span class="mv-marq" aria-hidden="true">${"<i></i>".repeat(6)}</span></div>
+    <div class="mv-stage"><i class="mv-val"></i><i class="mv-cl"></i><i class="mv-cr"></i>${mvScreenHTML()}</div><i class="mv-beam"></i>
+    ${mvHallsHTML()}
+    <button class="mv-kiosk" data-mv="pick"${pool?"":" disabled"}><span class="mach"><i></i><u></u></span><span><b>${L("取一张今晚的票","Get tonight's ticket")}</b><small>${pool?L(`从 ${pool} 部里帮你抽`,`Picks one of ${pool}`):L("座位上还没有片子","No films in the seats yet")}</small></span></button>
+    <button class="mv-book" data-mv="stubs">${MV_SVG.tix}<span>${L("票根册","Stub book")}${ds.length?L(` · 今年看了 ${n} 部`,` · ${n} this year`):""}</span><b>›</b></button>
+  </div><button class="cr-fab mv-fab" data-mv="new">＋ ${L("记一部","Add one")}</button>`}
+function mvStubsHTML(){return `<div class="cr-in"><div class="cr-top"><button class="cr-back" data-mv="hall" aria-label="${L("返回","Back")}">‹</button><h2>${L("票根册","Stub book")}</h2></div>${mvSeenHTML()}</div>`}
 function mvSeenHTML(){const ds=movies.filter(m=>m.st==="done").sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.at||0)-(a.at||0));
-  if(!ds.length)return `<div class="cr-empty">${MV_SVG.pop}<p>${L("看完一部点「看完了」，票根会贴在这里","Mark a film watched and its ticket stub lands here")}</p></div>`;
+  if(!ds.length)return `<div class="cr-empty">${MV_SVG.pop}<p>${L("看完一部点「看完了」，票根会贴在这里","Mark one watched and its stub lands here")}</p></div>`;
   const yr=todayStr().slice(0,4),n=ds.filter(m=>(m.date||"").startsWith(yr)).length,groups=[];
   ds.forEach(m=>{const k=(m.date||"").slice(0,7)||"—";let g=groups.find(x=>x.k===k);if(!g)groups.push(g={k,ms:[]});g.ms.push(m)});
   const mon=k=>k==="—"?L("没写日期","No date"):k.slice(0,4)===yr?L(`${+k.slice(5,7)} 月`,new Date(k+"-01").toLocaleString("en",{month:"long"})):L(`${k.slice(0,4)} 年 ${+k.slice(5,7)} 月`,k);
-  return `<p class="mv-big">${L(`今年看了 ${n} 部`,`${n} watched this year`)}</p>${groups.map(g=>`<h4 class="mv-h">${mon(g.k)}</h4><div class="mv-wall">${g.ms.map(m=>`<button class="mv-st${m.poster?" ph":""}" style="--mc:${mvCol(m)}" data-mv="open" data-id="${m.id}">${m.poster?`<img src="${esc(m.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('ph');this.remove()">`:""}<span class="tx"><b>${esc(m.title)}</b>${m.feel?`<i>「${esc(m.feel)}」</i>`:""}</span><span class="ft">${m.rating?`<span class="mv-sr">${"★".repeat(m.rating)}${"☆".repeat(5-m.rating)}</span>`:""}<small>${m.date?bkMD(m.date):""}</small></span></button>`).join("")}</div>`).join("")}`}
-function mvClick(e){const b=e.target.closest("[data-mv]");if(!b)return;const a=b.dataset.mv;
+  return `<p class="mv-big">${L(`今年看了 ${n} 部`,`${n} watched this year`)}</p>${groups.map(g=>`<div class="mv-pg"><h4 class="mv-h">${mon(g.k)}</h4><div class="mv-wall">${g.ms.map(m=>`<button class="mv-st${m.poster?" ph":""}" style="--mc:${mvCol(m)}" data-mv="open" data-id="${m.id}">${m.poster?`<img src="${esc(m.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('ph');this.remove()">`:""}<span class="tx"><b>${mvTV(m)?`<em>${L("剧","TV")}</em>`:""}${esc(m.title)}</b>${m.feel?`<i>「${esc(m.feel)}」</i>`:""}</span><span class="ft">${m.rating?`<span class="mv-sr">${"★".repeat(m.rating)}${"☆".repeat(5-m.rating)}</span>`:""}<small>${m.date?bkMD(m.date):""}</small></span></button>`).join("")}</div></div>`).join("")}`}
+function mvClick(e){const b=e.target.closest("[data-mv]");if(!b)return;const a=b.dataset.mv,m=b.dataset.id?movies.find(x=>x.id===b.dataset.id):null;
   if(a==="x"){mvClose();return}
-  if(a==="tab"){mvTab=b.dataset.v;mvRender();return}
-  if(a==="mood"){mvMood=b.dataset.v;mvRender();return}
-  if(a==="new"){mvForm(null);return}
+  if(a==="hall"||a==="stubs"){mvTab=a;mvRender();const pg=document.getElementById("mvPage");if(pg)pg.scrollTop=0;return}
+  if(a==="new"){mvForm(null,b.dataset.v||"");return}
   if(a==="pick"){mvPick();return}
-  if(a==="open"){const m=movies.find(x=>x.id===b.dataset.id);if(m)mvDetail(m);return}}
-function mvPick(last){const pool=movies.filter(m=>m.st!=="done"&&(mvMood==="any"||m.mood===mvMood));if(!pool.length)return;
-  const pick=pool.length>1?pool.filter(m=>m.id!==last)[Math.floor(Math.random()*(pool.length-1))]:pool[0];
-  const bg=crSheet(`<div class="mv-pk">${mvStub(pick,"lg")}<p class="mv-sub">${L("今晚就看","Tonight it's")}</p><h3>${esc(pick.title)}</h3>${pick.why?`<p class="mv-why">${esc(pick.why)}</p>`:""}</div>
-    <div class="sheet-actions">${pool.length>1?`<button class="btn" data-cs="again">${L("换一部","Another")}</button>`:"<span></span>"}<button class="btn primary mv-pri" data-cs="ok">${L("就看这部","This one")}</button></div>`,(a,b,bg)=>{
+  if(a==="scr"){mvScr=+b.dataset.v;mvRender();return}
+  if(a==="ep1"&&m){mvEp(m);return}
+  if(a==="fin"&&m){mvFinish(m);return}
+  if(a==="open"&&m){mvDetail(m);return}}
+function mvEp(m){const d=todayStr(),epd={...(m.epd||{})};epd[d]=(epd[d]||0)+1;const ep=(m.ep||0)+1;mvSet(m.id,{ep,epd,upd:Date.now()});mvRender();try{if(typeof dyLayCache!=="undefined")dyLayCache.clear()}catch(_){}
+  if(m.eps&&ep>=m.eps)askChoice(L(`《${esc(m.title)}》追完了？`,`Finished “${esc(m.title)}”?`),L(`第 ${ep} 集是最后一集`,`Ep ${ep} was the last one`),[[L("追完了，贴上票根","Yes, stick the stub")],[L("还没有","Not yet")]]).then(i=>{if(i===0)mvFinish(m)})}
+function mvHallOf(m){const gs=mvHalls(),i=gs.findIndex(g=>g.ms.some(x=>x.id===m.id));return i<0?"":L(`${i+1} 号厅`,`Screen ${i+1}`)+(gs[i].t?" · "+gs[i].t:"")}
+function mvPick(last){const pool=movies.filter(m=>m.st==="want");if(!pool.length)return;
+  const pick=pool.length>1?pool.filter(m=>m.id!==last)[Math.floor(Math.random()*(pool.length-1))]:pool[0],tv=mvTV(pick);
+  const now=new Date(),t=Math.min(23*60+30,Math.ceil((now.getHours()*60+now.getMinutes()+10)/30)*30),h=bkHash(pick.id+todayStr());
+  const time=`${String(Math.floor(t/60)).padStart(2,"0")}:${String(t%60).padStart(2,"0")}`,seat=L(`${"ABCDEFG"[h%7]} 排 ${h%12+1} 座`,`Row ${"ABCDEFG"[h%7]}, seat ${h%12+1}`);
+  const bg=crSheet(`<div class="mv-tix"><div class="h"><span>${L("放映厅 · 今晚","Cinema · tonight")}</span><span>No.${String(h%10000).padStart(4,"0")}</span></div>
+    <div class="bd">${mvStub(pick,"tk")}<div><b>${esc(pick.title)}</b><div class="meta">${esc(mvHallOf(pick))}<br>${bkMD(todayStr())} · ${time}<br>${L("座位：","Seat: ")}${seat}</div></div></div><i class="perf"></i></div>
+    <div class="sheet-actions">${pool.length>1?`<button class="btn" data-cs="again">${L("再取一张","Another ticket")}</button>`:"<span></span>"}<button class="btn primary mv-pri" data-cs="ok">${tv?L("就追这部","Start this one"):L("就看这部","This one")}</button></div>`,(a,b,bg)=>{
       if(a==="again"){bg.remove();mvPick(pick.id);return}
-      if(a==="ok"){bg.remove();cheer(L(`今晚看《${pick.title}》，看完记得回来贴票根`,`“${pick.title}” it is. Come back to stick the stub`),"happy")}})}
-function mvDetail(m){const done=m.st==="done";
-  const bg=crSheet(`<div class="mv-dt">${mvStub(m,"lg")}<div><h3>${esc(m.title)}</h3>${m.mood?`<span class="mv-tag">${esc(mvMoodName(m.mood))}</span>`:""}
-      ${done&&m.rating?`<div class="bk-rs">${bkStars(m.rating,18)}</div>`:""}${done&&m.date?`<p class="mv-sub">${L(`${bkMD(m.date)} 看的`,`Watched ${bkMD(m.date)}`)}</p>`:""}</div></div>
+      if(a==="ok"){bg.remove();if(tv)mvSet(pick.id,{st:"on",ep:pick.ep||0,upd:Date.now()});else mvNightSet(pick.id);mvScr=0;mvRender();
+        cheer(tv?L(`开始追《${pick.title}》，看完一集回来点 +1`,`Watching “${pick.title}”. Tap +1 after each episode`):L(`今晚看《${pick.title}》，看完记得回来贴票根`,`“${pick.title}” it is. Come back to stick the stub`),"happy")}})}
+function mvDetail(m){const done=m.st==="done",tv=mvTV(m),on=m.st==="on";
+  const bg=crSheet(`<div class="mv-dt">${mvStub(m,"lg")}<div><h3>${esc(m.title)}</h3>${tv?`<span class="mv-tag">${L("剧","TV")}</span> `:""}${m.mood?`<span class="mv-tag">${esc(mvMoodName(m.mood))}</span>`:""}
+      ${tv&&!done?`<p class="mv-sub">${mvEpTxt(m)}</p>`:""}${done&&m.rating?`<div class="bk-rs">${bkStars(m.rating,18)}</div>`:""}${done&&m.date?`<p class="mv-sub">${L(`${bkMD(m.date)} 看完的`,`Finished ${bkMD(m.date)}`)}</p>`:""}</div></div>
     ${m.why?`<p class="mv-why">${L("为什么想看：","Why: ")}${esc(m.why)}</p>`:""}${done&&m.feel?`<p class="bk-feel">${esc(m.feel)}</p>`:""}
-    <div class="sheet-actions"><button class="btn" data-cs="edit">${L("改","Edit")}</button><span class="tl-sp"></span>${done?`<button class="btn" data-cs="again">${L("想再看一遍","Watch again")}</button><button class="btn primary mv-pri" data-cs="feel">${L("写感受","My thoughts")}</button>`:`<button class="btn primary mv-pri" data-cs="done">${L("看完了","Watched it")}</button>`}</div>`,(a,b,bg)=>{
+    <div class="sheet-actions"><button class="btn" data-cs="edit">${L("改","Edit")}</button><span class="tl-sp"></span>${done?`<button class="btn" data-cs="again">${tv?L("想再追一遍","Rewatch"):L("想再看一遍","Watch again")}</button><button class="btn primary mv-pri" data-cs="feel">${L("写感受","My thoughts")}</button>`
+      :on?`<button class="btn" data-cs="done">${L("追完了","Finished")}</button><button class="btn primary mv-pri" data-cs="ep">${L("+1 集","+1 ep")}</button>`
+      :tv?`<button class="btn" data-cs="done">${L("看完了","Watched it")}</button><button class="btn primary mv-pri" data-cs="start">${L("开始追","Start watching")}</button>`
+      :`<button class="btn primary mv-pri" data-cs="done">${L("看完了","Watched it")}</button>`}</div>`,(a,b,bg)=>{
       if(a==="edit"){bg.remove();mvForm(m);return}
       if(a==="done"||a==="feel"){bg.remove();mvFinish(m);return}
-      if(a==="again"){mvSet(m.id,{st:"want"});bg.remove();mvTab="want";mvRender();return}})}
+      if(a==="ep"){bg.remove();mvEp(m);return}
+      if(a==="start"){mvSet(m.id,{st:"on",upd:Date.now()});bg.remove();mvScr=0;mvTab="hall";mvRender();return}
+      if(a==="again"){mvSet(m.id,tv?{st:"on",ep:0,upd:Date.now()}:{st:"want"});bg.remove();mvTab="hall";mvRender();return}})}
 function mvFinish(m){let rating=m.rating||0;const today=todayStr();
   const drawS=bg=>{bg.querySelector(".bk-stars").innerHTML=[1,2,3,4,5].map(i=>`<button data-cs="star" data-v="${i}" aria-label="${i}">${bkStar(i<=rating,34)}</button>`).join("")};
-  const bg=crSheet(`<h3>${L(`看完《${esc(m.title)}》啦`,`Watched “${esc(m.title)}”`)}</h3>
+  const bg=crSheet(`<h3>${mvTV(m)?L(`追完《${esc(m.title)}》啦`,`Finished “${esc(m.title)}”`):L(`看完《${esc(m.title)}》啦`,`Watched “${esc(m.title)}”`)}</h3>
     <p class="bk-lab">${L("喜欢吗","Did you like it?")}</p><div class="bk-stars"></div>
     <label class="field"><span>${L("一句话感受 · 可以不写","In a line · optional")}</span><input id="mfF" maxlength="60" value="${esc(m.feel||"")}"></label>
-    <label class="field"><span>${L("哪天看的","Watched on")}</span><input id="mfD" type="date" max="${today}" value="${m.date||today}"></label>
+    <label class="field"><span>${L("哪天看完的","Finished on")}</span><input id="mfD" type="date" max="${today}" value="${m.date||today}"></label>
     <div class="sheet-actions"><button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary mv-pri" data-cs="save">${L("贴上票根","Stick the stub")}</button></div>`,(a,b,bg)=>{
       if(a==="close"){bg.remove();return}
       if(a==="star"){rating=+b.dataset.v===rating?0:+b.dataset.v;drawS(bg);return}
-      if(a==="save"){const d=bg.querySelector("#mfD").value||today;mvSet(m.id,{st:"done",rating,feel:bg.querySelector("#mfF").value.trim().slice(0,60),date:d>today?today:d});bg.remove();mvTab="seen";mvRender();
-        cheer(L(`《${m.title}》的票根贴上啦`,`“${m.title}” is on the wall`),"cheer");try{if(typeof dyLayCache!=="undefined")dyLayCache.clear()}catch(_){}}});drawS(bg)}
-// posters: the film's English Wikipedia page (found through the Chinese one) has the poster
+      if(a==="save"){const d=bg.querySelector("#mfD").value||today;mvSet(m.id,{st:"done",rating,feel:bg.querySelector("#mfF").value.trim().slice(0,60),date:d>today?today:d});bg.remove();
+        try{const o=JSON.parse(localStorage.getItem("lifeos-mvNight")||"null");if(o&&o.id===m.id)mvNightSet("")}catch(_){}
+        mvTab="stubs";mvRender();const pg=document.getElementById("mvPage");if(pg)pg.scrollTop=0;
+        cheer(L(`《${m.title}》的票根贴上啦`,`“${m.title}” is in the stub book`),"cheer");try{if(typeof dyLayCache!=="undefined")dyLayCache.clear()}catch(_){}}});drawS(bg)}
+// posters: the English Wikipedia page (found through the Chinese one) has the poster
 const mvLookCache=new Map();
 async function mvLookup(q){if(mvLookCache.has(q))return mvLookCache.get(q);let out=[];
   try{const J=async u=>(await fetch(u)).json();
     const j=await J(`https://zh.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=6&prop=langlinks|description&lllang=en&format=json&origin=*`);
     let ps=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index).filter(p=>p.langlinks);
-    const film=ps.filter(p=>/电影|電影|影片|动画|動畫|纪录片|紀錄片/.test(p.description||""));ps=[...film,...ps.filter(p=>!film.includes(p))].slice(0,3);
+    const film=ps.filter(p=>/电影|電影|影片|动画|動畫|纪录片|紀錄片|电视剧|電視劇|剧集|劇集/.test(p.description||""));ps=[...film,...ps.filter(p=>!film.includes(p))].slice(0,3);
     out=(await Promise.all(ps.map(async p=>{const en=p.langlinks[0]["*"];
       const j2=await J(`https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(en)}&prop=pageprops&ppprop=page_image&redirects=1&format=json&origin=*`);
       const f=(Object.values(j2.query.pages)[0].pageprops||{}).page_image;if(!f)return null;
       const j3=await J(`https://en.wikipedia.org/w/api.php?action=query&titles=File:${encodeURIComponent(f)}&prop=imageinfo&iiprop=url&iiurlwidth=300&format=json&origin=*`);
       const ii=((Object.values(j3.query.pages)[0].imageinfo)||[])[0];return ii&&ii.thumburl?{title:p.title.replace(/\s*[(（].*[)）]$/,""),desc:p.description||"",poster:ii.thumburl.replace(/\?.*$/,"")}:null}))).filter(Boolean)}catch(_){out=[]}
   mvLookCache.set(q,out);return out}
-function mvForm(m){let mood=m?m.mood||"":(mvMood!=="any"?mvMood:""),poster=m?m.poster||"":"",lt=null,seq=0;
+function mvForm(m,preMood){let mood=m?m.mood||"":(preMood||""),poster=m?m.poster||"":"",tv=m?mvTV(m):false,on=m?m.st==="on":false,lt=null,seq=0;const done=m&&m.st==="done";
   const drawM=bg=>bg.querySelectorAll("[data-cs=mood]").forEach(b=>b.classList.toggle("on",b.dataset.v===mood));
+  const drawK=bg=>{bg.querySelectorAll("[data-cs=kind]").forEach(b=>b.classList.toggle("on",(b.dataset.v==="tv")===tv));bg.querySelector(".mv-tvf").hidden=!tv;bg.querySelectorAll("[data-cs=on]").forEach(b=>b.classList.toggle("on",(b.dataset.v==="1")===on));bg.querySelector(".mv-epf").hidden=!on;bg.querySelector("#mvT").placeholder=tv?L("比如：请回答1988","e.g. Reply 1988"):L("比如：千与千寻","e.g. Spirited Away")};
   const drawP=bg=>{const el=bg.querySelector(".mv-chosen");el.innerHTML=poster?`<img src="${esc(poster)}" alt="" referrerpolicy="no-referrer"><button type="button" class="mv-own" data-cs="ownpost">${L("换一张","Change")}</button><button type="button" data-cs="nopost">${L("不要海报","No poster")}</button>`:`<button type="button" class="mv-own" data-cs="ownpost">${L("放一张海报 · 可以截图","Add a poster · a screenshot works")}</button>`;el.hidden=false};
-  const bg=crSheet(`<h3>${m?L("这部电影","This film"):L("记一部电影","Add a film")}</h3>
-    <label class="field"><span>${L("片名","Title")}</span><input id="mvT" maxlength="60" value="${esc(m?m.title:"")}" placeholder="${L("比如：千与千寻","e.g. Spirited Away")}" autocomplete="off"></label>
+  const num=(id,v)=>`<input id="${id}" type="number" inputmode="numeric" min="0" max="999" value="${v||""}">`;
+  const bg=crSheet(`<h3>${m?esc(m.title):L("记一部","Add one")}</h3>
+    <div class="mv-kind"><button type="button" data-cs="kind" data-v="film">${L("电影","Film")}</button><button type="button" data-cs="kind" data-v="tv">${L("剧","TV series")}</button></div>
+    <label class="field"><span>${L("名字","Title")}</span><input id="mvT" maxlength="60" value="${esc(m?m.title:"")}" autocomplete="off"></label>
     <div class="mv-look" hidden></div><div class="mv-chosen" hidden></div>
+    <div class="mv-tvf" hidden>${done?"":`<div class="mv-kind sm"><button type="button" data-cs="on" data-v="0">${L("想看","Want to watch")}</button><button type="button" data-cs="on" data-v="1">${L("已经在追了","Already watching")}</button></div>`}
+      <div class="mv-nums"><label class="field"><span>${L("第几季 · 可以不写","Season · optional")}</span>${num("mvS",m&&m.ss)}</label><label class="field"><span>${L("一共几集 · 可以不写","Episodes · optional")}</span>${num("mvN",m&&m.eps)}</label><label class="field mv-epf" hidden><span>${L("看到第几集","Up to episode")}</span>${num("mvE",m&&m.ep)}</label></div></div>
     <p class="bk-lab">${L("什么心情看 · 可以不选","Mood · optional")}</p><div class="bk-mood">${MV_MOODS().map(([k,t])=>`<button type="button" data-cs="mood" data-v="${k}">${t}</button>`).join("")}</div>
     <label class="field"><span>${L("为什么想看 · 可以不写","Why · optional")}</span><input id="mvW" maxlength="60" value="${esc(m?m.why||"":"")}" placeholder="${L("比如：室友推荐的","e.g. a friend recommended it")}"></label>
     <div class="sheet-actions">${m?`<button class="btn danger" data-cs="del">${L("删掉","Delete")}</button><span class="tl-sp"></span>`:""}<button class="btn" data-cs="close">${L("取消","Cancel")}</button><button class="btn primary mv-pri" data-cs="save">${L("好了","Done")}</button></div>`,(a,b,bg)=>{
       if(a==="close"){bg.remove();return}
+      if(a==="kind"){tv=b.dataset.v==="tv";if(!tv)on=false;drawK(bg);return}
+      if(a==="on"){on=b.dataset.v==="1";drawK(bg);return}
       if(a==="mood"){mood=mood===b.dataset.v?"":b.dataset.v;drawM(bg);return}
       if(a==="post"){const r=(bg._look||[])[+b.dataset.i];if(!r)return;poster=r.poster;bg.querySelector(".mv-look").hidden=true;drawP(bg);return}
       if(a==="nopost"){poster="";drawP(bg);return}
       if(a==="ownpost"){crPick(false,u=>{poster=u[0];bg.querySelector(".mv-look").hidden=true;drawP(bg)});return}
       if(a==="del"){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent=L("再点一次确认","Tap again to confirm");return}mvDel(m.id);bg.remove();mvRender();return}
       if(a==="save"){const t=bg.querySelector("#mvT").value.trim().slice(0,60);if(!t){bg.querySelector("#mvT").focus();return}
-        const v={title:t,why:bg.querySelector("#mvW").value.trim().slice(0,60),mood,poster:poster||""};bg.remove();
+        const n=id=>Math.max(0,Math.min(999,parseInt(bg.querySelector(id).value,10)||0));
+        const v={title:t,why:bg.querySelector("#mvW").value.trim().slice(0,60),mood,poster:poster||"",kind:tv?"tv":""};
+        if(tv){v.ss=n("#mvS");v.eps=n("#mvN");if(on){v.ep=n("#mvE");v.upd=Date.now()}}
+        if(!done)v.st=on?"on":"want";bg.remove();
         if(m){mvSet(m.id,v);mvRender();return}
-        mvAdd({...v,st:"want"});mvTab="want";mvRender();cheer(L(`《${t}》记下啦，想看的时候来这里找`,`“${t}” saved for later`),"happy")}});
+        mvAdd(v);mvTab="hall";mvRender();cheer(on?L(`《${t}》放上银幕啦`,`“${t}” is on the screen`):L(`《${t}》坐上座位啦，想看的时候来这里找`,`“${t}” has a seat. Come back when you want to watch`),"happy")}});
   const ti=bg.querySelector("#mvT");
   ti.addEventListener("input",()=>{clearTimeout(lt);const q=ti.value.trim(),box=bg.querySelector(".mv-look");if(q.length<2||imeOn||!IS_WEB){box.hidden=true;return}
     lt=setTimeout(async()=>{const my=++seq;box.hidden=false;box.innerHTML=`<p class="bk-lk">${L("找找海报…","Looking for posters…")}</p>`;const rs=await mvLookup(q);if(my!==seq||!bg.isConnected)return;
       bg._look=rs;box.innerHTML=rs.length?`<div class="mv-posts">${rs.map((r,i)=>`<button type="button" data-cs="post" data-i="${i}"><img src="${esc(r.poster)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><small>${esc(r.title)}</small></button>`).join("")}</div><p class="bk-lk">${L("点对的那张，都不对就不用管","Tap the right one, or skip")}</p>`:`<p class="bk-lk">${L("没找到海报，会用彩色票根","No poster found. It'll get a coloured stub")}</p>`},700)});
-  drawM(bg);drawP(bg);if(!m)setTimeout(()=>ti.focus(),60)}
-const dyMovies=d=>typeof movies!=="undefined"?movies.filter(m=>m.st==="done"&&m.date===d):[];
-function dyMovieHTML(m){return `<div class="dy-bk1">${mvStub(m,"dy")}<div><b>《${esc(m.title)}》</b>${m.rating?`<div class="bk-rs">${bkStars(m.rating,14)}</div>`:""}${m.feel?`<p>${esc(m.feel)}</p>`:""}</div></div>`}
+  drawK(bg);drawM(bg);drawP(bg);if(!m)setTimeout(()=>ti.focus(),60)}
+const dyMovies=d=>typeof movies!=="undefined"?movies.filter(m=>m.st==="done"&&m.date===d||(m.epd&&m.epd[d])).map(m=>({...m,_d:d})):[];
+function dyMovieHTML(m){const fin=m.st==="done"&&m.date===m._d,eps=(m.epd||{})[m._d]||0;return `<div class="dy-bk1">${mvStub(m,"dy")}<div><b>《${esc(m.title)}》</b>${fin?`${m.rating?`<div class="bk-rs">${bkStars(m.rating,14)}</div>`:""}${m.feel?`<p>${esc(m.feel)}</p>`:""}`:""}${eps?`<p>${fin?L(`追了 ${eps} 集，追完了`,`${eps} episode${eps>1?"s":""}, finished`):L(`追了 ${eps} 集`,`${eps} episode${eps>1?"s":""}`)}</p>`:""}</div></div>`}
 // doors in the hobby hall: their order, and doors you've closed for now
 function hbRoomsSorted(){const rs=HB_ROOMS(),o=bkHbPref.order||[],hide=bkHbPref.hide||[];const idx=k=>{const i=o.indexOf(k);return i<0?99+rs.findIndex(r=>r.k===k):i};
   return rs.sort((a,b)=>idx(a.k)-idx(b.k)).filter(r=>hbArr||!hide.includes(r.k))}
