@@ -2369,6 +2369,12 @@ h5.t-g{--tp:#cfe8c8}
 .mv-scr .ep{display:flex;align-items:center;gap:10px;margin-top:8px}.mv-scr .bar{flex:1;height:6px;border-radius:3px;background:rgba(0,0,0,.1);overflow:hidden}.mv-scr .bar i{display:block;height:100%;background:#7fae6f;border-radius:3px}.mv-scr .sp{flex:1}
 .mv-scr .ep button{border:0;border-radius:999px;padding:7px 14px;background:#2f2340;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
 .mv-scr .dots{position:absolute;left:0;right:0;bottom:-18px;display:flex;justify-content:center;gap:6px}.mv-scr .dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}.mv-scr .dots button.on{background:#ffd56b}
+.mv-onrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:6px;scrollbar-width:none}.mv-onrow::-webkit-scrollbar{display:none}
+.mv-onc{flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:5px 5px 5px 5px;border-radius:14px;background:rgba(255,255,255,.07);border:1.5px solid transparent;max-width:220px}.mv-onc.on{border-color:#ffd56b;background:rgba(255,213,107,.1)}
+.mv-onc .pk{display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;color:var(--fg);text-align:left;cursor:pointer;padding:0;min-width:0}
+.mv-onc .pk span{min-width:0}.mv-onc b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}.mv-onc small{font-size:11.5px;color:var(--muted)}
+.mv-stub.mini{width:30px;flex:0 0 30px;height:42px;min-height:0;border-radius:5px}.mv-stub.mini b{font-size:14px}
+.mv-onc .p1{border:0;border-radius:999px;background:#fff8ea;color:#2a2238;font:inherit;font-weight:800;font-size:13px;padding:6px 10px;cursor:pointer;margin-left:2px}
 .mv-beam{display:block;height:26px;margin:0 60px 4px;background:linear-gradient(180deg,rgba(255,236,200,.16),transparent);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}
 .mv-hall{margin:8px 0 14px}.mv-hall h4{margin:0 2px 8px;font-size:14px;font-weight:600;color:#cbbde6;display:flex;align-items:center;gap:8px}
 .mv-hall h4 span{font-size:12px;padding:2px 8px;border-radius:6px;background:rgba(255,213,107,.15);color:#ffd56b}
@@ -8309,14 +8315,17 @@ function mvRender(){if(!mvOpen)return;let pg=document.getElementById("mvPage");
   if(!pg){pg=document.createElement("div");pg.id="mvPage";pg.className="mbpage cr-page mv-cin";pg.setAttribute("role","dialog");pg.setAttribute("aria-label",L("放映厅","Cinema"));document.body.appendChild(pg);pg.addEventListener("click",mvClick);document.body.classList.add("mb-on")}
   const y=pg.scrollTop;pg.innerHTML=mvTab==="stubs"?mvStubsHTML():mvHallHTML();
   if(mvCurt){mvCurt=false;pg.classList.add("mv-curt");setTimeout(()=>pg.classList.remove("mv-curt"),1400)}
+  const oc=pg.querySelector(".mv-onc.on");if(oc)oc.parentNode.scrollLeft=Math.max(0,oc.offsetLeft-oc.parentNode.offsetLeft-40);
   pg.scrollTop=y}
-function mvScreenList(){const n=mvNightGet(),on=movies.filter(m=>m.st==="on").sort((a,b)=>(b.upd||b.at||0)-(a.upd||a.at||0));return n?[n,...on]:on}
+function mvScreenList(){const n=mvNightGet(),on=movies.filter(m=>m.st==="on").sort((a,b)=>(b.at||0)-(a.at||0));return n?[n,...on]:on}
 function mvScreenHTML(){const ls=mvScreenList();
   if(!ls.length)return `<div class="mv-scr empty"><b>${L("银幕还空着","The screen is empty")}</b><small>${L("去下面取一张今晚的票","Grab tonight's ticket below")}</small></div>`;
   if(mvScr>=ls.length)mvScr=0;const m=ls[mvScr],tv=m.st==="on",pr=tv&&m.eps?Math.min(100,Math.round((m.ep||0)/m.eps*100)):0;
   return `<div class="mv-scr"><button class="pst" data-mv="open" data-id="${m.id}">${mvStub(m,"sc")}</button><div class="bd"><span class="now">● ${tv?L("正在追","Watching"):L("今晚放映","Tonight")}</span><b>${esc(m.title)}</b><small>${tv?mvEpTxt(m):esc(m.why||mvMoodName(m.mood)||"")}</small>
     <div class="ep">${pr||tv&&m.eps?`<span class="bar"><i style="width:${pr}%"></i></span>`:`<span class="sp"></span>`}${tv?`<button data-mv="ep1" data-id="${m.id}">${L("+1 集","+1 ep")}</button>`:`<button data-mv="fin" data-id="${m.id}">${L("看完了","Watched")}</button>`}</div></div>
-    ${ls.length>1?`<div class="dots">${ls.map((_,i)=>`<button class="${i===mvScr?"on":""}" data-mv="scr" data-v="${i}" aria-label="${i+1}"></button>`).join("")}</div>`:""}</div>`}
+    </div>`}
+function mvOnRowHTML(){const ls=mvScreenList();if(ls.length<2)return "";
+  return `<div class="mv-onrow">${ls.map((m,i)=>`<div class="mv-onc${i===mvScr?" on":""}"><button class="pk" data-mv="scr" data-v="${i}">${mvStub(m,"mini")}<span><b>${esc(m.title)}</b><small>${m.st==="on"?(m.ep?L(`第 ${m.ep} 集`,`Ep ${m.ep}`):L("还没开始","Not started")):L("今晚","Tonight")}</small></span></button>${m.st==="on"?`<button class="p1" data-mv="ep1" data-id="${m.id}" aria-label="${L("+1 集","+1 ep")}">+1</button>`:""}</div>`).join("")}</div>`}
 function mvHalls(){const ws=movies.filter(m=>m.st==="want").sort((a,b)=>(a.at||0)-(b.at||0)),ks=MV_MOODS().map(x=>x[0]);
   const gs=MV_MOODS().map(([k,t])=>({k,t,ms:ws.filter(m=>m.mood===k)})).filter(g=>g.ms.length),rest=ws.filter(m=>!ks.includes(m.mood));
   if(rest.length||!gs.length)gs.push({k:"",t:gs.length?L("随便看看","Anything"):"",ms:rest});return gs}
@@ -8324,7 +8333,7 @@ const mvSeatIn=`<i class="sb"></i><i class="al"></i><i class="ar"></i><i class="
 function mvHallsHTML(){return mvHalls().map((g,i)=>`<div class="mv-hall"><h4><span>${L(`${i+1} 号厅`,`Screen ${i+1}`)}</span>${esc(g.t)}</h4><div class="mv-row">${g.ms.map(m=>`<button class="mv-seat" data-mv="open" data-id="${m.id}">${mvSeatIn}<span class="tg">${mvTV(m)?`<em>${L("剧","TV")}</em>`:""}${esc(m.title)}${m.why?`<small>${esc(m.why)}</small>`:""}</span></button>`).join("")}<button class="mv-seat empty" data-mv="new" data-v="${g.k}" aria-label="${L("记一部","Add one")}">${mvSeatIn}<span class="plus">＋</span></button></div></div>`).join("")}
 function mvHallHTML(){const pool=movies.filter(m=>m.st==="want").length,ds=movies.filter(m=>m.st==="done"),yr=todayStr().slice(0,4),n=ds.filter(m=>(m.date||"").startsWith(yr)).length;
   return `<div class="cr-in"><div class="cr-top"><button class="cr-back" data-mv="x" aria-label="${L("返回","Back")}">‹</button><h2>${L("放映厅","Cinema")}</h2><span class="mv-marq" aria-hidden="true">${"<i></i>".repeat(6)}</span></div>
-    <div class="mv-stage"><i class="mv-val"></i><i class="mv-cl"></i><i class="mv-cr"></i>${mvScreenHTML()}</div><i class="mv-beam"></i>
+    <div class="mv-stage"><i class="mv-val"></i><i class="mv-cl"></i><i class="mv-cr"></i>${mvScreenHTML()}</div><i class="mv-beam"></i>${mvOnRowHTML()}
     ${mvHallsHTML()}
     <button class="mv-kiosk" data-mv="pick"${pool?"":" disabled"}><span class="mach"><i></i><u></u></span><span><b>${L("取一张今晚的票","Get tonight's ticket")}</b><small>${pool?L(`从 ${pool} 部里帮你抽`,`Picks one of ${pool}`):L("座位上还没有片子","No films in the seats yet")}</small></span></button>
     <button class="mv-book" data-mv="stubs">${MV_SVG.tix}<span>${L("票根册","Stub book")}${ds.length?L(` · 今年看了 ${n} 部`,` · ${n} this year`):""}</span><b>›</b></button>
