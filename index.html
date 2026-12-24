@@ -51,7 +51,15 @@
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0}
 [hidden]{display:none!important}
-.moonrow{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;border-radius:14px;background:color-mix(in srgb,#e8789a 16%,var(--surface));color:color-mix(in srgb,#b4416a 80%,var(--fg));font-size:13.5px;margin:2px 0 10px}.moonrow>svg{flex:none}.moonrow span{flex:1;min-width:0}.moonrow.on{width:100%;border:none;font:inherit;text-align:left;cursor:pointer}.moonrow .mchev{font-style:normal;font-size:18px;opacity:.6}.moon-sheet h3{display:flex;align-items:center;gap:8px}.moon-acts{display:flex;flex-direction:column;gap:8px}.moon-sheet .btn.primary.moon-go{background:#e8789a;border-color:#e8789a;box-shadow:0 3px 0 #c4577a}
+.moonrow{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;border-radius:14px;background:color-mix(in srgb,#e8789a 16%,var(--surface));color:color-mix(in srgb,#b4416a 80%,var(--fg));font-size:13.5px;margin:2px 0 10px}.moonrow>svg{flex:none}.moonrow span{flex:1;min-width:0}.moonrow.on{width:100%;border:none;font:inherit;text-align:left;cursor:pointer}.moonrow .mchev{font-style:normal;font-size:18px;opacity:.6}.moon-sheet h3{display:flex;align-items:center;gap:8px}.moon-acts{display:flex;flex-direction:column;gap:8px}
+.mlife{display:flex;width:100%;align-items:center;gap:10px;border:0;border-radius:18px;padding:12px 16px;margin:0 0 10px;font:inherit;font-size:14.5px;background:var(--surface);color:var(--fg);box-shadow:0 4px 0 color-mix(in srgb,var(--line) 70%,transparent);cursor:pointer;text-align:left}.mlife svg{width:20px;height:20px;flex:none}
+.mlife em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}.mlife.on{background:color-mix(in srgb,#e8789a 18%,var(--surface));color:color-mix(in srgb,#8a2a44 85%,var(--fg))}.mlife.on em{color:color-mix(in srgb,#b0405a 85%,var(--fg))}
+.mr-box{display:flex;flex-direction:column;margin:4px 0 14px;border-top:1px solid var(--line)}
+.mr-ln{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-size:15px;color:var(--fg);text-align:left;cursor:pointer;width:100%}.mr-ln small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.mr-tg{flex:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;transition:background .2s}.mr-tg:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}.mr-tg.on{background:#e8789a}.mr-tg.on:after{left:21px}
+.mr-ch{display:flex;gap:6px}.mr-ch button{border:0;border-radius:999px;padding:6px 11px;font:inherit;font-size:13.5px;background:var(--surface-2);color:var(--fg);cursor:pointer}.mr-ch button.on{background:#e8789a;color:#fff;font-weight:700}
+.mr-now{margin-top:10px;align-self:flex-start;border:0;background:none;padding:0;font:inherit;font-size:13px;color:color-mix(in srgb,#b0405a 85%,var(--fg));text-decoration:underline;cursor:pointer}
+.mr-pop-bg{align-items:flex-start;padding-top:80px}.mr-pop{display:flex;gap:14px;align-items:center}.mr-pet{flex:none;width:60px;height:60px}.mr-pet svg{width:60px;height:60px}.mr-pop h3{margin:0}.mr-pop p{margin:2px 0 0;color:var(--muted);font-size:13px}.mr-pb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.moon-sheet .btn.primary.moon-go{background:#e8789a;border-color:#e8789a;box-shadow:0 3px 0 #c4577a}
 .moonrow.off{background:none;border:1.5px dashed var(--line);color:var(--muted)}
 .moonrow .mb{border:none;border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;background:var(--surface);color:inherit;cursor:pointer;white-space:nowrap}.moonrow.off .mb{background:var(--surface-2);color:var(--fg)}.moonrow .mb.ghost{background:none;color:var(--muted);padding:5px 4px}
 .cal-day.moon .cal-top b{background:color-mix(in srgb,#e8789a 24%,var(--surface));color:color-mix(in srgb,#b4416a 85%,var(--fg));border-radius:999px;padding:0 5px}.cal-day.today.moon .cal-top b{background:var(--brand);color:#fff;box-shadow:0 0 0 2px color-mix(in srgb,#e8789a 35%,var(--surface))}.cal-legend .lgmoon{display:inline-block;width:16px;height:11px;border-radius:99px;background:color-mix(in srgb,#e8789a 24%,var(--surface));vertical-align:-1px;margin-right:3px}
@@ -3580,8 +3588,8 @@ const EMPTY={};
 const LIFE_HZ={};
 function lifeSeg(){
   const subs=[["shop",sproutIcon("shop"),L("吃 & 买","Food"),shop.filter(x=>!x.bought).length],["memo",sproutIcon("memo"),L("备忘","Notes"),memos.length],["goals",sproutIcon("goals"),L("To Do","To Do"),tasks.filter(t=>t.space==="life"&&!t.done&&!t.deleted&&!t.letGo).length],["wish",sproutIcon("wish"),L("愿望","Wishes"),wishes.filter(w=>!w.done).length]].filter(x=>x[0]==="goals"||on(x[0]));
-  if(subs.length<2)return "";
-  return `<div class="seg" role="group" aria-label="${L("生活分区","Life sections")}" style="grid-template-columns:repeat(${subs.length},1fr)">
+  if(subs.length<2)return moonLifeRow();
+  return moonLifeRow()+`<div class="seg" role="group" aria-label="${L("生活分区","Life sections")}" style="grid-template-columns:repeat(${subs.length},1fr)">
     ${subs.map(([k,ic,n,c])=>`<button data-act="lifesub" data-v="${k}" aria-pressed="${lifeSub===k}">${ic}<span class="sl">${n}</span> <span class="n${c?"":" z"}">${c}</span></button>`).join("")}</div>`;
 }
 function shopBoard(){
@@ -7535,7 +7543,7 @@ function dressFab(){
   fab.innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true" style="${themeStyle(curTheme)}"><defs><clipPath id="dressclip"><circle cx="60" cy="60" r="55"/></clipPath></defs><g clip-path="url(#dressclip)"><g transform="translate(60 66) scale(.8) translate(-60 -66)">${parts}${Ly.face}${Ly.over}</g></g></svg>`;
 }
 /* ---------- 小月亮: marked in 小结 (start / end), shown on the calendar; the sprout goes gentle and hugs a hot-water bottle ---------- */
-let moonS={enabled:false,list:[]};
+let moonS={enabled:false,list:[],rem:{}};
 const MOON_SVG=`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15.5 3.2A8.8 8.8 0 1 0 20.8 15 7 7 0 0 1 15.5 3.2z" fill="#e8789a"/></svg>`;
 const HOTBAG=`<g class="hotbag"><rect x="45" y="96" width="30" height="22" rx="9" fill="#f08daa"/><rect x="55.5" y="91" width="9" height="7" rx="2.5" fill="#d9668b"/><path d="M51 103h18M51 108.5h18" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/><path d="M57.5 112c0-1.3 2.5-1.3 2.5 0 0-1.3 2.5-1.3 2.5 0 0 1.8-2.5 2.9-2.5 2.9s-2.5-1.1-2.5-2.9z" fill="#fff" opacity=".85"/><ellipse cx="44" cy="106" rx="6.5" ry="5" fill="var(--buddy)"/><ellipse cx="76" cy="106" rx="6.5" ry="5" fill="var(--buddy)"/></g>`;
 const MOON_MAX=10;
@@ -7546,8 +7554,8 @@ const moonAt=d=>moonList().find(r=>d>=r.s&&d<=moonEnd(r));
 const moonOpen=()=>moonList().find(r=>!r.e&&todayStr()<=addDays(r.s,MOON_MAX-1));
 function moonActive(){const r=moonOpen();return !!(r&&r.s<=todayStr())}
 const moonDay=(d=todayStr())=>{const r=moonAt(d);return r?Math.round((new Date(d)-new Date(r.s))/864e5)+1:0};
-function moonSave(){const r=db.collection("moon").doc("cur");const v={enabled:!!moonS.enabled,list:(moonS.list||[]).filter(x=>x&&x.s).sort((a,b)=>a.s<b.s?-1:1).slice(-60)};moonS.list=v.list;queued(r.path,()=>r.set(v));moonRefresh()}
-function moonRefresh(){palKey="";lastBuddy="";renderBuddy();renderPal();if(tab==="journal")render()}
+function moonSave(){const r=db.collection("moon").doc("cur");const v={enabled:!!moonS.enabled,list:(moonS.list||[]).filter(x=>x&&x.s).sort((a,b)=>a.s<b.s?-1:1).slice(-60),rem:moonS.rem||{}};moonS.list=v.list;queued(r.path,()=>r.set(v));moonRefresh()}
+function moonRefresh(){palKey="";lastBuddy="";renderBuddy();renderPal();if(tab==="journal"||tab==="life")render()}
 const MOON_SAYS=()=>L(["这几天辛苦啦。今天挑一件最要紧的就够了，剩下的我帮你看着。","抱着热水袋陪你～累了就歇一会儿，事情跑不掉的。","今天对自己好一点，多喝点热的。","不舒服就早点睡，我替你守着这棵树。","慢慢来就好，做一点也算数。"],["Go easy these days. One thing that matters is plenty; I'll keep an eye on the rest.","Hugging a hot-water bottle with you～ Rest when you're tired, it'll all still be here.","Be kind to yourself today. Something warm to drink?","If you don't feel great, sleep early. I'll look after the tree.","Slowly is fine. A little still counts."]);
 function moonSay(){const s=MOON_SAYS();return s[(moonDay()-1+s.length)%s.length]}
 // the little row in a day's 小结
@@ -7562,16 +7570,44 @@ function moonBtn(d){if(!moonS.enabled||d>todayStr())return "";const r=moonAt(d),
   return `<button class="jmoon${r?" on":""}" data-act="${r?"moonmenu":"moonstart"}" data-v="${d}" aria-label="${r?L(`小月亮 · 第 ${moonDay(d)} 天`,`Little moon · day ${moonDay(d)}`):d===t?L("小月亮：今天开始了","Little moon: started today"):L("小月亮：这天开始的","Little moon: started this day")}" title="${r?L("小月亮","Little moon"):d===t?L("点一下：小月亮今天开始了","Tap: little moon started today"):L("点一下：小月亮这天开始的","Tap: little moon started this day")}">${MOON_SVG}</button>`}
 function moonMenu(d){const r=moonAt(d);if(!r)return;const t=todayStr(),n=moonDay(d);const bg=document.createElement("div");bg.className="sheet-bg";
   bg.innerHTML=`<div class="sheet moon-sheet" role="dialog" aria-label="${L("小月亮","Little moon")}"><h3>${MOON_SVG}${L(`小月亮 · 第 ${n} 天`,`Little moon · day ${n}`)}</h3><p class="hint">${L(`从 ${md2(r.s)} 开始`,`Started ${md2(r.s)}`)}${r.e?L(`，${md2(r.e)} 结束`,`, ended ${md2(r.e)}`):""}</p>
-    <div class="moon-acts">${r.e!==d?`<button class="btn primary moon-go" data-mm="end">${d===t?L("今天结束了","It ended today"):L(`${md2(d)} 结束的`,`It ended ${md2(d)}`)}</button>`:""}<button class="btn" data-mm="del">${L("点错了，删掉这一次","Undo, delete this one")}</button><button class="btn ghost" data-mm="x">${L("取消","Cancel")}</button></div></div>`;
-  document.body.appendChild(bg);bg.addEventListener("click",e=>{e.stopPropagation();if(e.target===bg){bg.remove();return}const b=e.target.closest("[data-mm]");if(!b)return;bg.remove();
+    ${!r.e&&d===t?moonRemHTML():""}<div class="moon-acts">${r.e!==d?`<button class="btn primary moon-go" data-mm="end">${d===t?L("今天结束了","It ended today"):L(`${md2(d)} 结束的`,`It ended ${md2(d)}`)}</button>`:""}<button class="btn" data-mm="del">${L("点错了，删掉这一次","Undo, delete this one")}</button><button class="btn ghost" data-mm="x">${L("取消","Cancel")}</button></div></div>`;
+  document.body.appendChild(bg);bg.addEventListener("click",e=>{e.stopPropagation();if(e.target===bg){bg.remove();return}const b=e.target.closest("[data-mm]");if(!b)return;
+    if(b.dataset.mm==="ron"){moonS.rem={...moonRem(),on:!moonRem().on};moonSave();bg.querySelector(".mr-box").outerHTML=moonRemHTML();return}
+    if(b.dataset.mm==="rev"){moonS.rem={...moonRem(),every:+b.dataset.v};moonSave();bg.querySelector(".mr-box").outerHTML=moonRemHTML();return}
+    if(b.dataset.mm==="rnight"){moonS.rem={...moonRem(),night:!moonRem().night};moonSave();bg.querySelector(".mr-box").outerHTML=moonRemHTML();return}
+    if(b.dataset.mm==="rnow"){moonS.rem={...moonRem(),at:Date.now(),snooze:0};moonSave();bg.querySelector(".mr-box").outerHTML=moonRemHTML();cheer(L("好，重新开始算时间～","OK, the clock starts again～"),"happy");return}
+    bg.remove();
     if(b.dataset.mm==="end")moonAct("moonend",d);else if(b.dataset.mm==="del")moonAct("moondel",r.s)})}
 function moonAct(a,d){
   if(a==="moonmenu"){moonMenu(d);return true}
+  if(a==="moonlife"){const t=todayStr();if(moonActive()){moonMenu(t);return true}moonS.enabled=true;return moonAct("moonstart",t)}
   const L0=moonS.list||(moonS.list=[]);
-  if(a==="moonstart"){const op=L0.find(r=>!r.e&&r.s>d&&r.s<=addDays(d,MOON_MAX));if(op)op.s=d;else L0.push({s:d,e:null});moonSave();cheer(d===todayStr()?L("知道啦，这几天我抱着热水袋陪你 🌙","Got it. I'll be here with a hot-water bottle 🌙"):L("记下啦 🌙","Noted 🌙"),"happy");return true}
+  if(a==="moonstart"){const op=L0.find(r=>!r.e&&r.s>d&&r.s<=addDays(d,MOON_MAX));if(op)op.s=d;else L0.push({s:d,e:null});if(d===todayStr())moonS.rem={...moonRem(),at:Date.now(),snooze:0};moonSave();cheer(d===todayStr()?L("知道啦，这几天我抱着热水袋陪你 🌙","Got it. I'll be here with a hot-water bottle 🌙"):L("记下啦 🌙","Noted 🌙"),"happy");return true}
   if(a==="moonend"){const r=moonAt(d);if(r){r.e=d;moonSave();if(d===todayStr())cheer(L("辛苦啦，热水袋我先收起来～","Well done. Putting the hot-water bottle away～"),"happy")}return true}
   if(a==="moondel"){moonS.list=L0.filter(r=>r.s!==d);moonSave();return true}
   return false}
+// 小月亮 reminders: every couple of hours, a nudge to change (quiet at night)
+const moonRem=()=>({on:true,every:120,night:true,at:0,snooze:0,...(moonS.rem||{})});
+function moonNext(){const r=moonRem(),o=moonOpen();if(!r.on||!moonActive())return 0;
+  let at=r.at||new Date(o.s+"T08:00:00").getTime();let nx=Math.max(at+r.every*6e4,r.snooze||0);
+  if(r.night){const d=new Date(nx),h=d.getHours();if(h>=23||h<8){const m=new Date(d);if(h>=23)m.setDate(m.getDate()+1);m.setHours(8,0,0,0);nx=m.getTime()}}
+  return nx}
+function moonRemHTML(){const r=moonRem(),nx=moonNext(),tg=(k,on,lab,sub)=>`<button class="mr-ln" data-mm="${k}" aria-pressed="${on}"><span>${lab}${sub?`<small>${sub}</small>`:""}</span><i class="mr-tg${on?" on":""}"></i></button>`;
+  return `<div class="mr-box">${tg("ron",r.on,L("提醒换姨妈巾","Remind me to change"),r.on&&nx?L(`下次 ${hhmm(nx)}`,`Next at ${hhmm(nx)}`):"")}
+  ${r.on?`<div class="mr-ln"><span>${L("隔多久","Every")}</span><span class="mr-ch">${[90,120,180].map(v=>`<button data-mm="rev" data-v="${v}" class="${r.every===v?"on":""}">${L(`${v/60} 小时`,`${v/60} h`)}</button>`).join("")}</span></div>
+  ${tg("rnight",r.night,L("晚上不提醒","Quiet at night"),"23:00 – 08:00")}<button class="mr-now" data-mm="rnow">${L("刚换过，重新算时间","Just changed, restart the clock")}</button>`:""}</div>`}
+let moonPopOn=false;
+function moonPop(){if(moonPopOn)return;moonPopOn=true;const r=moonRem(),hrs=Math.round((Date.now()-(r.at||Date.now()))/36e5*2)/2;
+  notify(L("该换一下啦","Time to change"),L("小月亮提醒","Little moon reminder"),"moonrem");
+  const bg=document.createElement("div");bg.className="sheet-bg mr-pop-bg";
+  bg.innerHTML=`<div class="sheet mr-pop moon-sheet" role="dialog" aria-label="${L("该换一下啦","Time to change")}"><span class="mr-pet">${SF.happy||""}</span><div><h3>${L("该换一下啦","Time to change")}</h3>${hrs>0?`<p>${L(`已经 ${hrs} 小时了`,`It's been ${hrs} h`)}</p>`:""}
+    <div class="mr-pb"><button class="btn primary moon-go" data-mp="ok">${L("换好了","Done")}</button><button class="btn" data-mp="later">${L("半小时后再叫我","In 30 minutes")}</button></div></div></div>`;
+  document.body.appendChild(bg);
+  bg.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-mp]");if(!b&&e.target!==bg)return;
+    const v=b?b.dataset.mp:"later";moonS.rem=v==="ok"?{...moonRem(),at:Date.now(),snooze:0}:{...moonRem(),snooze:Date.now()+30*6e4};moonSave();bg.remove();moonPopOn=false})}
+setInterval(()=>{try{if(!db||!moonS.enabled)return;const nx=moonNext();if(nx&&Date.now()>=nx)moonPop()}catch(_){}},30e3);
+function moonLifeRow(){const act=moonActive(),nx=act?moonNext():0;
+  return `<button class="mlife${act?" on":""}" data-act="moonlife">${MOON_SVG}<b>${act?L(`小月亮 · 第 ${moonDay()} 天`,`Little moon · day ${moonDay()}`):L("小月亮","Little moon")}</b><em>${act?(nx?L(`${hhmm(nx)} 提醒换 ›`,`reminder ${hhmm(nx)} ›`):"›"):L("来了点一下 ›","Tap when it starts ›")}</em></button>`}
 // the dressed-up sprout stands next to its tree in the garden, with the garden pieces around
 const PAL_SAYS=()=>L(["嘿嘿，好看吗？","今天也一起加油吧！","给我浇点水嘛～","抱一下！","我在帮你看着这棵树哦"],["Hehe, do I look nice?","Let's do our best today!","Water me a little～","Hug!","I'm looking after this tree for you"]);
 let palKey="";
@@ -11729,7 +11765,7 @@ function startData(store){
   sub("tarot",s=>{tarots=s.docs.map(d=>({id:d.id,...d.data()}));{const c=trCase();if(c)Object.assign(c,trPend)}if(trOpen&&!document.activeElement?.closest?.("#tarotPage"))renderTarot();if(tab==="ov")render()});
   sub("stickies",s=>{stickies=s.docs.map(d=>({id:d.id,...d.data()}));if(!(document.activeElement&&(document.activeElement.id==="stEd")))stRender()});
   sub("diary",s=>{diary={};s.docs.forEach(d=>diary[d.id]=d.data());if(dyOpen)renderDiary()});
-  sub("moon",s=>{const d=s.docs.find(x=>x.id==="cur");const v=d?d.data():{};const list=Array.isArray(v.list)?v.list:v.start?[{s:v.start,e:v.end||null}]:[];moonS={enabled:!!v.enabled,list};moonRefresh()});
+  sub("moon",s=>{const d=s.docs.find(x=>x.id==="cur");const v=d?d.data():{};const list=Array.isArray(v.list)?v.list:v.start?[{s:v.start,e:v.end||null}]:[];moonS={enabled:!!v.enabled,list,rem:v.rem&&typeof v.rem==="object"?v.rem:{}};moonRefresh()});
   sub("wishfund",s=>{const d=s.docs.find(x=>x.id==="main");wfund=d?{pool:0,cur:"£",log:[],...d.data()}:{pool:0,cur:"£",log:[]};if(lifeSub==="wish")render()});
   sub("wishes",s=>{wishes=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.wi=true;render();wishMsMigrate();wishMsSync()});
   sub("closet",s=>{const c={};let w=null;s.docs.forEach(d=>{if(d.id==="_wear"&&(+d.data().at||0)>=wearAt)w=d.data().wear;else c[d.id]=d.data()});closet=c;if(w&&typeof w==="object")setWear(w,false);else{dressFab();renderGardenProps()}updateCoinBtn();if(shOpen)renderShop()});
