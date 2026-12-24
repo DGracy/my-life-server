@@ -3184,6 +3184,7 @@ function festNow(){if(festPreview)return {k:festPreview,tip:festPreview==="anniv
 let festApplied="", fabPlain=null;
 const fesc=s=>encodeURIComponent(s).replace(/'/g,"%27");
 function applyFest(){
+  try{userName}catch(_){return}
   const f=festNow(), key=f?f.k+"|"+(f.tip||"")+"|"+userName+"|"+lang:"";
   const say=$("#say"); let fb=$("#festBtn");
   if(f){const d=FEST()[f.k];const tip=(f.tip||d.tip).replaceAll("{pet}",petName());say.textContent=tip;
@@ -5899,7 +5900,7 @@ const PET_FOCUS=`<svg class="pet" viewBox="0 0 160 160" aria-hidden="true"><elli
 const PET_YOGA=`<svg class="pet" viewBox="0 0 160 160" aria-hidden="true"><path d="M26 128h108l14 16H12z" fill="#c9b8f5"/><path d="M12 144h136v4q0 2-2 2H14q-2 0-2-2z" fill="#a993ea"/><path d="M34 132h92M28 138h104" stroke="#fff" stroke-width="1.4" opacity=".55" stroke-dasharray="5 6"/><ellipse cx="80" cy="136" rx="34" ry="5" fill="#a993ea" opacity=".45"/><g class="sway"><path d="M50 102Q22 52 80 30Q138 52 110 102" stroke="#f0c85a" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M50 102Q22 52 80 30Q138 52 110 102" stroke="#ffe08a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="80" cy="30" r="6.5" fill="#ffe08a" stroke="#f0c85a" stroke-width="2"/><path d="M80 72V52" stroke="#3faa74" stroke-width="4" stroke-linecap="round"/><path d="M80 58c-10 0-17-6-17-14 10 0 16 6 17 14zM80 58c10 0 17-6 17-14-10 0-16 6-17 14z" fill="#5cc98f"/><ellipse cx="80" cy="106" rx="36" ry="30" fill="#ffe08a"/><path d="M59 102q6 4 12 0M89 102q6 4 12 0" stroke="#3a3350" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M75 115q5 4 10 0" stroke="#3a3350" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="55" cy="111" rx="6" ry="4" fill="#ff8fb1" opacity=".7"/><ellipse cx="105" cy="111" rx="6" ry="4" fill="#ff8fb1" opacity=".7"/></g><path d="M128 70q5-3 10 0t10 0M132 80q4-2.5 8 0t8 0" stroke="#a993ea" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 const FB_ICON=`<svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><circle cx="20" cy="24" r="14" fill="#ef5d6e"/><path d="M20 10c-4 0-6-2-6-4.5 4 0 5.6 2 6 4.5zM20 10c4 0 6-2 6-4.5-4 0-5.6 2-6 4.5z" fill="#5cc98f"/><circle cx="15.5" cy="23" r="2" fill="#3a3350"/><circle cx="24.5" cy="23" r="2" fill="#3a3350"/><path d="M17 28q3 2.6 6 0" stroke="#3a3350" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
 /* alerts */
-const BASE_TITLE=()=>(userName?L(`${userName} 的人生服务器`,`${userName}'s Life Server`):L("我的人生服务器","My Life Server")).replace(" 的","的");
+const BASE_TITLE=()=>{let un="";try{un=userName}catch(_){}return (un?L(`${un} 的人生服务器`,`${un}'s Life Server`):L("我的人生服务器","My Life Server")).replace(" 的","的")};
 let flashT=null, flashMsgs=null, flashUntil=0;
 function notify(title,body,tag){
   if(!IS_WEB||!("Notification" in window)||Notification.permission!=="granted")return;
