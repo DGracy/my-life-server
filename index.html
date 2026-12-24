@@ -2380,6 +2380,7 @@ h5.t-g{--tp:#cfe8c8}
 .mv-tf button{flex:0 0 auto;border:0;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.08);font:inherit;font-size:13px;color:#e6dcff;cursor:pointer}.mv-tf button.on{background:#ffd56b;color:#2a2238;font-weight:700}
 .mv-seat.dim{opacity:.28}.mv-seat .tg small.ts{color:#b02a43;font-weight:700;font-size:10px;white-space:normal;line-height:1.3}
 .mv-tags .add{border-style:dashed!important;color:var(--muted)}.mv-tagin{width:120px;padding:7px 12px;border-radius:999px;border:1.5px solid #2f3a5c;font:inherit;font-size:14px;background:none;color:var(--fg)}
+.nav-home{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;padding:0;margin-left:6px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,currentColor 12%,transparent);color:inherit;cursor:pointer;vertical-align:middle}.nav-home:active{transform:scale(.92)}.cr-top .nav-home{margin-left:-6px}
 .mv-hall{margin:8px 0 14px}.mv-hall h4{margin:0 2px 8px;font-size:14px;font-weight:600;color:#cbbde6;display:flex;align-items:center;gap:8px}
 .mv-hall h4 span{font-size:12px;padding:2px 8px;border-radius:6px;background:rgba(255,213,107,.15);color:#ffd56b}
 .mv-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.mv-row::-webkit-scrollbar{display:none}
@@ -11084,6 +11085,34 @@ $("#fab").addEventListener("click",()=>openCap());
 $("#capClose").addEventListener("click",closeCap);
 $("#capWrap").addEventListener("click",e=>{if(e.target.id==="capWrap")closeCap()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#capWrap").hidden)closeCap()});
+/* ---------- where you were: a refresh brings you back there; the little house next to ‹ goes straight to the main page ---------- */
+const NAV_KEY="lifeos-nav",NAV_PAGES=["hbPage","tarotPage","bkPage","crPage","mvPage","mbPage","idPage","shopPage","homePage","dyPage"];
+function navNow(){const o={};if(hbOpen)o.hb=1;
+  if(trOpen)o.room="tarot";else if(bkOpen){o.room="book";o.bkTab=bkTab}else if(crOpen){o.room="crochet";o.crTab=crTab}else if(mvOpen){o.room="movie";o.mvTab=mvTab}
+  if(mbOpen)o.pg="mail";else if(idOpen)o.pg="ideas";else if(shOpen)o.pg="shop";else if(hmOpen)o.pg="home";else if(dyOpen)o.pg="diary";return o}
+let navLast="",navReady=false;
+function navSave(force){if(!navReady)return;const v=JSON.stringify(navNow());if(v===navLast&&force!==true)return;navLast=v;try{localStorage.setItem(NAV_KEY,JSON.stringify({...navNow(),t:Date.now()}))}catch(_){}}
+addEventListener("pagehide",()=>navSave(true));document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")navSave(true)});
+function navRestore(){let o=null;try{o=JSON.parse(localStorage.getItem(NAV_KEY)||"null")}catch(_){}
+  if(!o||Date.now()-(o.t||0)>3*3600e3||!db)return;const T=f=>{try{f()}catch(_){}};
+  if(o.pg==="mail")T(openMailbox);else if(o.pg==="ideas")T(openIdeas);else if(o.pg==="shop")T(()=>openShop());else if(o.pg==="home")T(openHome);else if(o.pg==="diary")T(()=>openDiary());
+  if(!tarotOn||o.pg)return;
+  if(o.hb)T(openHobby);
+  if(o.room==="tarot")T(openTarot);
+  else if(o.room==="book")T(()=>{if(o.bkTab)bkTab=o.bkTab;bkOpenRoom()});
+  else if(o.room==="crochet")T(()=>{if(o.crTab)crTab=o.crTab;crOpen=true;document.body.classList.add("mb-on");crRender()});
+  else if(o.room==="movie")T(()=>{mvOpen=true;mvTab=o.mvTab||"hall";document.body.classList.add("mb-on");mvRender()})}
+{let n=0;const t=setInterval(()=>{if(db&&loaded.t){clearInterval(t);setTimeout(()=>{navRestore();navReady=true},600)}else if(++n>80){clearInterval(t);navReady=true}},250)}
+function goHome(){document.querySelectorAll(".sheet-bg").forEach(x=>x.remove());
+  [[()=>mvOpen,mvClose],[()=>bkOpen,bkClose],[()=>crOpen,crClose],[()=>trOpen,closeTarot],[()=>hbOpen,closeHobby],[()=>shOpen,closeShop],[()=>hmOpen,closeHome],[()=>idOpen,closeIdeas],[()=>mbOpen,closeMailbox],[()=>dyOpen,closeDiary]].forEach(([f,c])=>{try{if(f())c()}catch(_){}});
+  document.body.classList.remove("mb-on");navSave(true)}
+const NAV_HOME=`<button class="nav-home" type="button" aria-label="${L("回主页","Home")}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>`;
+function navHomeBtns(){const pgs=NAV_PAGES.map(id=>document.getElementById(id)).filter(Boolean);
+  pgs.forEach(pg=>{const bk=pg.querySelector(".hb-back,.tr-back,.cr-back,.sh-back,.dy-bk2,[data-mb=close],[data-id-a=close]");if(!bk)return;
+    const v=Object.values(bk.dataset)[0],want=pgs.length>1||!["x","close"].includes(v),h=bk.nextElementSibling,has=h&&h.classList.contains("nav-home");
+    if(want&&!has)bk.insertAdjacentHTML("afterend",NAV_HOME);else if(!want&&has)h.remove()})}
+{let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;navHomeBtns();navSave()})}).observe(document.body,{childList:true,subtree:true})}
+document.addEventListener("click",e=>{if(e.target.closest(".nav-home")){e.preventDefault();e.stopPropagation();goHome()}},true);
 
 /* ---------- boot ---------- */
 // daytime 7:00–17:59 uses the light sky blue, otherwise the deep night blue (an explicit theme choice in Claude still wins)
