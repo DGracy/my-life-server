@@ -7033,7 +7033,7 @@ function dotSheet(){const bg=document.createElement("div");bg.className="sheet-b
     if(a==="del"){save(dotList().filter(x=>x.k!==b.dataset.k));return}
     if(a==="add"){const n=(bg.querySelector("#dtN").value||"").trim().slice(0,6);if(!n)return;const k=/奶茶/.test(n)?"tea":/咖啡|coffee/i.test(n)?"coffee":"d"+Date.now().toString(36);if(dotList().some(x=>x.k===k))return;save([...dotList(),{k,n,i:ic,c:"#f2c230"}])}})}
 const EX_RE=/运动|跑|健身|瑜伽|游泳|普拉提|跳绳|散步|骑车|跳舞|gym|run|yoga|swim|workout|exercise|walk|pilates/i;
-const habIc=n=>EX_RE.test(n)?"run":/药|维生素|vitamin|pill|med/i.test(n)?"pill":/水|water/i.test(n)?"water":/读|书|read|book/i.test(n)?"book":/奶茶/.test(n)?"tea":/咖啡|coffee/i.test(n)?"coffee":/早餐|午饭|晚饭|吃饭|做饭|饭|meal|cook/i.test(n)?"bowl":null;
+const habIc=n=>/护肤|刷脸|洗脸|擦脸|面膜|精华|爽肤|化妆|果酸|水杨酸|酸|ordinary|skin|toner/i.test(n)?null:EX_RE.test(n)?"run":/药|维生素|vitamin|pill|med/i.test(n)?"pill":/水|water/i.test(n)?"water":/读|书|read|book/i.test(n)?"book":/奶茶/.test(n)?"tea":/咖啡|coffee/i.test(n)?"coffee":/早餐|午饭|晚饭|吃饭|做饭|饭|meal|cook/i.test(n)?"bowl":null;
 const slHrs=d=>{const s=sleeps[addDays(d,-1)];if(!s||!s.bed||!s.wake||s.wake<=s.bed)return null;const h=(s.wake-s.bed)/36e5;return h>16?null:Math.round(h*10)/10};
 function calStateCells(cm,sel){const t=todayStr(),[y,m]=cm.split("-").map(Number),days=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7;
   const hIc=habits.filter(h=>!h.archived&&habIc(h.name||"")).map(h=>({id:h.id,n:h.name,i:habIc(h.name)})),dl=dotList();
