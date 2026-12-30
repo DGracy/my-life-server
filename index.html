@@ -2970,6 +2970,60 @@ button.wp-dh{border:0;font:inherit;color:inherit;cursor:pointer}
 .wp-hr button{border:0;background:none;color:var(--faint);font-size:16px;cursor:pointer}
 .wp-hadd{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}.wp-hadd select{border:2px solid var(--line);border-radius:12px;padding:8px;font:inherit;background:var(--surface);color:var(--fg)}
 .wp-sw{display:flex;align-items:center;gap:8px;font-size:14px}
+.dwmy{display:flex;background:var(--surface);border-radius:999px;padding:4px;gap:2px;margin:0 0 14px;box-shadow:var(--shadow)}
+.dwmy button{flex:1;border:0;background:none;border-radius:999px;padding:8px 0;font:inherit;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer}
+.dwmy button.on{background:var(--brand);color:#fff}
+.tn-mini{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:18px;padding:11px 13px;box-shadow:var(--shadow);margin:0 0 14px;width:100%;border:0;font:inherit;text-align:left;color:var(--fg)}
+.tn-mini.nog{cursor:pointer}.tn-mini.nog b{color:var(--muted);font-weight:600}.tn-mini>em{font-style:normal;color:var(--faint);font-size:18px}
+.tn-ring{width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--study) 0 calc(var(--p)*1%),var(--study-soft) 0);display:grid;place-items:center;flex:0 0 auto}.tn-ring b{width:30px;height:30px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:10.5px;color:var(--study-ink)}
+.tn-mini .tx{flex:1;min-width:0;border:0;background:none;padding:0;font:inherit;text-align:left;color:var(--fg);cursor:pointer;display:flex;flex-direction:column}.tn-mini .tx small{font-size:11.5px;color:var(--muted)}.tn-mini .tx b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tn-mini .tx em{font-style:normal;font-size:11.5px;color:var(--study-ink)}
+.tn-mini .go{border:0;background:var(--study);color:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}.tn-mini .go.done{background:var(--study-soft);color:var(--study-ink)}
+.tn-ask{background:var(--study-soft);border-radius:16px;padding:11px 13px;margin:0 0 10px}.tn-ask p{margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--fg)}.tn-ask div{display:flex;gap:6px;flex-wrap:wrap}.tn-ask button{border:0;border-radius:10px;padding:7px 11px;font:inherit;font-size:12.5px;font-weight:700;background:var(--surface);color:var(--fg);cursor:pointer}
+.pk{background:var(--surface);border-radius:22px;padding:14px 13px 16px;box-shadow:var(--shadow)}
+.pk .sub{font-size:12.5px;color:var(--muted);margin:2px 0 10px}
+.tn-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}.tn-top h2{margin:0;flex:1;font-size:18px;color:var(--fg);display:flex;align-items:baseline;gap:8px}.tn-top h2 small{font-size:12.5px;color:var(--muted);font-weight:500}.tn-top button{border:0;background:var(--bg-2);width:30px;height:30px;border-radius:50%;font:inherit;font-size:16px;color:var(--muted);cursor:pointer;flex:0 0 auto}
+.cy{border-radius:14px;padding:8px 9px 9px;margin-top:7px;background:var(--bg-2)}
+.cy.now{background:var(--study-soft);box-shadow:inset 0 0 0 1.5px var(--study)}.cy.fut{opacity:.6}
+.cy .h{display:flex;align-items:center;gap:8px;font:inherit;font-size:13.5px;color:var(--fg);border:0;background:none;padding:0;width:100%;text-align:left;cursor:pointer}
+.cy .no{font-size:11px;font-weight:800;color:var(--muted);min-width:40px}.cy.now .no{color:var(--study-ink)}
+.cy .dt{font-size:11px;color:var(--faint);margin-left:auto;white-space:nowrap}
+.cy .g{font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cy .g.nog{font-weight:500;color:var(--faint)}
+.cy .ok,.mp .td .ok{width:17px;height:17px;border-radius:50%;background:var(--life);color:#fff;font-size:10.5px;font-style:normal;display:grid;place-items:center;flex:0 0 auto}
+.cy .cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-top:6px}
+.cy .c{height:26px;border-radius:7px;background:var(--surface);font:inherit;font-size:10px;font-weight:700;color:var(--fg);display:grid;place-items:center;white-space:nowrap;overflow:hidden;letter-spacing:-.2px;border:0;padding:0 1px;cursor:pointer;min-width:0}
+.cy .c.rest{color:var(--faint);font-weight:600}.cy .c.blank{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.cy .c.td{box-shadow:inset 0 0 0 2px var(--study);background:var(--surface);color:var(--study-ink);font-size:15px}
+.mp .tds{display:flex;flex-direction:column;gap:6px;margin:6px 0 12px}
+.mp .td{display:flex;align-items:center;gap:9px;border-radius:12px;padding:8px 10px;background:var(--tc);font:inherit;font-size:13px;color:var(--fg);border:0;text-align:left;cursor:pointer;width:100%}
+.mp .td .n{font-size:10.5px;font-weight:800;color:var(--ti);white-space:nowrap}.mp .td b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp .td b.nog{font-weight:500;color:var(--faint)}.mp .td small{font-size:11px;color:var(--muted);white-space:nowrap}
+.mp .td .pg{width:40px;height:6px;border-radius:3px;background:var(--surface);overflow:hidden;flex:0 0 auto}.mp .td .pg i{display:block;height:100%;background:var(--ti)}
+.mp .td.now{box-shadow:inset 0 0 0 1.5px var(--ti)}.mp .td.fu{opacity:.8}
+.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mg .w{font-size:10.5px;color:var(--faint);text-align:center}
+.mg .d{min-height:54px;border-radius:10px;background:var(--bg-2);padding:5px 4px 5px;display:flex;flex-direction:column;gap:3px;position:relative;overflow:hidden;border:0;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.mg .d:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--band)}
+.mg .d b{font-size:11px;color:var(--fg)}.mg .d.past b{color:var(--faint)}.mg .d.today{box-shadow:inset 0 0 0 2px var(--brand)}.mg .x{background:transparent;cursor:default}.mg .x:before{display:none}
+.mg .d .dl{font-size:9px;font-weight:800;color:#c23a4e;background:#ffe1e5;border-radius:4px;padding:0 3px;align-self:flex-start;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.mg .d .ds{display:flex;gap:2px;flex-wrap:wrap;margin-top:auto}.mg .d .ds i{width:6px;height:6px;border-radius:50%}
+.mp-leg{font-size:11.5px;color:var(--muted);margin:10px 2px 0}
+.mdue{margin-top:12px}.mdue h4{margin:0 0 4px;font-size:14px;color:var(--fg)}.mdue ul{margin:0;padding:0}
+.mdue li{list-style:none;display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px dashed var(--line);font-size:13.5px;color:var(--fg)}
+.mdue li em{font-style:normal;font-size:11.5px;font-weight:700;color:#c23a4e;min-width:38px}.mdue li i{width:8px;height:8px;border-radius:50%;flex:0 0 auto}.mdue li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mdue li small{font-size:11px;color:var(--muted);white-space:nowrap}
+.bjm{font-weight:900;color:#c27a00;margin-right:-2px;flex:0 0 auto}
+.ov-tag.mvd{border:0;font:inherit;font-size:11px;font-weight:700;color:#c27a00;background:#fff3d6;border-radius:999px;padding:2px 8px;cursor:pointer;white-space:nowrap}.ov-tag.mvd.hot{color:#c23a4e;background:#ffe1e5}
+.qm{background:var(--surface);border-radius:22px;padding:9px 10px;box-shadow:var(--shadow);display:flex;align-items:center;gap:3px;margin-bottom:12px;flex-wrap:wrap}
+.qm button{border:0;padding:0;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;transition:transform .12s;font:inherit}
+.qm .f{background:var(--mc)}.qm .f svg{width:32px;height:32px}.qm .f.on{box-shadow:0 0 0 3px var(--surface),0 0 0 5.5px var(--mr);transform:scale(1.06)}.qm.picked .f:not(.on){opacity:.5}
+.qm .sep{width:1px;height:26px;background:var(--line);margin:0 3px 0 auto}
+.qm .tea{width:40px;height:40px;border-radius:13px;background:none;border:1.5px dashed var(--line)}.qm .tea.on{border:1.5px solid var(--dc);background:color-mix(in srgb,var(--dc) 18%,var(--surface))}.qm .tea svg{width:25px;height:25px}.qm .tea.add{width:30px;border-color:transparent;color:var(--faint);font-size:18px}
+.dot1{width:20px;height:20px;border-radius:50%;color:#fff;font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center}
+.dt-list{display:flex;flex-wrap:wrap;gap:8px}.dt-it{display:inline-flex;align-items:center;gap:6px;background:var(--bg-2);border-radius:999px;padding:4px 6px 4px 6px;font-size:13px}.dt-it .ic svg{width:20px;height:20px;display:block}.dt-it button{border:0;background:none;color:var(--faint);font-size:15px;cursor:pointer;padding:0 3px}
+.dt-cols{display:flex;gap:8px}.dt-cols button{width:26px;height:26px;border-radius:50%;border:0;cursor:pointer}.dt-cols button.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--fg)}
+.cal-sw{display:flex;align-self:center;background:var(--bg-2);border-radius:999px;padding:3px;gap:2px}.cal-sw button{border:0;background:none;border-radius:999px;padding:5px 13px;font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}.cal-sw button.on{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.st-d{min-height:62px;background:var(--bg-2);border-radius:12px;padding:4px 3px;display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;font-size:10px;color:var(--muted);border:2px solid transparent;cursor:pointer;min-width:0}
+.st-d b{align-self:flex-start;font-size:11px;color:var(--fg);padding-left:2px}.st-d .f{height:22px;display:grid;place-items:center}.st-d .f svg{width:22px;height:22px}.st-d .h{font-weight:700}.st-d .h.lo{color:var(--danger)}
+.st-d.warn{background:color-mix(in srgb,var(--danger) 14%,var(--surface))}.st-d.td{border-color:var(--brand)}.st-d.sel{border-color:var(--fg)}.st-d:disabled{opacity:.45;cursor:default}
+.st-d .dt{display:flex;gap:2px;margin-top:auto;min-height:6px}.st-d .dt i{width:6px;height:6px;border-radius:50%}
+.st-tip{background:color-mix(in srgb,#f2c230 16%,var(--surface));border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--fg);line-height:1.5}
 </style>
 </head>
 <body>
@@ -3153,6 +3207,7 @@ let jDate=null, jBusy=false, jSaved="", noteTimer=null;
 let tab="habit", loaded={t:false,h:false,c:false,s:false,f:false,w:false,y:false,m:false,wi:false,me:false};
 let blocks=[], hols=[], calevs=[], wpDay=null, wpMon=null, wpPick=null, wpClear=false, wpColOpen=null, wpDrag=null;
 let ovMode="list";
+let tensS={},dotsS=null,calView="do";try{calView=localStorage.getItem("lifeos-calview")||"do"}catch(_){}
 let wpCalOn=true; try{wpCalOn=localStorage.getItem("lifeos-wpcal")!=="0"}catch(_){}
 let wpOpenB={}; try{wpOpenB=JSON.parse(localStorage.getItem("lifeos-wpopen")||"{}")}catch(_){}
 let wpOv={}; try{wpOv=JSON.parse(localStorage.getItem("lifeos-wpov")||"{}")}catch(_){}
@@ -6846,8 +6901,115 @@ function ovRow(t,first){if(t.step)return ovStepRow(t,first);const s=t.space,over
   const wi=winInfo(t);const tags=[over?`<button class="due over odbtn" data-act="odmenu" data-id="${t.id}">${L(`过期 ${odDays(t.due)} 天`,`${odDays(t.due)}d overdue`)}</button>`:"",wi&&wi.ph!=="over"?`<span class="ov-tag ${wi.ph==="live"?"live":""}" title="${esc(wi.rng)}">${wi.ph==="live"?wi.txt:wi.txt}</span>`:t.dueTime?`<span class="ov-tag">${t.dueTime}</span>`:"",t.plan&&t.plan<todayStr()&&!over?`<span class="ov-tag carry">${t.plan===addDays(todayStr(),-1)?L("昨天没做完","from yesterday"):L(`${md2(t.plan)} 没做完`,`from ${md2(t.plan)}`)}</span>`:"",!wi&&(t.start||t.plan)&&t.due&&t.due>todayStr()?`<span class="ov-tag">${L(`${md2(t.due)} 截止`,`due ${md2(t.due)}`)}</span>`:"",first?`<span class="ov-tag go">${L("先做这个","Start here")}</span>`:""].filter(Boolean).join("");
   const tt=!t.done&&t.repeat?todOf(t.repeat):[],sd=t.slotDone||{};
   const ck=tt.length?`<span class="slots ov-slots" style="--sc:var(--${s})">${tt.map(([k,n,sh])=>`<button class="slot${sd[k]?" on":""}" data-act="slot" data-id="${t.id}" data-v="${k}" aria-label="${n}${sd[k]?L(" · 已完成，点一下取消"," · done, tap to undo"):L(" · 点一下完成"," · tap when done")}" aria-pressed="${!!sd[k]}">${sd[k]?SLOT_CK:sh}</button>`).join("")}</span>`:`<button class="ov-ck" data-act="toggle" data-id="${t.id}" aria-label="${L("完成","Done")}"></button>`;
-  return `<div class="ov-it${first?" first":""}" style="--c:var(--${s})">${ck}<button class="ov-t" data-act="edit" data-id="${t.id}">${esc(t.title)}</button>${(+t.pri||0)>=2?`<b class="ov-pri" title="${L("重要","Important")}">!</b>`:""}${tags}${over?"":`<button class="ov-mv" data-act="ovmove" data-id="${t.id}">${L("改期","Move")}</button>`}${canPlay?`<button class="ov-play" data-act="focus" data-id="${t.id}" aria-label="${L("开始专注","Focus")}">▶</button>`:""}</div>`}
-function overview(){return ovMode==="week"?wpView():overviewList()}
+  return `<div class="ov-it${first?" first":""}" style="--c:var(--${s})">${ck}${+t.moved?`<span class="bjm" aria-hidden="true">→</span>`:""}<button class="ov-t" data-act="edit" data-id="${t.id}">${esc(t.title)}</button>${+t.moved?`<button class="ov-tag mvd${+t.moved>=3?" hot":""}" data-act="${+t.moved>=3?"ovstuck":"ovmove"}" data-id="${t.id}">${L(`挪了 ${+t.moved} 次`,`moved ${+t.moved}×`)}</button>`:""}${(+t.pri||0)>=2?`<b class="ov-pri" title="${L("重要","Important")}">!</b>`:""}${tags}${over?"":`<button class="ov-mv" data-act="ovmove" data-id="${t.id}">${L("改期","Move")}</button>`}${canPlay?`<button class="ov-play" data-act="focus" data-id="${t.id}" aria-label="${L("开始专注","Focus")}">▶</button>`:""}</div>`}
+/* ---------- 日 · 周 · 月 · 年: ten-day cycles, month plan ---------- */
+const tnOf=d=>{const y=+d.slice(0,4),doy=Math.round((new Date(d+"T12:00:00")-new Date(y,0,1,12))/864e5),k=Math.min(35,Math.floor(doy/10))+1;return {y,k,i:doy-(k-1)*10}};
+const tnRange=(y,k)=>{const a=addDays(`${y}-01-01`,(k-1)*10);return [a,k<36?addDays(a,9):`${y}-12-31`]};
+const tnLen=(y,k)=>{const [a,b]=tnRange(y,k);return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5)+1};
+const tnGet=(y,k)=>((tensS["y"+y]||{})[k])||{};
+const tnMD=d=>`${+d.slice(5,7)}/${+d.slice(8)}`;
+function tnSave(y,k,patch){const Y={...(tensS["y"+y]||{})};Y[k]={...(Y[k]||{}),...patch};tensS={...tensS,["y"+y]:Y};if(db){const r=db.doc("garden/tens");queued(r.path,()=>r.set(tensS))}render()}
+const tnLast=(x,i)=>{const c=x.c||{};for(let j=i;j>=0;j--)if(c[j]&&c[j]!=="休")return c[j];return ""};
+function ovSwitch(){return `<div class="dwmy" role="tablist">${[["list",L("日","Day")],["week",L("周","Week")],["month",L("月","Month")],["year",L("年","Year")]].map(([k,n])=>`<button class="${ovMode===k?"on":""}" data-wp="mode" data-v="${k}" role="tab" aria-selected="${ovMode===k}">${n}</button>`).join("")}</div>`}
+function tnMini(){const td=todayStr(),{y,k,i}=tnOf(td),x=tnGet(y,k),n=tnLen(y,k),left=n-i-1;
+  let ask="";if(k>1&&i<3){const p=tnGet(y,k-1);if(p.g&&!p.ok&&!p.asked)ask=`<div class="tn-ask"><p>${L(`上一个十天「${esc(p.g)}」完成了吗？`,`Did you finish “${esc(p.g)}” last cycle?`)}</p><div><button data-act="ovtnask" data-v="ok">${L("完成了","Yes")}</button>${x.g?"":`<button data-act="ovtnask" data-v="carry">${L("带到这个十天","Carry it over")}</button>`}<button data-act="ovtnask" data-v="no">${L("没关系，新的开始","Fresh start")}</button></div></div>`}
+  const head=`<span class="tn-ring" style="--p:${Math.round((i+1)/n*100)}"><b>${i+1}/${n}</b></span>`;
+  if(!x.g)return ask+`<button class="tn-mini nog" data-act="ovtngoal" data-y="${y}" data-k="${k}">${head}<span class="tx"><small>${L(`第 ${k} 个十天 · 还剩 ${left} 天`,`Cycle ${k} · ${left} days left`)}</small><b>${L("这十天想攻克什么？","What will you tackle these ten days?")}</b></span><em>›</em></button>`;
+  const c=x.c||{},last=tnLast(x,i-1),tdv=c[i];
+  return ask+`<div class="tn-mini">${head}<button class="tx" data-wp="mode" data-v="year"><small>${L(`第 ${k} 个十天 · 还剩 ${left} 天`,`Cycle ${k} · ${left} days left`)}</small><b>${esc(x.g)}</b>${last?`<em>${L(`上次到 ${esc(last)}`,`Last: ${esc(last)}`)}</em>`:""}</button><button class="go${tdv?" done":""}" data-act="ovtncell" data-y="${y}" data-k="${k}" data-i="${i}">${tdv?esc(tdv):L("写今天","Log today")}</button></div>`}
+let tnYear=null;
+function tnView(){const td=todayStr(),{y:ty,k:tk,i:ti}=tnOf(td),Y=tnYear||ty;
+  const row=k=>{const x=tnGet(Y,k),[a,b]=tnRange(Y,k),n=tnLen(Y,k),cur=Y===ty&&k===tk,fut=a>td,c=x.c||{};
+    const cells=[...Array(n)].map((_,j)=>{const d=addDays(a,j),v=c[j];if(d>td)return `<span class="c blank"></span>`;
+      if(!v)return `<button class="c${cur&&j===ti?" td":" blank"}" data-act="ovtncell" data-y="${Y}" data-k="${k}" data-i="${j}" aria-label="${tnMD(d)}">${cur&&j===ti?"＋":""}</button>`;
+      return `<button class="c${v==="休"?" rest":""}" data-act="ovtncell" data-y="${Y}" data-k="${k}" data-i="${j}" title="${tnMD(d)}">${esc(v)}</button>`}).join("");
+    return `<div class="cy${cur?" now":""}${fut?" fut":""}"><button class="h" data-act="ovtngoal" data-y="${Y}" data-k="${k}"><span class="no">${L(`第 ${k} 个`,`#${k}`)}</span><span class="g${x.g?"":" nog"}">${x.g?esc(x.g):L("这十天想攻克什么？","What will you tackle?")}</span>${x.ok?`<i class="ok">✓</i>`:""}<span class="dt">${tnMD(a)}–${tnMD(b)}</span></button><div class="cells">${cells}</div></div>`};
+  return `<div class="board pk" data-k="ov"><div class="tn-top"><button data-act="ovtnyr" data-v="-1" aria-label="${L("上一年","Previous year")}">‹</button><h2>${L("36 个十天","36 ten-day cycles")} <small>${Y}</small></h2><button data-act="ovtnyr" data-v="1" aria-label="${L("下一年","Next year")}">›</button></div>
+    <p class="sub">${L("一年就是 36 个十天，一次只攻克一件事。","A year is 36 ten-day cycles. One thing at a time.")}</p>${[...Array(36)].map((_,i)=>row(i+1)).join("")}</div>`}
+function tnGoalSheet(y,k){const x=tnGet(y,k),[a,b]=tnRange(y,k),past=a<=todayStr();const bg=document.createElement("div");bg.className="sheet-bg";
+  bg.innerHTML=`<div class="sheet" role="dialog" aria-label="${L("这十天","This cycle")}"><h3>${L(`第 ${k} 个十天`,`Cycle ${k}`)} <small style="color:var(--muted);font-weight:400">${tnMD(a)}–${tnMD(b)}</small></h3>
+    <label class="field"><span>${L("这十天想攻克什么？","What will you tackle?")}</span><input id="tnG" maxlength="40" value="${esc(x.g||"")}" placeholder="${L("比如：读完《被讨厌的勇气》","e.g. Finish one book")}"></label>
+    ${past&&x.g?`<label class="wp-sw"><input type="checkbox" id="tnOk"${x.ok?" checked":""}><span>${L("这件事完成了","Done")}</span></label>`:""}
+    <div class="sheet-actions">${x.g?`<button class="btn" data-tn="clr">${L("清空","Clear")}</button>`:"<span></span>"}<button class="btn primary" data-tn="ok">${L("好","Done")}</button></div></div>`;
+  document.body.appendChild(bg);setTimeout(()=>bg.querySelector("#tnG")?.focus(),50);
+  bg.addEventListener("click",e=>{e.stopPropagation();if(e.target===bg){bg.remove();return}const b=e.target.closest("[data-tn]");if(!b)return;
+    if(b.dataset.tn==="clr"){bg.remove();tnSave(y,k,{g:"",ok:false});return}
+    const g=bg.querySelector("#tnG").value.trim().slice(0,40),okb=bg.querySelector("#tnOk");bg.remove();tnSave(y,k,{g,...(okb?{ok:okb.checked}:{})});if(okb&&okb.checked&&!x.ok)cheer(L("这十天的事完成啦！","Cycle done!"),"happy")})}
+function tnCellSheet(y,k,i){const x=tnGet(y,k),[a]=tnRange(y,k),d=addDays(a,i),cur=(x.c||{})[i]||"",last=tnLast(x,i-1);const bg=document.createElement("div");bg.className="sheet-bg";
+  bg.innerHTML=`<div class="sheet" role="dialog" aria-label="${L("这一格","This day")}"><h3>${x.g?esc(x.g):L(`第 ${k} 个十天`,`Cycle ${k}`)} <small style="color:var(--muted);font-weight:400">${tnMD(d)}</small></h3>
+    ${last?`<p class="hint" style="margin:0">${L(`上次到 ${esc(last)}`,`Last: ${esc(last)}`)}</p>`:""}
+    <label class="field"><span>${L("今天到哪了？写短一点就好","How far today? Keep it short")}</span><input id="tnC" maxlength="10" value="${esc(cur)}" placeholder="${L("p.56 · 3km · 2h · 脚本","p.56 · 3km · 2h")}"></label>
+    <div class="chips"><button class="chip hz" data-tn="rest">${L("休","Rest")}</button>${x.g&&i===tnLen(y,k)-1||x.g?`<button class="chip hz" data-tn="fin">${L("完成","Done")}</button>`:""}</div>
+    <div class="sheet-actions">${cur?`<button class="btn" data-tn="clr">${L("清空","Clear")}</button>`:"<span></span>"}<button class="btn primary" data-tn="ok">${L("好","Done")}</button></div></div>`;
+  document.body.appendChild(bg);setTimeout(()=>bg.querySelector("#tnC")?.focus(),50);
+  const put=v=>{const c={...(x.c||{})};if(v)c[i]=v;else delete c[i];bg.remove();tnSave(y,k,{c})};
+  bg.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tnC"){e.preventDefault();put(e.target.value.trim().slice(0,10))}});
+  bg.addEventListener("click",e=>{e.stopPropagation();if(e.target===bg){bg.remove();return}const b=e.target.closest("[data-tn]");if(!b)return;const a2=b.dataset.tn;
+    if(a2==="rest"){put(L("休","Rest"));return}if(a2==="clr"){put("");return}
+    if(a2==="fin"){const c={...(x.c||{}),[i]:L("完成","Done")};bg.remove();tnSave(y,k,{c,ok:true});cheer(L("这十天的事完成啦！","Cycle done!"),"happy");return}
+    put(bg.querySelector("#tnC").value.trim().slice(0,10))})}
+let mpMon=null;
+const DDL_RE=/ddl|deadline|due|截止|到期/i, MP_BAND=["study","work","life"];
+function mpDue(cm){const l=[];tasks.forEach(t=>{if(t.done||t.deleted||t.letGo||!t.due||!t.due.startsWith(cm))return;l.push({d:t.due,t:t.title,s:t.space,id:t.id})});
+  calevs.forEach(c=>(c.evs||[]).forEach(([d,s,e,t])=>{if(d&&d.startsWith(cm)&&DDL_RE.test(t||""))l.push({d,t,s:"cal"})}));return l.sort((a,b)=>a.d<b.d?-1:1)}
+function mpView(){const td=todayStr(),cm=mpMon||td.slice(0,7),[y,m]=cm.split("-").map(Number),days=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7,first=`${cm}-01`,last=`${cm}-${pad(days)}`;
+  const ks=[];for(let k=1;k<=36;k++){const [a,b]=tnRange(y,k);if(b>=first&&a<=last)ks.push(k)}
+  const kc=k=>MP_BAND[(k-1)%3];
+  const tds=ks.map(k=>{const x=tnGet(y,k),[a,b]=tnRange(y,k),st=b<td?"past":a>td?"fu":"now",n=tnLen(y,k),filled=Object.keys(x.c||{}).length;
+    return `<button class="td ${st}" style="--tc:var(--${kc(k)}-soft);--ti:var(--${kc(k)}-ink)" data-act="ovtngoal" data-y="${y}" data-k="${k}"><span class="n">${L(`第 ${k} 个十天`,`Cycle ${k}`)}</span><b class="${x.g?"":"nog"}">${x.g?esc(x.g):L("这十天想攻克什么？","What will you tackle?")}</b>${x.ok?`<span class="ok">✓</span>`:st==="now"&&x.g?`<span class="pg"><i style="width:${Math.round(filled/n*100)}%"></i></span>`:""}<small>${tnMD(a)}–${tnMD(b)}</small></button>`}).join("");
+  const due=mpDue(cm),wd=L(["一","二","三","四","五","六","日"],["M","T","W","T","F","S","S"]);
+  let cells=wd.map(w=>`<span class="w">${w}</span>`).join("")+`<span class="d x"></span>`.repeat(lead);
+  for(let dd=1;dd<=days;dd++){const d=`${cm}-${pad(dd)}`,k=tnOf(d).k,l=tasks.filter(t=>!t.deleted&&!t.letGo&&(t.plan===d||(!t.plan&&t.due===d&&!t.done))),dl=due.filter(x=>x.d===d);
+    cells+=`<button class="d${d<td?" past":""}${d===td?" today":""}" style="--band:var(--${kc(k)})" data-act="ovmpday" data-v="${d}"><b>${dd}</b>${dl.length?`<span class="dl">${esc(dl[0].t)}</span>`:""}<span class="ds">${l.slice(0,6).map(t=>`<i style="background:var(--${t.space||"life"})"></i>`).join("")}</span></button>`}
+  const dn=d=>{const n=Math.round((new Date(d+"T12:00:00")-new Date(td+"T12:00:00"))/864e5);return n<0?L("过了","Passed"):n===0?L("今天","Today"):L(`还有 ${n} 天`,`${n} days`)};
+  return `<div class="board pk mp" data-k="ov"><div class="tn-top"><button data-act="ovmpnav" data-v="-1" aria-label="${L("上个月","Previous month")}">‹</button><h2>${L(`${y} 年 ${m} 月`,`${MONFULL[m-1]} ${y}`)}</h2><button data-act="ovmpnav" data-v="1" aria-label="${L("下个月","Next month")}">›</button></div>
+    <div class="tds">${tds}</div><div class="mg">${cells}</div>
+    <p class="mp-leg">${L("顶上的彩条是第几个十天，小点是那天排的事。点一天去周计划里看。","The top stripe is the cycle; dots are what's planned. Tap a day to open it in the week.")}</p>
+    ${due.length?`<div class="mdue"><h4>${L("这个月的截止","Due this month")}</h4><ul>${due.map(x=>`<li><em>${tnMD(x.d)}</em><i style="background:${x.s==="cal"?"#8C99A8":`var(--${x.s})`}"></i><span>${esc(x.t)}</span><small>${dn(x.d)}</small></li>`).join("")}</ul></div>`:""}</div>`}
+function mvStuck(id){const t=tasks.find(x=>x.id===id);if(!t)return;const bg=document.createElement("div");bg.className="sheet-bg";
+  bg.innerHTML=`<div class="sheet od-sheet" role="dialog" aria-label="${L("挪了好几次","Moved a few times")}"><h3>${L(`「${esc(t.title)}」已经挪了 ${+t.moved||0} 次啦，它还重要吗？`,`“${esc(t.title)}” has moved ${+t.moved||0} times. Still important?`)}</h3>
+    <div class="od-acts"><button class="btn" data-mv="tmr">${L("还要，挪到明天","Yes, tomorrow")}</button><button class="btn" data-mv="odsplit">${L("拆小一点","Split it")}</button><button class="btn primary" data-mv="odlet">${L("不做了，放下","Let it go")}</button></div></div>`;
+  document.body.appendChild(bg);bg.addEventListener("click",e=>{e.stopPropagation();if(e.target===bg){bg.remove();return}const b=e.target.closest("[data-mv]");if(!b)return;bg.remove();
+    if(b.dataset.mv==="tmr"){const d=addDays(todayStr(),1),p={plan:d,moved:(+t.moved||0)+1};if(t.due&&d>t.due){p.due=d;p.plan=null}Object.assign(t,p);const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update(p));render();return}
+    odAct(b.dataset.mv,id)})}
+/* little day tags in 小记: milk tea and friends */
+const DOT_COL=["#f2c230","#8a5a3c","#ff8fb1","#2fb38a","#4f7fe0","#8b6cf0","#e5617a"];
+const DOT_IC={tea:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 11h14l-1.6 15.2a2 2 0 0 1-2 1.8h-6.8a2 2 0 0 1-2-1.8z" fill="#f7e3c4" stroke="#8a5a3c" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 11h16" stroke="#8a5a3c" stroke-width="2" stroke-linecap="round"/><path d="M17 11l3-7" stroke="#e5617a" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="23" r="1.3" fill="#5a3a20"/><circle cx="16.5" cy="24.5" r="1.3" fill="#5a3a20"/><circle cx="19" cy="22" r="1.3" fill="#5a3a20"/></svg>`,
+  coffee:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 13h15v6a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7z" fill="#fff" stroke="#8a5a3c" stroke-width="1.6"/><path d="M22 15h2a3 3 0 0 1 0 6h-2.4" fill="none" stroke="#8a5a3c" stroke-width="1.6"/><path d="M8.5 15.5h12" stroke="#8a5a3c" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M12 5c-1 2 1 3 0 5M16 5c-1 2 1 3 0 5" stroke="#c9a27e" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`};
+const dotList=()=>dotsS&&Array.isArray(dotsS.list)?dotsS.list:(tarotOn?[{k:"tea",n:"奶茶",c:"#f2c230"}]:[{k:"coffee",n:L("咖啡","Coffee"),c:"#8a5a3c"},{k:"tea",n:L("奶茶","Milk tea"),c:"#f2c230"}]);
+const dotIc=x=>DOT_IC[x.k]||`<i class="dot1" style="background:${x.c}">${esc((x.n||"").slice(0,1))}</i>`;
+const MOOD_C=[["#ffd9e4","#ff8fb1"],["#fff0b8","#f2c230"],["#d9f3e6","#2fb38a"],["#dce9ff","#4f7fe0"],["#e9e0ff","#8b6cf0"]];
+function quickMood(d){const J=journal[d]||{},ds=J.dots||[];
+  return `<div class="qm${J.mood?" picked":""}">${MOODS.map(([k,e,n],i)=>`<button class="f${J.mood===k?" on":""}" style="--mc:${MOOD_C[i][0]};--mr:${MOOD_C[i][1]}" data-act="jmood" data-v="${k}" aria-pressed="${J.mood===k}" aria-label="${n}" title="${n}">${moodFace(k)}</button>`).join("")}<span class="sep"></span>${dotList().map(x=>`<button class="tea${ds.includes(x.k)?" on":""}" style="--dc:${x.c}" data-act="ovjdot" data-v="${x.k}" aria-pressed="${ds.includes(x.k)}" aria-label="${esc(x.n)}" title="${esc(x.n)}">${dotIc(x)}</button>`).join("")}<button class="tea add" data-act="ovjdotadd" aria-label="${L("自己加","Add your own")}" title="${L("自己加","Add your own")}">＋</button></div>`}
+function dotSheet(){const bg=document.createElement("div");bg.className="sheet-bg";let col=DOT_COL[2];
+  const draw=()=>{const l=dotList();bg.innerHTML=`<div class="sheet" role="dialog" aria-label="${L("小标签","Little tags")}"><h3>${L("每天想记的小东西","Little things to tick")}</h3>
+    <div class="dt-list">${l.map(x=>`<span class="dt-it"><span class="ic" style="--dc:${x.c}">${dotIc(x)}</span>${esc(x.n)}<button data-dt="del" data-k="${x.k}" aria-label="${L("删掉","Remove")}">×</button></span>`).join("")||`<span class="hint">${L("还没有","None yet")}</span>`}</div>
+    <label class="field"><span>${L("加一个","Add one")}</span><input id="dtN" maxlength="6" placeholder="${L("比如：吃药、熬夜","e.g. Meds, late night")}"></label>
+    <div class="dt-cols">${DOT_COL.map(c=>`<button data-dt="col" data-v="${c}" class="${c===col?"on":""}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>
+    <div class="sheet-actions"><button class="btn" data-dt="x">${L("关闭","Close")}</button><button class="btn primary" data-dt="add">${L("加上","Add")}</button></div></div>`};
+  const save=l=>{dotsS={list:l};if(db){const r=db.doc("garden/dots");queued(r.path,()=>r.set(dotsS))}render();draw()};
+  draw();document.body.appendChild(bg);
+  bg.addEventListener("click",e=>{e.stopPropagation();if(e.target===bg){bg.remove();return}const b=e.target.closest("[data-dt]");if(!b)return;const a=b.dataset.dt;
+    if(a==="x"){bg.remove();return}if(a==="col"){col=b.dataset.v;draw();return}
+    if(a==="del"){save(dotList().filter(x=>x.k!==b.dataset.k));return}
+    if(a==="add"){const n=(bg.querySelector("#dtN").value||"").trim().slice(0,6);if(!n)return;const k=/奶茶/.test(n)?"tea":/咖啡|coffee/i.test(n)?"coffee":"d"+Date.now().toString(36);if(dotList().some(x=>x.k===k))return;save([...dotList(),{k,n,c:col}])}})}
+const EX_RE=/运动|跑|健身|瑜伽|游泳|普拉提|跳绳|散步|骑车|跳舞|gym|run|yoga|swim|workout|exercise|walk|pilates/i;
+const slHrs=d=>{const s=sleeps[addDays(d,-1)];if(!s||!s.bed||!s.wake||s.wake<=s.bed)return null;const h=(s.wake-s.bed)/36e5;return h>16?null:Math.round(h*10)/10};
+function calStateCells(cm,sel){const t=todayStr(),[y,m]=cm.split("-").map(Number),days=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7;
+  const exIds=habits.filter(h=>EX_RE.test(h.name||"")).map(h=>h.id),dl=dotList();
+  const hr={},low=new Set();for(let dd=1;dd<=days;dd++){const d=`${cm}-${pad(dd)}`;hr[d]=slHrs(d)}
+  let run=[];const flush=()=>{if(run.length>=3)run.forEach(d=>low.add(d));run=[]};for(let dd=1;dd<=days;dd++){const d=`${cm}-${pad(dd)}`;if(hr[d]!=null&&hr[d]<6)run.push(d);else flush()}flush();
+  let cells="";for(let i=0;i<lead;i++)cells+=`<span></span>`;
+  for(let dd=1;dd<=days;dd++){const d=`${cm}-${pad(dd)}`,J=journal[d]||{},fu=d>t,ck=checkins[d]||{},ex=exIds.some(id=>ck[id]),mo=moonAt(d),h=hr[d];
+    const dots=[ex?`<i style="background:var(--life)"></i>`:"",...dl.filter(x=>(J.dots||[]).includes(x.k)).map(x=>`<i style="background:${x.c}"></i>`),mo?`<i style="background:#4aa8ff"></i>`:""].join("");
+    cells+=`<button class="st-d${low.has(d)?" warn":""}${d===t?" td":""}${d===sel?" sel":""}" data-act="jday" data-v="${d}" ${fu?"disabled":""} aria-label="${L(`${m}月${dd}日`,`${dd} ${MON[m-1]}`)}"><b>${dd}</b>${!fu&&MOODS.some(x=>x[0]===J.mood)?`<span class="f">${moodFace(J.mood)}</span>`:`<span class="f"></span>`}${h!=null?`<span class="h${h<6?" lo":""}">${h}h</span>`:""}<span class="dt">${dots}</span></button>`}
+  let tip="";const lw=[...low].sort();if(lw.length){let s=lw[0],e=s,best=null;for(const d of lw){if(d!==s&&addDays(e,1)!==d){best=[s,e];s=d}e=d}best=[s,e];const nx=addDays(best[1],1),nm=(journal[nx]||{}).mood,tea=dl.find(x=>x.k==="tea");
+    const n=Math.round((new Date(best[1])-new Date(best[0]))/864e5)+1,teaAll=tea&&[...Array(n)].every((_,i)=>((journal[addDays(best[0],i)]||{}).dots||[]).includes("tea"));
+    tip=`<div class="st-tip">${L(`${+best[0].slice(8)}–${+best[1].slice(8)} 号连着 ${n} 天睡不到 6 小时${teaAll?"，还天天喝奶茶":""}${nm==="tired"||nm==="down"?`，${+nx.slice(8)} 号心情就掉下来了`:""}。不是你不够努力，是身体在报警。`,`${n} nights in a row under 6 hours (${+best[0].slice(8)}–${+best[1].slice(8)}). It's not you slacking, it's your body asking for rest.`)}</div>`}
+  const leg=`<div class="cal-legend">${exIds.length?`<span><i style="background:var(--life)"></i>${L("运动","Exercise")}</span>`:""}${dl.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.n)}</span>`).join("")}<span><i style="background:#4aa8ff"></i>${L("小月亮","Little moon")}</span><span><b style="color:var(--danger)">5h</b> ${L("睡不到 6 小时","under 6h sleep")}</span></div>`;
+  return {cells,tip,leg}}
+
+function overview(){return ovSwitch()+(ovMode==="week"?wpView():ovMode==="month"?mpView():ovMode==="year"?tnView():overviewList())}
 function overviewList(){
   if(!loaded.t)return `<div class="board" data-k="ov">${emptyBox(L("正在读取任务…","Loading tasks…"))}</div>`;
   const sp=OV_SP.filter(on);if(ovFilter!=="all"&&!sp.includes(ovFilter))ovFilter="all";
@@ -6855,7 +7017,7 @@ function overviewList(){
   const chips=sp.length>1?`<div class="qchips">${[["all",L("全部","All")],...sp.map(k=>[k,name[k]])].map(([k,n])=>`<button class="qchip${ovFilter===k?" on":""}" data-act="ovf" data-v="${k}">${k!=="all"?`<i style="background:var(--${k})"></i>`:""}${n}</button>`).join("")}</div>`:"";
   const dt=new Date(td+"T12:00:00"),n=over.length+today.length;
   const first=over[0]||today[0];
-  const todayBox=`<section class="ov-today"><div class="ov-th"><b>${L("今天","Today")}</b><small>${L(`${dt.getMonth()+1}月${dt.getDate()}日 · 周${WD[dt.getDay()]}`,`${WDEN[dt.getDay()]}, ${dt.getDate()} ${MON[dt.getMonth()]}`)}</small><em>${n?L(`${n} 件`,`${n} to do`):""}</em>${on("study")||on("work")?`<button class="ov-dp" data-act="deepopen" data-from="ov">${L("专注半天 ›","Deep half-day ›")}</button>`:""}<button class="ov-wk" data-wp="gowk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${L("周计划 ›","Week plan ›")}</button></div>
+  const todayBox=`<section class="ov-today"><div class="ov-th"><b>${L("今天","Today")}</b><small>${L(`${dt.getMonth()+1}月${dt.getDate()}日 · 周${WD[dt.getDay()]}`,`${WDEN[dt.getDay()]}, ${dt.getDate()} ${MON[dt.getMonth()]}`)}</small><em>${n?L(`${n} 件`,`${n} to do`):""}</em>${on("study")||on("work")?`<button class="ov-dp" data-act="deepopen" data-from="ov">${L("专注半天 ›","Deep half-day ›")}</button>`:""}</div>
     ${on("habit")||OV_SP.some(on)?sleepRow():""}
     ${joyCard()}
     ${(()=>{const {live,done}=habitStats();if(!live.length)return "";const ck=checkins[td]||{};const hs=[...live].sort((a,b)=>(a.order||0)-(b.order||0));
@@ -6879,7 +7041,7 @@ function overviewList(){
     ${l.length?`<div class="ov-dl">${l.map(t=>t.step?`<button class="ov-chip ovstep" style="--c:var(--${t.space})" data-act="edit" data-id="${t.id}"><i></i><span>${esc(t.x.t)}</span><em>· ${esc(t.t.title)}</em></button>`:`<button class="ov-chip" style="--c:var(--${t.space})" data-act="edit" data-id="${t.id}"><i></i><span>${esc(t.title)}</span>${(+t.pri||0)>=2?"<b>!</b>":""}</button>`).join("")}</div>`:`<p class="ov-empty">${L("空着","Free")}</p>`}</div>`}).join("");
   const lt=later.length?`<p class="ov-later">${L(`更远的还有 ${later.length} 件${later.some(ovNotYet)?"（有的还没到能开始的时候）":""}`,`${later.length} more further out`)}</p>`:"";
   const ls=loose.length?`<section class="ov-loose"><div class="ov-dh"><b>${L("这周内 · 还没排日子","This week · no day yet")}</b><small>${L("挑一天放进去","Give each one a day")}</small><em class="ov-lc">${loose.length}</em></div>${loose.map(t=>`<div class="ov-lr" style="--c:var(--${t.space})"><button class="ov-ck" data-act="toggle" data-id="${t.id}" aria-label="${L("完成","Done")}"></button><button class="ov-t" data-act="edit" data-id="${t.id}">${esc(t.title)}</button>${(+t.pri||0)>=2?`<b class="ov-pri">!</b>`:""}<button class="ov-put" data-act="ovmove" data-id="${t.id}">${L("排到哪天","Pick a day")}</button></div>`).join("")}</section>`:"";
-  return `<div class="board ov" data-k="ov">${todayBox}${tip}<div class="ov-days">${dayRows}</div>${ls}${lt}</div>`;
+  return `<div class="board ov" data-k="ov">${tnMini()}${todayBox}${tip}<div class="ov-days">${dayRows}</div>${ls}${lt}</div>`;
 }
 function ovMove(id){const t=tasks.find(x=>x.id===id);if(!t)return;const td=todayStr(),{by}=ovBuckets();const days=[...Array(6)].map((_,i)=>addDays(td,i+1));
   const bg=document.createElement("div");bg.className="sheet-bg";let pick=false;
@@ -6911,6 +7073,16 @@ function ovSubDay(id,i){const t=tasks.find(x=>x.id===id);if(!t||!t.subs||!t.subs
 }
 function ovAct(a,v,id,el){
   if(a==="ovask"){openCap(true);return true}
+  if(a==="ovstuck"){mvStuck(id);return true}
+  if(a==="ovtngoal"){tnGoalSheet(+el.dataset.y,+el.dataset.k);return true}
+  if(a==="ovtncell"){tnCellSheet(+el.dataset.y,+el.dataset.k,+el.dataset.i);return true}
+  if(a==="ovtnyr"){tnYear=(tnYear||+todayStr().slice(0,4))+(+v);render();return true}
+  if(a==="ovtnask"){const {y,k}=tnOf(todayStr()),p=tnGet(y,k-1);tnSave(y,k-1,{asked:true,...(v==="ok"?{ok:true}:{})});if(v==="carry")tnSave(y,k,{g:p.g});if(v==="ok")cheer(L("这十天的事完成啦！","Cycle done!"),"happy");else if(v==="no")cheer(L("没关系，这个十天又是新的开始～","No worries. This cycle is a fresh start～"),"happy");return true}
+  if(a==="ovmpnav"){const [y,m]=(mpMon||todayStr().slice(0,7)).split("-").map(Number),d=new Date(y,m-1+(+v),1);mpMon=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;render();return true}
+  if(a==="ovmpday"){ovMode="week";wpSet("lifeos-ovmode","week");wpMon=wpMonOf(v);wpDay=v;render();scrollTo({top:0});return true}
+  if(a==="ovjdot"){const d=jDate||todayStr(),cur=(journal[d]||{}).dots||[];saveJournal(d,{dots:cur.includes(v)?cur.filter(x=>x!==v):[...cur,v]});render();return true}
+  if(a==="ovjdotadd"){dotSheet();return true}
+  if(a==="ovcalview"){calView=v;try{localStorage.setItem("lifeos-calview",v)}catch(_){}render();return true}
   if(a==="ovsubday"){ovSubDay(id,+(el&&el.dataset.i||0));return true}
   if(a==="ovf"){ovFilter=v;try{localStorage.setItem("lifeos-ovf",v)}catch(_){}render();return true}
   if(a==="ovmove"){ovMove(id);return true}
@@ -7439,11 +7611,13 @@ function calendarCard(sel){
       ${bd?`<span class="cal-bd">${bdIcon(bd)}</span>`:`<span class="pills">${pills}</span>`}</button>`;
   }
   const wd=L(["一","二","三","四","五","六","日"],["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]);
+  const stv=calView==="st"?calStateCells(cm,sel):null;if(stv)cells=stv.cells;
   return `<div class="cal">
     ${recapButtons()}
     <div class="cal-head"><button data-act="calprev" aria-label="${L("上个月","Previous month")}">‹</button><h3>${L(`${y}年${m}月`,`${MONFULL[m-1]} ${y}`)}</h3><button data-act="calnext" aria-label="${L("下个月","Next month")}">›</button></div>
+    <div class="cal-sw" role="tablist">${[["do",L("做了什么","What I did")],["st",L("状态","How I was")]].map(([k,n])=>`<button class="${calView===k?"on":""}" data-act="ovcalview" data-v="${k}" role="tab" aria-selected="${calView===k}">${n}</button>`).join("")}</div>
     <div class="cal-grid">${wd.map(w=>`<span class="cal-wd">${w}</span>`).join("")}${cells}</div>
-    <div class="cal-legend">${keys.map(k=>`<span><i style="background:var(--${k})"></i>${name[k]}</span>`).join("")}${moonList().some(r=>r.s.slice(0,7)<=cm&&moonEnd(r).slice(0,7)>=cm)?`<span><i class="lgmoon"></i>${L("小月亮","Little moon")}</span>`:""}<span><i class="pen">✎</i> ${L("写了感想","Reflection")}</span><span>${milestoneFace()}${L("值得记住","Moment")}</span>${["birthday","anniv"].filter(k=>yearlyDays.some(x=>x.type===k)).map(k=>`<span class="lgi">${BD_IC[k]}${k==="birthday"?L("生日","Birthday"):L("纪念日","Anniversary")}</span>`).join("")}<span>${L("点一天看详情","Tap a day for details")}</span></div>
+    ${stv?stv.tip+stv.leg:""}<div class="cal-legend"${stv?" hidden":""}>${keys.map(k=>`<span><i style="background:var(--${k})"></i>${name[k]}</span>`).join("")}${moonList().some(r=>r.s.slice(0,7)<=cm&&moonEnd(r).slice(0,7)>=cm)?`<span><i class="lgmoon"></i>${L("小月亮","Little moon")}</span>`:""}<span><i class="pen">✎</i> ${L("写了感想","Reflection")}</span><span>${milestoneFace()}${L("值得记住","Moment")}</span>${["birthday","anniv"].filter(k=>yearlyDays.some(x=>x.type===k)).map(k=>`<span class="lgi">${BD_IC[k]}${k==="birthday"?L("生日","Birthday"):L("纪念日","Anniversary")}</span>`).join("")}<span>${L("点一天看详情","Tap a day for details")}</span></div>
     ${bdSection()}
     ${milestoneWall()}
   </div>`;
@@ -9913,7 +10087,7 @@ function journalView(){
   const lifeInner=list(D.life,"title")+(D.trip.length?`<button class="tripln" data-act="trips" data-v="${d}">${L(`去了 ${D.trip.length} 趟超市，买了 ${D.trip.reduce((a,b)=>a+(b.items||0),0)} 样`,`${D.trip.length} shopping ${n_(D.trip.length,"trip","trips")}, ${D.trip.reduce((a,b)=>a+(b.items||0),0)} items`)} <em>›</em></button>`:"");
   const comment=J.comment||"";
   return `<div class="board" data-k="journal">
-    ${calendarCard(d)}
+    ${quickMood(d)}${calendarCard(d)}
     <div class="jnav${moonS.enabled&&d<=t?" hasmoon":""}"><button data-act="jprev" aria-label="${L("前一天","Previous day")}">‹</button><h2>${L(label+"的小结",label==="Today"||label==="Yesterday"?label+"'s recap":"Recap · "+label)}<small>${L(`${m}月${dd}日 · 周${wd}`,`${WDEN[wdIdx]}, ${dd} ${MON[m-1]}`)}</small></h2>${moonBtn(d)}<button data-act="jnext" aria-label="${L("后一天","Next day")}" ${d>=t?"disabled":""}>›</button></div>
     ${moonRow(d)}
     <div class="jstats" style="grid-template-columns:repeat(${Math.min(["habit","life","study","work"].filter(on).length,4)},1fr)">
@@ -9940,8 +10114,6 @@ function journalView(){
       </div>
     </div>
     ${milestoneCard(d)}
-    <div class="moodc"><h4>${L("今天心情","Mood today")}</h4>
-      <div class="moods">${MOODS.map(([k,e,n])=>`<button class="mood${J.mood===k?" on":""}" data-act="jmood" data-v="${k}" aria-pressed="${J.mood===k}">${moodFace(k)}<span>${n}</span></button>`).join("")}</div></div>
     <div class="reflect">
       <div class="dtabs" role="tablist">${[["g",L("感恩日记","Gratitude")],["n",L("今日感想","Reflection")]].map(([k,n])=>`<button class="${jMode===k?"on":""}" data-act="jmode" data-v="${k}" role="tab" aria-selected="${jMode===k}">${n}</button>`).join("")}</div>
       ${jMode==="g"?gratBlock(d,J):`<textarea id="jnote-${d}" data-jnote="${d}" placeholder="${L("今天印象最深的一件事？有什么想对明天的自己说的？","What stood out today? Anything to tell tomorrow's you?")}" maxlength="4000">${esc(J.note||"")}</textarea>`}
@@ -11583,7 +11755,7 @@ function wpView(){
   const stats=`<div class="wp-st card"><div class="wp-sth"><b>${L("这周完成","Done this week")}</b>${more>0?`<em>↑ ${L(`比上周多 ${more}h`,`${more}h more than last week`)}</em>`:""}<strong>${doneH}<small>h</small></strong></div>
     <div class="wp-bars">${dTot.map((x,i)=>`<div class="wp-bar${days[i]===td?" today":""}"><div class="wp-bw"><span>${x.d?x.d+"h":""}</span><i style="height:${x.p/mx*70}px"><u style="height:${x.p?x.d/x.p*100:0}%"></u></i></div><small>${L(WD[dd(days[i]).getDay()],WDEN[dd(days[i]).getDay()].slice(0,2))}</small></div>`).join("")}</div></div>`;
   return `<div class="board wp" data-k="ov">
-    <div class="wp-top"><div class="wp-nav"><button class="wp-back" data-wp="mode" data-v="list">‹ ${L("总览","Overview")}</button><button data-wp="prev" aria-label="${L("上一周","Previous week")}">‹</button><b>${range}</b><button data-wp="next" aria-label="${L("下一周","Next week")}">›</button>${m!==wpMonOf(td)?`<button class="wp-today" data-wp="today">${L("回到这周","This week")}</button>`:""}</div>
+    <div class="wp-top"><div class="wp-nav"><button data-wp="prev" aria-label="${L("上一周","Previous week")}">‹</button><b>${range}</b><button data-wp="next" aria-label="${L("下一周","Next week")}">›</button>${m!==wpMonOf(td)?`<button class="wp-today" data-wp="today">${L("回到这周","This week")}</button>`:""}</div>
       ${bd?`<button class="wp-badge${bd.hol?"":" term"}" data-wp="hol"><b>${esc(bd.name)}</b><i></i><span>${L(`第 ${bd.k} 周`,`Week ${bd.k}`)}</span><small>▾</small></button>`:`<button class="wp-badge" data-wp="hol"><b>${L("假期","Breaks")}</b><small>▾</small></button>`}</div>
     <div class="wp-body"><section class="wp-main card"><div class="wp-mh">${wpDay?`<div class="wp-dnav"><button class="wp-tb" data-wp="day" data-v="">‹ ${L("整周","Week")}</button><button class="wp-tb" data-wp="dstep" data-v="-1" aria-label="${L("前一天","Previous day")}">‹</button><b>${L("周"+WD[dd(wpDay).getDay()],WDEN[dd(wpDay).getDay()])} ${md(wpDay)}</b><button class="wp-tb" data-wp="dstep" data-v="1" aria-label="${L("后一天","Next day")}">›</button></div>`:`<b>${L("这周的时间块","This week's blocks")}</b>`}<div class="wp-tools">
       <button class="wp-ic${wpCalOn&&calevs.length?" on":""}" data-wp="cal" aria-label="${L("日历","Calendars")}" title="${L("日历","Calendars")}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
@@ -11666,7 +11838,7 @@ function wpCalSheet(){const bg=document.createElement("div");bg.className="sheet
       const r=db.collection("calevents").doc(),doc={name:nm,evs,createdAt:Date.now()};calevs.push({id:r.id,...doc});queued(r.path,()=>r.set(doc));wpCalOn=true;wpSet("lifeos-wpcal","1");render();draw(L(`导入了 ${evs.length} 个日程 ✓`,`Imported ${evs.length} events ✓`))}
     catch(_){draw(L("读不了这个文件，确认是 .ics 日历文件。","Couldn't read that file. Make sure it's an .ics calendar."))}})}
 function wpAct(b,e){const a=b.dataset.wp,id=b.dataset.id,blk=id&&blocks.find(x=>x.id===id);
-  if(a==="mode"){ovMode=b.dataset.v;wpSet("lifeos-ovmode",ovMode);render();return}
+  if(a==="mode"){ovMode=b.dataset.v;wpSet("lifeos-ovmode",ovMode);render();if(ovMode==="year")setTimeout(()=>{const r=document.querySelector(".cy.now");if(r)r.scrollIntoView({block:"center",behavior:"smooth"})},60);return}
   if(a==="gowk"){tab="ov";ovMode="week";wpSet("lifeos-ovmode","week");wpMon=wpMonOf(todayStr());wpDay=innerWidth<640?todayStr():null;render();scrollTo({top:0});return}
   if(a==="day"){wpDay=b.dataset.v&&wpDay!==b.dataset.v?b.dataset.v:null;render();return}
   if(a==="dstep"&&wpDay){wpDay=addDays(wpDay,+b.dataset.v);wpMon=wpMonOf(wpDay);render();return}
@@ -11805,7 +11977,7 @@ function startData(store){
   sub("wishes",s=>{wishes=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.wi=true;render();wishMsMigrate();wishMsSync()});
   sub("closet",s=>{const c={};let w=null;s.docs.forEach(d=>{if(d.id==="_wear"&&(+d.data().at||0)>=wearAt)w=d.data().wear;else c[d.id]=d.data()});closet=c;if(w&&typeof w==="object")setWear(w,false);else{dressFab();renderGardenProps()}updateCoinBtn();if(shOpen)renderShop()});
   sub("forest",s=>{forest=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.f=true;render()});
-  sub("garden",s=>{{const hb=s.docs.find(d=>d.id==="hb");bkHbPref=hb?{...hb.data()}:{}}{const fp=s.docs.find(d=>d.id==="fzp");fzPref=fp?{...fp.data()}:{}}{const bd=s.docs.find(d=>d.id==="bc");bcS=bd?{...bd.data()}:{};bcLd=true;if(!window.__fateSynced&&(bcS.people||[]).some(x=>x.shareId)){window.__fateSynced=1;setTimeout(()=>{try{fateSyncSoon()}catch(_){}},3000)}}{const pm=s.docs.find(d=>d.id==="pomo");if(pm)pmApply(pm.data())}{const u=s.docs.find(d=>d.id==="ul");ulS=u?{...u.data()}:{};ulLd=true}const hm=s.docs.find(d=>d.id==="home");if(hm){const v=hm.data(),same=JSON.stringify(v.items||{})===JSON.stringify(homeS.items||{})&&JSON.stringify(v.off||[])===JSON.stringify(homeS.off||[]);homeS={items:v.items||{},off:v.off||[]};if(hmOpen&&!same)renderHome()}const ld=s.docs.find(d=>d.id==="land");if(ld)landPick={...(ld.data().years||{})};flCacheClear();const g=s.docs.find(d=>d.id==="current");if(g&&THEMES[g.data().theme])curTheme=g.data().theme;render()});
+  sub("garden",s=>{{const hb=s.docs.find(d=>d.id==="hb");bkHbPref=hb?{...hb.data()}:{}}{const fp=s.docs.find(d=>d.id==="fzp");fzPref=fp?{...fp.data()}:{}}{const bd=s.docs.find(d=>d.id==="bc");bcS=bd?{...bd.data()}:{};bcLd=true;if(!window.__fateSynced&&(bcS.people||[]).some(x=>x.shareId)){window.__fateSynced=1;setTimeout(()=>{try{fateSyncSoon()}catch(_){}},3000)}}{const pm=s.docs.find(d=>d.id==="pomo");if(pm)pmApply(pm.data())}{const u=s.docs.find(d=>d.id==="ul");ulS=u?{...u.data()}:{};ulLd=true}{const tn=s.docs.find(d=>d.id==="tens");tensS=tn?{...tn.data()}:{}}{const dt=s.docs.find(d=>d.id==="dots");dotsS=dt?{...dt.data()}:null}const hm=s.docs.find(d=>d.id==="home");if(hm){const v=hm.data(),same=JSON.stringify(v.items||{})===JSON.stringify(homeS.items||{})&&JSON.stringify(v.off||[])===JSON.stringify(homeS.off||[]);homeS={items:v.items||{},off:v.off||[]};if(hmOpen&&!same)renderHome()}const ld=s.docs.find(d=>d.id==="land");if(ld)landPick={...(ld.data().years||{})};flCacheClear();const g=s.docs.find(d=>d.id==="current");if(g&&THEMES[g.data().theme])curTheme=g.data().theme;render()});
   sub("journal",s=>{const m={};s.docs.forEach(d=>{const x=d.data();m[x.date||d.id]=x});
     const el=document.activeElement; if(el&&el.dataset&&el.dataset.jnote&&m[el.dataset.jnote])m[el.dataset.jnote]={...m[el.dataset.jnote],note:el.value};
     if(el&&el.dataset&&el.dataset.jstep&&m[el.dataset.jstep])m[el.dataset.jstep]={...m[el.dataset.jstep],step:el.value};
