@@ -7022,7 +7022,6 @@ function quickMood(d){const J=journal[d]||{},ds=J.dots||[];
 function dotSheet(){const bg=document.createElement("div");bg.className="sheet-bg";let ic="pill";
   const draw=()=>{const l=dotList();bg.innerHTML=`<div class="sheet" role="dialog" aria-label="${L("小标签","Little tags")}"><h3>${L("每天想记的小东西","Little things to tick")}</h3>
     <div class="dt-list">${l.map(x=>`<span class="dt-it"><span class="ic">${dotIc(x)}</span>${esc(x.n)}<button data-dt="del" data-k="${x.k}" aria-label="${L("删掉","Remove")}">×</button></span>`).join("")||`<span class="hint">${L("还没有","None yet")}</span>`}</div>
-    <p class="hint" style="margin:0">${L("打卡里已经有的（运动、喝水、读书、吃药……）会自己出现在状态月历里，这里只放打卡里没有的。","Habits you already check in (exercise, water, reading…) show up on their own. Add only what isn't a habit.")}</p>
     <label class="field"><span>${L("加一个","Add one")}</span><input id="dtN" maxlength="6" placeholder="${L("比如：吃药、喝水","e.g. Meds, water")}"></label>
     <div class="dt-ics">${DOT_PICK.map(k=>`<button data-dt="ic" data-v="${k}" class="${k===ic?"on":""}" aria-label="${k}">${DOT_IC[k]}</button>`).join("")}</div>
     <div class="sheet-actions"><button class="btn" data-dt="x">${L("关闭","Close")}</button><button class="btn primary" data-dt="add">${L("加上","Add")}</button></div></div>`};
@@ -7037,7 +7036,7 @@ const EX_RE=/运动|跑|健身|瑜伽|游泳|普拉提|跳绳|散步|骑车|跳�
 const habIc=n=>/护肤|刷脸|洗脸|擦脸|面膜|精华|爽肤|化妆|果酸|水杨酸|酸|ordinary|skin|toner/i.test(n)?"skin":EX_RE.test(n)?"run":/药|维生素|vitamin|pill|med/i.test(n)?"pill":/喝水|饮水|杯水|喝.{0,3}水|water/i.test(n)?"water":/读|书|read|book/i.test(n)?"book":/奶茶/.test(n)?"tea":/咖啡|coffee/i.test(n)?"coffee":/早餐|午饭|晚饭|吃饭|做饭|饭|meal|cook/i.test(n)?"bowl":null;
 const slHrs=d=>{const s=sleeps[addDays(d,-1)];if(!s||!s.bed||!s.wake||s.wake<=s.bed)return null;const h=(s.wake-s.bed)/36e5;return h>16?null:Math.round(h*10)/10};
 function calStateCells(cm,sel){const t=todayStr(),[y,m]=cm.split("-").map(Number),days=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7;
-  const hIc=habits.filter(h=>!h.archived&&habIc(h.name||"")).map(h=>({id:h.id,n:h.name,i:habIc(h.name)})),dl=dotList();
+  const hIc=[],dl=dotList();
   const hr={},low=new Set();for(let dd=1;dd<=days;dd++){const d=`${cm}-${pad(dd)}`;hr[d]=slHrs(d)}
   let run=[];const flush=()=>{if(run.length>=3)run.forEach(d=>low.add(d));run=[]};for(let dd=1;dd<=days;dd++){const d=`${cm}-${pad(dd)}`;if(hr[d]!=null&&hr[d]<5)run.push(d);else flush()}flush();
   let cells="";for(let i=0;i<lead;i++)cells+=`<span></span>`;
