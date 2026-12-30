@@ -2937,7 +2937,7 @@ button.wp-dh{border:0;font:inherit;color:inherit;cursor:pointer}
 .wp-bn{flex:1;min-width:0;border:0;background:none;padding:0;font:inherit;font-weight:700;font-size:12px;color:var(--fg);text-align:left;cursor:pointer;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:break-all}
 .wp-b.short .wp-bn{-webkit-line-clamp:1}.wp-b.narrow .wp-bn{display:block;white-space:nowrap;text-overflow:ellipsis;word-break:normal}.wp-b.narrow .wp-bx{display:none}
 .wp-bx{flex:none;border:0;background:none;color:var(--faint);font-size:14px;line-height:16px;padding:0 1px;cursor:pointer}
-.wp-rz{position:absolute;right:3px;bottom:2px;width:14px;height:6px;border-radius:3px;background:var(--c);opacity:.55;cursor:ns-resize;touch-action:none}
+.wp-rz{position:absolute;left:0;right:0;bottom:-5px;height:12px;cursor:ns-resize;touch-action:none;z-index:3;display:flex;align-items:center;justify-content:center}.wp-rz.t{top:-5px;bottom:auto}.wp-rz i{width:22px;height:4px;border-radius:2px;background:var(--c);opacity:0;transition:opacity .15s}.wp-b:hover .wp-rz i,.wp-b.rzing .wp-rz i{opacity:.75}@media (hover:none){.wp-rz i{opacity:.55}.wp-rz{height:16px;bottom:-7px}.wp-rz.t{top:-7px}}.wp-b.rzing{z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .wp-now{position:absolute;left:0;right:0;height:0;border-top:2px solid var(--danger);z-index:3;pointer-events:none}.wp-now::before{content:"";position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--danger)}
 .wp-tasks{padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}.wp-h{font-size:15px}
 .wp-add{display:flex;flex-direction:column;gap:6px;background:var(--surface-2);border-radius:12px;padding:10px}
@@ -2953,6 +2953,7 @@ button.wp-dh{border:0;font:inherit;color:inherit;cursor:pointer}
 .wp-pal .wp-pal0{width:auto;background:var(--surface);color:var(--muted);font:inherit;font-size:12px;padding:0 8px}
 .wp-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 6px 8px}
 .wp-chip{border:1.5px solid var(--c);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:grab;min-height:32px}.wp-chip.on{background:var(--c);color:#fff}
+.wp-chip.sub{border-style:dashed;font-size:11.5px;min-height:28px;padding:3px 10px 3px 8px;max-width:150px}.wp-chip.sub:before{content:"↳ ";opacity:.55}
 .wp-none{font-size:12px;color:var(--muted);padding:2px 4px}
 .wp-done{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 6px 8px;font-size:11.5px;color:var(--muted)}
 .wp-done s{font-size:12px;background:color-mix(in srgb,var(--surface) 60%,transparent);border-radius:999px;padding:2px 9px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -11482,6 +11483,9 @@ const wpMonOf=d=>addDays(d,-((new Date(d+"T12:00:00").getDay()+6)%7));
 const wpDays=m=>[...Array(7)].map((_,i)=>addDays(m,i));
 const wpHM=m=>`${Math.floor(m/60)}:${pad(m%60)}`;
 const wpName=t=>t?(t.short||t.title||""):"";
+const wpKey=k=>{const [id,si]=String(k||"").split("#");return {t:tasks.find(x=>x.id===id),id,si:si==null?null:+si}};
+const wpSubOf=(t,b)=>{if(!t||b.si==null||!t.subs)return null;const l=t.subs;let i=b.st!=null?l.findIndex(x=>x.t===b.st):-1;if(i<0&&l[b.si]&&b.st==null)i=b.si;return i<0?null:{i,x:l[i]}};
+const wpKName=k=>{const {t,si}=wpKey(k);return si!=null&&t&&t.subs&&t.subs[si]?t.subs[si].t:wpName(t)};
 const wpSet=(k,v)=>{try{localStorage.setItem(k,typeof v==="string"?v:JSON.stringify(v))}catch(_){}};
 const wpSpName=k=>({work:L("工作","Work"),study:L("学习","Study"),life:L("生活","Life")}[k]||k);
 const wpHours=bs=>Math.round(bs.reduce((a,b)=>a+(b.e-b.s),0)/6)/10;
@@ -11558,10 +11562,10 @@ function wpView(){
   const cols=vd.map((d,ci)=>`<div class="wp-col${d===td?" today":""}" data-wpday="${d}" style="grid-column:${ci+2}">${by[d].map(x=>{const st=`top:${top(x.s)+1}px;height:${Math.max(WP_SL-3,top(x.e)-top(x.s)-3)}px;left:calc(${x.lane/x.n*100}% + 2px);width:calc(${100/x.n}% - 4px)`;
       if(x.k==="cls")return `<div class="wp-it wp-cls" style="${st}" title="${esc(x.name)}"><b>${esc(x.name)}</b><small>${wpHM(x.s)}–${wpHM(x.e)} · ${L("课","Class")}</small></div>`;
       if(x.k==="cal")return `<div class="wp-it wp-cal" style="${st}" title="${esc(x.name)}"><b>${esc(x.name)}</b><small>${wpHM(x.s)}–${wpHM(x.e)} · ${L("日历","Calendar")}</small></div>`;
-      const b=x.b,t=tasks.find(y=>y.id===b.taskId),sp=(t&&t.space)||b.space||"life",nm2=t?wpName(t):(b.title||L("（任务已删）","(deleted task)")),short=x.e-x.s<=60;
+      const b=x.b,t=tasks.find(y=>y.id===b.taskId),sp=(t&&t.space)||b.space||"life",sb=b.si!=null?wpSubOf(t,b):null,nm2=sb?sb.x.t:b.si!=null&&b.st?b.st:t?wpName(t):(b.title||L("（任务已删）","(deleted task)")),short=x.e-x.s<=60;
       return `<div class="wp-it wp-b${b.done?" done":""}${short?" short":""}${x.n>1?" narrow":""}" draggable="true" data-bid="${b.id}" style="${st};--c:var(--${sp});--cs:var(--${sp}-soft)">
-        <div class="wp-bt"><button class="wp-ck${b.done?" on":""}" data-wp="bdone" data-id="${b.id}" aria-label="${b.done?L("标记为没做完","Mark not done"):L("做完了","Done")}">${b.done?"✓":""}</button><button class="wp-bn" data-wp="bopen" data-id="${b.id}" title="${esc(t?t.title:nm2)}">${esc(nm2)}</button><button class="wp-bx" data-wp="bdel" data-id="${b.id}" aria-label="${L("删掉这块","Remove block")}">×</button></div>
-        <small>${wpHM(x.s)}–${wpHM(x.e)}</small><span class="wp-rz" data-rz="${b.id}" aria-hidden="true"></span></div>`}).join("")}
+        <div class="wp-bt"><button class="wp-ck${b.done?" on":""}" data-wp="bdone" data-id="${b.id}" aria-label="${b.done?L("标记为没做完","Mark not done"):L("做完了","Done")}">${b.done?"✓":""}</button><button class="wp-bn" data-wp="bopen" data-id="${b.id}" title="${esc(sb||b.st?`${t?wpName(t):""} · ${nm2}`:t?t.title:nm2)}">${esc(nm2)}</button><button class="wp-bx" data-wp="bdel" data-id="${b.id}" aria-label="${L("删掉这块","Remove block")}">×</button></div>
+        <small>${wpHM(x.s)}–${wpHM(x.e)}</small><span class="wp-rz t" data-rz="${b.id}" data-edge="t" aria-hidden="true"><i></i></span><span class="wp-rz" data-rz="${b.id}" data-edge="b" aria-hidden="true"><i></i></span></div>`}).join("")}
     ${d===td&&nm>=lo&&nm<hi?`<i class="wp-now" style="top:${top(nm)}px"></i>`:""}</div>`).join("");
   /* side: boards */
   const wk=blocks.filter(b=>days.includes(b.day));
@@ -11569,7 +11573,7 @@ function wpView(){
     const todo=all.filter(t=>!t.done).sort((a,b)=>(+b.pri||0)-(+a.pri||0)||(a.createdAt||0)-(b.createdAt||0)),done=all.filter(t=>t.done&&wk.some(b=>b.taskId===t.id));
     return `<div class="wp-bd" style="--c:var(--${k});--cs:var(--${k}-soft)"><div class="wp-bh"><button class="wp-dot" data-wp="col" data-k="${k}" aria-label="${L("换颜色","Change colour")}" title="${L("换颜色","Change colour")}"><i></i></button><button class="wp-bht" data-wp="fold" data-k="${k}" aria-expanded="${open}"><b>${wpSpName(k)}</b><small>${L(`${todo.length} 项待完成`,`${todo.length} to do`)} ${open?"▾":"▸"}</small></button></div>
       ${wpColOpen===k?`<div class="wp-pal" role="group" aria-label="${L("选择颜色","Pick a colour")}">${WP_PAL.map(c=>`<button data-wp="setcol" data-k="${k}" data-v="${c}" style="background:${c}" class="${bCols[k]===c?"on":""}" aria-label="${c}"></button>`).join("")}<button class="wp-pal0" data-wp="setcol" data-k="${k}" data-v="">${L("默认","Default")}</button></div>`:""}
-      ${open?`<div class="wp-chips">${todo.length?todo.map(t=>`<button class="wp-chip${wpPick===t.id?" on":""}" draggable="true" data-tid="${t.id}" data-wp="pick" data-id="${t.id}" title="${esc(t.title)}">${esc(wpName(t))}</button>`).join(""):`<span class="wp-none">${L("都安排好了","All clear")}</span>`}</div>
+      ${open?`<div class="wp-chips">${todo.length?todo.map(t=>`<button class="wp-chip${wpPick===t.id?" on":""}" draggable="true" data-tid="${t.id}" data-wp="pick" data-id="${t.id}" title="${esc(t.title)}">${esc(wpName(t))}</button>`+(t.subs||[]).map((x,i)=>x.done?"":`<button class="wp-chip sub${wpPick===t.id+"#"+i?" on":""}" draggable="true" data-tid="${t.id}#${i}" data-wp="pick" data-id="${t.id}#${i}" title="${esc(wpName(t))} · ${esc(x.t)}">${esc(x.t)}</button>`).join("")).join(""):`<span class="wp-none">${L("都安排好了","All clear")}</span>`}</div>
       ${done.length?`<div class="wp-done"><span>${L("已完成","Done")}</span>${done.map(t=>`<s title="${esc(t.title)}">✓ ${esc(wpName(t))}</s>`).join("")}</div>`:""}`:""}</div>`}).join("");
   const form=sps.length?`<div class="wp-add"><label><span>${L("任务全名","Task")}</span><input id="wpFull" maxlength="120" placeholder="${L("比如：整理 Speech Processing 第三周讲义","e.g. Tidy week 3 lecture notes")}"></label>
     <div class="wp-addr"><label><span>${L("简称（选填）","Short name (optional)")}</span><input id="wpShort" maxlength="24" placeholder="${L("不填就显示全名","Leave blank to show full name")}"></label><label><span>${L("板块","Board")}</span><select id="wpSp">${sps.map(k=>`<option value="${k}"${k===(tab==="ov"?"study":tab)?" selected":""}>${wpSpName(k)}</option>`).join("")}</select></label><button class="btn primary" data-wp="addt">${L("添加","Add")}</button></div></div>`:"";
@@ -11584,22 +11588,24 @@ function wpView(){
     <div class="wp-body"><section class="wp-main card"><div class="wp-mh">${wpDay?`<div class="wp-dnav"><button class="wp-tb" data-wp="day" data-v="">‹ ${L("整周","Week")}</button><button class="wp-tb" data-wp="dstep" data-v="-1" aria-label="${L("前一天","Previous day")}">‹</button><b>${L("周"+WD[dd(wpDay).getDay()],WDEN[dd(wpDay).getDay()])} ${md(wpDay)}</b><button class="wp-tb" data-wp="dstep" data-v="1" aria-label="${L("后一天","Next day")}">›</button></div>`:`<b>${L("这周的时间块","This week's blocks")}</b>`}<div class="wp-tools">
       <button class="wp-ic${wpCalOn&&calevs.length?" on":""}" data-wp="cal" aria-label="${L("日历","Calendars")}" title="${L("日历","Calendars")}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
       <button class="wp-tb" data-wp="copy">${L("复制上周","Copy last week")}</button><button class="wp-tb${wpClear?" warn":""}" data-wp="clear">${wpClear?L("再点一次清空","Tap again to clear"):L("清空本周","Clear week")}</button></div></div>
-      ${wpPick?`<p class="wp-hint">${L(`点一个空格子，把「${esc(wpName(tasks.find(t=>t.id===wpPick)))}」放进去`,`Tap a free slot to place “${esc(wpName(tasks.find(t=>t.id===wpPick)))}”`)} <button data-wp="unpick">${L("取消","Cancel")}</button></p>`:""}
+      ${wpPick?`<p class="wp-hint">${L(`点一个空格子，把「${esc(wpKName(wpPick))}」放进去`,`Tap a free slot to place “${esc(wpKName(wpPick))}”`)} <button data-wp="unpick">${L("取消","Cancel")}</button></p>`:""}
       <div class="wp-sc"><div class="wp-g${wpDay?" one":""}"><div class="wp-hd" style="grid-template-columns:44px repeat(${vd.length},minmax(0,1fr))"><span></span>${head}</div><div class="wp-tbody" style="height:${H}px;grid-template-columns:44px repeat(${vd.length},minmax(0,1fr))">${lines}${cols}</div></div></div></section>
     <aside class="wp-side"><div class="wp-tasks card"><b class="wp-h">${L("任务板块","Boards")}</b>${form}${boardsH}</div>${stats}</aside></div></div>`;
 }
 const WP_KC={school:"#6BAF5B",fest:"#E5617A",trip:"#4F7FE0",rest:"#B864C7"};
 
 /* actions */
-function wpAdd(taskId,day,s){const t=tasks.find(x=>x.id===taskId);if(!t||!db)return;
-  const e=Math.min(1440,s+60),pv=blocks.find(b=>b.taskId===taskId&&b.day===day&&b.e===s),nx=blocks.find(b=>b.taskId===taskId&&b.day===day&&b.s===e);
+function wpAdd(key,day,s){const {t,id:taskId,si}=wpKey(key);if(!t||!db)return;const sx=si!=null&&t.subs?t.subs[si]:null,same=b=>b.taskId===taskId&&(sx?b.st===sx.t:b.si==null);
+  const e=Math.min(1440,s+60),pv=blocks.find(b=>same(b)&&b.day===day&&b.e===s),nx=blocks.find(b=>same(b)&&b.day===day&&b.s===e);
   if(pv){pv.e=Math.min(1440,pv.e+60);const r=db.doc("blocks/"+pv.id);queued(r.path,()=>r.update({e:pv.e}))}
   else if(nx){nx.s=Math.max(0,nx.s-60);const r=db.doc("blocks/"+nx.id);queued(r.path,()=>r.update({s:nx.s}))}
-  else{const r=db.collection("blocks").doc(),doc={taskId,space:t.space,title:t.title,day,s,e,done:false,createdAt:Date.now()};blocks.push({id:r.id,...doc});queued(r.path,()=>r.set(doc))}
+  else{const r=db.collection("blocks").doc(),doc={taskId,space:t.space,title:t.title,day,s,e,done:false,createdAt:Date.now(),...(sx?{si,st:sx.t}:{})};blocks.push({id:r.id,...doc});queued(r.path,()=>r.set(doc))}
   if(!t.plan&&!t.repeat&&!t.done&&day>=todayStr()&&(!t.due||day<=t.due)){t.plan=day;const r=db.doc("tasks/"+t.id);queued(r.path,()=>r.update({plan:day}))}
   wpPick=null;render()}
 function wpPatch(b,p){Object.assign(b,p);const r=db.doc("blocks/"+b.id);queued(r.path,()=>r.update(p))}
 function wpDone(b,el){const now=!b.done;wpPatch(b,{done:now});const t=tasks.find(x=>x.id===b.taskId);
+  if(b.si!=null){const sb=wpSubOf(t,b);if(sb&&sb.x.done!==now&&(!now||blocks.filter(x=>x.taskId===t.id&&x.st===sb.x.t).every(x=>x.done))){toggleSub(t,sb.i,el);if(now&&el){const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,[css("--"+(t.space||"life")),css("--buddy")])}render();return}
+    if(now&&el){const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,[css("--"+((t&&t.space)||"life")),css("--buddy")])}render();return}
   if(t&&now&&!t.done&&blocks.filter(x=>x.taskId===t.id).every(x=>x.done)){completeTask(t,el);return}
   if(t&&!now&&t.done)uncompleteTask(t);
   if(now&&el){const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,[css("--"+((t&&t.space)||"life")),css("--buddy")])}
@@ -11682,7 +11688,7 @@ function wpAct(b,e){const a=b.dataset.wp,id=b.dataset.id,blk=id&&blocks.find(x=>
   if(a==="copy"){const days=wpDays(wpMon),prev=blocks.filter(x=>wpDays(addDays(wpMon,-7)).includes(x.day));
     if(!prev.length){cheer(L("上周没有排时间块～","Nothing was blocked out last week～"),"think");return}
     let n=0;prev.forEach(x=>{const day=addDays(x.day,7);if(blocks.some(y=>y.day===day&&y.taskId===x.taskId&&y.s===x.s))return;const t=tasks.find(y=>y.id===x.taskId);if(!t||t.done)return;
-      const r=db.collection("blocks").doc(),doc={taskId:x.taskId,space:x.space,title:x.title,day,s:x.s,e:x.e,done:false,createdAt:Date.now()};blocks.push({id:r.id,...doc});queued(r.path,()=>r.set(doc));n++});
+      const r=db.collection("blocks").doc(),doc={taskId:x.taskId,space:x.space,title:x.title,day,s:x.s,e:x.e,done:false,createdAt:Date.now(),...(x.si!=null?{si:x.si,st:x.st||""}:{})};blocks.push({id:r.id,...doc});queued(r.path,()=>r.set(doc));n++});
     render();cheer(n?L(`照着上周排好了 ${n} 块`,`Copied ${n} blocks from last week`):L("上周的任务都做完啦，没什么要复制的","Last week's tasks are all done"),"happy");return}
   if(a==="clear"){if(!wpClear){wpClear=true;render();setTimeout(()=>{if(wpClear){wpClear=false;render()}},4000);return}
     wpClear=false;const days=wpDays(wpMon);blocks.filter(x=>days.includes(x.day)).forEach(x=>{const r=db.doc("blocks/"+x.id);queued(r.path,()=>r.delete())});blocks=blocks.filter(x=>!days.includes(x.day));render();return}}
@@ -11697,10 +11703,13 @@ document.addEventListener("dragover",e=>{if(wpDrag&&e.target.closest&&e.target.c
 document.addEventListener("drop",e=>{const col=e.target.closest&&e.target.closest(".wp-col");if(!col||!wpDrag)return;e.preventDefault();wpDropAt(col,e.clientY)});
 document.addEventListener("dragend",()=>{setTimeout(()=>{wpDrag=null},0)});
 document.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest("[data-rz]");if(!h)return;e.preventDefault();e.stopPropagation();
-  const b=blocks.find(x=>x.id===h.dataset.rz);if(!b)return;const el=h.closest(".wp-b"),y0=e.clientY,l0=b.e-b.s,h0=el.offsetHeight;let len=l0;
-  const mv=ev=>{len=Math.max(30,Math.min(1440-b.s,l0+Math.round((ev.clientY-y0)/WP_SL)*30));el.style.height=(h0+(len-l0)/30*WP_SL)+"px";const sm=el.querySelector("small");if(sm)sm.textContent=`${wpHM(b.s)}–${wpHM(b.s+len)}`};
-  const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);if(len!==l0)wpPatch(b,{e:b.s+len});render()};
-  addEventListener("pointermove",mv);addEventListener("pointerup",up)});
+  const b=blocks.find(x=>x.id===h.dataset.rz);if(!b)return;const el=h.closest(".wp-b"),top=h.dataset.edge==="t",y0=e.clientY,s0=b.s,e0=b.e,h0=el.offsetHeight,t0=el.offsetTop;let s1=s0,e1=e0;
+  el.classList.add("rzing");try{h.setPointerCapture(e.pointerId)}catch(_){}
+  const mv=ev=>{const d=Math.round((ev.clientY-y0)/WP_SL)*30;
+    if(top)s1=Math.max(0,Math.min(e0-30,s0+d));else e1=Math.max(s0+30,Math.min(1440,e0+d));
+    el.style.top=(t0+(s1-s0)/30*WP_SL)+"px";el.style.height=(h0+((e1-s1)-(e0-s0))/30*WP_SL)+"px";const sm=el.querySelector("small");if(sm)sm.textContent=`${wpHM(s1)}–${wpHM(e1)}`};
+  const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);if(s1!==s0||e1!==e0)wpPatch(b,{s:s1,e:e1});render()};
+  addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
 
 /* ---------- cloud sync (Firebase): sign in once, phone and computer share one copy ---------- */
 // Paste the firebaseConfig from the Firebase console here. Leave null to run in local-only mode.
