@@ -2985,7 +2985,7 @@ button.wp-dh{border:0;font:inherit;color:inherit;cursor:pointer}
 .cy{border-radius:14px;padding:8px 9px 9px;margin-top:7px;background:var(--bg-2)}
 .cy.now{background:var(--study-soft);box-shadow:inset 0 0 0 1.5px var(--study)}.cy.fut{opacity:.6}
 .cy .h{display:flex;align-items:center;gap:8px;font:inherit;font-size:13.5px;color:var(--fg);border:0;background:none;padding:0;width:100%;text-align:left;cursor:pointer}
-.cy .no{font-size:11px;font-weight:800;color:var(--muted);min-width:40px}.cy.now .no{color:var(--study-ink)}
+.tn-m{margin:14px 2px 0;font-size:13px;color:var(--muted);font-weight:700}.tn-m:first-of-type{margin-top:6px}.cy .no{font-size:11px;font-weight:800;color:var(--muted);min-width:30px}.cy.now .no{color:var(--study-ink)}
 .cy .dt{font-size:11px;color:var(--faint);margin-left:auto;white-space:nowrap}
 .cy .g{font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cy .g.nog{font-weight:500;color:var(--faint)}
 .cy .ok,.mp .td .ok{width:17px;height:17px;border-radius:50%;background:var(--life);color:#fff;font-size:10.5px;font-style:normal;display:grid;place-items:center;flex:0 0 auto}
@@ -2995,7 +2995,7 @@ button.wp-dh{border:0;font:inherit;color:inherit;cursor:pointer}
 .cy .c.td{box-shadow:inset 0 0 0 2px var(--study);background:var(--surface);color:var(--study-ink);font-size:15px}
 .mp .tds{display:flex;flex-direction:column;gap:6px;margin:6px 0 12px}
 .mp .td{display:flex;align-items:center;gap:9px;border-radius:12px;padding:8px 10px;background:var(--tc);font:inherit;font-size:13px;color:var(--fg);border:0;text-align:left;cursor:pointer;width:100%}
-.mp .td .n{font-size:10.5px;font-weight:800;color:var(--ti);white-space:nowrap}.mp .td b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp .td b.nog{font-weight:500;color:var(--faint)}.mp .td small{font-size:11px;color:var(--muted);white-space:nowrap}
+.mp .td .n{font-size:11px;font-weight:800;color:var(--ti);white-space:nowrap;min-width:30px}.mp .td b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp .td b.nog{font-weight:500;color:var(--faint)}.mp .td small{font-size:11px;color:var(--muted);white-space:nowrap}
 .mp .td .pg{width:40px;height:6px;border-radius:3px;background:var(--surface);overflow:hidden;flex:0 0 auto}.mp .td .pg i{display:block;height:100%;background:var(--ti)}
 .mp .td.now{box-shadow:inset 0 0 0 1.5px var(--ti)}.mp .td.fu{opacity:.8}
 .mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mg .w{font-size:10.5px;color:var(--faint);text-align:center}
@@ -6903,8 +6903,9 @@ function ovRow(t,first){if(t.step)return ovStepRow(t,first);const s=t.space,over
   const ck=tt.length?`<span class="slots ov-slots" style="--sc:var(--${s})">${tt.map(([k,n,sh])=>`<button class="slot${sd[k]?" on":""}" data-act="slot" data-id="${t.id}" data-v="${k}" aria-label="${n}${sd[k]?L(" · 已完成，点一下取消"," · done, tap to undo"):L(" · 点一下完成"," · tap when done")}" aria-pressed="${!!sd[k]}">${sd[k]?SLOT_CK:sh}</button>`).join("")}</span>`:`<button class="ov-ck" data-act="toggle" data-id="${t.id}" aria-label="${L("完成","Done")}"></button>`;
   return `<div class="ov-it${first?" first":""}" style="--c:var(--${s})">${ck}${+t.moved?`<span class="bjm" aria-hidden="true">→</span>`:""}<button class="ov-t" data-act="edit" data-id="${t.id}">${esc(t.title)}</button>${+t.moved?`<button class="ov-tag mvd${+t.moved>=3?" hot":""}" data-act="${+t.moved>=3?"ovstuck":"ovmove"}" data-id="${t.id}">${L(`挪了 ${+t.moved} 次`,`moved ${+t.moved}×`)}</button>`:""}${(+t.pri||0)>=2?`<b class="ov-pri" title="${L("重要","Important")}">!</b>`:""}${tags}${over?"":`<button class="ov-mv" data-act="ovmove" data-id="${t.id}">${L("改期","Move")}</button>`}${canPlay?`<button class="ov-play" data-act="focus" data-id="${t.id}" aria-label="${L("开始专注","Focus")}">▶</button>`:""}</div>`}
 /* ---------- 日 · 周 · 月 · 年: ten-day cycles, month plan ---------- */
-const tnOf=d=>{const y=+d.slice(0,4),doy=Math.round((new Date(d+"T12:00:00")-new Date(y,0,1,12))/864e5),k=Math.min(35,Math.floor(doy/10))+1;return {y,k,i:doy-(k-1)*10}};
-const tnRange=(y,k)=>{const a=addDays(`${y}-01-01`,(k-1)*10);return [a,k<36?addDays(a,9):`${y}-12-31`]};
+const tnOf=d=>{const y=+d.slice(0,4),m=+d.slice(5,7),dd=+d.slice(8),p=dd<=10?0:dd<=20?1:2;return {y,k:(m-1)*3+p+1,i:dd-1-p*10}};
+const tnRange=(y,k)=>{const m=Math.ceil(k/3),p=(k-1)%3,mm=pad(m),last=new Date(y,m,0).getDate();return [`${y}-${mm}-${pad(p*10+1)}`,`${y}-${mm}-${pad(p<2?p*10+10:last)}`]};
+const XUN=k=>L(`${Math.ceil(k/3)} 月${["上旬","中旬","下旬"][(k-1)%3]}`,`${MON[Math.ceil(k/3)-1]} ${["early","mid","late"][(k-1)%3]}`),XUN3=k=>L(["上旬","中旬","下旬"][(k-1)%3],["Early","Mid","Late"][(k-1)%3]);
 const tnLen=(y,k)=>{const [a,b]=tnRange(y,k);return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5)+1};
 const tnGet=(y,k)=>((tensS["y"+y]||{})[k])||{};
 const tnMD=d=>`${+d.slice(5,7)}/${+d.slice(8)}`;
@@ -6912,22 +6913,22 @@ function tnSave(y,k,patch){const Y={...(tensS["y"+y]||{})};Y[k]={...(Y[k]||{}),.
 const tnLast=(x,i)=>{const c=x.c||{};for(let j=i;j>=0;j--)if(c[j]&&c[j]!=="休")return c[j];return ""};
 function ovSwitch(){return `<div class="dwmy" role="tablist">${[["list",L("日","Day")],["week",L("周","Week")],["month",L("月","Month")],["year",L("年","Year")]].map(([k,n])=>`<button class="${ovMode===k?"on":""}" data-wp="mode" data-v="${k}" role="tab" aria-selected="${ovMode===k}">${n}</button>`).join("")}</div>`}
 function tnMini(){const td=todayStr(),{y,k,i}=tnOf(td),x=tnGet(y,k),n=tnLen(y,k),left=n-i-1;
-  let ask="";if(k>1&&i<3){const p=tnGet(y,k-1);if(p.g&&!p.ok&&!p.asked)ask=`<div class="tn-ask"><p>${L(`上一个十天「${esc(p.g)}」完成了吗？`,`Did you finish “${esc(p.g)}” last cycle?`)}</p><div><button data-act="ovtnask" data-v="ok">${L("完成了","Yes")}</button>${x.g?"":`<button data-act="ovtnask" data-v="carry">${L("带到这个十天","Carry it over")}</button>`}<button data-act="ovtnask" data-v="no">${L("没关系，新的开始","Fresh start")}</button></div></div>`}
+  let ask="";if(k>1&&i<3){const p=tnGet(y,k-1);if(p.g&&!p.ok&&!p.asked)ask=`<div class="tn-ask"><p>${L(`${XUN(k-1)}的「${esc(p.g)}」完成了吗？`,`Did you finish “${esc(p.g)}”?`)}</p><div><button data-act="ovtnask" data-v="ok">${L("完成了","Yes")}</button>${x.g?"":`<button data-act="ovtnask" data-v="carry">${L("接着做","Keep going")}</button>`}<button data-act="ovtnask" data-v="no">${L("没关系，新的开始","Fresh start")}</button></div></div>`}
   const head=`<span class="tn-ring" style="--p:${Math.round((i+1)/n*100)}"><b>${i+1}/${n}</b></span>`;
-  if(!x.g)return ask+`<button class="tn-mini nog" data-act="ovtngoal" data-y="${y}" data-k="${k}">${head}<span class="tx"><small>${L(`第 ${k} 个十天 · 还剩 ${left} 天`,`Cycle ${k} · ${left} days left`)}</small><b>${L("这十天想攻克什么？","What will you tackle these ten days?")}</b></span><em>›</em></button>`;
+  if(!x.g)return ask+`<button class="tn-mini nog" data-act="ovtngoal" data-y="${y}" data-k="${k}">${head}<span class="tx"><small>${XUN(k)} · ${L(`还剩 ${left} 天`,`${left} days left`)}</small><b>${L("这十天想攻克什么？","What will you tackle these ten days?")}</b></span><em>›</em></button>`;
   const c=x.c||{},last=tnLast(x,i-1),tdv=c[i];
-  return ask+`<div class="tn-mini">${head}<button class="tx" data-wp="mode" data-v="year"><small>${L(`第 ${k} 个十天 · 还剩 ${left} 天`,`Cycle ${k} · ${left} days left`)}</small><b>${esc(x.g)}</b>${last?`<em>${L(`上次到 ${esc(last)}`,`Last: ${esc(last)}`)}</em>`:""}</button><button class="go${tdv?" done":""}" data-act="ovtncell" data-y="${y}" data-k="${k}" data-i="${i}">${tdv?esc(tdv):L("写今天","Log today")}</button></div>`}
+  return ask+`<div class="tn-mini">${head}<button class="tx" data-wp="mode" data-v="year"><small>${XUN(k)} · ${L(`还剩 ${left} 天`,`${left} days left`)}</small><b>${esc(x.g)}</b>${last?`<em>${L(`上次到 ${esc(last)}`,`Last: ${esc(last)}`)}</em>`:""}</button><button class="go${tdv?" done":""}" data-act="ovtncell" data-y="${y}" data-k="${k}" data-i="${i}">${tdv?esc(tdv):L("写今天","Log today")}</button></div>`}
 let tnYear=null;
 function tnView(){const td=todayStr(),{y:ty,k:tk,i:ti}=tnOf(td),Y=tnYear||ty;
   const row=k=>{const x=tnGet(Y,k),[a,b]=tnRange(Y,k),n=tnLen(Y,k),cur=Y===ty&&k===tk,fut=a>td,c=x.c||{};
     const cells=[...Array(n)].map((_,j)=>{const d=addDays(a,j),v=c[j];if(d>td)return `<span class="c blank"></span>`;
       if(!v)return `<button class="c${cur&&j===ti?" td":" blank"}" data-act="ovtncell" data-y="${Y}" data-k="${k}" data-i="${j}" aria-label="${tnMD(d)}">${cur&&j===ti?"＋":""}</button>`;
       return `<button class="c${v==="休"?" rest":""}" data-act="ovtncell" data-y="${Y}" data-k="${k}" data-i="${j}" title="${tnMD(d)}">${esc(v)}</button>`}).join("");
-    return `<div class="cy${cur?" now":""}${fut?" fut":""}"><button class="h" data-act="ovtngoal" data-y="${Y}" data-k="${k}"><span class="no">${L(`第 ${k} 个`,`#${k}`)}</span><span class="g${x.g?"":" nog"}">${x.g?esc(x.g):L("这十天想攻克什么？","What will you tackle?")}</span>${x.ok?`<i class="ok">✓</i>`:""}<span class="dt">${tnMD(a)}–${tnMD(b)}</span></button><div class="cells">${cells}</div></div>`};
-  return `<div class="board pk" data-k="ov"><div class="tn-top"><button data-act="ovtnyr" data-v="-1" aria-label="${L("上一年","Previous year")}">‹</button><h2>${L("36 个十天","36 ten-day cycles")} <small>${Y}</small></h2><button data-act="ovtnyr" data-v="1" aria-label="${L("下一年","Next year")}">›</button></div>
-    <p class="sub">${L("一年就是 36 个十天，一次只攻克一件事。","A year is 36 ten-day cycles. One thing at a time.")}</p>${[...Array(36)].map((_,i)=>row(i+1)).join("")}</div>`}
+    return `${(k-1)%3===0?`<h4 class="tn-m">${L(`${Math.ceil(k/3)} 月`,MONFULL[Math.ceil(k/3)-1])}</h4>`:""}<div class="cy${cur?" now":""}${fut?" fut":""}"><button class="h" data-act="ovtngoal" data-y="${Y}" data-k="${k}"><span class="no">${XUN3(k)}</span><span class="g${x.g?"":" nog"}">${x.g?esc(x.g):L("这十天想攻克什么？","What will you tackle?")}</span>${x.ok?`<i class="ok">✓</i>`:""}</button><div class="cells" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${cells}</div></div>`};
+  return `<div class="board pk" data-k="ov"><div class="tn-top"><button data-act="ovtnyr" data-v="-1" aria-label="${L("上一年","Previous year")}">‹</button><h2>${Y} ${L("年","")}<small>${L("上旬 · 中旬 · 下旬","Early · mid · late")}</small></h2><button data-act="ovtnyr" data-v="1" aria-label="${L("下一年","Next year")}">›</button></div>
+    <p class="sub">${L("一年就是 36 个十天，每十天只攻克一件事。","A year is 36 ten-day stretches. One thing each.")}</p>${[...Array(36)].map((_,i)=>row(i+1)).join("")}</div>`}
 function tnGoalSheet(y,k){const x=tnGet(y,k),[a,b]=tnRange(y,k),past=a<=todayStr();const bg=document.createElement("div");bg.className="sheet-bg";
-  bg.innerHTML=`<div class="sheet" role="dialog" aria-label="${L("这十天","This cycle")}"><h3>${L(`第 ${k} 个十天`,`Cycle ${k}`)} <small style="color:var(--muted);font-weight:400">${tnMD(a)}–${tnMD(b)}</small></h3>
+  bg.innerHTML=`<div class="sheet" role="dialog" aria-label="${L("这十天","This cycle")}"><h3>${XUN(k)} <small style="color:var(--muted);font-weight:400">${tnMD(a)}–${tnMD(b)}</small></h3>
     <label class="field"><span>${L("这十天想攻克什么？","What will you tackle?")}</span><input id="tnG" maxlength="40" value="${esc(x.g||"")}" placeholder="${L("比如：读完《被讨厌的勇气》","e.g. Finish one book")}"></label>
     ${past&&x.g?`<label class="wp-sw"><input type="checkbox" id="tnOk"${x.ok?" checked":""}><span>${L("这件事完成了","Done")}</span></label>`:""}
     <div class="sheet-actions">${x.g?`<button class="btn" data-tn="clr">${L("清空","Clear")}</button>`:"<span></span>"}<button class="btn primary" data-tn="ok">${L("好","Done")}</button></div></div>`;
@@ -6936,7 +6937,7 @@ function tnGoalSheet(y,k){const x=tnGet(y,k),[a,b]=tnRange(y,k),past=a<=todayStr
     if(b.dataset.tn==="clr"){bg.remove();tnSave(y,k,{g:"",ok:false});return}
     const g=bg.querySelector("#tnG").value.trim().slice(0,40),okb=bg.querySelector("#tnOk");bg.remove();tnSave(y,k,{g,...(okb?{ok:okb.checked}:{})});if(okb&&okb.checked&&!x.ok)cheer(L("这十天的事完成啦！","Cycle done!"),"happy")})}
 function tnCellSheet(y,k,i){const x=tnGet(y,k),[a]=tnRange(y,k),d=addDays(a,i),cur=(x.c||{})[i]||"",last=tnLast(x,i-1);const bg=document.createElement("div");bg.className="sheet-bg";
-  bg.innerHTML=`<div class="sheet" role="dialog" aria-label="${L("这一格","This day")}"><h3>${x.g?esc(x.g):L(`第 ${k} 个十天`,`Cycle ${k}`)} <small style="color:var(--muted);font-weight:400">${tnMD(d)}</small></h3>
+  bg.innerHTML=`<div class="sheet" role="dialog" aria-label="${L("这一格","This day")}"><h3>${x.g?esc(x.g):XUN(k)} <small style="color:var(--muted);font-weight:400">${tnMD(d)}</small></h3>
     ${last?`<p class="hint" style="margin:0">${L(`上次到 ${esc(last)}`,`Last: ${esc(last)}`)}</p>`:""}
     <label class="field"><span>${L("今天到哪了？写短一点就好","How far today? Keep it short")}</span><input id="tnC" maxlength="10" value="${esc(cur)}" placeholder="${L("p.56 · 3km · 2h · 脚本","p.56 · 3km · 2h")}"></label>
     <div class="chips"><button class="chip hz" data-tn="rest">${L("休","Rest")}</button>${x.g&&i===tnLen(y,k)-1||x.g?`<button class="chip hz" data-tn="fin">${L("完成","Done")}</button>`:""}</div>
@@ -6956,7 +6957,7 @@ function mpView(){const td=todayStr(),cm=mpMon||td.slice(0,7),[y,m]=cm.split("-"
   const ks=[];for(let k=1;k<=36;k++){const [a,b]=tnRange(y,k);if(b>=first&&a<=last)ks.push(k)}
   const kc=k=>MP_BAND[(k-1)%3];
   const tds=ks.map(k=>{const x=tnGet(y,k),[a,b]=tnRange(y,k),st=b<td?"past":a>td?"fu":"now",n=tnLen(y,k),filled=Object.keys(x.c||{}).length;
-    return `<button class="td ${st}" style="--tc:var(--${kc(k)}-soft);--ti:var(--${kc(k)}-ink)" data-act="ovtngoal" data-y="${y}" data-k="${k}"><span class="n">${L(`第 ${k} 个十天`,`Cycle ${k}`)}</span><b class="${x.g?"":"nog"}">${x.g?esc(x.g):L("这十天想攻克什么？","What will you tackle?")}</b>${x.ok?`<span class="ok">✓</span>`:st==="now"&&x.g?`<span class="pg"><i style="width:${Math.round(filled/n*100)}%"></i></span>`:""}<small>${tnMD(a)}–${tnMD(b)}</small></button>`}).join("");
+    return `<button class="td ${st}" style="--tc:var(--${kc(k)}-soft);--ti:var(--${kc(k)}-ink)" data-act="ovtngoal" data-y="${y}" data-k="${k}"><span class="n">${XUN3(k)}</span><b class="${x.g?"":"nog"}">${x.g?esc(x.g):L("这十天想攻克什么？","What will you tackle?")}</b>${x.ok?`<span class="ok">✓</span>`:st==="now"&&x.g?`<span class="pg"><i style="width:${Math.round(filled/n*100)}%"></i></span>`:""}<small>${+a.slice(8)}–${+b.slice(8)}</small></button>`}).join("");
   const due=mpDue(cm),wd=L(["一","二","三","四","五","六","日"],["M","T","W","T","F","S","S"]);
   let cells=wd.map(w=>`<span class="w">${w}</span>`).join("")+`<span class="d x"></span>`.repeat(lead);
   for(let dd=1;dd<=days;dd++){const d=`${cm}-${pad(dd)}`,k=tnOf(d).k,l=tasks.filter(t=>!t.deleted&&!t.letGo&&(t.plan===d||(!t.plan&&t.due===d&&!t.done))),dl=due.filter(x=>x.d===d);
@@ -6964,7 +6965,7 @@ function mpView(){const td=todayStr(),cm=mpMon||td.slice(0,7),[y,m]=cm.split("-"
   const dn=d=>{const n=Math.round((new Date(d+"T12:00:00")-new Date(td+"T12:00:00"))/864e5);return n<0?L("过了","Passed"):n===0?L("今天","Today"):L(`还有 ${n} 天`,`${n} days`)};
   return `<div class="board pk mp" data-k="ov"><div class="tn-top"><button data-act="ovmpnav" data-v="-1" aria-label="${L("上个月","Previous month")}">‹</button><h2>${L(`${y} 年 ${m} 月`,`${MONFULL[m-1]} ${y}`)}</h2><button data-act="ovmpnav" data-v="1" aria-label="${L("下个月","Next month")}">›</button></div>
     <div class="tds">${tds}</div><div class="mg">${cells}</div>
-    <p class="mp-leg">${L("顶上的彩条是第几个十天，小点是那天排的事。点一天去周计划里看。","The top stripe is the cycle; dots are what's planned. Tap a day to open it in the week.")}</p>
+    <p class="mp-leg">${L("顶上的彩条是上旬、中旬、下旬，小点是那天排的事。点一天去周计划里看。","Stripes mark early, mid and late month; dots are what's planned. Tap a day to open it in the week.")}</p>
     ${due.length?`<div class="mdue"><h4>${L("这个月的截止","Due this month")}</h4><ul>${due.map(x=>`<li><em>${tnMD(x.d)}</em><i style="background:${x.s==="cal"?"#8C99A8":`var(--${x.s})`}"></i><span>${esc(x.t)}</span><small>${dn(x.d)}</small></li>`).join("")}</ul></div>`:""}</div>`}
 function mvStuck(id){const t=tasks.find(x=>x.id===id);if(!t)return;const bg=document.createElement("div");bg.className="sheet-bg";
   bg.innerHTML=`<div class="sheet od-sheet" role="dialog" aria-label="${L("挪了好几次","Moved a few times")}"><h3>${L(`「${esc(t.title)}」已经挪了 ${+t.moved||0} 次啦，它还重要吗？`,`“${esc(t.title)}” has moved ${+t.moved||0} times. Still important?`)}</h3>
