@@ -3050,6 +3050,16 @@ button.wp-dh{border:0;font:inherit;color:inherit;cursor:pointer}
 .cal-day.st .st-nt{font-size:9.5px;line-height:11px;color:color-mix(in srgb,#e07a45 80%,var(--fg));padding:0 1px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all;max-height:33px;flex:0 0 auto}
 .cal-day.st.hv1,.stsw.hv1{background:color-mix(in srgb,var(--hc) 10%,var(--bg-2))}.cal-day.st.hv2,.stsw.hv2{background:color-mix(in srgb,var(--hc) 20%,var(--bg-2))}.cal-day.st.hv3,.stsw.hv3{background:color-mix(in srgb,var(--hc) 32%,var(--bg-2))}.cal-day.st.hv4,.stsw.hv4{background:color-mix(in srgb,var(--hc) 46%,var(--bg-2))}.cal-day.st.hv5,.stsw.hv5{background:color-mix(in srgb,var(--hc) 62%,var(--bg-2))}
 .st-lg2{margin-top:6px;align-items:center}.st-lg2 .lgf{gap:3px!important}.st-lg2 .lgf .st-i{width:16px;height:16px}.stsw{display:inline-block;width:12px;height:12px;border-radius:3px}.hcp{display:inline-flex!important;gap:6px!important;margin-left:4px}.hcp button{width:18px;height:18px;border-radius:50%;border:0;padding:0;cursor:pointer}.hcp button.on{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--fg)}
+.bk-mini{border:0;background:none;padding:0;width:54px;height:64px;margin:-8px auto -8px 2px;cursor:pointer;flex:0 0 auto}.bk-mini svg,.bk-big-jar svg,.bk-zg svg{width:100%;height:100%;display:block}
+.card-head:has(.bk-mini){align-items:center}
+.bk-s{display:flex;flex-direction:column;align-items:center;gap:8px}.bk-big-jar{border:0;background:none;padding:0;width:150px;height:182px;cursor:pointer}
+.bk-total{font-size:34px;font-weight:800;color:color-mix(in srgb,#c98a12 80%,var(--fg))}.bk-pct{color:var(--muted);font-size:14px}.bk-pct b{color:var(--fg)}
+.bk-parts{display:flex;gap:6px 16px;font-size:14px;flex-wrap:wrap;justify-content:center}.bk-parts i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.bk-btns{display:flex;gap:10px;margin-top:2px}.bk-btns .btn{padding:10px 22px}
+.bk-log{width:100%;margin-top:6px;border-top:1.5px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px;font-size:14px}.bk-log>b{color:var(--muted);font-weight:600}.bk-log div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center}.bk-log div span:first-child{color:var(--muted);font-size:13px}.bk-log div span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-am{font-style:normal;font-weight:700;color:color-mix(in srgb,#c98a12 85%,var(--fg))}.bk-am.w{color:color-mix(in srgb,#d9607f 85%,var(--fg))}.bk-am.o{color:var(--muted)}.bk-set{font-size:13px;color:var(--muted)}
+.bk-to{display:flex;gap:8px}.bk-to button{flex:1;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:8px 10px;font:inherit;cursor:pointer}.bk-to button.on{border-color:#e0a21e;background:color-mix(in srgb,#ffc93d 18%,var(--surface))}
+.bk-zg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bk-zg button{border:2px solid transparent;background:var(--bg-2);border-radius:14px;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--fg);font:inherit}.bk-zg button svg{height:64px;width:auto}.bk-zg button.on{border-color:#e0a21e}.bk-zg small{font-size:12px}
 .stx{display:flex;flex-wrap:wrap;gap:6px}.stx button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;color:var(--fg);cursor:pointer}.stx button.on{border-color:#e07a45;background:color-mix(in srgb,#e07a45 14%,var(--surface));color:color-mix(in srgb,#c2541f 85%,var(--fg))}
 .stx-add{display:flex;gap:6px}.stx-add input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;background:var(--surface);color:var(--fg)}
 @media(max-width:560px){.cal-day.st{min-height:0;gap:2px;padding:3px 2px 4px;align-items:stretch}.cal-day.st .cal-top{gap:0;min-height:16px}.cal-day.st .cal-top b{font-size:11.5px;line-height:16px;letter-spacing:-.3px}.cal-day.today.st .cal-top b,.cal-day.st.moon .cal-top b{padding:0 3px}.cal-day.st .st-mf{width:15px;height:15px;flex:0 0 auto}.cal-day.st .st-mf .mface{width:13px!important;height:13px!important}.cal-day.st .st-h,.cal-day.st .st-fc{font-size:10px;padding-left:0;justify-content:center}.cal-day.st .st-nt{text-align:center}.cal-day.st .st-ic{justify-content:center;padding-left:0;margin-top:auto}.cal-day.st .st-ic i,.cal-day.st .st-ic svg{width:12px;height:12px}}
@@ -3239,7 +3249,7 @@ let jDate=null, jBusy=false, jSaved="", noteTimer=null;
 let tab="habit", loaded={t:false,h:false,c:false,s:false,f:false,w:false,y:false,m:false,wi:false,me:false};
 let blocks=[], hols=[], calevs=[], wpDay=null, wpMon=null, wpPick=null, wpClear=false, wpColOpen=null, wpDrag=null;
 let ovMode="list",wpAdding=false,wpAutoDay=true;
-let tensS={},dotsS=null,calView="do";try{calView=localStorage.getItem("lifeos-calview")||"do"}catch(_){}
+let tensS={},dotsS=null,bankS={},calView="do";try{calView=localStorage.getItem("lifeos-calview")||"do"}catch(_){}
 let wpCalOn=true; try{wpCalOn=localStorage.getItem("lifeos-wpcal")!=="0"}catch(_){}
 let wpOpenB={}; try{wpOpenB=JSON.parse(localStorage.getItem("lifeos-wpopen")||"{}")}catch(_){}
 let wpOv={}; try{wpOv=JSON.parse(localStorage.getItem("lifeos-wpov")||"{}")}catch(_){}
@@ -10488,6 +10498,111 @@ const CURS=[["£","英镑","GBP"],["¥","人民币","RMB"],["$","美元","USD"],
 const curOptions=sel=>CURS.map(([c,zh,en])=>`<option value="${c}"${c===sel?" selected":""}>${c} ${L(zh,en)}</option>`).join("");
 const WISH_KINDS=[["buy","🛍️","想买","To buy"],["go","✈️","想去","To go"],["do","🌟","想做","To do"]];
 const money=(n,c=wishCur)=>{const v=Math.round((+n||0)*100)/100;return c+(v%1?v.toFixed(2):v.toLocaleString())};
+
+/* ---------- piggy bank: a zodiac jar beside the wishlist; amounts only show when you open it ---------- */
+const BK_Z=[["rat","鼠"],["ox","牛"],["tiger","虎"],["rabbit","兔"],["dragon","龙"],["snake","蛇"],["horse","马"],["goat","羊"],["monkey","猴"],["rooster","鸡"],["dog","狗"],["pig","猪"]];
+const BK_ZC={rat:["#d8dce6","#9aa3b8","#ffc2d1"],ox:["#c9a27e","#8f6a48","#f5ecd8"],tiger:["#ffb366","#d98a3a","#fff3e0"],rabbit:["#ffffff","#b9c6dd","#ffc2d1"],dragon:["#ff8a7a","#d9534a","#ffd36b"],snake:["#9bd8a8","#55a56a","#e6f7d8"],horse:["#c98f5e","#8f5f36","#5a3b26"],goat:["#fbf6ec","#c9bfa8","#c8b08a"],monkey:["#c98f5e","#8f5f36","#f2d2b0"],rooster:["#fffaf0","#d9c9a8","#f2546a"],dog:["#e9c49a","#b98a5a","#a8703f"],pig:["#ffc2d1","#e58aa3","#ffe3ea"]};
+function bankJar(kind,fill,wp){
+ const [c,s,a]=BK_ZC[kind];const S=`stroke="${s}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
+ const body='M22 40h66c7 0 12 5 12 12v68c0 9-7 16-16 16H26c-9 0-16-7-16-16V52c0-7 5-12 12-12z';
+ const top=40,bot=136,h=bot-top,lvl=bot-h*fill,wl=bot-h*fill*wp;
+ const hood=`M2 92C-2 40 22 12 55 12S112 40 108 92c0 6-9 7-10 1C96 58 80 42 55 42S14 58 12 93c-1 6-10 5-10-1z`;
+ // ears / horns behind hood (drawn first)
+ const E={
+  rat:`<circle cx="16" cy="26" r="16" fill="${c}" ${S}/><circle cx="16" cy="26" r="9" fill="${a}"/><circle cx="94" cy="26" r="16" fill="${c}" ${S}/><circle cx="94" cy="26" r="9" fill="${a}"/>`,
+  ox:`<path d="M20 30C6 26 2 10 8 2c2 10 10 16 20 18z" fill="${a}" stroke="#b9a37a" stroke-width="2.5" stroke-linejoin="round"/><path d="M90 30c14-4 18-20 12-28-2 10-10 16-20 18z" fill="${a}" stroke="#b9a37a" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="2" cy="42" rx="10" ry="6" fill="${c}" ${S}/><ellipse cx="108" cy="42" rx="10" ry="6" fill="${c}" ${S}/>`,
+  tiger:`<path d="M14 34c-4-20 8-30 24-22z" fill="${c}" ${S}/><path d="M18 28c-1-8 4-12 10-10z" fill="${a}"/><path d="M96 34c4-20-8-30-24-22z" fill="${c}" ${S}/><path d="M92 28c1-8-4-12-10-10z" fill="${a}"/>`,
+  rabbit:`<path d="M34 22C24 0 26-16 34-16s14 18 10 38z" fill="${c}" ${S}/><path d="M35 16c-5-14-4-26 0-26s6 12 3 26z" fill="${a}"/><path d="M76 22c-4-20 0-38 8-38s10 16 0 38z" fill="${c}" ${S}/><path d="M78 16c-1-14 2-26 5-26s3 12-1 26z" fill="${a}"/>`,
+  dragon:`<path d="M30 20l-8-30 12 10 2-14 10 30z" fill="${a}" stroke="#d9a520" stroke-width="2.5" stroke-linejoin="round"/><path d="M80 20l8-30-12 10-2-14-10 30z" fill="${a}" stroke="#d9a520" stroke-width="2.5" stroke-linejoin="round"/>`,
+  snake:``,
+  horse:`<path d="M24 22l-6-26 18 16z" fill="${c}" ${S}/><path d="M86 22l6-26-18 16z" fill="${c}" ${S}/>`,
+  goat:`<path d="M24 30c-16 4-26-6-20-16s20-6 14 4-10 4-8-1" fill="none" stroke="${a}" stroke-width="7" stroke-linecap="round"/><path d="M86 30c16 4 26-6 20-16s-20-6-14 4 10 4 8-1" fill="none" stroke="${a}" stroke-width="7" stroke-linecap="round"/>`,
+  monkey:`<circle cx="-2" cy="58" r="13" fill="${c}" ${S}/><circle cx="-2" cy="58" r="7" fill="${a}"/><circle cx="112" cy="58" r="13" fill="${c}" ${S}/><circle cx="112" cy="58" r="7" fill="${a}"/>`,
+  rooster:`<path d="M36 16c-4-12 4-20 10-14 0-12 12-14 14-4 4-10 16-4 12 6 6 0 8 8 2 12z" fill="${a}" stroke="#c43a50" stroke-width="2.5" stroke-linejoin="round"/>`,
+  dog:``,
+  pig:`<ellipse cx="22" cy="20" rx="12" ry="10.5" transform="rotate(-30 22 20)" fill="${c}" ${S}/><ellipse cx="22.5" cy="20.5" rx="6.5" ry="5.6" transform="rotate(-30 22 20)" fill="${a}"/><ellipse cx="88" cy="20" rx="12" ry="10.5" transform="rotate(30 88 20)" fill="${c}" ${S}/><ellipse cx="87.5" cy="20.5" rx="6.5" ry="5.6" transform="rotate(30 88 20)" fill="${a}"/>`};
+ // decoration on top of hood
+ const T={
+  tiger:`<path d="M46 16l4 7M55 14v8M64 16l-4 7" stroke="${s}" stroke-width="3" stroke-linecap="round"/><path d="M6 60l8 3M5 72l8 2M104 60l-8 3M105 72l-8 2" stroke="${s}" stroke-width="3" stroke-linecap="round"/>`,
+  dragon:`<path d="M10 66q-16 4-16 20q0 6 5 6M100 66q16 4 16 20q0 6-5 6" stroke="${a}" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M14 46q4-6 9-2q3-6 8-1"/><path d="M79 44q4-6 9-2q3-6 8 1"/></g><circle cx="55" cy="26" r="5" fill="${a}" stroke="#d9a520" stroke-width="1.5"/>${[[30,16],[42,12],[55,11],[68,12],[80,16]].map(([x,y])=>`<path d="M${x-4} ${y+2}l4-8 4 8z" fill="${a}" stroke="#d9a520" stroke-width="1.2" stroke-linejoin="round"/>`).join('')}`,
+  snake:`<g opacity=".55">${[[20,30],[36,22],[55,19],[74,22],[90,30],[12,50],[98,50],[8,70],[102,70]].map(([x,y])=>`<path d="M${x-5} ${y}q5-5 10 0q-5 5-10 0z" fill="${s}"/>`).join('')}</g><circle cx="42" cy="28" r="4" fill="#fff"/><circle cx="68" cy="28" r="4" fill="#fff"/><circle cx="42" cy="28" r="2.2" fill="#2d3b30"/><circle cx="68" cy="28" r="2.2" fill="#2d3b30"/>`,
+  horse:`<path d="M40 14c2-10 8-14 12-12s-2 8 4 8 4-10 10-6-2 8 2 12" fill="${a}" stroke="#3d2718" stroke-width="2" stroke-linejoin="round"/><path d="M2 60c-6 4-6 14 0 20M108 60c6 4 6 14 0 20" stroke="${a}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  goat:`<path d="M42 16c0-7 5-9 7-7 1-6 11-6 12 0 2-2 7 0 7 7" fill="#fff" stroke="#c9ccd6" stroke-width="2"/>`,
+  monkey:`<path d="M48 14c0-10 14-10 14 0" fill="${c}" ${S}/>`,
+  rat:``,ox:`<path d="M44 14q11-8 22 0" stroke="${s}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>`,rabbit:``,rooster:``,pig:``,
+  dog:`<path d="M14 26C-2 22-8 40-4 62c2 10 10 12 14 4 4-10 4-26 10-36z" fill="${a}" ${S}/><path d="M96 26c16-4 22 14 18 36-2 10-10 12-14 4-4-10-4-26-10-36z" fill="${a}" ${S}/>`};
+ const id='bj'+kind+(++bankJar.n);
+ const suit='M10 60C10 30 30 12 55 12S100 30 100 60v62c0 12-8 20-20 20H30c-12 0-20-8-20-20z';
+ const win='M28 92h54c5 0 8 3 8 8v24c0 7-5 11-11 11H31c-6 0-11-4-11-11v-24c0-5 3-8 8-8z';
+ const wt=92,wb=135,wh=wb-wt,wl2=wb-wh*fill,wwl=wb-wh*fill*wp;
+ const cs=[];
+ {cs.push(`<defs><linearGradient id="${id}lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".5" stop-color="#ffc93d"/><stop offset="1" stop-color="#f0a81e"/></linearGradient><linearGradient id="${id}lp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc7d5"/><stop offset="1" stop-color="#ff98b3"/></linearGradient></defs>`);
+  cs.push(`<path d="M18 ${wl2+2}q9-4 18 0t18 0 18 0 18 0V140H18z" fill="url(#${id}lg)"/><path d="M18 ${wwl+2}q9-3 18 0t18 0 18 0 18 0V140H18z" fill="url(#${id}lp)"/><path d="M22 ${wl2+3}q8-3 16 0" stroke="#fff6c8" stroke-width="1.6" fill="none" stroke-linecap="round"/>`);
+  [[34,wl2+9,1],[62,wl2+14,.7],[48,wwl-6,.8],[74,wl2+7,.9]].forEach(([x,y,o])=>{if(y<wwl-2)cs.push(`<path d="M${x} ${y-3}l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#fff" opacity="${o}"/>`)});}
+
+ const glass='#e8f2ff';
+ const fy=60;
+ const mouth=kind==='pig'?`<ellipse cx="0" cy="8" rx="7" ry="4.5" fill="#ffc2d1" stroke="#e58aa3" stroke-width="1.4"/><circle cx="-2.4" cy="8" r="1.1" fill="#b55a74"/><circle cx="2.4" cy="8" r="1.1" fill="#b55a74"/>`
+  :kind==='dog'?`<ellipse cx="0" cy="6" rx="4" ry="3" fill="#3d3550"/><path d="M-3 11q3 3 6 0" stroke="#3d3550" stroke-width="1.5" fill="none" stroke-linecap="round"/>`
+  :kind==='rooster'?`<path d="M-3 4l3 4 3-4z" fill="#ffb347" stroke="#d98a3a" stroke-width="1.2"/>`
+  :kind==='snake'?`<path d="M-3 5q3 3 6 0" stroke="#3d3550" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M0 8v5l-2 3M0 13l2 3" stroke="#e5546a" stroke-width="1.4" fill="none" stroke-linecap="round"/>`
+  :`<path d="M-3 5q3 3 6 0" stroke="#3d3550" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+ const patch=kind==='monkey'?`<path d="M-16 2c0-9 7-10 10-6 2 2 10 2 12 0 3-4 10-3 10 6 0 8-8 13-16 13S-16 10-16 2z" fill="#f2d2b0"/>`:'';
+ const face=`<g transform="translate(55 ${fy})">${patch}<circle cx="-9" cy="0" r="2.4" fill="#3d3550"/><circle cx="9" cy="0" r="2.4" fill="#3d3550"/>${mouth}<ellipse cx="-16" cy="6" rx="3.8" ry="2.2" fill="#ffb3c6" opacity=".85"/><ellipse cx="16" cy="6" rx="3.8" ry="2.2" fill="#ffb3c6" opacity=".85"/></g>`;
+ const tails={tiger:`<path d="M100 120c14 0 16-14 10-20" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M106 104l5 2M110 112l-5 1" stroke="${s}" stroke-width="2.5" stroke-linecap="round"/>`,pig:`<path d="M100 118c8 2 10-6 5-7s-4 6 1 7 6-2 6-4" fill="none" stroke="${s}" stroke-width="2.5" stroke-linecap="round"/>`,rabbit:`<circle cx="104" cy="122" r="7" fill="#fff" ${S}/>`,monkey:`<path d="M100 122c16 4 18-16 8-20" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,dog:`<path d="M100 116c10-2 12-12 8-16" fill="none" stroke="${a}" stroke-width="6" stroke-linecap="round"/>`,rat:`<path d="M100 124c14 4 18-8 12-14" fill="none" stroke="${a}" stroke-width="2.5" stroke-linecap="round"/>`,dragon:`<path d="M100 124c12 0 16-8 12-16l6 2-4-8" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,snake:`<path d="M100 128c14 2 16-10 8-14" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`,horse:`<path d="M100 112c12 2 14 12 10 20" fill="none" stroke="${a}" stroke-width="6" stroke-linecap="round"/>`};
+ const arms=`<ellipse cx="9" cy="104" rx="6" ry="9" fill="${c}" ${S}/><ellipse cx="101" cy="104" rx="6" ry="9" fill="${c}" ${S}/>`;
+ const feet=`<ellipse cx="34" cy="143" rx="11" ry="5.5" fill="${c}" ${S}/><ellipse cx="76" cy="143" rx="11" ry="5.5" fill="${c}" ${S}/>`;
+ const belly=`<path d="${win}" fill="${glass}" stroke="#9fc3e6" stroke-width="2.5"/><clipPath id="${id}w"><path d="${win}"/></clipPath><g clip-path="url(#${id}w)">${cs.join('')}</g><path d="M26 100v16" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
+ const hole=`<ellipse cx="55" cy="62" rx="31" ry="21" fill="${glass}" stroke="${s}" stroke-width="2.5"/>`;
+ const Tsuit=T[kind]||'';
+ return `<svg viewBox="-16 -22 142 172" class="zj">${tails[kind]||''}${E[kind]}<path d="${suit}" fill="${c}" ${S}/>${Tsuit}${arms}${feet}${hole}${belly}${face}</svg>`}
+bankJar.n=0;
+const BK_EN={rat:"Rat",ox:"Ox",tiger:"Tiger",rabbit:"Rabbit",dragon:"Dragon",snake:"Snake",horse:"Horse",goat:"Goat",monkey:"Monkey",rooster:"Rooster",dog:"Dog",pig:"Pig"};
+const bkZod=()=>BK_ZC[bankS.zod]?bankS.zod:"pig";
+function bkSave(){if(!db)return;const r=db.doc("garden/bank");const v={zod:bkZod(),goal:r2(bankS.goal||0),other:r2(bankS.other||0),log:(bankS.log||[]).slice(-200)};bankS=v;queued(r.path,()=>r.set(v))}
+function bkNums(){const cur=fundCur();const wish=r2((+wfund.pool||0)+wishes.filter(w=>!w.done&&+w.price>0).reduce((a,w)=>a+toF(Math.min(+w.saved||0,+w.price),w.cur||"£"),0));
+  const other=r2(+bankS.other||0),total=r2(wish+other),goal=+bankS.goal||0;
+  const fill=total<=0?0:goal>0?Math.min(1,total/goal):Math.min(.9,Math.max(.15,total/(Math.ceil(total/1000)*1000)));
+  return {cur,wish,other,total,goal,fill,wp:total>0?wish/total:0}}
+function bankMini(){const n=bkNums();return `<button class="bk-mini" data-act="bankopen" aria-label="${L("我的存钱罐","My piggy bank")}">${bankJar(bkZod(),n.fill,n.wp)}</button>`}
+function openBank(){const bg=document.createElement("div");bg.className="sheet-bg";
+  const draw=()=>{const n=bkNums(),c=n.cur,lg=[...(bankS.log||[])].reverse().slice(0,6);
+    bg.innerHTML=`<div class="sheet bk-sheet" role="dialog" aria-label="${L("我的存钱罐","My piggy bank")}"><div class="bk-s">
+      <button class="bk-big-jar" data-bk="zod" aria-label="${L("换生肖","Change animal")}">${bankJar(bkZod(),n.fill,n.wp)}</button>
+      <div class="bk-total">${money(n.total,c)}</div>
+      ${n.goal>0?`<div class="bk-pct">${L(`已经攒到目标的 <b>${Math.round(n.total/n.goal*100)}%</b> · 目标 ${money(n.goal,c)}`,`<b>${Math.round(n.total/n.goal*100)}%</b> of your ${money(n.goal,c)} goal`)}</div>`:`<button class="link bk-pct" data-bk="zod">${L("设个存钱目标","Set a savings goal")}</button>`}
+      <div class="bk-parts"><span><i style="background:#ff98b3"></i>${L("留给愿望","For wishes")} ${money(n.wish,c)}</span><span><i style="background:#ffc93d"></i>${L("其他存款","Other savings")} ${money(n.other,c)}</span></div>
+      <div class="bk-btns"><button class="btn primary" data-bk="in">${L("＋ 存一笔","＋ Save")}</button><button class="btn" data-bk="out">${L("取出来","Take out")}</button></div>
+      ${lg.length?`<div class="bk-log"><b>${L("最近","Recent")}</b>${lg.map(x=>{const d=new Date(x.at);return `<div><span>${d.getMonth()+1}.${d.getDate()}</span><span>${esc(x.note||(x.k==="wish"?L("放进愿望基金","Into the wish fund"):x.k==="out"?L("取出来","Took out"):L("存了一笔","Saved")))}</span><i class="bk-am${x.k==="wish"?" w":x.k==="out"?" o":""}">${x.k==="out"?"−":"+"}${money(x.amt,c)}</i></div>`}).join("")}</div>`:""}
+      <button class="link bk-set" data-bk="zod">${L("换生肖 · 改目标","Animal · goal")}</button></div></div>`};
+  const form=k=>{const c=fundCur();bg.innerHTML=`<div class="sheet" role="dialog"><h3>${k==="out"?L("取出来","Take out"):L("存一笔","Save some")}</h3>
+      <label class="field"><span>${L("多少","How much")} (${esc(c)})</span><input id="bkAmt" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      <label class="field"><span>${L("备注（可以不写）","Note (optional)")}</span><input id="bkNote" maxlength="20" placeholder="${k==="out"?L("比如：机票","e.g. flights"):L("比如：兼职工资","e.g. side job pay")}"></label>
+      ${k==="in"?`<div class="bk-to"><button class="on" data-bk="to" data-v="other">${L("放进存款","Savings")}</button><button data-bk="to" data-v="wish">${L("放进愿望基金","Wish fund")}</button></div>`:""}
+      <p class="hint bk-err" hidden></p>
+      <div class="sheet-actions"><button class="btn" data-bk="back">${L("返回","Back")}</button><button class="btn primary" data-bk="save" data-k="${k}">${L("好","Done")}</button></div></div>`;
+    setTimeout(()=>{const i=bg.querySelector("#bkAmt");if(i)i.focus()},50)};
+  const zodForm=()=>{bg.innerHTML=`<div class="sheet" role="dialog"><h3>${L("换个生肖罐子","Pick your jar")}</h3>
+      <div class="bk-zg">${BK_Z.map(([k,n])=>`<button data-bk="z" data-v="${k}" class="${bkZod()===k?"on":""}">${bankJar(k,.45,.3)}<small>${L(n,BK_EN[k])}</small></button>`).join("")}</div>
+      <label class="field"><span>${L("存钱目标（不填就不设）","Savings goal (optional)")} (${esc(fundCur())})</span><input id="bkGoal" type="number" min="0" step="1" inputmode="decimal" value="${+bankS.goal||""}"></label>
+      <div class="sheet-actions"><button class="btn" data-bk="back">${L("返回","Back")}</button><button class="btn primary" data-bk="zsave">${L("好","Done")}</button></div></div>`};
+  let to="other",pick=bkZod();draw();document.body.appendChild(bg);
+  bg.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();const b=bg.querySelector('[data-bk="save"],[data-bk="zsave"]');if(b)b.click()}});
+  bg.addEventListener("click",e=>{e.stopPropagation();if(e.target===bg){bg.remove();render();return}const b=e.target.closest("[data-bk]");if(!b)return;const a=b.dataset.bk;
+    if(a==="in"||a==="out"){to="other";form(a);return}
+    if(a==="back"){draw();return}
+    if(a==="to"){to=b.dataset.v;bg.querySelectorAll('[data-bk="to"]').forEach(x=>x.classList.toggle("on",x===b));return}
+    if(a==="zod"){pick=bkZod();zodForm();return}
+    if(a==="z"){pick=b.dataset.v;bg.querySelectorAll('[data-bk="z"]').forEach(x=>x.classList.toggle("on",x===b));return}
+    if(a==="zsave"){const g=+(bg.querySelector("#bkGoal").value||0);bankS={...bankS,zod:pick,goal:g>0?g:0};bkSave();draw();render();return}
+    if(a==="save"){const amt=r2(+(bg.querySelector("#bkAmt").value||0)),note=(bg.querySelector("#bkNote").value||"").trim().slice(0,20),err=bg.querySelector(".bk-err");
+      if(!(amt>0)){err.textContent=L("写一下金额","Enter an amount");err.hidden=false;return}
+      const k=b.dataset.k;
+      if(k==="out"){const have=+bankS.other||0;if(amt>have+1e-9){err.textContent=L(`其他存款只有 ${money(have,fundCur())}，留给愿望的钱请在愿望清单里用`,`Only ${money(have,fundCur())} in other savings`);err.hidden=false;return}bankS={...bankS,other:r2(have-amt)}}
+      else if(to==="wish"){wfund.pool=r2((+wfund.pool||0)+amt);wfund.log=[...(wfund.log||[]),{at:Date.now(),t:L(`存进愿望基金 ${money(amt,fundCur())}${note?` · ${note}`:""}`,`Added ${money(amt,fundCur())} to the wish fund${note?` · ${note}`:""}`)}];if(db)fundSave()}
+      else bankS={...bankS,other:r2((+bankS.other||0)+amt)};
+      bankS={...bankS,log:[...(bankS.log||[]),{at:Date.now(),amt,k:k==="out"?"out":to==="wish"?"wish":"in",note}]};bkSave();
+      if(k!=="out")cheer(L("存进去啦！","Saved!"),"happy");draw();render();return}})}
 /* ---------- wishlist: order, savings, pictures, postcard wall ---------- */
 let wishSaveOpen=null, wishFlip=new Set(), wishDrawn=null, wishNewImg="", wishDragging=false;
 const wishOrd=w=>w.ord!=null?+w.ord:(w.createdAt||0)/1e9;
@@ -10581,7 +10696,7 @@ function wishBoard(){
   const debts=done.filter(isDebt).sort((a,b)=>(a.doneAt||0)-(b.doneAt||0));
   const doneOther=done.filter(w=>w.kind!=="go"&&!isDebt(w));
   return `<div class="card wish-top">
-      <div class="card-head"><h3>${L("愿望清单","Wishlist")}</h3>${open.some(w=>w.kind!=="buy")?`<button class="btn w-dice" data-act="wishdraw">🎲 ${L("抽一个","Pick one")}</button>`:""}</div>
+      <div class="card-head"><h3>${L("愿望清单","Wishlist")}</h3>${bankMini()}${open.some(w=>w.kind!=="buy")?`<button class="btn w-dice" data-act="wishdraw">🎲 ${L("抽一个","Pick one")}</button>`:""}</div>
       ${drawn}
       ${fundCard()}
       <form class="wish-add" id="wishForm">
@@ -11233,6 +11348,7 @@ document.addEventListener("click",async e=>{
   if(act.dataset.act==="wishpre"){wishPre(id,act);return}
   if(act.dataset.act==="fundpay"){openFund(false);return}
   if(act.dataset.act==="fundinfo"){openFundInfo();return}
+  if(act.dataset.act==="bankopen"){openBank();return}
   if(act.dataset.act==="fundsplit"){openFund(true);return}
   if(act.dataset.act==="wishsave"){wishMenu=null;wishSaveOpen=wishSaveOpen===id?null:id;render();setTimeout(()=>$("#wDep")?.focus(),30);return}
   if(act.dataset.act==="wishdep"){wishDeposit(id);return}
@@ -12051,7 +12167,7 @@ function startData(store){
   sub("wishes",s=>{wishes=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.wi=true;render();wishMsMigrate();wishMsSync()});
   sub("closet",s=>{const c={};let w=null;s.docs.forEach(d=>{if(d.id==="_wear"&&(+d.data().at||0)>=wearAt)w=d.data().wear;else c[d.id]=d.data()});closet=c;if(w&&typeof w==="object")setWear(w,false);else{dressFab();renderGardenProps()}updateCoinBtn();if(shOpen)renderShop()});
   sub("forest",s=>{forest=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.f=true;render()});
-  sub("garden",s=>{{const hb=s.docs.find(d=>d.id==="hb");bkHbPref=hb?{...hb.data()}:{}}{const fp=s.docs.find(d=>d.id==="fzp");fzPref=fp?{...fp.data()}:{}}{const bd=s.docs.find(d=>d.id==="bc");bcS=bd?{...bd.data()}:{};bcLd=true;if(!window.__fateSynced&&(bcS.people||[]).some(x=>x.shareId)){window.__fateSynced=1;setTimeout(()=>{try{fateSyncSoon()}catch(_){}},3000)}}{const pm=s.docs.find(d=>d.id==="pomo");if(pm)pmApply(pm.data())}{const u=s.docs.find(d=>d.id==="ul");ulS=u?{...u.data()}:{};ulLd=true}{const tn=s.docs.find(d=>d.id==="tens");tensS=tn?{...tn.data()}:{}}{const dt=s.docs.find(d=>d.id==="dots");dotsS=dt?{...dt.data()}:null}const hm=s.docs.find(d=>d.id==="home");if(hm){const v=hm.data(),same=JSON.stringify(v.items||{})===JSON.stringify(homeS.items||{})&&JSON.stringify(v.off||[])===JSON.stringify(homeS.off||[]);homeS={items:v.items||{},off:v.off||[]};if(hmOpen&&!same)renderHome()}const ld=s.docs.find(d=>d.id==="land");if(ld)landPick={...(ld.data().years||{})};flCacheClear();const g=s.docs.find(d=>d.id==="current");if(g&&THEMES[g.data().theme])curTheme=g.data().theme;render()});
+  sub("garden",s=>{{const hb=s.docs.find(d=>d.id==="hb");bkHbPref=hb?{...hb.data()}:{}}{const fp=s.docs.find(d=>d.id==="fzp");fzPref=fp?{...fp.data()}:{}}{const bd=s.docs.find(d=>d.id==="bc");bcS=bd?{...bd.data()}:{};bcLd=true;if(!window.__fateSynced&&(bcS.people||[]).some(x=>x.shareId)){window.__fateSynced=1;setTimeout(()=>{try{fateSyncSoon()}catch(_){}},3000)}}{const pm=s.docs.find(d=>d.id==="pomo");if(pm)pmApply(pm.data())}{const u=s.docs.find(d=>d.id==="ul");ulS=u?{...u.data()}:{};ulLd=true}{const tn=s.docs.find(d=>d.id==="tens");tensS=tn?{...tn.data()}:{}}{const dt=s.docs.find(d=>d.id==="dots");dotsS=dt?{...dt.data()}:null}{const bk=s.docs.find(d=>d.id==="bank");bankS=bk?{...bk.data()}:{}}const hm=s.docs.find(d=>d.id==="home");if(hm){const v=hm.data(),same=JSON.stringify(v.items||{})===JSON.stringify(homeS.items||{})&&JSON.stringify(v.off||[])===JSON.stringify(homeS.off||[]);homeS={items:v.items||{},off:v.off||[]};if(hmOpen&&!same)renderHome()}const ld=s.docs.find(d=>d.id==="land");if(ld)landPick={...(ld.data().years||{})};flCacheClear();const g=s.docs.find(d=>d.id==="current");if(g&&THEMES[g.data().theme])curTheme=g.data().theme;render()});
   sub("journal",s=>{const m={};s.docs.forEach(d=>{const x=d.data();m[x.date||d.id]=x});
     const el=document.activeElement; if(el&&el.dataset&&el.dataset.jnote&&m[el.dataset.jnote])m[el.dataset.jnote]={...m[el.dataset.jnote],note:el.value};
     if(el&&el.dataset&&el.dataset.jstep&&m[el.dataset.jstep])m[el.dataset.jstep]={...m[el.dataset.jstep],step:el.value};
