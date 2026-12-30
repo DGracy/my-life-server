@@ -2953,6 +2953,23 @@ button.wp-dh{border:0;font:inherit;color:inherit;cursor:pointer}
 .wp-pal .wp-pal0{width:auto;background:var(--surface);color:var(--muted);font:inherit;font-size:12px;padding:0 8px}
 .wp-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 6px 8px}
 .wp-chip{border:1.5px solid var(--c);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:grab;min-height:32px}.wp-chip.on{background:var(--c);color:#fff}
+.board.wp{left:auto;transform:none;width:auto}
+.wp .wp-body{flex-wrap:nowrap;flex-direction:column;align-items:stretch}
+.wp .wp-main{flex:none;width:100%;box-sizing:border-box}
+.wp .wp-side{display:contents}
+.wp .wp-st{order:2}
+.wp .wp-tasks{order:1;position:sticky;bottom:0;z-index:20;max-height:36vh;overflow:auto;box-shadow:0 -6px 18px rgba(30,60,120,.16);border-radius:20px 20px 0 0;padding:10px 12px 12px;display:grid;grid-template-columns:1fr;gap:8px;min-width:0}
+.wp .wp-tasks>*{min-width:0}
+.wp .wp-tasks>.wp-h{display:none}
+.wp .wp-tasks:not(.adding) .wp-add{display:none}
+.wp .wp-tasks .wp-add{grid-column:1/-1}
+.wp .wp-tasks .wp-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.wp .wp-tasks .wp-chip{flex:0 0 auto}
+.wp .wp-tasks .wp-bht{min-height:28px;padding:3px 8px}
+.wp-shelf{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted);padding:0 4px}
+.wp-shelf button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--brand-ink);cursor:pointer}
+@media(min-width:641px){.wp .wp-tasks{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.wp .wp-tasks .wp-chips{flex-wrap:wrap;overflow:visible}}
+
 .wp-chip.sub{border-style:dashed;font-size:11.5px;min-height:28px;padding:3px 10px 3px 8px;max-width:150px}.wp-chip.sub:before{content:"↳ ";opacity:.55}
 .wp-none{font-size:12px;color:var(--muted);padding:2px 4px}
 .wp-done{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 6px 8px;font-size:11.5px;color:var(--muted)}
@@ -3206,7 +3223,7 @@ let tasks=[], habits=[], checkins={}, shop=[], staples=[], trips=[], journal={};
 let jDate=null, jBusy=false, jSaved="", noteTimer=null;
 let tab="habit", loaded={t:false,h:false,c:false,s:false,f:false,w:false,y:false,m:false,wi:false,me:false};
 let blocks=[], hols=[], calevs=[], wpDay=null, wpMon=null, wpPick=null, wpClear=false, wpColOpen=null, wpDrag=null;
-let ovMode="list";
+let ovMode="list",wpAdding=false;
 let tensS={},dotsS=null,calView="do";try{calView=localStorage.getItem("lifeos-calview")||"do"}catch(_){}
 let wpCalOn=true; try{wpCalOn=localStorage.getItem("lifeos-wpcal")!=="0"}catch(_){}
 let wpOpenB={}; try{wpOpenB=JSON.parse(localStorage.getItem("lifeos-wpopen")||"{}")}catch(_){}
@@ -11763,7 +11780,7 @@ function wpView(){
       <button class="wp-tb" data-wp="copy">${L("复制上周","Copy last week")}</button><button class="wp-tb${wpClear?" warn":""}" data-wp="clear">${wpClear?L("再点一次清空","Tap again to clear"):L("清空本周","Clear week")}</button></div></div>
       ${wpPick?`<p class="wp-hint">${L(`点一个空格子，把「${esc(wpKName(wpPick))}」放进去`,`Tap a free slot to place “${esc(wpKName(wpPick))}”`)} <button data-wp="unpick">${L("取消","Cancel")}</button></p>`:""}
       <div class="wp-sc"><div class="wp-g${wpDay?" one":""}"><div class="wp-hd" style="grid-template-columns:44px repeat(${vd.length},minmax(0,1fr))"><span></span>${head}</div><div class="wp-tbody" style="height:${H}px;grid-template-columns:44px repeat(${vd.length},minmax(0,1fr))">${lines}${cols}</div></div></div></section>
-    <aside class="wp-side"><div class="wp-tasks card"><b class="wp-h">${L("任务板块","Boards")}</b>${form}${boardsH}</div>${stats}</aside></div></div>`;
+    <aside class="wp-side"><div class="wp-tasks card${wpAdding?" adding":""}"><b class="wp-h">${L("任务板块","Boards")}</b><div class="wp-shelf"><span>${L("点一下任务，再点格子；或者直接拖上去","Tap a task then a slot, or drag it up")}</span><button data-wp="addopen">${wpAdding?L("收起","Close"):L("＋ 加任务","＋ Add task")}</button></div>${form}${boardsH}</div>${stats}</aside></div></div>`;
 }
 const WP_KC={school:"#6BAF5B",fest:"#E5617A",trip:"#4F7FE0",rest:"#B864C7"};
 
@@ -11847,6 +11864,7 @@ function wpAct(b,e){const a=b.dataset.wp,id=b.dataset.id,blk=id&&blocks.find(x=>
   if(a==="today"){wpMon=wpMonOf(todayStr());render();return}
   if(a==="hol"){wpHolSheet();return}
   if(a==="cal"){wpCalSheet();return}
+  if(a==="addopen"){wpAdding=!wpAdding;render();if(wpAdding)setTimeout(()=>$("#wpFull")?.focus(),30);return}
   if(a==="pick"){wpPick=wpPick===id?null:id;render();return}
   if(a==="unpick"){wpPick=null;render();return}
   if(a==="fold"){const k=b.dataset.k;wpOpenB[k]=wpOpenB[k]===false;wpSet("lifeos-wpopen",wpOpenB);render();return}
