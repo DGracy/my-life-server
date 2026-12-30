@@ -2968,7 +2968,7 @@ button.wp-dh{border:0;font:inherit;color:inherit;cursor:pointer}
 .wp .wp-tasks .wp-bht{min-height:28px;padding:3px 8px}
 .wp-shelf{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted);padding:0 4px}
 .wp-shelf button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--brand-ink);cursor:pointer}
-@media(min-width:641px){.wp .wp-tasks{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.wp .wp-tasks .wp-chips{flex-wrap:wrap;overflow:visible}}
+@media(min-width:1100px) and (min-height:800px){.wp .wp-tasks{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.wp .wp-tasks .wp-chips{flex-wrap:wrap;overflow:visible}}
 
 .wp-chip.sub{border-style:dashed;font-size:11.5px;min-height:28px;padding:3px 10px 3px 8px;max-width:150px}.wp-chip.sub:before{content:"↳ ";opacity:.55}
 .wp-none{font-size:12px;color:var(--muted);padding:2px 4px}
@@ -3038,8 +3038,9 @@ button.wp-dh{border:0;font:inherit;color:inherit;cursor:pointer}
 .cal-sw{display:flex;align-self:center;background:var(--bg-2);border-radius:999px;padding:3px;gap:2px}.cal-sw button{border:0;background:none;border-radius:999px;padding:5px 13px;font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}.cal-sw button.on{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .cal-day.st .cal-top{min-height:18px}.st-mf{background:var(--mc);border-radius:50%;width:19px;height:19px;display:grid;place-items:center}.st-mf .mface{width:16px!important;height:16px!important}
 .ov-jar{border:0;background:color-mix(in srgb,#ffb3c6 22%,var(--surface));border-radius:999px;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;padding:0;margin-left:6px;flex:0 0 auto}.ov-jar svg{display:block}
-.qm{position:relative;flex-wrap:nowrap;padding-top:14px}.qm button.f{width:40px;height:40px}.qm .f svg{width:30px;height:30px}.qm .tea{width:36px!important;height:36px!important}.qm .tea svg{width:23px;height:23px}.qm .tea.add{width:24px!important}
-.qm-sl{position:absolute;top:-9px;right:14px;width:auto!important;border-radius:999px!important;padding:0 9px 0 4px!important;height:24px!important;display:flex!important;align-items:center;gap:2px;background:color-mix(in srgb,#8f88ff 18%,var(--surface))!important;color:color-mix(in srgb,#7a73e8 70%,var(--fg));box-shadow:0 1px 4px rgba(60,50,140,.15)}.qm-sl svg{width:18px;height:18px}.qm-sl b{font-size:11.5px}.qm-sl.lo b{color:var(--danger)}.st-h{font-size:10.5px;font-weight:700;color:var(--muted);padding-left:3px;line-height:1}.st-h.lo{color:var(--danger)}
+.qm{position:relative;flex-wrap:nowrap}.qm button.f{width:40px;height:40px}.qm .f svg{width:30px;height:30px}.qm .tea{width:36px!important;height:36px!important}.qm .tea svg{width:23px;height:23px}.qm .tea.add{width:24px!important}
+.ov-th{flex-wrap:nowrap;align-items:center}.ov-th small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ov-th em{white-space:nowrap}.ov-th b{white-space:nowrap;flex:0 0 auto}@media(max-width:480px){.ov-th em,.ov-th small{display:none}.ov-th .ov-dp{margin-left:auto}}
+.ov-sl{border:0;border-radius:999px;padding:0 10px 0 5px;height:34px;display:inline-flex;align-items:center;gap:3px;background:color-mix(in srgb,#8f88ff 16%,var(--surface));color:color-mix(in srgb,#7a73e8 70%,var(--fg));font:inherit;cursor:pointer;margin-left:6px;flex:0 0 auto}.ov-sl svg{width:22px;height:22px}.ov-sl b{font-size:12.5px}.ov-sl.lo b{color:var(--danger)}.st-h{font-size:10.5px;font-weight:700;color:var(--muted);padding-left:3px;line-height:1}.st-h.lo{color:var(--danger)}
 .cal-day.st.warn{border-color:color-mix(in srgb,var(--danger) 45%,transparent);border-style:dashed}
 .st-ic{display:flex;flex-wrap:wrap;gap:1px;margin-top:auto;padding-left:1px}.st-ic i{width:14px;height:14px;display:block}.st-ic svg,.st-ic .dot1{width:14px;height:14px;display:block;font-size:8px}
 .dt-ics{display:flex;flex-wrap:wrap;gap:6px}.dt-ics button{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;padding:0}.dt-ics button svg{width:26px;height:26px}.dt-ics button.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--surface))}
@@ -3226,7 +3227,7 @@ let tasks=[], habits=[], checkins={}, shop=[], staples=[], trips=[], journal={};
 let jDate=null, jBusy=false, jSaved="", noteTimer=null;
 let tab="habit", loaded={t:false,h:false,c:false,s:false,f:false,w:false,y:false,m:false,wi:false,me:false};
 let blocks=[], hols=[], calevs=[], wpDay=null, wpMon=null, wpPick=null, wpClear=false, wpColOpen=null, wpDrag=null;
-let ovMode="list",wpAdding=false;
+let ovMode="list",wpAdding=false,wpAutoDay=true;
 let tensS={},dotsS=null,calView="do";try{calView=localStorage.getItem("lifeos-calview")||"do"}catch(_){}
 let wpCalOn=true; try{wpCalOn=localStorage.getItem("lifeos-wpcal")!=="0"}catch(_){}
 let wpOpenB={}; try{wpOpenB=JSON.parse(localStorage.getItem("lifeos-wpopen")||"{}")}catch(_){}
@@ -7011,7 +7012,7 @@ const dotList=()=>dotsS&&Array.isArray(dotsS.list)?dotsS.list:(tarotOn?[{k:"tea"
 const dotIc=x=>DOT_IC[x.i||x.k]||`<i class="dot1" style="background:${x.c}">${esc((x.n||"").slice(0,1))}</i>`;
 const MOOD_C=[["#ffd9e4","#ff8fb1"],["#fff0b8","#f2c230"],["#d9f3e6","#2fb38a"],["#dce9ff","#4f7fe0"],["#e9e0ff","#8b6cf0"]];
 function quickMood(d){const J=journal[d]||{},ds=J.dots||[];
-  return `<div class="qm${J.mood?" picked":""}">${MOODS.map(([k,e,n],i)=>`<button class="f${J.mood===k?" on":""}" style="--mc:${MOOD_C[i][0]};--mr:${MOOD_C[i][1]}" data-act="jmood" data-v="${k}" aria-pressed="${J.mood===k}" aria-label="${n}" title="${n}">${moodFace(k)}</button>`).join("")}<span class="sep"></span>${dotList().map(x=>`<button class="tea${ds.includes(x.k)?" on":""}" style="--dc:${x.c}" data-act="ovjdot" data-v="${x.k}" aria-pressed="${ds.includes(x.k)}" aria-label="${esc(x.n)}" title="${esc(x.n)}">${dotIc(x)}</button>`).join("")}<button class="tea add" data-act="ovjdotadd" aria-label="${L("自己加","Add your own")}" title="${L("自己加","Add your own")}">＋</button>${(()=>{const n=addDays(d,-1),h=slHrs(d);return `<button class="qm-sl${h!=null&&h<6?" lo":""}" data-sl="${h!=null?"edit":"pre"}" data-v="${n}" aria-label="${L("昨晚睡眠","Last night's sleep")}">${SL_MOON}<b>${h!=null?h+"h":"--"}</b></button>`})()}</div>`}
+  return `<div class="qm${J.mood?" picked":""}">${MOODS.map(([k,e,n],i)=>`<button class="f${J.mood===k?" on":""}" style="--mc:${MOOD_C[i][0]};--mr:${MOOD_C[i][1]}" data-act="jmood" data-v="${k}" aria-pressed="${J.mood===k}" aria-label="${n}" title="${n}">${moodFace(k)}</button>`).join("")}<span class="sep"></span>${dotList().map(x=>`<button class="tea${ds.includes(x.k)?" on":""}" style="--dc:${x.c}" data-act="ovjdot" data-v="${x.k}" aria-pressed="${ds.includes(x.k)}" aria-label="${esc(x.n)}" title="${esc(x.n)}">${dotIc(x)}</button>`).join("")}<button class="tea add" data-act="ovjdotadd" aria-label="${L("自己加","Add your own")}" title="${L("自己加","Add your own")}">＋</button></div>`}
 function dotSheet(){const bg=document.createElement("div");bg.className="sheet-bg";let ic="pill";
   const draw=()=>{const l=dotList();bg.innerHTML=`<div class="sheet" role="dialog" aria-label="${L("小标签","Little tags")}"><h3>${L("每天想记的小东西","Little things to tick")}</h3>
     <div class="dt-list">${l.map(x=>`<span class="dt-it"><span class="ic">${dotIc(x)}</span>${esc(x.n)}<button data-dt="del" data-k="${x.k}" aria-label="${L("删掉","Remove")}">×</button></span>`).join("")||`<span class="hint">${L("还没有","None yet")}</span>`}</div>
@@ -7051,7 +7052,7 @@ function overviewList(){
   const chips=sp.length>1?`<div class="qchips">${[["all",L("全部","All")],...sp.map(k=>[k,name[k]])].map(([k,n])=>`<button class="qchip${ovFilter===k?" on":""}" data-act="ovf" data-v="${k}">${k!=="all"?`<i style="background:var(--${k})"></i>`:""}${n}</button>`).join("")}</div>`:"";
   const dt=new Date(td+"T12:00:00"),n=over.length+today.length;
   const first=over[0]||today[0];
-  const todayBox=`<section class="ov-today"><div class="ov-th"><b>${L("今天","Today")}</b><small>${L(`${dt.getMonth()+1}月${dt.getDate()}日 · 周${WD[dt.getDay()]}`,`${WDEN[dt.getDay()]}, ${dt.getDate()} ${MON[dt.getMonth()]}`)}</small><em>${n?L(`${n} 件`,`${n} to do`):""}</em>${on("study")||on("work")?`<button class="ov-dp" data-act="deepopen" data-from="ov">${L("专注半天 ›","Deep half-day ›")}</button>`:""}${on("joy")&&db?`<button class="ov-jar" data-act="joyopen" aria-label="${L("开心罐","Joy jar")}" title="${L("有点无聊？抽一个开心的事","Bored? Pick a little joy")}">${JOY_MINI.replace('width="52" height="52"','width="26" height="26"')}</button>`:""}</div>
+  const todayBox=`<section class="ov-today"><div class="ov-th"><b>${L("今天","Today")}</b><small>${L(`${dt.getMonth()+1}月${dt.getDate()}日 · 周${WD[dt.getDay()]}`,`${WDEN[dt.getDay()]}, ${dt.getDate()} ${MON[dt.getMonth()]}`)}</small><em>${n?L(`${n} 件`,`${n} to do`):""}</em>${on("study")||on("work")?`<button class="ov-dp" data-act="deepopen" data-from="ov">${L("专注半天 ›","Deep half-day ›")}</button>`:""}${on("joy")&&db?`<button class="ov-jar" data-act="joyopen" aria-label="${L("开心罐","Joy jar")}" title="${L("有点无聊？抽一个开心的事","Bored? Pick a little joy")}">${JOY_MINI.replace('width="52" height="52"','width="26" height="26"')}</button>`:""}${(()=>{const h=slHrs(td);return `<button class="ov-sl${h!=null&&h<6?" lo":""}" data-sl="${h!=null?"edit":"pre"}" data-v="${addDays(td,-1)}" aria-label="${L("昨晚睡眠","Last night's sleep")}" title="${L("昨晚睡了多久","Last night's sleep")}">${SL_MOON}<b>${h!=null?h+"h":"--"}</b></button>`})()}</div>
     ${(()=>{const {live,done}=habitStats();if(!live.length)return "";const ck=checkins[td]||{};const hs=[...live].sort((a,b)=>(a.order||0)-(b.order||0));
       const PER={m:L("早上","Morning"),n:L("中午","Midday"),e:L("晚上","Evening")};
       const chip=h=>{const n=HT(h);if(n<2)return `<button class="ov-hc${ck[h.id]?" on":""}" data-act="hdot" data-id="${h.id}" data-v="${td}" aria-pressed="${!!ck[h.id]}">${ck[h.id]?"✓ ":""}${esc(h.name)}${hWeek(h)?`<span class="ov-wk">${wkCount(h,td)}/${hGoal(h)}</span>`:""}</button>`;
@@ -11753,7 +11754,7 @@ function wpItems(m){const days=wpDays(m),by={};days.forEach(d=>by[d]=[]);
   return by}
 function wpView(){
   if(!loaded.t)return `<div class="board" data-k="ov">${emptyBox(L("正在读取任务…","Loading tasks…"))}</div>`;
-  const td=todayStr();if(!wpMon)wpMon=wpMonOf(td);const m=wpMon,days=wpDays(m),by=wpItems(m);if(wpDay&&!days.includes(wpDay))wpDay=null;const vd=wpDay?[wpDay]:days;
+  const td=todayStr();if(!wpMon)wpMon=wpMonOf(td);if(wpAutoDay&&!wpDay&&innerWidth<1100&&wpMon===wpMonOf(td))wpDay=td;const m=wpMon,days=wpDays(m),by=wpItems(m);if(wpDay&&!days.includes(wpDay))wpDay=null;const vd=wpDay?[wpDay]:days;
   let lo=480,hi=1380;days.forEach(d=>by[d].forEach(x=>{lo=Math.min(lo,Math.floor(x.s/60)*60);hi=Math.max(hi,Math.ceil(x.e/60)*60)}));lo=Math.max(0,lo);hi=Math.min(1440,hi);
   const rows=(hi-lo)/30,H=rows*WP_SL,top=v=>((v-lo)/30)*WP_SL;
   const bd=wpBadge(m),sps=taskSpaces();
@@ -11872,7 +11873,7 @@ function wpCalSheet(){const bg=document.createElement("div");bg.className="sheet
 function wpAct(b,e){const a=b.dataset.wp,id=b.dataset.id,blk=id&&blocks.find(x=>x.id===id);
   if(a==="mode"){ovMode=b.dataset.v;wpSet("lifeos-ovmode",ovMode);render();if(ovMode==="year")setTimeout(()=>{const r=document.querySelector(".cy.now");if(r)r.scrollIntoView({block:"center",behavior:"smooth"})},60);return}
   if(a==="gowk"){tab="ov";ovMode="week";wpSet("lifeos-ovmode","week");wpMon=wpMonOf(todayStr());wpDay=innerWidth<640?todayStr():null;render();scrollTo({top:0});return}
-  if(a==="day"){wpDay=b.dataset.v&&wpDay!==b.dataset.v?b.dataset.v:null;render();return}
+  if(a==="day"){wpDay=b.dataset.v&&wpDay!==b.dataset.v?b.dataset.v:null;if(!wpDay)wpAutoDay=false;render();return}
   if(a==="dstep"&&wpDay){wpDay=addDays(wpDay,+b.dataset.v);wpMon=wpMonOf(wpDay);render();return}
   if(a==="prev"||a==="next"){wpMon=addDays(wpMon,a==="prev"?-7:7);if(wpDay)wpDay=addDays(wpDay,a==="prev"?-7:7);wpClear=false;render();return}
   if(a==="today"){wpMon=wpMonOf(todayStr());render();return}
