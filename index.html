@@ -10644,7 +10644,7 @@ function wishItem(w){
   const price=+w.price||0, saved=Math.min(+w.saved||0,price||Infinity), cur=w.cur||"£";
   const pct=price?Math.round(saved/price*100):0, left=price?Math.max(0,price-saved):0;
   const pic=w.photo||w.img;
-  const pop=wishSaveOpen===w.id&&!w.done?`<div class="w-pop"><div class="row"><span>${L(`这次存了 ${cur}`,`Saved this time ${cur}`)}</span><input type="number" id="wDep" min="0" step="0.01" inputmode="decimal" placeholder="10"><button class="btn primary" data-act="wishdep" data-id="${w.id}">${L("存进去","Add")}</button></div>${(w.deps||[]).length?`<ul>${[...w.deps].reverse().slice(0,8).map(d=>`<li>${fmtRange(dayOf(d.at),dayOf(d.at)).split(" – ")[0]} · +${money(d.a,cur)}</li>`).join("")}</ul>`:""}</div>`:"";
+  const pop=wishSaveOpen===w.id&&!w.done?`<div class="w-pop"><div class="row"><span>${L(`这次存了 ${cur}`,`Saved this time ${cur}`)}</span><input type="number" id="wDep" min="0" step="0.01" inputmode="decimal" placeholder="10"><button class="btn primary" data-act="wishdep" data-id="${w.id}">${L("存进去","Add")}</button></div>${(w.deps||[]).length?`<ul>${[...w.deps].reverse().slice(0,8).map(d=>`<li>${fmtRange(dayOf(d.at),dayOf(d.at)).split(" – ")[0]} · ${+d.a<0?`−${money(-d.a,cur)}${d.mv?L(" 挪去补先买的"," to pay back"):""}`:`+${money(d.a,cur)}`}</li>`).join("")}</ul>`:""}</div>`:"";
   const debt=w.done&&w.pre&&price&&saved<price, nextUp=!w.done&&((wfund.log||[]).length>0||+wfund.pool>0||wishes.some(x=>+x.saved>0))&&fundQueue(cur).length>1&&fundQueue(cur)[0]?.id===w.id;
   const menu=wishMenu===w.id&&!w.done?`<div class="w-menu"><button data-act="wishpre" data-id="${w.id}">${L("先买了，之后补","Bought it early, pay back later")}</button><button data-act="wishsave" data-id="${w.id}">${L("＋ 手动存一笔","＋ Add savings by hand")}</button><button data-act="wishedit" data-id="${w.id}">${L("编辑","Edit")}</button></div>`:"";
   if(debt)return `<div class="wish k-buy debt" data-did="${w.id}">${pic?`<span class="w-th">${wishImgTag(pic,w.title)}</span>`:`<span class="w-ic" aria-hidden="true">${sproutIcon("buy")}</span>`}<button class="w-main" data-act="wishedit" data-id="${w.id}"><b>${esc(w.title)} <span class="w-tag">${L(`先买了 · 还要补 ${money(left,cur)}`,`Bought early · ${money(left,cur)} to pay back`)}</span></b><span class="w-bar"><i style="width:${pct}%"></i></span><small>${L(`已经补了 ${money(saved,cur)} / ${money(price,cur)}`,`${money(saved,cur)} of ${money(price,cur)} paid back`)}</small></button></div>`;
@@ -10795,8 +10795,26 @@ function fundApply(out,at){
   for(const [w,g] of out){const c=w.cur||"£",full=g>=wNeed(w)-.005,add=full?r2(+w.price-(+w.saved||0)):fromF(g,c),deps=[...(w.deps||[]),{at,a:add,f:1,fa:g}].slice(-200),saved=full?+w.price:r2((+w.saved||0)+add),patch={deps,saved};
     if(w.pre&&saved>=+w.price){patch.paidAt=at;setTimeout(()=>wishMsSet(w,dayOf(at)),0)}Object.assign(w,patch);const r=db.doc("wishes/"+w.id);queued(r.path,()=>r.update(patch))}
 }
+// things already bought come first: cover them from the fund's spare money, then take back fund money sitting in not-yet-bought wishes (last in line first)
+function fundRebalance(){if(!db)return null;const cur=fundCur(),at=Date.now();
+  let need=r2(fundQueue(cur).filter(w=>w.done).reduce((a,w)=>a+wNeed(w),0));if(!(need>0.004))return null;
+  let got=0;const moved=[];const fp=r2(Math.min(+wfund.pool||0,need));if(fp>0){wfund.pool=r2(wfund.pool-fp);got=fp;need=r2(need-fp)}
+  const open=wishes.filter(w=>!w.done&&w.kind==="buy"&&(+w.saved||0)>0).sort((a,b)=>wishOrd(b)-wishOrd(a));
+  for(const w of open){if(need<=0.004)break;const c=w.cur||"£",fundA=r2((w.deps||[]).filter(d=>d.f).reduce((a,d)=>a+(+d.a||0),0)),avail=Math.min(+w.saved||0,fundA);if(!(avail>0))continue;
+    const availF=toF(avail,c),g=r2(Math.min(availF,need)),back=g>=availF-.005?avail:fromF(g,c),saved=r2((+w.saved||0)-back),deps=[...(w.deps||[]),{at,a:-back,f:1,fa:-g,mv:1}].slice(-200);
+    Object.assign(w,{saved,deps});const r=db.doc("wishes/"+w.id);queued(r.path,()=>r.update({saved,deps}));moved.push([w,g]);got=r2(got+g);need=r2(need-g)}
+  if(!(got>0))return null;
+  const {out,left}=fundPlan(got,"auto");fundApply(out,at);if(left>0)wfund.pool=r2((+wfund.pool||0)+left);
+  const src=[fp>0?L(`基金里的 ${money(fp,cur)}`,`${money(fp,cur)} from the fund`):"",...moved.map(([w,g])=>L(`从「${w.title}」挪回 ${money(g,cur)}`,`${money(g,cur)} moved back from “${w.title}”`))].filter(Boolean);
+  const t=L(`先补已经买了的：${src.join("，")} → ${out.map(([w,g])=>`${w.title} ${money(g,cur)}`).join("，")}`,`Paying back what's already bought first: ${src.join(", ")} → ${out.map(([w,g])=>`${w.title} ${money(g,cur)}`).join(", ")}`);
+  wfund.log=[...(wfund.log||[]),{at,t}].sort((x,y)=>x.at-y.at);fundSave();
+  return {out,moved,fp}}
+let fundRebDone=false;
+function fundRebNote(res){if(!res)return;const paid=res.out.filter(([w])=>w.pre&&w.paidAt).map(([w])=>w.title),first=res.out[0];
+  cheer(paid.length?L(`先帮你把「${paid[0]}」补齐啦 🎉`,`“${paid[0]}” is paid back first 🎉`):first?L(`先把钱挪去补「${first[0].title}」了`,`Moved money to pay back “${first[0].title}” first`):"",paid.length?"cheer":"happy")}
 function fundSave(){const r=db.collection("wishfund").doc("main");const v={pool:r2(wfund.pool),cur:fundCur(),rates:wfund.rates||{},log:(wfund.log||[]).slice(-120)};queued(r.path,()=>r.set(v))}
 function fundCard(){
+  if(!fundRebDone&&db&&loaded.wi&&loaded.wf){fundRebDone=true;setTimeout(()=>{const res=fundRebalance();if(res){fundRebNote(res);render()}},300)}
   const cur=fundCur(),q=fundQueue(cur);
   const owe=r2(q.filter(w=>w.done).reduce((s,w)=>s+wNeed(w),0)),need=r2(q.filter(w=>!w.done).reduce((s,w)=>s+wNeed(w),0));
   if(!q.length&&!(wfund.pool>0)&&!(wfund.log||[]).length)return "";
@@ -10858,7 +10876,7 @@ function openFund(fromPool,pre){
     render()});
 }
 function wishPre(id,el){const w=wishes.find(x=>x.id===id);if(!w)return;const r=db.doc("wishes/"+id);queued(r.path,()=>r.update({pre:true}));w.pre=true;wishMenu=null;
-  const cur=w.cur||"£";wfund.log=[...(wfund.log||[]),{at:Date.now(),id:w.id,k:"pre",t:L(`先买了「${w.title}」，还要补 ${money(+w.price-(+w.saved||0),cur)}`,`Bought “${w.title}” early, ${money(+w.price-(+w.saved||0),cur)} to pay back`)}];fundSave();wishCameTrue(id,el,true)}
+  const cur=w.cur||"£";wfund.log=[...(wfund.log||[]),{at:Date.now(),id:w.id,k:"pre",t:L(`先买了「${w.title}」，还要补 ${money(+w.price-(+w.saved||0),cur)}`,`Bought “${w.title}” early, ${money(+w.price-(+w.saved||0),cur)} to pay back`)}];fundSave();wishCameTrue(id,el,true);setTimeout(()=>{if(!w.done){w.done=true;w.doneAt=w.doneAt||Date.now()}const res=fundRebalance();if(res){setTimeout(()=>fundRebNote(res),1600);render()}},400)}
 
 // swipe the stack of places left and right
 {let sx=null;document.addEventListener("pointerdown",e=>{sx=e.target.closest("#goDeck")&&!e.target.closest("button,a")?e.clientX:null});document.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)deckMove(dx<0?1:-1)})}
@@ -12231,7 +12249,7 @@ function startData(store){
   sub("stickies",s=>{stickies=s.docs.map(d=>({id:d.id,...d.data()}));if(!(document.activeElement&&(document.activeElement.id==="stEd")))stRender()});
   sub("diary",s=>{diary={};s.docs.forEach(d=>diary[d.id]=d.data());if(dyOpen)renderDiary()});
   sub("moon",s=>{const d=s.docs.find(x=>x.id==="cur");const v=d?d.data():{};const list=Array.isArray(v.list)?v.list:v.start?[{s:v.start,e:v.end||null}]:[];moonS={enabled:!!v.enabled,list,rem:v.rem&&typeof v.rem==="object"?v.rem:{}};moonRefresh()});
-  sub("wishfund",s=>{const d=s.docs.find(x=>x.id==="main");wfund=d?{pool:0,cur:"£",log:[],...d.data()}:{pool:0,cur:"£",log:[]};if(lifeSub==="wish")render()});
+  sub("wishfund",s=>{const d=s.docs.find(x=>x.id==="main");wfund=d?{pool:0,cur:"£",log:[],...d.data()}:{pool:0,cur:"£",log:[]};loaded.wf=true;if(lifeSub==="wish")render()});
   sub("wishes",s=>{wishes=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.wi=true;render();wishMsMigrate();wishMsSync()});
   sub("closet",s=>{const c={};let w=null;s.docs.forEach(d=>{if(d.id==="_wear"&&(+d.data().at||0)>=wearAt)w=d.data().wear;else c[d.id]=d.data()});closet=c;if(w&&typeof w==="object")setWear(w,false);else{dressFab();renderGardenProps()}updateCoinBtn();if(shOpen)renderShop()});
   sub("forest",s=>{forest=s.docs.map(d=>({id:d.id,...d.data()}));if(ok(s))loaded.f=true;render()});
