@@ -407,6 +407,7 @@ details.done-box .list{margin-top:8px}
 .ticket::before{top:-7px}.ticket::after{bottom:-7px}
 .bdi{width:100%;height:100%;display:block}
 .task.hasplay{grid-template-columns:auto 1fr auto auto auto}
+.task.many{row-gap:6px}.task.many>.check{grid-column:1;grid-row:1/span 2}.task.many>.t-main{grid-column:2/4;grid-row:1}.task.many>.tagset{grid-column:2/-1;grid-row:2;justify-self:start;justify-content:flex-start}.task.many>.pri{grid-column:4;grid-row:1}.task.many>.play{grid-column:5;grid-row:1/span 2}
 @media(max-width:560px){.task:has(.tagset .fp,.tagset .rep,.tagset .prog,.tagset .due.tm){row-gap:6px}
   .task:has(.tagset .fp,.tagset .rep,.tagset .prog,.tagset .due.tm)>.check{grid-column:1;grid-row:1/span 2}
   .task:has(.tagset .fp,.tagset .rep,.tagset .prog,.tagset .due.tm)>.t-main{grid-column:2/4;grid-row:1}
@@ -3677,7 +3678,7 @@ function taskRow(t){
   const hasSub=!t.done&&sb.length>0;
   const whenLine=tl.filter(x=>sd[x[0]]).map(x=>`<span class="slt" data-act="slottime" data-id="${t.id}" data-v="${x[0]}" title="${L("点一下改时间","Tap to change the time")}">${L(`${x[1]} ${hhmm(sd[x[0]])} 做完`,`${x[1]} done ${hhmm(sd[x[0]])}`)}</span>`).join(" · ");
   const wait=!t.done&&!pz&&t.repeat&&t.due&&t.due>todayStr();
-  return `<div class="task${t.done?" done":""}${pr?" p"+pr:""}${pz?" paused":""}${canPlay?" hasplay":""}">
+  return `<div class="task${t.done?" done":""}${pr?" p"+pr:""}${pz?" paused":""}${canPlay?" hasplay":""}${tags.length>=3?" many":""}">
     ${tt.length?`<span class="slots" style="--sc:var(--${t.space==="study"||t.space==="work"?t.space:"life"})">${tt.map(([k,n,sh])=>`<button class="slot${sd[k]?" on":""}" data-act="slot" data-id="${t.id}" data-v="${k}" aria-label="${n}${sd[k]?L(" · 已完成，点一下取消"," · done, tap to undo"):L(" · 点一下完成"," · tap when done")}" aria-pressed="${!!sd[k]}">${sd[k]?SLOT_CK:sh}</button>`).join("")}</span>`:`<button class="check${t.done?" on":""}" data-act="toggle" data-id="${t.id}" aria-label="${t.done?L("标记为未完成","Mark as not done"):L("标记为完成","Mark as done")}">${CHECK}</button>`}
     <button class="t-main${hasSub?" fold":""}" data-act="${hasSub?"subopen":"edit"}" data-id="${t.id}"${hasSub?` aria-expanded="${subOpen.has(t.id)}"`:""}>
       <span class="t-title"${hasSub?` data-act="edit" data-id="${t.id}"`:""}>${esc(t.title)}</span>${wi&&t.due?`<span class="t-note rng">${esc(wi.rng)}</span>`:""}${whenLine?`<span class="t-note">${whenLine}</span>`:""}
